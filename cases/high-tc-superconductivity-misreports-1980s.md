@@ -4,7 +4,7 @@
 - 分野: 物性物理、材料科学
 - カテゴリ: 解析ミス・統計錯誤, メディアによる熱狂
 - 検証状態: 未検証候補
-- 最終確認日: 2026-09-30
+- 最終確認日: 2026-12-25
 
 > このページは調査用の候補記録です。対象の誤報を特定できていません。高温超伝導の発見そのものを誤認・不正とする記事ではありません。カテゴリは仮分類です。
 
@@ -24,6 +24,8 @@
 
 旧稿の「サンプル交換で誤検出が減った」という経緯を裏付ける資料は未確認。初報・追試・訂正の対応関係が示せるまで保留する。
 
+原報[1]の公開要旨は、抵抗率の急減について超伝導の始まりを思わせるという慎重な表現を使っている。1987年のCaplinの論説要旨[3]は電気が無料になるといった見出しに触れるが、特定の試料での再現失敗を報告した資料ではない。報道の過熱と測定の誤りを別々に調査する。
+
 ## 教訓（Lessons）
 
 誤報の事例と、正当な発見を確認していく研究過程を分ける。後年の別の超伝導事件へ黙って置き換えない。
@@ -39,6 +41,7 @@
 
 1. Bednorz, J. G. & Müller, K. A. (1986). *Possible high Tc superconductivity in the Ba-La-Cu-O system*. [IBM Research公開要旨](https://research.ibm.com/publications/possible-high-tlessinfgreaterclessinfgreater-superconductivity-in-the-ba-la-cu-o-system) / [DOI](https://doi.org/10.1007/BF01303701)。一次資料。1986年の原報の書誌・要旨を確認。
 2. U.S. Department of Energy. [DOE Explains…Superconductivity](https://www.energy.gov/science/doe-explainssuperconductivity)。機関解説。電気抵抗と磁場排除について確認。
+3. Caplin, D. (1987), [Superconductivity and Hype-Superconductivity](https://iopscience.iop.org/article/10.1088/0031-9112/38/12/022), Physics Bulletin 38, 450。当時の論説の書誌と公開要旨を確認。報道状況の背景に限る。
 
 ## 留保・未確認事項（Limitations）
 

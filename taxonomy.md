@@ -38,7 +38,7 @@
 
 ## 9. 検証困難・反証不能性（Non-falsifiability）
 
-観測によって何が否定され得るのかが定まらない、または制約が明確でない場合。単なる技術的困難や過去の非検出と区別する。
+観測によって何が否定され得るのかが定まらない、または制約が明確でない場合。単なる技術的困難や過去の非検出と区別する。[設計説の判定基準](cases/dover-design.md)と、検査が難しくても可能だと評価を改めた[自然選択の対照例](cases/popper-selection.md)を参照。
 
 ## 10. 文化的・宗教的誤認との交錯（Cultural / Mystical Overlap）
 
@@ -50,7 +50,7 @@
 
 ## 12. 長期残留物質に対する誤評価（Stable Hazard Misjudgment）
 
-長期残留性や化学的安定性などに関する不適切な評価と、危険性の過小評価が資料で結びつく場合。物質名や被害の存在だけでは付与しない。PFAS等は候補分野であり、同じ原因を持つ確定例として列挙しない。
+長期残留性や化学的安定性などに関する不適切な評価と、危険性の過小評価が資料で結びつく場合。物質名や被害の存在だけでは付与しない。[船底塗料のTBT](cases/tbt-sediment.md)では表層水と堆積物、[MTBE](cases/mtbe-groundwater.md)では大気と地下水の違いを扱う。[PFOAの削減計画](cases/pfoa-disclosure.md)をPFAS全体の性質に一般化しない。
 
 ## 13. 危険認識・安全管理の不備（Hazard Recognition and Safety Management）
 

@@ -39,9 +39,9 @@
 
 ## 既に公開済みの未同定候補3件
 
-- [鉛室の発光細菌](../cases/luminous-bacteria-misinterpretation.md): 人物・場所・報告を同定するまで保留。
-- [高温超伝導「ブーム期の誤認」](../cases/high-tc-superconductivity-misreports-1980s.md): 論文・材料・測定を同定するまで保留。別事件に置換しない。
-- [メタマテリアル超光速](../cases/metamaterial-superluminal-misunderstanding.md): 元の主張と報告を同定するまで保留。OPERAとは別題材。
+- [鉛室の発光細菌](../cases/luminous-bacteria-misinterpretation.md): 1902年の同分野の記事は書誌のみ。旧稿のいう19世紀の鉛室と燐化合物の記述は未同定。
+- [高温超伝導「ブーム期の誤認」](../cases/high-tc-superconductivity-misreports-1980s.md): 1987年のCaplinの論説要旨は報道の過熱に触れるが、旧稿の試料・誤報・追試の組は未同定。
+- [メタマテリアル超光速](../cases/metamaterial-superluminal-misunderstanding.md): 2006年のLuoらの要旨は実験の提案。情報を運ばないと明記しており、旧稿のいう通信の誤報と訂正は未同定。
 
 ## キューの更新
 
