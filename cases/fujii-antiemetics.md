@@ -1,0 +1,51 @@
+# 術後の吐き気止めの効果は、誰の試験を含めるかでどれほど変わったか
+
+- 年代: 2007年の試験報告、2012年の再解析、2017年号の撤回告知
+- 分野: 麻酔科学、メタ解析
+- 検索語: 藤井善隆, Yoshitaka Fujii, PONV, 制吐薬, デキサメタゾン, グラニセトロン, ラモセトロン, 術後悪心嘔吐
+- カテゴリ: 意図的な捏造・不正
+- 事例区分: 不正を理由にした撤回と、別の薬を含む試験群の再評価
+- 検証状態: 出典確認済み
+- 最終確認日: 2026-12-25
+
+## 概要（Overview）
+
+術後の吐き気や嘔吐を防ぐ研究で、ある著者の論文に不正が指摘された。個々の雑誌による撤回と、複数の試験を統合した薬効評価への影響は別々に追える。[1][2][3]
+
+## 当時信じられていた主張（Claims）
+
+2007年の論文は、乳房切除術を受けた女性を3群に分け、デキサメタゾンで術後の吐き気や嘔吐、鎮痛薬の必要性が減ったと報告した。[1]
+
+## 誤認の原因構造（Cause Analysis）
+
+多数の試験を合わせても、特定の著者群の報告が同じ向きに偏れば、試験数ほど独立の裏付けは増えない。
+
+## 反証と終息（Refutation）
+
+『The Breast Journal』は筑波大学などによる調査を挙げ、捏造を示す強い統計的証拠を理由に、この論文を撤回した。[2]
+
+## 社会的影響（Impact）
+
+一方、2012年に公表された別の再解析は、藤井らの試験と他の著者の試験を比べた。藤井らを除くと、グラニセトロンなどの予防効果の推定が大幅に小さくなった。[3]
+
+## 現在の評価（Current Assessment）
+
+再解析が示したのは研究群の選択への依存である。個別の不正の根拠には雑誌の撤回理由を用いた。[2][3]
+
+## 教訓（Lessons）
+
+試験数に加え、どの研究グループを外すと結論が動くかを確かめる。
+
+## 関連事件（Related Cases）
+
+- [口腔がん研究の撤回](sudbo-grant-rationale.md) — 複数の報告にまたがる問題で、一報の認定と他の研究への影響を分けて追う。
+
+## 出典（Sources）
+
+1. Fujii Y, Nakayama M. (2007), Reduction of postoperative nausea and vomiting and analgesic requirement with dexamethasone in women undergoing general anesthesia for mastectomy. [Europe PMC](https://europepmc.org/article/MED/17983396)。収載要旨を確認。
+2. The Breast Journal（2017年）、[Retraction: Reduction of Postoperative Nausea and Vomiting and Analgesic Requirement with Dexamethasone…](https://europepmc.org/article/MED/28052613)。Europe PMCに収載された撤回理由、調査機関、原報と懸念表明への参照を確認。
+3. Carlisle JB. (2012), A meta-analysis of prevention of postoperative nausea and vomiting: randomised controlled trials by Fujii et al. compared with other authors. [Europe PMC](https://europepmc.org/article/MED/22734848)。収載要旨を確認。
+
+## 留保・未確認事項（Limitations）
+
+撤回例と再解析で取り上げた薬剤は異なる。全試験での不正や制吐薬一般の無効を意味しない。
