@@ -1,0 +1,52 @@
+# 絵が消えた瞬間にも脳は反応するか——意識の二理論が共同で立てた予測
+
+- 年代: 2023年の計画、2025年の結果と論評
+- 分野: 認知神経科学、研究方法論
+- 検索語: COGITATE, 敵対的共同研究, グローバル・ニューロナル・ワークスペース, GNWT, 統合情報理論, 視覚意識, 事前登録
+- カテゴリ: 検証困難・反証不能性
+- 事例区分: 競合理論の予測を先に合意した対照例
+- 検証状態: 出典確認済み
+- 最終確認日: 2026-12-25
+
+## 概要（Overview）
+
+意識の統合情報理論とグローバル・ニューロナル・ワークスペース理論の提唱者らが、視覚体験に対応する脳活動の場所と時機について、違いの出る予測と解釈を事前に登録した。[1]
+
+## 当時信じられていた主張（Claims）
+
+例えば、視覚刺激が消えた時点にも活動が一斉に強まるか、刺激が見えている間に脳の後部で同期が続くかが問われた。[2][3]
+
+## 誤認の原因構造（Cause Analysis）
+
+実験の結果に合意しても、ある予測を理論から導くのに必要な条件まで合意できているとは限らない。
+
+## 反証と終息（Refutation）
+
+2025年、256人の研究では刺激に関する情報を複数の領域で認めた一方、後部での持続的な同期や、刺激が消えた際に予想した反応が十分に見られず、両理論に課題が残るとした。[2]
+
+## 社会的影響（Impact）
+
+ナカシュらは、消失に注意を向けて初めてその時の反応が予測されると反論し、はっきり見える刺激だけで意識の有無の差は試せないとも指摘した。[3]
+
+## 現在の評価（Current Assessment）
+
+両理論の予測の一部に支持と難点があり、どちらか一方の勝利とは結論できない。[2][3]
+
+## 教訓（Lessons）
+
+予測が外れた時に見直すのが中核命題か、課題設定に関する仮定かを先に列挙する。
+
+## 関連事件（Related Cases）
+
+- [沈黙する神経細胞](silent-neuron-predictions.md) — 同じ理論でも、脳活動の時間的な予測と意識の有無を証明する条件とは異なる。
+
+## 出典（Sources）
+
+1. Melloni L et al. (2023), An adversarial collaboration protocol for testing contrasting predictions of global neuronal workspace and integrated information theory. [Europe PMC](https://europepmc.org/article/MED/36763595)。収載要旨を確認。
+2. Cogitate Consortium et al. (2025), Adversarial testing of global neuronal workspace and integrated information theories of consciousness. [Europe PMC](https://europepmc.org/article/MED/40307561)。収載要旨を確認。
+3. L. Naccache ほか（2025年）、[GNW theoretical framework and the “adversarial testing of global neuronal workspace and integrated information theories of consciousness”](https://pmc.ncbi.nlm.nih.gov/articles/PMC12510449/)。PMC公開版の冒頭と、刺激が消えた後の反応の予測についての反論を確認。
+4. Neuroscience of Consciousness（2026年）、[Correction to: GNW theoretical framework and the “adversarial testing of global neuronal workspace and integrated information theories of consciousness”](https://pmc.ncbi.nlm.nih.gov/articles/PMC13134662/)。PMC公開版の著者名の訂正告知を確認。
+
+## 留保・未確認事項（Limitations）
+
+論評[3]への2026年の訂正は第4著者名の表記である。[4] 結果の訂正とは区別する。
