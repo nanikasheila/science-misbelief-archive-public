@@ -1,3 +1,4 @@
+import {explorerScript,explorerData,exploreViews} from './explore.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
@@ -9,7 +10,7 @@ const root=path.resolve(process.argv[2]??fileURLToPath(new URL('..',import.meta.
 const out=path.join(root,'_site');
 const archive=loadArchive(root);
 const slugs=archive.cases.map(c=>c.slug);
-const expected=['.nojekyll','data.html',...exportNames,'index.html','catalog.md','about.html','style.css','observatory.webp','plates.webp','finder.js','search.js','search-data.js',...slugs.map(s=>'cases/'+s+'.html')].sort();
+const expected=['.nojekyll','explore.html','explore-data.js','compare.js','explore.js','explore.css','land.svg','data.html',...exportNames,'index.html','catalog.md','about.html','style.css','observatory.webp','plates.webp','finder.js','search.js','search-data.js',...slugs.map(s=>'cases/'+s+'.html')].sort();
 function walk(dir){return fs.readdirSync(path.join(out,dir),{withFileTypes:true}).flatMap(e=>{assert(!e.isSymbolicLink(),'No output symlinks');const p=path.posix.join(dir,e.name);return e.isDirectory()?walk(p):[p];});}
 assert.deepEqual(walk('').sort(),expected,'Only allowlisted output files may be published');
 const anchors=new Map();
@@ -53,12 +54,26 @@ assert.deepEqual(Object.keys(data).sort(),[...slugs].sort());
 assert.deepEqual(data,searchData(archive.cases),'Index matches the current articles');
 const network=graph(archive.cases);
 const records=publicRecords(archive,network);
+const explorer=fs.readFileSync(path.join(out,'explore.html'),'utf8');
+const payload=fs.readFileSync(path.join(out,'explore-data.js'),'utf8');
+assert(payload===explorerScript(records),'Comparison data is stale');
+const extra=explorerData(records);
+assert.deepEqual(JSON.parse(payload.replace(/^window\.archiveCompare = /,'').replace(/;\s*$/,'')),extra);
+const comparable=new Set(extra.articles.map(a=>a.slug));
+for (const [key] of exploreViews) assert(explorer.includes('data-view="'+key+'"'));
+for (const a of extra.articles) {
+  const ids=anchorIds(path.join(out,'cases',a.slug+'.html'));
+  for (const r of a.refs) assert(ids.has('source-'+r.number),a.slug+' source anchor');
+  for (const item of [...a.editorial,...a.automatic]) assert(comparable.has(item.slug),a.slug+' comparison link');
+}
 for (const [name,content] of exportData(records)) {
   assert(fs.readFileSync(path.join(out,name),'utf8')===content,name+' export is out of date');
 }
 assert.deepEqual(JSON.parse(fs.readFileSync(path.join(out,'data/archive.json'),'utf8')),records,'Complete machine-readable data');
 for(const c of archive.cases){
  const article=fs.readFileSync(path.join(out,'cases',c.slug+'.html'),'utf8');
+ assert.equal(comparable.has(c.slug),Boolean(c.comparison),c.slug+' comparison eligibility');
+ assert.equal(article.includes('explore.html?view=network&amp;case='+c.slug+'"'),Boolean(c.comparison),c.slug+' network');
  assert.equal(article.includes('id="comparison"'),Boolean(c.comparison),c.slug+' comparison');
  assert.equal(article.includes('id="review-history"'),Boolean(c.history.length),c.slug+' history');
  assert.equal((article.match(/class="scope-label"/g)??[]).length,c.references.filter(r=>r.scope).length,c.slug+' source labels');

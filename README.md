@@ -12,8 +12,9 @@ Science Misbelief & Pseudoscience Boundary Archive
 
 2026年12月25日に出典確認済みの事例が**500件**に達しました。未検証候補はこの数に含めません。最新の数は[事例一覧](https://nanikasheila.github.io/science-misbelief-archive-public/)に表示します。
 
+- [年表](https://nanikasheila.github.io/science-misbelief-archive-public/explore.html)・[世界地図](https://nanikasheila.github.io/science-misbelief-archive-public/explore.html?view=map)・[関連図](https://nanikasheila.github.io/science-misbelief-archive-public/explore.html?view=network)・[年差](https://nanikasheila.github.io/science-misbelief-archive-public/explore.html?view=intervals)・[出典](https://nanikasheila.github.io/science-misbelief-archive-public/explore.html?view=sources)・[再評価](https://nanikasheila.github.io/science-misbelief-archive-public/explore.html?view=reviews)から、同じ事例を異なる視点でたどれます。
 - [後に支持された説](https://nanikasheila.github.io/science-misbelief-archive-public/index.html?type=後に支持#browse)や[未決着の論点](https://nanikasheila.github.io/science-misbelief-archive-public/index.html?type=未決着#browse)を含め、評価の変化を12の類型から探せます。
-- [大陸移動説](cases/continental-drift.md)と[ピロリ菌](cases/helicobacter-pylori.md)のように、当初の説明のどこまでが支持されたかを、出典付きの出来事と比較の問いから読めます。
+- [大陸移動説とピロリ菌を比較する](https://nanikasheila.github.io/science-misbelief-archive-public/explore.html?view=network&case=continental-drift&pair=helicobacter-pylori)と、それぞれの提案から新しい証拠が得られるまでをたどれます。
 - [公開データと読み方](https://nanikasheila.github.io/science-misbelief-archive-public/data.html)に、JSONと6種類のCSV、判定の範囲と限界をまとめています。[編集者向けの記入方法](docs/comparison.md)も参照してください。
 
 ## 収録方針とこれまでの整備
@@ -65,8 +66,7 @@ git diff --check
 記事一覧、本文検索、分類・確認状態の絞り込み、関連記事・出典を辿れる静的サイトを生成できます。別名・読み・軽い誤入力から検索でき、原稿のリンクに対する逆リンクと共通点に基づく相互推薦も自動表示します。公開範囲は `cases/*.md` と固定の一般向け説明・アセットに限定し、内部監査や調査用データを除きます。
 
 ```sh
-node scripts/build.mjs
-node --test tests/archive.test.mjs
+node scripts/manage.mjs check
 ```
 
 生成先は `_site/` です。Web一覧は `index.html`、Markdownの全件・分類別索引は `catalog.md` として毎回生成します。手動の許可リストや記事表の二重管理は不要です。PRとmainへのpushでCIも同じテスト・生成を実行し、mainで成功するとGitHub Pagesへ自動配信します。[サイトのビルド・公開手順](docs/site.md)を参照してください。リポジトリ自体も公開されるため、サイトに含めない文書やGit履歴も閲覧可能です。秘密情報や非公開資料はコミットしないでください。

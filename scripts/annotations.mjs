@@ -20,7 +20,8 @@ export function comparisonPanel(c) {
       <b>${yearText(e.year)}</b><span>${esc(e.label)}${cite(e.sources)}</span></li>`).join('')}</ol>`:''}
     ${years}
     ${d.places.length?`<div class="origins">関連地域 ${d.places.map(p=>`<span><a href="${facet('place',p.code)}">${esc(p.name)}</a>${cite(p.sources)}</span>`).join(' ')}</div>`:''}
-    <a class="topic-link" href="${facet('topic',d.topic)}">「${esc(d.topic)}」を扱う事例を探す →</a>
+    <div class="compare-links"><a class="topic-link" href="${facet('topic',d.topic)}">「${esc(d.topic)}」を扱う事例を探す →</a>
+    <a class="topic-link" href="../explore.html?view=network&amp;case=${esc(c.slug)}">関連図で比べる →</a></div>
   </section>`;
 }
 export function sourceHTML(text,inline) {
@@ -57,13 +58,14 @@ export function dataPage(data) {
   <p>類型は一つの記事に複数付くことがあります。数字は出典確認済みの事例数です。分類は誤認や検証の仕組みを示す別の項目です。</p>
   ${dictionary('outcome',definitions.outcomes,name=>confirmed.filter(c=>c.comparison.types.includes(name)).length)}
   <h2 id="sources">出典の確認範囲</h2>
-  <p>全記事の出典 ${refs.length.toLocaleString('ja-JP')} 項目を、読んだ資料と範囲で区別しています。同じ資料の再掲も数えています。資料の区分や数だけで結論の確かさや出典間の独立性は判断できません。</p>
+  <p>全記事の出典 ${refs.length.toLocaleString('ja-JP')} 項目を、読んだ資料と範囲で区別しています。同じ資料の再掲も数えています。資料の区分や数だけで結論の確かさや出典間の独立性は判断できません。<a href="explore.html?view=sources">確認範囲ごとに出典を読む</a></p>
   ${dictionary('scope',definitions.scopes,name=>refs.filter(r=>r.scope===name).length)}
   <h2 id="comparison">年表・年差・地域</h2>
   <p>西暦を確認できた ${timed.length} 件に年表があり、${spans.length} 件では比較する二つの出来事を明示しています。例えば、提案が後に支持された年と、論文が撤回された年では意味が違います。年差は暦年の差で、同年は0、比較の根拠がない場合は空欄です。</p>
   <p>関連地域を確認できた ${located.length} 件について、資料が示す現象、調査、発表、規制などの主な場所を記録しています。現在の国や地域名を目安にしており、一件が複数地域に含まれます。地域の件数には資料の得やすさや選定の偏りが影響します。</p>
+  <p><a href="explore.html?view=timeline">年表</a> ・ <a href="explore.html?view=intervals">年差</a> ・ <a href="explore.html?view=map">世界地図</a> で、該当する記事と根拠を確認できます。</p>
   <h2 id="reviews">再評価履歴</h2>
-  <p>出典や内容を再確認し、根拠を明記した ${histories.length} 件の見直しを掲載しています。書式の変更は含みません。記録を始める前の改稿には履歴がない場合があります。</p>
+  <p>出典や内容を再確認し、根拠を明記した ${histories.length} 件の見直しを掲載しています。書式の変更は含みません。記録を始める前の改稿には履歴がない場合があります。<a href="explore.html?view=reviews">確認済み事例の再評価履歴を読む</a></p>
   <h2 id="reuse">利用について</h2>
   <p>本文のライセンスは未決定です。公開データの提供による新たなライセンスの付与はありません。引用先の資料の権利は各提供元に従います。</p>
   </article><aside class="toc" aria-label="このページの目次"><details open><summary>このページの目次</summary>

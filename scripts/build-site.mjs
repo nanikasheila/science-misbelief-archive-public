@@ -1,3 +1,4 @@
+import {explorerScript,explorerPage,exploreShortcuts} from './explore.mjs';
 import {plain, graph, searchData} from './discovery.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -73,12 +74,13 @@ function page(name,content,prefix='',scripts='') {
   return `<!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="科学的誤認・疑似科学・境界領域と、危険認識や安全対策の問題を出典からたどる日本語の資料集。">
-<title>${esc(name)} | ${title}</title><link rel="stylesheet" href="${prefix}style.css"></head>
+<title>${esc(name)} | ${title}</title><link rel="stylesheet" href="${prefix}style.css">${name==='事例を比べる'?'<link rel="stylesheet" href="explore.css">':''}</head>
 <body><a class="skip" href="#main">本文へ移動</a>
 <header class="masthead"><div class="wrap">
   <a class="brand" href="${prefix}index.html">${icon('logo')}${title}</a>
   <nav aria-label="メイン">
     <a href="${home?'#browse':prefix+'index.html#browse'}"${home?' aria-current="page"':''}>事例一覧</a>
+    <a href="${prefix}explore.html"${name==='事例を比べる'?' aria-current="page"':''}>比べる</a>
     <a href="${prefix}data.html"${name==='公開データ'?' aria-current="page"':''}>データ</a>
     <a href="${prefix}about.html"${name==='この資料集について'?' aria-current="page"':''}><span>この資料集について</span><span class="short">概要</span></a>
     ${home?`<button id="shuffle" aria-label="ランダムに読む" title="表示中の事例からランダムに読む" hidden>${icon('shuffle')}<span>ランダムに読む</span></button>`:''}
@@ -122,6 +124,7 @@ const index = page('事例を探す',`
     <h1>なぜ信じられ、<br>どう確かめられたのか。</h1>
     <p>科学史に残る誤認や学説の変化、科学・技術事故を、<br>当時の主張と検証の記録からたどる資料集です。</p>
     <div class="totals"><b>出典確認済み ${records.counts.confirmed}件</b><span>未検証候補 ${records.counts.candidates}件</span></div>
+    ${exploreShortcuts()}
   </div>
   <img src="observatory.webp" width="1450" height="630" alt="" fetchpriority="high">
 </section>
@@ -161,7 +164,11 @@ const index = page('事例を探す',`
 </div></main>`,'','<script src="finder.js" defer></script><script src="search-data.js" defer></script><script src="search.js" defer></script>');
 const outputs = new Map([['index.html',index],['catalog.md',catalogMarkdown(archive)],['style.css',read('site/style.css')],['finder.js',read('site/finder.js')],['search.js',read('site/search.js')],['.nojekyll','']]);
 for(const file of ['observatory.webp','plates.webp']) outputs.set(file,readBytes(root,'site/'+file));
-outputs.set('data.html',page('公開データ',dataPage(records)));
+outputs.set('data.html',page('公開データ',dataPage(records),'','<script src="search.js" defer></script>'));
+outputs.set('explore.html',page('事例を比べる',explorerPage(records),'',
+  ['finder.js','compare.js','explore-data.js','explore.js'].map(file=>`<script src="${file}" defer></script>`).join('')));
+outputs.set('explore-data.js',explorerScript(records));
+for (const name of ['compare.js','explore.js','explore.css','land.svg']) outputs.set(name,read('site/'+name));
 for (const [name,content] of exportData(records)) outputs.set(name,content);
 function connections(c) {
   const {outgoing,incoming,suggestions}=network.get(c.slug);

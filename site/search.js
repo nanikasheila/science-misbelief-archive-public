@@ -5,11 +5,16 @@
   if (!form) {
     const toc = document.querySelector('.toc details');
     if (toc && matchMedia('(max-width: 800px)').matches) toc.open = false;
-    // Only carry a query back when this visit actually came from our index.
+    // Preserve the current filters only when this visit came from our own site.
     const index = new URL('../', location.href);
     if (document.referrer) {
       const from = new URL(document.referrer);
-      if (from.origin === index.origin && [index.pathname, index.pathname+'index.html'].includes(from.pathname)) {
+      if (from.origin===index.origin && from.pathname===index.pathname+'explore.html') {
+        for (const a of document.querySelectorAll('a[href="../index.html#browse"]')) {
+          a.href=from.pathname+from.search;
+          a.textContent='← 比較画面へ戻る';
+        }
+      } else if (from.origin === index.origin && [index.pathname, index.pathname+'index.html'].includes(from.pathname)) {
         for (const a of document.querySelectorAll('a[href="../index.html#browse"]')) {
           a.search = from.search;
           try {

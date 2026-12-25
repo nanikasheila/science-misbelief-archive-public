@@ -252,6 +252,9 @@ label .icon { position:absolute; pointer-events:none; color:#455959 }
 .compare-question p { font:700 1.19rem/1.68 var(--serif); margin:.2rem 0 .65rem; text-wrap:pretty }
 .outcomes,.origins { display:flex; flex-wrap:wrap; align-items:center; gap:.5em .8em; color:var(--muted); font-size:.83rem }
 .origins { margin:1rem 0 0 }
+.origins>span { display:inline-flex; align-items:center; gap:.25rem }
+.origins a,.chronology .citation { display:inline-flex; justify-content:center; align-items:center; min-height:26px; min-width:24px }
+.chronology .citation { vertical-align:.15em }
 .outcomes a,.scope-label { background:#e9f3ef; color:#10544d; font-weight:600; font-size:.81rem; display:inline-block; border-radius:5px; padding:.12em .62em; text-decoration:none }
 .outcomes a:hover,.scope-label:hover { text-decoration:underline; background:#fff1d8 }
 .topic-link { display:inline-block; margin-top:.9rem; font-weight:600; font-size:.9rem }
@@ -316,3 +319,30 @@ label .icon { position:absolute; pointer-events:none; color:#455959 }
   .hero img { width:min(74%,295px) }
 }
 @media(max-width:405px){ #shuffle span { display:none } }
+
+/* Routes into the comparison workspace */
+.explore-links,.compare-links { display:flex; align-items:center; flex-wrap:wrap; gap:.35rem 1.4rem }
+.explore-links { margin-top:.8rem }
+.explore-links a { display:inline-flex; align-items:center; gap:.35rem; min-height:34px; font-size:.88rem; font-weight:600; text-decoration:none }
+.explore-links a:hover { text-decoration:underline }
+.compare-links { margin-top:.9rem }
+.prose .compare-links a { margin-top:0 }
+@media(min-width:901px) and (max-width:1040px) {
+  .masthead nav { gap:1rem }
+  .brand { font-size:1.18rem }
+  #shuffle { padding:.45rem }
+}
+@media(min-width:541px) and (max-width:775px) {
+  .masthead nav a:first-child { display:flex }
+  .masthead nav a span:first-child { display:none }
+  .masthead nav .short { display:inline }
+  .masthead nav { gap:clamp(7px,1.6vw,14px) }
+  .masthead nav a { min-width:0 }
+}
+@media(max-width:680px) {
+  .explore-links { margin-top:.38rem; gap:1.25rem }
+  .explore-links a { font-size:.82rem }
+  .hero { gap:.5rem }
+  .compare-links { display:grid; gap:.5rem }
+}
+@media(max-width:455px) { #shuffle span { display:none } }

@@ -1,6 +1,6 @@
 # 事例を読む
 
-[記事のMarkdown一覧](cases/) · [分類の定義](taxonomy.md) · [追加手順](CONTRIBUTING.md)
+[記事のMarkdown一覧](cases/) · [事例を比べる](https://nanikasheila.github.io/science-misbelief-archive-public/explore.html) · [分類の定義](taxonomy.md) · [追加手順](CONTRIBUTING.md)
 
 記事一覧・分類別索引・検索データは `cases/*.md` から自動生成します。このページには記事表を二重管理しません。
 

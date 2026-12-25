@@ -29,6 +29,12 @@ export function classify(field) {
 }
 
 const paths = {
+  timeline:'<path d="M5 6h16M5 12h10M5 18h13M2 3v18"/><circle cx="14" cy="6" r="2" fill="white"/><circle cx="8" cy="12" r="2" fill="white"/><circle cx="12" cy="18" r="2" fill="white"/>',
+  map:'<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18M5 6.5Q12 10 19 6.5M5 17.5Q12 14 19 17.5"/>',
+  network:'<circle cx="12" cy="5" r="3"/><circle cx="5" cy="18" r="3"/><circle cx="19" cy="18" r="3"/><path d="M6 15 11 8m2 0 5 7m-10 3h8"/>',
+  intervals:'<path d="M5 2h14M5 22h14M7 2v3q0 4 5 7-5 3-5 7v3M17 2v3q0 4-5 7 5 3 5 7v3M8 7h8M8 18h8"/>',
+  sources:'<path d="M5 3h10l4 4v14H5zM14 3v5h5M9 12h6M9 16h4"/>',
+  reviews:'<path d="M3 10a9 9 0 1 1 1.6 7M3 4v6h6M12 7v5l4 2"/>',
   logo: '<circle cx="12" cy="12" r="7.6"/><ellipse cx="12" cy="12" rx="12.6" ry="4" transform="rotate(-36 12 12)"/><circle cx="7" cy="6.2" r="2.15" fill="currentColor" stroke="none"/><path d="M12 8.8v5m-2.5-2.5h5"/>',
   book:'<path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/>',
   shuffle:'<path d="M3 6h2c6 0 7 12 13 12h3m-3-3 3 3-3 3M3 18h2q2 0 4-3M14 9q2-3 4-3h3m-3-3 3 3-3 3"/>',

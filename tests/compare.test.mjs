@@ -1,0 +1,118 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {fileURLToPath} from 'node:url';
+import {loadArchive} from '../scripts/archive.mjs';
+import {graph} from '../scripts/discovery.mjs';
+import {publicRecords} from '../scripts/public-data.mjs';
+import {explorerData,explorerScript,explorerPage,exploreViews} from '../scripts/explore.mjs';
+import finder from '../site/finder.js';
+import X from '../site/compare.js';
+
+const archive=loadArchive(fileURLToPath(new URL('..',import.meta.url)));
+const records=publicRecords(archive,graph(archive.cases));
+const {articles,definitions}=explorerData(records);
+const ids=new Set(articles.map(a=>a.slug));
+const byId=new Map(articles.map(a=>[a.slug,a]));
+const find=finder.prepare(X.searchIndex(articles));
+test('all comparative views have public routes, no-JS fallback and confirmed cases only',()=>{
+  const page=explorerPage(records);
+  for (const [view,title] of exploreViews) {
+    assert(page.includes('data-view="'+view+'"'));
+    assert(page.includes(title));
+  }
+  assert(page.includes('id="ex-fallback"'));
+  assert(page.includes('href="data.html#download"'));
+  assert.equal(ids.size,records.counts.confirmed);
+  for (const a of records.articles) {
+    assert.equal(ids.has(a.slug),a.status==='出典確認済み');
+    if (!ids.has(a.slug)) continue;
+    assert.deepEqual(byId.get(a.slug).events,a.comparison.events);
+    for (const ref of [...byId.get(a.slug).automatic,...byId.get(a.slug).editorial]) {
+      assert(ids.has(ref.slug),'candidate data must not enter the graph');
+    }
+  }
+  const copy=structuredClone(records);
+  copy.articles.find(a=>a.comparison).title='</script><script>private()</script>';
+  assert(!explorerScript(copy).includes('<'));
+});
+test('comparison search matches questions, aliases, multiple classifications and location',()=>{
+  const select=filters=>X.select(articles,filters,find);
+  assert.equal(select({q:'火星の運河'})[0].slug,'mars-canals');
+  assert.equal(select({q:'ﾀｺﾏ橋'})[0].slug,'tacoma-narrows-1940');
+  const example=byId.get('continental-drift');
+  assert(select({q:example.focus,topic:example.topic,subject:example.subjects[0],
+    type:'後に支持',category:example.tags[0]}).includes(example));
+  assert(!select({type:'主張の否定'}).includes(example));
+  for (const place of definitions.regions) {
+    const selected=select({place:place.code});
+    assert(selected.length);
+    assert(selected.every(a=>a.places.some(p=>p.code===place.code)));
+  }
+  assert.equal(select({q:'no-article-000995'}).length,0);
+});
+test('a timeline preserves event order and source identity, including missing dates and blank decades',()=>{
+  const events=X.timeline(articles);
+  assert.equal(events.length,articles.reduce((n,c)=>n+c.events.length,0));
+  for (const [i,e] of events.entries()) {
+    assert(!i||e.year>=events[i-1].year);
+    assert.equal(e.a.events[e.n-1].label,e.label);
+    assert(e.sources.length);
+    for(const n of e.sources) assert(e.a.refs.some(r=>r.number===n));
+  }
+  const fixture=[{year:-1},{year:1847},{year:1899},{year:1900},{year:1923},{year:1923}];
+  assert.deepEqual(X.bands(fixture).map(b=>b.count),[3,1,0,2]);
+  assert.equal(X.decade(1899),'early');
+  assert.equal(X.decade(2026),'2020');
+  assert.equal(X.year(-100),'紀元前100年');
+  assert.deepEqual(X.timeline([{events:[]}]),[]);
+});
+test('same-year, missing and long intervals are kept distinct',()=>{
+  assert.deepEqual([0,1,4,5,9,10,19,20,49,50,200].map(X.duration),
+    ['zero','short','short','medium','medium','long','long','longer','longer','extended','extended']);
+  assert.equal(X.duration(undefined),undefined);
+  for(const a of articles) if(a.interval) {
+    const t=a.interval;
+    assert.equal(a.events[t.from-1].year,t.start);
+    assert.equal(a.events[t.to-1].year,t.end);
+    assert(X.duration(t.years));
+    assert(definitions.intervals.includes(t.label));
+  }
+});
+test('region bubbles do not overlap, double-count countries or hide any point at high zoom',()=>{
+  const regions=X.regions(articles,definitions);
+  assert.equal(regions.length,definitions.regions.length);
+  assert.equal(regions.reduce((n,r)=>n+r.count,0),articles.reduce((n,a)=>n+a.places.length,0));
+  for(const width of [264,320,540,930,1160,264*32]) {
+    const groups=X.markers(regions,width);
+    const codes=groups.flatMap(g=>g.items.map(r=>r.code));
+    assert.deepEqual(codes.sort(),regions.map(r=>r.code).sort());
+    for(const [i,a] of groups.entries()) {
+      assert(a.px-a.w/2>=0 && a.px+a.w/2<=width);
+      assert(a.py-a.h/2>=0 && a.py+a.h/2<=width/2);
+      for (const b of groups.slice(i+1)) {
+        assert(Math.abs(a.px-b.px)>=(a.w+b.w)/2 || Math.abs(a.py-b.py)>=(a.h+b.h)/2);
+      }
+    }
+  }
+  // The neighboring centres of these two countries must become separately selectable.
+  const adjacent=regions.filter(p=>p.code==='BE'||p.code==='NL');
+  assert.equal(X.markers(adjacent,300).length,1);
+  assert.equal(X.markers(adjacent,300*32).length,2);
+});
+test('network distinguishes editorial directions, automatic links and subject changes',()=>{
+  const a={slug:'a',subjects:['甲'],editorial:[{slug:'b',note:'理由1'}],automatic:[{slug:'c',reasons:['比較軸']}]};
+  const b={slug:'b',subjects:['甲'],editorial:[{slug:'a',note:'理由2'}],automatic:[]};
+  const c={slug:'c',subjects:['乙'],editorial:[],automatic:[]};
+  const d={...b,slug:'d'};
+  const edges=X.neighbors([a,b,c,d],a);
+  assert.deepEqual(edges.map(e=>[e.a.slug,e.kind,e.cross]),[['b','out',false],['c','auto',true],['d','in',false]]);
+  assert.equal(edges[0].back,'理由2');
+  assert.deepEqual(edges[1].reasons,['比較軸']);
+  for (const a of articles) {
+    const related=X.neighbors(articles,a);
+    const slugs=related.map(e=>e.a.slug);
+    assert.equal(slugs.length,new Set(slugs).size);
+    assert(!slugs.includes(a.slug));
+    for(const e of related) assert(e.out||e.back||e.reasons?.length,a.slug+' comparison reason');
+  }
+});

@@ -1,0 +1,90 @@
+// Pure comparison functions used by the static page and the offline tests.
+'use strict';
+const archiveExplorer = (() => {
+  const bySlug=(a,b)=>a.slug<b.slug?-1:a.slug>b.slug?1:0;
+  const year=y=>(y<0?'紀元前':'')+Math.abs(y)+'年';
+  const searchIndex=articles=>Object.fromEntries(articles.map(a=>[a.slug,{
+    title:a.title,aliases:a.aliases,meta:a.focus,text:a.focus
+  }]));
+  function select(articles,filters,find) {
+    const {subject,category,type,topic,place,q}=filters;
+    const ranking=q?new Map(find(q).map(({slug},i)=>[slug,i])):null;
+    const matched=articles.filter(a=>(!ranking||ranking.has(a.slug)) &&
+      (!subject||a.subjects.includes(subject)) && (!category||a.tags.includes(category)) &&
+      (!type||a.types.includes(type)) && (!topic||a.topic===topic) &&
+      (!place||a.places.some(r=>r.code===place)));
+    return ranking?matched.sort((a,b)=>ranking.get(a.slug)-ranking.get(b.slug)):matched;
+  }
+
+  const timeline=articles=>articles.flatMap(a=>a.events.map((e,i)=>({...e,n:i+1,a})))
+    .sort((x,y)=>x.year-y.year || bySlug(x.a,y.a) || x.n-y.n);
+  // The first bucket pools earlier centuries. Emphasize it as a separate group.
+  // Keep empty decades between 1900 and the latest event visible.
+  function bands(events) {
+    const groups=new Map([['early',{key:'early',label:'1900年より前',short:'〜1899',count:0}]]);
+    const last=events.reduce((max,e)=>Math.max(max,e.year),1900);
+    for (let d=1900;d<=last;d+=10) {
+      groups.set(String(d),{key:String(d),label:d+'年代',short:String(d),count:0});
+    }
+    for (const e of events) groups.get(decade(e.year)).count++;
+    return [...groups.values()];
+  }
+  const decade=y=>y<1900?'early':String(Math.floor(y/10)*10);
+  const lengths=[
+    ['zero','同年',0,0],['short','1〜4年',1,4],['medium','5〜9年',5,9],
+    ['long','10〜19年',10,19],['longer','20〜49年',20,49],['extended','50年以上',50,Infinity]
+  ];
+  const duration=n=>lengths.find(([,label,lo,hi])=>n>=lo && n<=hi)?.[0];
+
+  function neighbors(articles,center) {
+    const all=[];
+    for (const a of articles) {
+      if (a.slug===center.slug) continue;
+      const out=center.editorial.find(x=>x.slug===a.slug);
+      const back=a.editorial.find(x=>x.slug===center.slug);
+      const auto=center.automatic.find(x=>x.slug===a.slug);
+      if (!out&&!back&&!auto) continue;
+      const cross=center.subjects[0]!==a.subjects[0];
+      const kind=out?'out':back?'in':'auto';
+      all.push({a,kind,cross,out:out?.note,back:back?.note,reasons:auto?.reasons});
+    }
+    const order={out:0,auto:1,in:2};
+    return all.sort((a,b)=>order[a.kind]-order[b.kind] || Number(b.cross)-Number(a.cross) || bySlug(a.a,b.a));
+  }
+  function regions(articles,definitions) {
+    const freq=new Map();
+    for (const a of articles) for (const p of a.places) freq.set(p.code,(freq.get(p.code)??0)+1);
+    return definitions.regions.map(r=>({...r,count:freq.get(r.code)??0}))
+      .filter(r=>r.count).sort((a,b)=>b.count-a.count||a.name.localeCompare(b.name,'ja'));
+  }
+
+  // The land asset spans 360° by 180° in an equirectangular projection.
+  // Recompute groups in CSS pixels at each zoom level. Overlapping points
+  // become a region selector, never a sum of the underlying article counts.
+  function markers(places,width) {
+    const make=items=>{
+      const many=items.length>1;
+      const w=many?53:items[0].count>=100?40:items[0].count>=10?32:26;
+      const h=many?30:w;
+      const x=items.reduce((v,p)=>v+(p.lon+180)/360,0)/items.length;
+      const y=items.reduce((v,p)=>v+(90-p.lat)/180,0)/items.length;
+      const px=Math.min(width-w/2-1,Math.max(w/2+1,width*x));
+      const py=Math.min(width/2-h/2-1,Math.max(h/2+1,width/2*y));
+      return {items,x,y,px,py,w,h};
+    };
+    const groups=[];
+    for (const p of places) {
+      let group=make([p]);
+      for (;;) {
+        const i=groups.findIndex(g=>Math.abs(g.px-group.px)<(g.w+group.w)/2+3 &&
+          Math.abs(g.py-group.py)<(g.h+group.h)/2+3);
+        if (i<0) break;
+        group=make([...groups.splice(i,1)[0].items,...group.items]);
+      }
+      groups.push(group);
+    }
+    return groups;
+  }
+  return {year,searchIndex,select,timeline,bands,decade,lengths,duration,neighbors,regions,markers};
+})();
+if (typeof module!=='undefined') module.exports=archiveExplorer;
