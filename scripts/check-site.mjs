@@ -3,11 +3,12 @@ import path from 'node:path';
 import assert from 'node:assert/strict';
 import {fileURLToPath} from 'node:url';
 import {loadArchive, catalogMarkdown, nonPublic, links} from './archive.mjs';
+import {searchData, graph} from './discovery.mjs';
 const root=path.resolve(process.argv[2]??fileURLToPath(new URL('..',import.meta.url)));
 const out=path.join(root,'_site');
 const archive=loadArchive(root);
 const slugs=archive.cases.map(c=>c.slug);
-const expected=['.nojekyll','index.html','catalog.md','about.html','style.css','observatory.webp','plates.webp','search.js','search-data.js',...slugs.map(s=>'cases/'+s+'.html')].sort();
+const expected=['.nojekyll','index.html','catalog.md','about.html','style.css','observatory.webp','plates.webp','finder.js','search.js','search-data.js',...slugs.map(s=>'cases/'+s+'.html')].sort();
 function walk(dir){return fs.readdirSync(path.join(out,dir),{withFileTypes:true}).flatMap(e=>{assert(!e.isSymbolicLink(),'No output symlinks');const p=path.posix.join(dir,e.name);return e.isDirectory()?walk(p):[p];});}
 assert.deepEqual(walk('').sort(),expected,'Only allowlisted output files may be published');
 let checkedLinks=0;
@@ -39,7 +40,16 @@ const index=fs.readFileSync(path.join(out,'index.html'),'utf8');
 assert.equal((index.match(/data-slug=/g)||[]).length,slugs.length);
 const data=JSON.parse(fs.readFileSync(path.join(out,'search-data.js'),'utf8').replace(/^window\.archiveSearch = /,'').replace(/;\s*$/,''));
 assert.deepEqual(Object.keys(data).sort(),[...slugs].sort());
+assert.deepEqual(data,searchData(archive.cases),'Index matches the current articles');
+const network=graph(archive.cases);
 for(const c of archive.cases){
+ const article=fs.readFileSync(path.join(out,'cases',c.slug+'.html'),'utf8');
+ const {outgoing,incoming,suggestions}=network.get(c.slug);
+ const actual=[...article.matchAll(/href="([a-z0-9-]+)\.html"/g)].map(m=>m[1]);
+ const expectedLinks=new Set([...outgoing,...incoming,...suggestions.map(s=>s.slug)]);
+ assert.deepEqual(new Set(actual),expectedLinks,c.slug+' reciprocal links');
+ for(const slug of expectedLinks) if(!outgoing.includes(slug))
+   assert.equal(actual.filter(s=>s===slug).length,1,c.slug+' duplicate automatic link to '+slug);
  assert(data[c.slug].text&&data[c.slug].status===c.meta['検証状態'],c.slug+' searchable metadata');
  assert.deepEqual(data[c.slug].tags,c.tags,c.slug+' current categories');
 }

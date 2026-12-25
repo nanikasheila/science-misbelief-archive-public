@@ -229,3 +229,9 @@ label .icon { position:absolute; pointer-events:none; color:#455959 }
 @media(prefers-reduced-motion:no-preference) {
   .card { transition:box-shadow .2s, border-color .2s }
 }
+#search-help { grid-column:1/-1; font-size:.82rem; color:var(--muted) }
+.hint { color:var(--accent); font-size:.8rem; overflow-wrap:anywhere }
+.compact .hint { grid-area:3/2; display:block }
+.related-suggestions small { display:block; color:var(--muted); line-height:1.7; margin-top:.15rem }
+.related-suggestions ul { margin-bottom:0 }
+.related-suggestions li+li { padding-top:.7em; border-top:1px solid var(--rule) }

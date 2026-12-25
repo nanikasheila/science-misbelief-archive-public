@@ -1,6 +1,7 @@
 // Shared article discovery, validation and catalog generation. No package dependencies.
 import fs from 'node:fs';
 import path from 'node:path';
+import finder from '../site/finder.js';
 
 export const requiredSections = [
   '概要（Overview）', '当時信じられていた主張（Claims）',
@@ -55,11 +56,15 @@ export function loadArchive(root) {
     const firstSection = text.search(/^## /m);
     const header = text.slice(0, firstSection<0 ? text.length : firstSection);
     const meta = {};
-    for (const key of ['年代','分野','カテゴリ','検証状態','最終確認日','事例区分']) {
+    for (const key of ['年代','分野','カテゴリ','検証状態','最終確認日','事例区分','検索語']) {
       const values = [...header.matchAll(new RegExp(`^- ${key}:(.*)$`,'gm'))];
-      if (values.length>1 || values.length===1&&!values[0][1].trim() || !values.length&&key!=='事例区分') fail(relative,'invalid metadata: '+key);
+      if (values.length>1 || values.length===1&&!values[0][1].trim() || !values.length&&!['事例区分','検索語'].includes(key)) fail(relative,'invalid metadata: '+key);
       if (values.length) meta[key]=values[0][1].trim();
     }
+    const aliases = meta['検索語']?.split(/[,、，]/).map(t=>t.trim()) ?? [];
+    const keys = aliases.map(finder.normalize);
+    if (meta['検索語']==='別名, 読み仮名, 通称' || keys.some(k=>!k) || keys.length!==new Set(keys).size || aliases.some(t=>/[<>\[\]]/.test(t)))
+      fail(relative,'invalid or duplicate search alias');
     const caseTags = (meta['カテゴリ']??'').split(/[,、]/).map(t=>t.trim());
     if (new Set(caseTags).size!==caseTags.length) fail(relative,'duplicate category');
     for (const tag of caseTags) if (!tags.has(tag)) fail(relative,'undefined category: '+tag);
@@ -87,6 +92,7 @@ export function loadArchive(root) {
     }
     const related=sections['関連事件（Related Cases）']??'';
     for (const dest of links(related)) if (!slugs.has(dest.replace(/\.md$/,''))||dest===file) fail(relative,'invalid related case: '+dest);
+    if (links(related).length !== new Set(links(related)).size) fail(relative,'duplicate related case');
     if (!links(related).length&&related!=='なし') fail(relative,'related cases need article links or なし');
     const sources=sections['出典（Sources）']??'';
     const entries=[...sources.matchAll(/^(\d+)\. /gm)];
@@ -100,8 +106,8 @@ export function loadArchive(root) {
     for (const id of citations) if (!ids.includes(id)) fail(relative,'missing source ['+id+']');
     if (meta['検証状態']==='出典確認済み'&&(!ids.length||!citations.length)) fail(relative,'confirmed case requires numbered sources and inline citation');
     if (meta['検証状態']==='未検証候補'&&!/^> .*候補/m.test(text)) fail(relative,'candidate warning required');
-    const body=text.split('\n').filter(l=>!/^# /.test(l)&&!(/^- (年代|分野|カテゴリ|事例区分|検証状態|最終確認日):/.test(l))).join('\n').trim();
-    return {slug:file.slice(0,-3),file:relative,title:titles[0]?.[1]??'',meta,tags:caseTags,sections,body,text};
+    const body=text.split('\n').filter(l=>!/^# /.test(l)&&!(/^- (年代|分野|カテゴリ|事例区分|検索語|検証状態|最終確認日):/.test(l))).join('\n').trim();
+    return {slug:file.slice(0,-3),file:relative,title:titles[0]?.[1]??'',meta,aliases,tags:caseTags,sections,body,text};
   });
   if (errors.length) throw new Error(errors.join('\n'));
   return {cases,categories};
@@ -121,13 +127,4 @@ export function catalogMarkdown({cases,categories}) {
     text+=selected.length ? selected.map(c=>`- ${link(c)}${c.meta['検証状態']==='未検証候補'?' — 仮分類':''}${c.meta['事例区分']?.startsWith('対照例')?' — 対照例':''}`).join('\n')+'\n' : '現収録では付与なし。\n';
   }
   return text;
-}
-
-export function relatedCases(article, cases, limit=3) {
-  const explicit=new Set(links(article.sections['関連事件（Related Cases）']??'').map(l=>l.replace(/\.md$/,'')));
-  return cases.filter(c=>c.slug!==article.slug&&!explicit.has(c.slug))
-    .map(c=>({c,score:c.tags.filter(t=>article.tags.includes(t)).length}))
-    .filter(x=>x.score>0)
-    .sort((a,b)=>b.score-a.score || Number(b.c.meta['検証状態']===article.meta['検証状態'])-Number(a.c.meta['検証状態']===article.meta['検証状態']) || a.c.slug.localeCompare(b.c.slug))
-    .slice(0,limit).map(x=>x.c);
 }

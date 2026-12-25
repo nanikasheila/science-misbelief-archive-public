@@ -33,7 +33,7 @@
     field.value = params.get(key) || '';
     if (!field.value) field.value = '';
   }
-  const normalize = value => value.normalize('NFKC').toLocaleLowerCase('ja');
+  const find = archiveFinder.prepare(data);
   const container = document.querySelector('.cards');
   const cards = [...container.querySelectorAll('[data-slug]')];
   const shuffle = document.querySelector('#shuffle');
@@ -41,22 +41,34 @@
   const buttons = views.querySelectorAll('button');
   let list = params.get('view') === 'list';
   let matches = [];
-  for (const card of cards) {
-    const item = data[card.dataset.slug];
-    item.text = normalize(item.text);
-  }
-
+  const help = document.querySelector('#search-help');
+  const hints = new Map(cards.map(card=>[card,card.querySelector('.hint')]));
+  let previousQuery = null;
+  let ranking;
   function filter() {
     const {q,subject,category,status} = fields;
-    const words = normalize(q.value).trim().split(/\s+/).filter(Boolean);
+    const query=q.value.trim();
+    if (query!==previousQuery) {
+      ranking=new Map(find(query).map((hit,index)=>[hit.slug,{...hit,index}]));
+      previousQuery=query;
+      const ordered=!query ? cards : cards.slice().sort((a,b)=>{
+        const x=ranking.get(a.dataset.slug),y=ranking.get(b.dataset.slug);
+        return (x?.index ?? cards.length)-(y?.index ?? cards.length);
+      });
+      if (ordered.some((card,i)=>container.children[i]!==card)) container.append(...ordered);
+    }
     matches = cards.filter(card => {
       const item = data[card.dataset.slug];
-      const match = (!subject.value || card.dataset.subject === subject.value) &&
-        (!category.value || item.tags.includes(category.value)) &&
-        (!status.value || item.status === status.value) && words.every(word => item.text.includes(word));
-      card.hidden = !match;
-      return match;
+      const hit = ranking.get(card.dataset.slug);
+      card.hidden = !hit || (subject.value && card.dataset.subject !== subject.value) ||
+        (category.value && !item.tags.includes(category.value)) ||
+        (status.value && item.status !== status.value);
+      const hint=hints.get(card);
+      hint.hidden=!hit?.hints.length;
+      if (!hint.hidden) hint.textContent='近い語で一致「'+hit.hints.join('」「')+'」';
+      return !card.hidden;
     });
+    help.hidden = !query && document.activeElement !== q;
     const count = matches.length;
     document.querySelector('#result-count').textContent =
       count === cards.length ? `全 ${count} 件` : `${count} 件 / 全 ${cards.length} 件`;
@@ -83,6 +95,7 @@
     fields.q.focus();
   }
   form.addEventListener('submit', event => { event.preventDefault(); filter(); });
+  fields.q.addEventListener('focus',()=>{ help.hidden=false; });
   form.addEventListener('input', filter);
   form.addEventListener('change', filter);
   form.querySelector('#clear-filters').addEventListener('click', reset);

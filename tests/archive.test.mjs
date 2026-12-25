@@ -7,6 +7,10 @@ import {fileURLToPath} from 'node:url';
 import {spawnSync} from 'node:child_process';
 import {loadArchive,requiredSections} from '../scripts/archive.mjs';
 
+import finder from '../site/finder.js';
+import {graph,searchData} from '../scripts/discovery.mjs';
+import {manage} from '../scripts/manage.mjs';
+
 const repo=fileURLToPath(new URL('..',import.meta.url));
 const temp=fs.realpathSync(os.tmpdir());
 function article(name,tag='分類A',status='出典確認済み',related='なし') {
@@ -160,4 +164,99 @@ test('browsing groups, return anchors and controls work with new fields',t=>{
   assert.match(html,/<option>その他<\/option>/);
   assert.doesNotMatch(html,/id="reset"/,'Do not shadow HTMLFormElement.reset');
   assert.match(read(root,'_site/cases/beta.html'),/href="\.\.\/index.html#browse"/);
+});
+
+test('kana, width, accents, aliases and single typos help find real cases',()=>{
+  const find=finder.prepare(searchData(loadArchive(repo).cases));
+  for (const [query,first] of [
+    ['ﾀｺﾏ橋','tacoma-narrows-1940'], ['火星の運河','mars-canals'],
+    ['すたっぷ細胞','stap-cells'], ['ＳＴＡＰ　捏造','stap-cells'],
+    ['センメルワイス','semmelweis-handwashing'],['SCHON','schon-fabrication'],
+    ['lk99','lk-99'],['エヌせん','n-rays'],['ピーナッツ','peanut-allergy-leap'],
+    ['サリドマイト','thalidomide'],['STPA','stap-cells']
+  ]) assert.equal(find(query)[0]?.slug,first,query);
+  assert.deepEqual(find('サリドマイト')[0].hints,['サリドマイド']);
+  assert(find('にせかがく').some(hit=>hit.hints.includes('疑似科学')));
+  assert.equal(find('LK-98').some(hit=>hit.slug==='lk-99'),false,'no typo guess on numbers');
+  assert.equal(find('タコマ橋　すたっぷ細胞').length,0);
+});
+
+test('ranking puts literal matches ahead of fuzzy matches and restores full coverage',t=>{
+  const root=fixture(t);
+  const change=(file,alias)=>write(root,file,read(root,file).replace('- 年代:',`- 検索語: ${alias}\n- 年代:`));
+  change('cases/alpha.md','テレビジョン');
+  change('cases/beta.md','テレピジョン');
+  build(root);
+  const find=finder.prepare(search(root));
+  assert.deepEqual(find('テレビジョン').map(hit=>hit.slug),['alpha','beta']);
+  assert.deepEqual(find('てれぴじょん').map(hit=>hit.slug),['beta','alpha']);
+  assert.equal(find('').length,2);
+  assert(!read(root,'_site/cases/alpha.html').includes('検索語: テレビジョン'));
+  write(root,'cases/alpha.md',article('alpha'));
+  build(root);
+  assert.equal(finder.prepare(search(root))('テレビジョン').length,1);
+  for (const malformed of ['別名, 読み仮名, 通称','同じ, 同じ','a、','テスト, てすと','<script>']) {
+    write(root,'cases/alpha.md',article('alpha'));
+    change('cases/alpha.md',malformed);
+    assert.throws(()=>loadArchive(root),/search alias/);
+  }
+});
+
+test('reverse links cross category boundaries and disappear with the source link',t=>{
+  const root=fixture(t);
+  write(root,'cases/beta.md',article('beta','分類B','未検証候補'));
+  write(root,'cases/alpha.md',article('alpha','分類A','出典確認済み','- [理由](beta.md) — 比較'));
+  build(root);
+  const html=read(root,'_site/cases/beta.html');
+  assert.match(html,/id="cited-by"/);
+  assert.equal(html.match(/href="alpha.html"/g).length,1);
+  assert(!html.includes('id="suggestions"'));
+  write(root,'cases/alpha.md',article('alpha'));
+  build(root);
+  assert(!read(root,'_site/cases/beta.html').includes('href="alpha.html"'));
+});
+
+test('mutual recommendations have matching reasons, limits and no inferred candidate or explicit pair',()=>{
+  const {cases}=loadArchive(repo);
+  const nodes=graph(cases);
+  for(const [slug,node] of nodes) {
+    assert(node.suggestions.length<=3);
+    for(const {slug:dest,reasons} of node.suggestions) {
+      assert.notEqual(slug,dest);
+      assert.equal(node.article.meta['検証状態'],'出典確認済み');
+      assert(!node.outgoing.includes(dest) && !node.incoming.includes(dest));
+      assert(reasons.length);
+      assert.deepEqual(nodes.get(dest).suggestions.find(s=>s.slug===slug)?.reasons,reasons);
+    }
+  }
+});
+
+test('editor workflow supports drafts, backlinks, safe updates and JSON audit',t=>{
+  const root=fixture(t);
+  fs.cpSync(path.join(repo,'templates'),path.join(root,'templates'),{recursive:true});
+  const m=(cmd,...args)=>manage(root,cmd,args);
+  assert.throws(()=>m('new','../evil','題名'));
+  assert.throws(()=>m('new','alpha','題名'));
+  assert.throws(()=>m('new','other','テスト用記録 alpha'));
+  const draft=m('new','next','下書きの題名').file;
+  assert.match(read(root,draft),/^# 下書きの題名/);
+  assert.throws(()=>m('new','next','再作成'));
+  assert.equal(m('audit').total,2);
+  assert.equal(m('find','下書き').length,0);
+  const prior=read(root,'cases/beta.md');
+  assert(!m('link','alpha','beta','比較理由').written);
+  assert.deepEqual(m('info','alpha').outgoing,[]);
+  for (const dest of ['missing','alpha']) assert.throws(()=>m('link','alpha',dest,'理由','--write'));
+  assert.throws(()=>m('link','alpha','beta','外部リンク[不正](bad)','--write'));
+  m('link','alpha','beta','比較理由','--write');
+  assert.equal(read(root,'cases/beta.md'),prior);
+  assert.equal(m('info','beta').incoming[0].slug,'alpha');
+  assert.equal(m('audit').backlinks,1);
+  assert.throws(()=>m('link','alpha','beta','重複','--write'));
+  assert.throws(()=>m('link','beta','alpha','逆向き','--write'));
+  build(root);
+  assert(!read(root,'_site/index.html').includes('下書きの題名'));
+  assert.match(read(root,'_site/cases/beta.html'),/id="cited-by"/);
+  write(root,'_site/cases/beta.html',read(root,'_site/cases/beta.html').replace('href="alpha.html"','href="beta.html"'));
+  assert.notEqual(run(root,'check-site.mjs').status,0);
 });

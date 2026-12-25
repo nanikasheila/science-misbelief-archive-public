@@ -1,8 +1,9 @@
+import {plain, graph, searchData} from './discovery.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {icon, classify} from './presentation.mjs';
-import {readBytes, loadArchive, readInput, catalogMarkdown, nonPublic, relatedCases} from './archive.mjs';
+import {readBytes, loadArchive, readInput, catalogMarkdown, nonPublic} from './archive.mjs';
 
 const root = path.resolve(process.argv[2] ?? fileURLToPath(new URL('..', import.meta.url)));
 const out = path.join(root, '_site');
@@ -52,7 +53,6 @@ function render(markdown) {
   }).join('\n');
   return {html,toc};
 }
-const plain = s => s.replace(/\[([^\]]+)\]\([^)]*\)/g,'$1').replace(/[#*`>]/g,'');
 const cases = archive.cases.map(c => ({...c,...classify(c.meta['分野']),summary:plain(c.sections['概要（Overview）']).replace(/\[\d+(?::[^\]]+)?\]/g,''),...render(c.body)}));
 const title = '科学的誤認アーカイブ';
 function page(name,content,prefix='',scripts='') {
@@ -92,6 +92,7 @@ const cards = [...cases].sort((a,b)=>rank(a)-rank(b)).map(c=>`
   <div class="copy">
     <div class="meta"><span>${esc(c.meta['分野'].split('、')[0])}</span>${badge(c)}</div>
     <h3><a href="cases/${c.slug}.html">${esc(c.title)}</a></h3>
+    <small class="hint" hidden></small>
     <div class="era">${esc(c.meta['年代'])}</div>
     <p>${esc(c.summary)}</p>
     <div class="card-foot"><span class="tag">${esc(c.meta['事例区分']?.split('（')[0] || c.tags[0])}</span>${icon('arrow')}</div>
@@ -113,11 +114,12 @@ const index = page('事例を探す',`
 <div id="browse" tabindex="-1">
 <form id="filters" role="search" hidden>
   <label class="query">${icon('search')}<span class="sr">キーワード検索（空白区切りですべての語を含む記事を検索）</span>
-    <input id="search" type="search" placeholder="タイトル・本文を検索" autocomplete="off"></label>
+    <input aria-describedby="search-help" id="search" type="search" placeholder="題名・本文・別名で検索" autocomplete="off"></label>
   ${select('subject','分野',subjects)}
   ${select('category','分類',allTags)}
   ${select('status','確認状態',['出典確認済み','未検証候補'])}
   <button type="button" id="clear-filters" title="検索条件をリセット">${icon('reset')}リセット</button>
+  <div id="search-help" hidden>空白で複数の語を指定できます。別名・読み・近い語も検索します。</div>
 </form>
 <noscript>全件を表示しています。記事と出典はそのまま読めます。</noscript>
 <section aria-labelledby="list-title">
@@ -132,18 +134,34 @@ const index = page('事例を探す',`
     <button type="button">すべての事例を表示</button></div>
   <div class="cards">${cards}</div>
 </section>
-</div></main>`,'','<script src="search-data.js" defer></script><script src="search.js" defer></script>');
-const outputs = new Map([['index.html',index],['catalog.md',catalogMarkdown(archive)],['style.css',read('site/style.css')],['search.js',read('site/search.js')],['.nojekyll','']]);
+</div></main>`,'','<script src="finder.js" defer></script><script src="search-data.js" defer></script><script src="search.js" defer></script>');
+const outputs = new Map([['index.html',index],['catalog.md',catalogMarkdown(archive)],['style.css',read('site/style.css')],['finder.js',read('site/finder.js')],['search.js',read('site/search.js')],['.nojekyll','']]);
 for(const file of ['observatory.webp','plates.webp']) outputs.set(file,readBytes(root,'site/'+file));
+const network=graph(cases);
+function connections(c) {
+  const {outgoing,incoming,suggestions}=network.get(c.slug);
+  const backlinks=incoming.filter(slug=>!outgoing.includes(slug));
+  function section(id,title,description,items) {
+    if (!items.length) return '';
+    c.toc.push({id,label:title});
+    return `<section class="related-suggestions"><h2 id="${id}">${title}</h2>
+      <p>${description}</p><ul>${items.map(({slug,reasons})=>{
+        const other=network.get(slug).article;
+        return `<li><a href="${slug}.html">${esc(other.title)}</a> ${badge(other)}
+          ${reasons?`<small>${esc(reasons.join(' ・ '))}</small>`:''}</li>`;
+      }).join('')}</ul></section>`;
+  }
+  return section('cited-by','この記事を参照している事例','上で紹介した事例を除き、この記事へのリンクがある原稿を表示しています。',backlinks.map(slug=>({slug})))+
+    section('suggestions','共通点から読む','共通する項目から自動で選んでいます。原因や結論が同じとは限りません。',suggestions);
+}
 for(const c of cases) {
-  const suggestions=relatedCases(c,cases);
-  if(suggestions.length)c.html+=`<section class="related-suggestions"><h2>同じ分類から読む</h2><p>分類が共通する記事です。同じ原因や結論を示すとは限りません。</p><ul>${suggestions.map(other=>`<li><a href="${other.slug}.html">${esc(other.title)}</a> ${badge(other)}</li>`).join('')}</ul></section>`;
+  c.html+=connections(c);
   const toc='<aside class="toc" aria-label="記事の目次"><details open><summary>この記事の目次</summary>'+c.toc.map(h=>`<a href="#${h.id}">${esc(h.label)}</a>`).join('')+'</details></aside>';
   outputs.set('cases/'+c.slug+'.html',page(c.title,`<main id="main" class="wrap"><header class="article-header"><div class="breadcrumb"><a href="../index.html#browse">← 事例一覧へ戻る</a></div>${badge(c)}<span class="kind">${esc(c.meta['事例区分']??'主張と検証の記録')}</span><h1>${esc(c.title)}</h1><div class="article-meta"><span>${esc(c.meta['年代'])}</span><span>${esc(c.meta['分野'])}</span><span>最終確認 ${esc(c.meta['最終確認日'])}</span></div>${tags(c)}</header><div class="reading-layout"><article class="prose">${c.html}<p class="back"><a href="../index.html#browse">← 事例一覧へ戻る</a></p></article>${toc}</div></main>`,'../','<script src="../search.js" defer></script>'));
 }
 const about=read('site/about.md');
 outputs.set('about.html',page('この資料集について',`<main id="main" class="wrap"><article class="about prose"><h1>この資料集について</h1>${render(about.replace(/^# .+\n/,'')).html}</article></main>`));
-const data=Object.fromEntries(cases.map(c=>[c.slug,{tags:c.tags,status:c.meta['検証状態'],text:plain(c.title+'\n'+Object.values(c.meta).join(' ')+'\n'+c.body)}]));
+const data=searchData(cases);
 outputs.set('search-data.js','window.archiveSearch = '+JSON.stringify(data).replaceAll('<','\\u003c')+';\n');
 // Only this fixed output map is publishable. Never copy the repository recursively.
 for(const [file,text] of outputs) {

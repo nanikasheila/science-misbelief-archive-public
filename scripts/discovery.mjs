@@ -1,0 +1,62 @@
+import {links} from './archive.mjs';
+
+export const plain = s => s.replace(/\[([^\]]+)\]\([^)]*\)/g,'$1').replace(/[#*`>]/g,'');
+export function searchData(cases) {
+  return Object.fromEntries(cases.map(c=>[c.slug,{
+    title:c.title, aliases:c.aliases, tags:c.tags, status:c.meta['検証状態'],
+    meta:[c.meta['分野'],c.meta['年代'],c.meta['事例区分'],...c.tags].join(' '),
+    text:plain(c.title+'\n'+Object.values(c.meta).join(' ')+'\n'+c.body)
+  }]));
+}
+
+const compare=(a,b)=>a<b?-1:a>b?1:0;
+const common=(a,b)=>a.filter(x=>b.includes(x));
+
+// Direct links are editorial. Only their reverse edges and topic suggestions are inferred.
+export function graph(cases) {
+  const nodes=new Map(cases.map(c=>[c.slug,{
+    article:c, outgoing:[], incoming:[], suggestions:[],
+    fields:c.meta['分野'].split(/[,、]/).map(x=>x.trim()),
+    sources:links(c.sections['出典（Sources）']).filter(url=>url.startsWith('http'))
+  }]));
+  for (const [slug,node] of nodes) {
+    for (const file of new Set(links(node.article.body))) {
+      if (!/^[a-z0-9-]+\.md$/.test(file)) continue;
+      const other=file.slice(0,-3);
+      if (other===slug) continue;
+      node.outgoing.push(other);
+      nodes.get(other).incoming.push(slug);
+    }
+  }
+  const edges=[];
+  const entries=[...nodes.values()];
+  for (const [i,a] of entries.entries()) {
+    for (let j=i+1;j<entries.length;j++) {
+      const b=entries[j], x=a.article, y=b.article;
+      if (x.meta['検証状態']!=='出典確認済み' || y.meta['検証状態']!=='出典確認済み') continue;
+      if (a.outgoing.includes(y.slug)||b.outgoing.includes(x.slug)) continue;
+      const tags=common(x.tags,y.tags);
+      const fields=common(a.fields,b.fields);
+      const aliases=common(x.aliases,y.aliases);
+      const source=common(a.sources,b.sources).length>0;
+      const via=common(a.outgoing,b.outgoing);
+      const reasons=[];
+      if (aliases.length) reasons.push('検索語「'+aliases[0]+'」');
+      if (fields.length) reasons.push('分野「'+fields[0]+'」');
+      if (source) reasons.push('同じ出典URL');
+      if (tags.length) reasons.push('分類「'+tags[0]+'」');
+      if (via.length) reasons.push('共通の参照先「'+nodes.get(via[0]).article.title+'」');
+      if (!reasons.length) continue;
+      const score=aliases.length*6 + fields.length*4 + Number(source)*3 + tags.length*2 + Math.min(via.length,2);
+      edges.push({a,b,score,reasons:reasons.slice(0,2)});
+    }
+  }
+  // Select pairs together so every displayed suggestion has a way back.
+  edges.sort((x,y)=>y.score-x.score || compare(x.a.article.slug,y.a.article.slug) || compare(x.b.article.slug,y.b.article.slug));
+  for (const {a,b,reasons} of edges) {
+    if (a.suggestions.length>=3 || b.suggestions.length>=3) continue;
+    a.suggestions.push({slug:b.article.slug,reasons});
+    b.suggestions.push({slug:a.article.slug,reasons});
+  }
+  return nodes;
+}
