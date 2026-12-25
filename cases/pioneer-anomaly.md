@@ -6,7 +6,7 @@
 - カテゴリ: 原因帰属・モデルの不完全さ
 - 事例区分: 科学的解釈の更新（軌道モデル）
 - 検証状態: 出典確認済み
-- 最終確認日: 2026-10-01
+- 最終確認日: 2026-12-25
 
 ## 概要（Overview）
 
@@ -15,6 +15,8 @@ Pioneer 10・11の電波追跡には、採用した軌道モデルだけでは�
 ## 当時信じられていた主張（Claims）
 
 直接測っていたのは電波のドップラー変化であり、「未知の力」そのものではない。既知の力を組み込んだ予測との差が異常として残った。機体由来の熱の説明は早くから提案されており、研究者全員が新物理を支持していたわけではない。[1: 導入部]
+
+1998年にAndersonらはPioneer 10・11などの電波追跡データを二つの独立なコードで解析し、太陽方向への見かけの加速を報告した。原因の候補と、さらに必要になる検証を議論している。[3]
 
 ## 誤認の原因構造（Cause Analysis）
 
@@ -49,8 +51,13 @@ NASAの報告は、古いデータと工学資料の回収が原因の検証を�
 
 1. S. G. Turyshev et al. (2012), *Support for the thermal origin of the Pioneer anomaly*, Physical Review Letters 108, 241101. [著者公開本文](https://arxiv.org/html/1204.2507v1)・[書誌](https://arxiv.org/abs/1204.2507)。導入、熱モデル、誤差表、ドップラー比較、結論を確認。
 2. NASA/JPL (2012), *Study Finds Heat is Source of ‘Pioneer Anomaly’*. [研究機関発表](https://science.nasa.gov/missions/pioneer/study-finds-heat-is-source-of-pioneer-anomaly/)。資料回収と研究経緯を確認。
+3. John D. Anderson et al. (1998). [Indication, from Pioneer 10/11, Galileo, and Ulysses Data, of an Apparent Anomalous, Weak, Long-Range Acceleration](https://arxiv.org/abs/gr-qc/9808081). arXiv:gr-qc/9808081v2。要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 
 - 過去のすべての競合仮説を網羅していない。
 - 本稿は公表された熱モデルと解析を読んだもので、テレメトリからの数値再現を実施したものではない。
+
+## 再評価履歴（Review History）
+
+- 2026-12-25 1998年の原報の要旨を照合し、追跡データから導いた見かけの加速と、原因の候補とを区別した。[3]

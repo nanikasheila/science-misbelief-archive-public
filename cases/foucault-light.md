@@ -22,7 +22,7 @@
 
 ## 反証と終息（Refutation）
 
-測定は空気中の方が速いと解釈された。デュエムは、この結果から放出説の中核だけを取り出して反証したとする推論に異議を唱えた。[1]
+フーコーは1850年4月、水中の光は空気中より遅いという結果を得た。[2]デュエムは、この結果から放出説の中核だけを取り出して反証したとする推論に異議を唱えた。[1]
 
 ## 社会的影響（Impact）
 
@@ -43,7 +43,12 @@
 ## 出典（Sources）
 
 1. Stanford Encyclopedia of Philosophy、[Underdetermination of Scientific Theory](https://plato.stanford.edu/entries/scientific-underdetermination/)。フーコーの実験とデュエムによる決定実験の批判を確認。
+2. J. J. O’Connor & E. F. Robertson (2006). [Léon Foucault](https://mathshistory.st-andrews.ac.uk/Biographies/Foucault/). University of St Andrews, MacTutor History of Mathematics. 1850年4月の測定についての記述を確認。
 
 ## 留保・未確認事項（Limitations）
 
-哲学事典の歴史解説を参照した。測定の原記録や精度は未照合で、現代の光子概念を当時の放出説と同一視しない。
+哲学事典と大学の数学史プロジェクトによる解説を参照した。測定の原記録や精度は未照合で、現代の光子概念を当時の放出説と同一視しない。
+
+## 再評価履歴（Review History）
+
+- 2026-12-25 光速の比較を行った年月と結果を数学史の解説で確かめ、後年のデュエムによる解釈と区別した。[1][2]

@@ -6,7 +6,7 @@
 - カテゴリ: 原因帰属・モデルの不完全さ
 - 事例区分: 科学的解釈の更新（スペクトル線の同定）
 - 検証状態: 出典確認済み
-- 最終確認日: 2026-10-01
+- 最終確認日: 2026-12-25
 
 ## 概要（Overview）
 
@@ -47,10 +47,14 @@ Bowenは原子のエネルギー準位間隔から予想される波長を観測
 
 ## 出典（Sources）
 
-1. I. S. Bowen (1927), *The Origin of the Chief Nebular Lines*, Nature 120, 473. [Caltech公開PDF](https://sites.astro.caltech.edu/~srk/Ay102/Lecture9/Nebulium.pdf)。PDFの4ページ目に原論文を収録。短報本文を確認。前の3ページは後世の講義資料で、1864年の導入はそちらによる。
+1. I. S. Bowen (1927), *The Origin of the Nebulium Spectrum*, Nature 120, 473. [DOI](https://doi.org/10.1038/120473a0) / [Caltech公開PDF](https://sites.astro.caltech.edu/~srk/Ay102/Lecture9/Nebulium.pdf)。資料集4頁の短報全文（表1を含む）を確認。前の3ページは後世の講義資料で、1864年の導入はそちらによる。
 2. Sonoma State University, *Ira Sprague Bowen*, Bruce Medalists. [大学の業績紹介](https://phys-astro.sonoma.edu/brucemedalists/ira-bowen)。酸素・窒素の禁制線同定に関する本文を確認。
 
 ## 留保・未確認事項（Limitations）
 
 - Hugginsの1864年原報全文、命名の先取権、個々の研究者の支持の変化は未照合。
 - Bowenの短報で説明された範囲を、当時の全未同定線の解決へ拡張しない。
+
+## 再評価履歴（Review History）
+
+- 2026-12-25 掲載誌の紙面とDOIの書誌で1927年の短報の表題を照合し、引用を訂正した。[1]

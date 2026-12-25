@@ -5,7 +5,7 @@
 - 検索語: バルカン星, ヴァルカン, 水星の近日点, 一般相対性理論
 - カテゴリ: 理論バイアス
 - 検証状態: 出典確認済み
-- 最終確認日: 2026-09-30
+- 最終確認日: 2026-12-25
 
 ## 概要（Overview）
 
@@ -14,6 +14,8 @@
 ## 当時信じられていた主張（Claims）
 
 太陽に近い追加の惑星が存在するという仮説があり、皆既日食などを利用した探索が行われた。[1] 水星の軌道の異常が実在することと、その原因が未発見惑星であることは同じではない。[2]
+
+ルヴェリエが1859年に考えた候補には、未発見の一つの惑星のほかに小惑星帯もあった。翌年には皆既日食を観測するため、スペインへの遠征を率いた。一般相対性理論が余分な天体を仮定せずに水星の運動を説明したのは1915年である。[3]
 
 ## 誤認の原因構造（Cause Analysis）
 
@@ -37,7 +39,12 @@
 
 1. NASA Goddard, David P. Stern. [Our View of the Sun — Lesson Plan #37](https://pwg.gsfc.nasa.gov/stargaze/Lsun2vue.htm), “Total solar eclipses”。機関公開の教材。太陽付近の仮想惑星バルカンの探索と非確認を確認。
 2. Einstein, A. *Relativity: The Special and General Theory*, 英訳 Robert W. Lawson. [Project Gutenberg公開本文](https://www.gutenberg.org/files/5001/5001-h/5001-h.htm), §29および付録III(a)。一次資料（著者による解説の英訳）。水星の近日点移動の残差と一般相対性理論による説明を確認。
+3. J. J. O’Connor & E. F. Robertson (2014). [Urbain Le Verrier](https://mathshistory.st-andrews.ac.uk/Biographies/Le_Verrier/). University of St Andrews, MacTutor History of Mathematics. 1859年の提案、1860年の遠征、1915年の説明を確認。
 
 ## 留保・未確認事項（Limitations）
 
-旧稿にあった複数の観測報告について、誰の何年の報告か、何と取り違えたかは今回未確認のため断定しない。Le Verrierの原著や各探索の記録に基づく詳しい年代記は今後の追補対象である。
+各観測で何と取り違えたかは今回未確認のため断定しない。Le Verrierの原著や各探索の記録に基づく詳しい年代記は今後の追補対象である。
+
+## 再評価履歴（Review History）
+
+- 2026-12-25 ルヴェリエの伝記から小惑星帯の案と日食観測を補った。同じ資料で、追加天体を仮定せずに軌道を説明した年を照合した。[2][3]
