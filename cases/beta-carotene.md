@@ -1,0 +1,49 @@
+# βカロテンと肺がん——食事の観察から喫煙者の補充試験へ
+
+- 年代: 1994–1996年
+- 分野: 栄養疫学、がん予防
+- カテゴリ: 原因帰属・モデルの不完全さ
+- 事例区分: 予防仮説の反証
+- 検証状態: 出典確認済み
+- 最終確認日: 2026-12-25
+
+## 概要（Overview）
+
+喫煙者にβカロテンを補うと肺がんを予防できるという期待に対し、フィンランドでの試験では発症率が逆に上昇した。[1]
+
+## 当時信じられていた主張（Claims）
+
+カロテノイドの豊富な果物・野菜を多くとる食事や、血中βカロテン濃度の高さが肺がんの少なさと関連していた。研究班は栄養素の補充で同様の結果を得られるかを調べた。[1]
+
+## 誤認の原因構造（Cause Analysis）
+
+食生活の違う人同士を比べる場合、摂取する他の成分なども違い得る。一成分を一定量追加する介入では、食事全体の違いを再現できない。[1]
+
+## 反証と終息（Refutation）
+
+50–69歳の男性喫煙者2万9133人を対象にした試験では、βカロテンを受けた群の肺がん罹患率は受けなかった群より相対的に18％高かった（95％信頼区間3–36％）。[1]
+
+## 社会的影響（Impact）
+
+喫煙者や石綿曝露労働者などを対象にβカロテンとビタミンAを併用した別の試験も、利益がなく害が懸念され、予定より21か月早く中止された。[2]
+
+## 現在の評価（Current Assessment）
+
+これらの試験は、対象となった高リスク集団で試験製剤を肺がん予防に使うという仮説を支持しない。[1][2]
+
+## 教訓（Lessons）
+
+栄養素を多く含む食品、血中濃度、補充製剤を区別して記録する。
+
+## 関連事件（Related Cases）
+
+- [SELECT試験](select-vitamin-e.md) — 栄養素を補うことでがんを予防できるかを直接試した。
+
+## 出典（Sources）
+
+1. Alpha-Tocopherol, Beta Carotene Cancer Prevention Study Group (1994), The effect of vitamin E and beta carotene on the incidence of lung cancer and other cancers in male smokers. [Europe PMC](https://europepmc.org/article/MED/8127329)。収載要旨の該当記述を確認。
+2. Omenn GS et al. (1996), Effects of a combination of beta carotene and vitamin A on lung cancer and cardiovascular disease. [Europe PMC](https://europepmc.org/article/MED/8602180)。収載要旨の該当記述を確認。
+
+## 留保・未確認事項（Limitations）
+
+併用試験だけで成分別の寄与を決められない。野菜や果物の通常の摂取に同じ害があるとは推論できない。
