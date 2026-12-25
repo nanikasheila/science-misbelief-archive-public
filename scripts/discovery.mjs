@@ -1,6 +1,6 @@
-import {links} from './archive.mjs';
+import {links, markdownLink} from './archive.mjs';
 
-export const plain = s => s.replace(/\[([^\]]+)\]\([^)]*\)/g,'$1').replace(/[#*`>]/g,'');
+export const plain = s => s.replace(markdownLink,'$1').replace(/[#*`>]/g,'');
 export function searchData(cases) {
   return Object.fromEntries(cases.map(c=>[c.slug,{
     title:c.title, aliases:c.aliases, tags:c.tags, status:c.meta['検証状態'],

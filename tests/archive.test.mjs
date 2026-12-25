@@ -260,3 +260,16 @@ test('editor workflow supports drafts, backlinks, safe updates and JSON audit',t
   write(root,'_site/cases/beta.html',read(root,'_site/cases/beta.html').replace('href="alpha.html"','href="beta.html"'));
   assert.notEqual(run(root,'check-site.mjs').status,0);
 });
+
+test('source links preserve parenthesized paths and escaped queries through publication',t=>{
+  const root=fixture(t);
+  const url='https://example.invalid/text_(1846)/Definitions?id=1&lang=en';
+  write(root,'cases/alpha.md',article('alpha').replace('https://example.invalid/source',url));
+  build(root);
+  const html=read(root,'_site/cases/alpha.html');
+  const href=url.replace('&','&amp;');
+  assert(html.includes('href="'+href+'"'));
+  assert(!search(root).alpha.text.includes('/Definitions'));
+  write(root,'_site/cases/alpha.html',html.replace(href,href.split(')')[0]));
+  assert.match(run(root,'check-site.mjs').stderr,/alpha source URLs/);
+});

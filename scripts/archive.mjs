@@ -23,7 +23,10 @@ export function readBytes(root, relative) {
 export function readInput(root, relative) {
   return readBytes(root, relative).toString('utf8').replaceAll('\r\n', '\n').replace(/^\uFEFF/, '');
 }
-export const links = text => [...text.matchAll(/\[[^\]\n]+\]\(([^\s)]+)\)/g)].map(m=>m[1]);
+// One level of balanced parentheses is common in article URLs and DOIs.
+// Keep the validator, HTML renderer and plain-text index on the same syntax.
+export const markdownLink = /\[([^\]\n]+)\]\(((?:[^\s()]|\([^\s()]*\))+)\)/g;
+export const links = text => [...text.matchAll(markdownLink)].map(m=>m[2]);
 export function loadArchive(root) {
   root = path.resolve(root);
   const errors = [];

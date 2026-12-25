@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {icon, classify} from './presentation.mjs';
-import {readBytes, loadArchive, readInput, catalogMarkdown, nonPublic} from './archive.mjs';
+import {markdownLink, readBytes, loadArchive, readInput, catalogMarkdown, nonPublic} from './archive.mjs';
 
 const root = path.resolve(process.argv[2] ?? fileURLToPath(new URL('..', import.meta.url)));
 const out = path.join(root, '_site');
@@ -17,8 +17,9 @@ function href(raw) {
   if (m && allowed.has(m[1])) return m[1]+'.html';
   throw new Error('Non-public link in article: '+raw);
 }
+const inlineFormatting = /\*\*([^*]+)\*\*|`([^`]+)`|\[(\d+)(?::([^\]\n]+))?\]/;
+const pattern = new RegExp(markdownLink.source + '|' + inlineFormatting.source, 'g');
 function inline(text) {
-  const pattern = /\[([^\]\n]+)\]\(([^\s)]+)\)|\*\*([^*]+)\*\*|`([^`]+)`|\[(\d+)(?::([^\]\n]+))?\]/g;
   let result = '', end = 0;
   for (const m of text.matchAll(pattern)) {
     result += esc(text.slice(end, m.index));

@@ -46,6 +46,9 @@ for(const c of archive.cases){
  const article=fs.readFileSync(path.join(out,'cases',c.slug+'.html'),'utf8');
  const {outgoing,incoming,suggestions}=network.get(c.slug);
  const actual=[...article.matchAll(/href="([a-z0-9-]+)\.html"/g)].map(m=>m[1]);
+ const external=[...article.matchAll(/href="(https?:\/\/[^"]+)"/g)].map(m=>m[1]);
+ const escapedURL=url=>url.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll("'",'&#39;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+ assert.deepEqual(external,links(c.body).filter(url=>/^https?:\/\//.test(url)).map(escapedURL),c.slug+' source URLs');
  const expectedLinks=new Set([...outgoing,...incoming,...suggestions.map(s=>s.slug)]);
  assert.deepEqual(new Set(actual),expectedLinks,c.slug+' reciprocal links');
  for(const slug of expectedLinks) if(!outgoing.includes(slug))
