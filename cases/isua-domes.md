@@ -1,0 +1,51 @@
+# 37億年前のストロマトライトか——グリーンランドの岩を立体で見直す
+
+- 年代: 2016年の報告、2018年の再評価と2019年の訂正
+- 分野: 地質学、初期生命史
+- 検索語: イスア, イスア表成岩帯, 生命の起源, 縞状構造, 微生物マット, ストロマトライト
+- カテゴリ: 観測誤認, 原因帰属・モデルの不完全さ
+- 事例区分: 起源解釈の再検討（堆積時と変形後の形）
+- 検証状態: 出典確認済み
+- 最終確認日: 2026-12-25
+
+## 概要（Overview）
+
+グリーンランド南西部のイスアで、約37億年前の岩石に高さ1〜4センチの層をなす構造が見つかった。[1]
+
+## 当時信じられていた主張（Claims）
+
+2016年の論文は、これを浅い海で微生物の活動によって成長するストロマトライトと解釈した。著者らが比較した豪州の有力な証拠より約2億2千万年古いことになる。[1]
+
+## 誤認の原因構造（Cause Analysis）
+
+後から強く変形した岩石では、ある面に見える円錐やドームのような輪郭が、堆積したときの表面を残しているかが問題になる。[2]
+
+## 反証と終息（Refutation）
+
+2018年の再検討は、形と向きの立体的な関係、周囲の岩石の組織、化学組成を照合した。埋没後かなりたって変形してできたという説明の方が妥当だとした。[2]
+
+## 社会的影響（Impact）
+
+再検討の著者は、火星で過去の生命を探す場合にも形と地質の両方が必要だと指摘した。[2]
+
+## 現在の評価（Current Assessment）
+
+この構造を生物の痕跡とする読み方には、地質学的な代替説明が残る。岩の年代と、問題の形ができた時期は同じとは限らない。[2]
+
+## 教訓（Lessons）
+
+見栄えのよい断面だけでなく、違う方向から切ったときの形も予測して比べる。
+
+## 関連事件（Related Cases）
+
+- [星形のブルックセラ](brooksella-star.md) — 生物に似た外形を内部の構造とどう照合するか。
+
+## 出典（Sources）
+
+1. Nutman AP et al. (2016), Rapid emergence of life shown by discovery of 3,700-million-year-old microbial structures. [Europe PMC](https://europepmc.org/article/MED/27580034)。収載要旨を確認。
+2. Allwood AC et al. (2018), Reassessing evidence of life in 3,700-million-year-old rocks of Greenland. [Europe PMC](https://europepmc.org/article/MED/30333621)。収載要旨を確認。
+3. Allwood AC et al. (2019), Author Correction: Reassessing evidence of life in 3,700-million-year-old rocks of Greenland. [Europe PMC](https://europepmc.org/article/MED/30498252)。収載要旨を確認。
+
+## 留保・未確認事項（Limitations）
+
+2019年に再検討論文の拡張データ図1にある調査地点の地図の誤りが訂正された。[3] 37億年前に生命が存在しなかったとする結論ではない。

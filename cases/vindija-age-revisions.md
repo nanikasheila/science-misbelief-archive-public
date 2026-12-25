@@ -1,0 +1,51 @@
+# 最後のネアンデルタール人だったのか——ヴィンディヤ洞窟で同じ骨を3度測る
+
+- 年代: 1999〜2017年の報告
+- 分野: 古人類学、年代測定
+- 検索語: ヴィンディジャ洞窟, クロアチア, ヒドロキシプロリン, 放射性炭素, 現生人類, Vindija
+- カテゴリ: 実験汚染, 原因帰属・モデルの不完全さ
+- 事例区分: 年代の再評価（新しい炭素と遺物の混在）
+- 検証状態: 出典確認済み
+- 最終確認日: 2026-12-25
+
+## 概要（Overview）
+
+クロアチアのヴィンディヤ洞窟で出土した2点のネアンデルタール人の骨は、1999年の報告で約2万8千、約2万9千放射性炭素年前とされた。[1]
+
+## 当時信じられていた主張（Claims）
+
+その年代ならユーラシアで当時知られた中でも特に遅くまで生きていたことになり、現生人類との接触の機会が議論された。[1][2]
+
+## 誤認の原因構造（Cause Analysis）
+
+骨に新しい炭素が混ざると測定結果は若く出る。また、同じ地層で出た道具がその人と同じ時代のものとも限らない。
+
+## 反証と終息（Refutation）
+
+2006年には同じ骨が約3万2千〜3万3千放射性炭素年前かそれ以前とされた。2017年には新しい炭素の影響を減らせる骨の特定成分で比較し、4万年前より古いという結果を得た。[2][3]
+
+## 社会的影響（Impact）
+
+同所で見つかった骨製品のうち年代が得られた1点は約2万9500年前だった。人骨と道具が後から同じ層に混じった可能性が浮上した。[3]
+
+## 現在の評価（Current Assessment）
+
+この2標本から、他地域より特に遅くまで生き残ったとは言いにくくなった。[3]
+
+## 教訓（Lessons）
+
+人骨の測定値と、その近くの道具の年代を別々に記録する。
+
+## 関連事件（Related Cases）
+
+- [スピー洞窟の保存剤](spy-cave-glue.md) — 同じ骨を測り直すとき、古い炭素と新しい炭素の区別はどこまでできるか。
+
+## 出典（Sources）
+
+1. Smith FH et al. (1999), Direct radiocarbon dates for Vindija G(1) and Velika Pecína late Pleistocene hominid remains. [Europe PMC](https://europepmc.org/article/MED/10535913)。収載要旨を確認。
+2. Higham T et al. (2006), Revised direct radiocarbon dating of the Vindija G1 Upper Paleolithic Neandertals. [Europe PMC](https://europepmc.org/article/MED/16407102)。収載要旨を確認。
+3. Devièse T et al. (2017), Direct dating of Neanderthal remains from the site of Vindija Cave and implications for the Middle to Upper Paleolithic transition. [Europe PMC](https://europepmc.org/article/MED/28874524)。収載要旨を確認。
+
+## 留保・未確認事項（Limitations）
+
+数値は原報の放射性炭素年代を比較したもので、暦年代とは異なる。道具の混在の過程は未確定である。[3]

@@ -1,0 +1,52 @@
+# ルイ16世の血とアンリ4世の頭部が互いの証明になるか
+
+- 年代: 2011〜2014年の報告
+- 分野: 法遺伝学、歴史資料
+- 検索語: フランス革命, ブルボン家, ひょうたん, ルイ十六世, Louis XVI, Henri IV, 王家のDNA
+- カテゴリ: 文化的・宗教的誤認との交錯, 原因帰属・モデルの不完全さ
+- 事例区分: 由来の伝承と親族資料による再検討
+- 検証状態: 出典確認済み
+- 最終確認日: 2026-12-25
+
+## 概要（Overview）
+
+1793年の銘があるひょうたんには、処刑されたルイ16世の血を浸した布が入っていると記されていた。2011年の調査は血液を確認し、目の色に関係する所見も王の青い目と矛盾しないとした。[1]
+
+## 当時信じられていた主張（Claims）
+
+2013年には、父系をさかのぼったアンリ4世のものとされる頭部と一部の特徴が合い、両資料の同定を補強すると報告された。[2]
+
+## 誤認の原因構造（Cause Analysis）
+
+どちらの資料も本人という前提が揺れている。仮に二人が親族でも、どの家系の二人かまではその一致だけでは分からない。
+
+## 反証と終息（Refutation）
+
+ブルボン家の父系親族3人との比較では、両資料とも公表された特徴がその家系と合わなかった。血痕をさらに広く調べた別報も、系譜との不整合や茶色い目を予測する結果を示した。[3][4]
+
+## 社会的影響（Impact）
+
+王の名が付いた二つの資料に、互いの類似から信頼性を与える論拠が崩れた。[3]
+
+## 現在の評価（Current Assessment）
+
+親族との照合結果は二人の王への帰属に否定的で、血液の由来への疑問も独立の項目で強まった。[3][4]
+
+## 教訓（Lessons）
+
+照合先も鑑定の対象なら、別経路で身元を確かめた比較対象を探す。
+
+## 関連事件（Related Cases）
+
+- [モーツァルトの頭骨](mozart-skull.md) — 本人のものとされる資料と肖像や伝承上の特徴を照合する限界。
+
+## 出典（Sources）
+
+1. Lalueza-Fox C et al. (2011), Genetic analysis of the presumptive blood from Louis XVI, King of France. [Europe PMC](https://europepmc.org/article/MED/20940110)。収載要旨を確認。
+2. Charlier P et al. (2013), Genetic comparison of the head of Henri IV and the presumptive blood from Louis XVI (both Kings of France). [Europe PMC](https://europepmc.org/article/MED/23283403)。収載要旨を確認。
+3. Larmuseau MH et al. (2014), Genetic genealogy reveals true Y haplogroup of House of Bourbon contradicting recent identification of the presumed remains of two French Kings. [Europe PMC](https://europepmc.org/article/MED/24105374)。収載要旨を確認。
+4. Olalde I et al. (2014), Genomic analysis of the blood attributed to Louis XVI (1754-1793), king of France. [Europe PMC](https://europepmc.org/article/MED/24763138)。収載要旨を確認。
+
+## 留保・未確認事項（Limitations）
+
+目の色は確率的な推定である。異なる持ち主の特定や資料が作られた経緯の解明には至らない。
