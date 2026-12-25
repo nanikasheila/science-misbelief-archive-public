@@ -1,6 +1,6 @@
 # 除草剤を替えれば土壌汚染は減るか——深い層で見つかったAMPA
 
-- 年代: 2008年公表、フランス東部での1年間の調査
+- 年代: 2008年のフランスの調査と2018年号の欧州調査
 - 分野: 農学、土壌化学
 - 検索語: グリホサート, アミノメチルホスホン酸, ナタネ, PRZM
 - カテゴリ: 長期残留物質に対する誤評価
@@ -9,7 +9,7 @@
 - 比較軸: モデルの仮定
 - 比較の焦点: 元の化合物が減ると分解産物も減るか
 - 関連地域: FR[1]
-- 年表: 2008 分解産物の予測量と実測を比較[1]
+- 年表: 2008 分解産物の予測量と実測を比較[1] | 2017 EUの農地で表土の分布を調べた論文をオンライン公表[2]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -35,7 +35,7 @@ Mamyらは、グリホサート耐性ナタネの導入に伴う除草剤の切�
 
 ## 現在の評価（Current Assessment）
 
-同じモデルでも他の二剤の消失については良好な予測が得られた。成分別に精度を確かめる必要がある。[1]
+別の研究がEUの11か国、6種類の作付体系の農地で採取した表土を調べたところ、グリホサートとAMPAの少なくとも一方が見つかった試料は45％だった。[2] 広域の分布を測る調査と、一つの圃場で深さごとの変化を予測するモデルは、別の問いに答える。
 
 ## 教訓（Lessons）
 
@@ -48,7 +48,12 @@ Mamyらは、グリホサート耐性ナタネの導入に伴う除草剤の切�
 ## 出典（Sources）
 
 1. 〔要旨〕Mamy L et al. (2008), Measurement and modelling of glyphosate fate compared with that of herbicides replaced as a result of the introduction of glyphosate-resistant oilseed rape. [Europe PMC](https://europepmc.org/article/MED/18205189)。収載要旨の該当記述を確認。
+2. 〔要旨〕Silva V et al. (2018), Distribution of glyphosate and aminomethylphosphonic acid (AMPA) in agricultural topsoils of the European Union. [Europe PMC](https://europepmc.org/article/MED/29042088)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 
-一つの試験地の要旨に基づく。ヒトへの毒性や他の土壌での優劣は評価していない。
+広域調査での45％はAMPAだけの検出率ではない。フランスのモデルの誤差が他の土壌でも同じかや、検出濃度でのヒトへの影響は分からない。[1][2]
+
+## 再評価履歴（Review History）
+
+- 2026-12-25 表土の広域調査で分解産物を含めた検出割合を確認し、一つの圃場での予測誤差と区別した。[1][2]
