@@ -48,7 +48,7 @@
 
 ## 出典（Sources）
 
-1. 〔公的総括資料〕A. Semb、欧州環境庁（2002年公開）、[Late lessons from early warnings, Sulphur dioxide: from protection of human lungs to remote lake restoration](https://www.eea.europa.eu/publications/environmental_issue_report_2001_22)。PDF第10章101〜103頁、長距離輸送の検証、表10.1を確認。
+1. 〔公的総括資料〕A. Semb、欧州環境庁（2002年公開）、[Late lessons from early warnings, Sulphur dioxide: from protection of human lungs to remote lake restoration](https://www.eea.europa.eu/en/analysis/publications/environmental_issue_report_2001_22)。PDF第10章101〜103頁、長距離輸送の検証、表10.1を確認。
 2. 〔要旨〕Rosseland BO. (2021), The legacy from the 50 years of acid rain research, forming present and future research and monitoring of ecosystem impact : This article belongs to Ambio's 50th Anniversary Collection. Theme: Acidification. [Europe PMC](https://europepmc.org/article/MED/33294955)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）

@@ -48,7 +48,7 @@
 ## 出典（Sources）
 
 1. 〔総説・論評本文〕A. Aschengrau ほか（2020年）、[Reproductive and developmental health effects of prenatal exposure to tetrachloroethylene-contaminated drinking water](https://pmc.ncbi.nlm.nih.gov/articles/PMC7937243/)。PMC掲載総説の導入部、内張りの目的、乾燥時の想定、1980年の水試料と曝露推定方法を確認。
-2. 〔公的総括資料〕D. Ozonoff、欧州環境庁（2013年）、[Late lessons from early warnings, Too much to swallow](https://www.eea.europa.eu/publications/late-lessons-2)。要約版PDF第4章14頁、導入時にあった警告と1976年の発見についての記述を確認。
+2. 〔公的総括資料〕D. Ozonoff、欧州環境庁（2013年）、[Late lessons from early warnings, Too much to swallow](https://www.eea.europa.eu/en/analysis/publications/late-lessons-2)。要約版PDF第4章14頁、導入時にあった警告と1976年の発見についての記述を確認。
 3. 〔要旨〕Webler T, Brown HS. (1993), Exposure to tetrachloroethylene via contaminated drinking water pipes in Massachusetts: a predictive model. [Europe PMC](https://europepmc.org/article/MED/8215592)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）

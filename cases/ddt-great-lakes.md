@@ -49,7 +49,7 @@
 ## 出典（Sources）
 
 1. 〔機関解説〕米環境保護庁（EPA）、[DDT – A Brief History and Status](https://www.epa.gov/ingredients-used-pesticide-products/ddt-brief-history-and-status)。初期の用途、登録取消、残留と国際的な例外を確認。
-2. 〔公的総括資料〕欧州環境庁（EEA、2002年公開）、[Late lessons from early warnings: the precautionary principle 1896–2000](https://www.eea.europa.eu/publications/environmental_issue_report_2001_22)。掲載PDFの第12章、五大湖の初期警告、規制、結論を確認。
+2. 〔公的総括資料〕欧州環境庁（EEA、2002年公開）、[Late lessons from early warnings: the precautionary principle 1896–2000](https://www.eea.europa.eu/en/analysis/publications/environmental_issue_report_2001_22)。掲載PDFの第12章、五大湖の初期警告、規制、結論を確認。
 
 ## 留保・未確認事項（Limitations）
 

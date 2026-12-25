@@ -49,7 +49,7 @@
 
 ## 出典（Sources）
 
-1. 〔公的総括資料〕欧州環境庁（EEA、2002年公開）、[Late lessons from early warnings: the precautionary principle 1896–2000](https://www.eea.europa.eu/publications/environmental_issue_report_2001_22)。掲載PDFの第13章、底質と水の残留の比較、表13.1を確認。
+1. 〔公的総括資料〕欧州環境庁（EEA、2002年公開）、[Late lessons from early warnings: the precautionary principle 1896–2000](https://www.eea.europa.eu/en/analysis/publications/environmental_issue_report_2001_22)。掲載PDFの第13章、底質と水の残留の比較、表13.1を確認。
 
 ## 留保・未確認事項（Limitations）
 

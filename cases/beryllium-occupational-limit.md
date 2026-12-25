@@ -48,7 +48,7 @@
 ## 出典（Sources）
 
 1. 〔要旨〕Madl AK et al. (2007), Exposure-response analysis for beryllium sensitization and chronic beryllium disease among workers in a beryllium metal machining plant. [Europe PMC](https://europepmc.org/article/MED/17474035)。収載要旨を確認。
-2. 〔公的総括資料〕D. Michaels、C. Monforton、欧州環境庁（2013年）、[Late lessons from early warnings, Beryllium’s “public relations problem”](https://www.eea.europa.eu/publications/late-lessons-2)。要約版PDF第6章16頁、許容水準未満での発症と業界の対応を確認。
+2. 〔公的総括資料〕D. Michaels、C. Monforton、欧州環境庁（2013年）、[Late lessons from early warnings, Beryllium’s “public relations problem”](https://www.eea.europa.eu/en/analysis/publications/late-lessons-2)。要約版PDF第6章16頁、許容水準未満での発症と業界の対応を確認。
 3. 〔原資料〕米労働安全衛生局（OSHA、2017年1月9日）、[Occupational Exposure to Beryllium, Final Rule](https://www.osha.gov/laws-regs/federalregister/2017-01-09)。連邦官報掲載文の冒頭要約、第I節と旧基準下のリスクについての評価を確認。
 
 ## 留保・未確認事項（Limitations）

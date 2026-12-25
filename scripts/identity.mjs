@@ -1,0 +1,120 @@
+// Bibliographic identifiers and local duplicate suggestions. These are review
+// leads. One source can cover several cases, and several URLs can be one work.
+import finder from '../site/finder.js';
+import {plain} from './discovery.mjs';
+
+export function cleanDoi(value='') {
+  const text=String(value).trim().replace(/^(?:doi:\s*|https?:\/\/(?:dx\.)?doi\.org\/)/i,'').toLowerCase();
+  if (/^10\.\d{4,9}\/[^\s<>"?#]+$/u.test(text)) return text;
+  return '';
+}
+const pubmed=id=>/^[1-9]\d{0,9}$/.test(id)?'pmid:'+id:'';
+const pubcentral=id=>/^PMC[1-9]\d{0,9}$/i.test(id)?'pmcid:'+id.toUpperCase():'';
+export const uniq=list=>[...new Set(list.filter(Boolean))];
+export function sourceKey(raw) {
+  if (typeof raw!=='string') return '';
+  if (/^(?:doi:|10\.)/i.test(raw)) {
+    const doi=cleanDoi(raw);
+    return doi?'doi:'+doi:'';
+  }
+  let u;
+  try { u=new URL(raw); } catch { return ''; }
+  if (!/^https?:$/.test(u.protocol)||u.username||u.password) return '';
+  const host=u.hostname;
+  let path;
+  try { path=decodeURIComponent(u.pathname); } catch { path=u.pathname; }
+  if (['doi.org','dx.doi.org'].includes(host)) {
+    const doi=cleanDoi(path.slice(1));
+    if (doi) return 'doi:'+doi;
+  }
+  let id;
+  if (host==='pubmed.ncbi.nlm.nih.gov') id=path.match(/^\/(\d+)\/?$/)?.[1];
+  if (['europepmc.org','www.europepmc.org'].includes(host)) id=path.match(/^\/article\/MED\/(\d+)\/?$/i)?.[1];
+  if (host==='www.ncbi.nlm.nih.gov') id=path.match(/^\/pubmed\/(\d+)\/?$/i)?.[1];
+  if (pubmed(id)) return pubmed(id);
+  if (['pmc.ncbi.nlm.nih.gov','www.ncbi.nlm.nih.gov','europepmc.org','www.europepmc.org'].includes(host)) {
+    const pmc=path.match(/\/(?:articles|article\/PMC)\/(PMC\d+)(?:\/|$)/i)?.[1];
+    if (pubcentral(pmc)) return pubcentral(pmc);
+  }
+  if (['arxiv.org','www.arxiv.org'].includes(host)) {
+    const arxiv=path.match(/^\/(?:abs|pdf|html)\/((?:\d{4}\.\d{4,5}|[a-z.-]+\/\d{7}))(?:v\d+)?(?:\.pdf)?\/?$/i);
+    if (arxiv) return 'arxiv:'+arxiv[1].toLowerCase();
+  }
+  u.hash='';
+  for (const key of [...u.searchParams.keys()]) if (/^(utm_.*|gclid|fbclid)$/i.test(key)) u.searchParams.delete(key);
+  u.searchParams.sort();
+  return 'url:'+u.href;
+}
+export function recordKeys(row) {
+  const doi=cleanDoi(row.doi);
+  const urls=Array.isArray(row.urls)?row.urls:[];
+  return uniq([pubmed(row.pmid),pubcentral(row.pmcid),doi?'doi:'+doi:'',sourceKey(row.url),...urls.map(sourceKey)]);
+}
+export function sourceIndex(cases) {
+  const index=new Map();
+  for(const c of cases) {
+    for(const r of c.references) {
+      for (const id of uniq(r.urls.map(sourceKey))) {
+        if (!index.has(id)) index.set(id,[]);
+        index.get(id).push({slug:c.slug,number:r.number,scope:r.scope});
+      }
+    }
+  }
+  return index;
+}
+
+const key=text=>finder.normalize(text).replace(/[^\p{L}\p{N}]/gu,'');
+const grams=text=>new Set(Array.from({length:Math.max(0,text.length-2)},(_,i)=>text.slice(i,i+3)));
+function similarity(a,b) {
+  if (!a.size||!b.size) return 0;
+  if(a.size>b.size) [a,b]=[b,a];
+  let shared=0;
+  for (const part of a) if (b.has(part)) shared++;
+  return 2*shared/(a.size+b.size);
+}
+const longEnough=s=>s.length>=(/^[a-z0-9]+$/.test(s)?8:4);
+export function matchCandidates(cases,records) {
+  const index=sourceIndex(cases);
+  const byId=new Map(cases.map(c=>[c.slug,c]));
+  const prepared=cases.map(c=>{
+    const title=key(c.title),aliases=c.aliases.map(key);
+    return {slug:c.slug,title,aliases,grams:grams(title),
+      refs:c.references.map(r=>[r.number,key(plain(r.description))]),topic:c.comparison?.topic};
+  });
+  const seen=new Map();
+  return records.map((record,i)=>{
+    const title=key(record.title??'');
+    const aliases=(record.aliases??[]).map(key).filter(longEnough);
+    const terms=grams(title);
+    const keys=recordKeys(record);
+    const matching=new Map();
+    function add(slug,reason,score,number=null) {
+      if(!matching.has(slug)) matching.set(slug,{slug,title:byId.get(slug).title,status:byId.get(slug).meta['検証状態'],
+        sources:[],reasons:[],priority:0});
+      const entry=matching.get(slug);
+      entry.priority=Math.max(entry.priority,score);
+      if (!entry.reasons.includes(reason)) entry.reasons.push(reason);
+      if(number&&!entry.sources.includes(number)) entry.sources.push(number);
+    }
+    for(const id of keys) for(const {slug,number} of index.get(id)??[]) add(slug,'同一出典の識別子',100,number);
+    for(const c of prepared) {
+      if (title && title===c.title) add(c.slug,'題名の一致',100);
+      else if (longEnough(title) && c.aliases.includes(title)) add(c.slug,'別名と題名の一致',93);
+      else if (longEnough(title) && (title.includes(c.title)||c.title.includes(title))) add(c.slug,'題名の部分一致',77);
+      else if (longEnough(title)&&similarity(terms,c.grams)>=.62) add(c.slug,'題名が類似',70);
+      if (title.length>=15) for(const [n,desc] of c.refs) {
+        if(desc.includes(title)) add(c.slug,'出典の記述に題名が一致',90,n);
+      }
+      if (aliases.some(s=>c.title===s||c.aliases.includes(s))) add(c.slug,'共通の別名',64);
+      if (record.topic && c.topic===record.topic) add(c.slug,'同じ比較軸',20);
+    }
+    const ranked=[...matching.values()].sort((a,b)=>b.priority-a.priority||a.slug.localeCompare(b.slug));
+    const sameBatch=uniq([...keys,...(title?['title:'+title]:[])]);
+    const earlier=[...new Set(sameBatch.flatMap(k=>seen.has(k)?[seen.get(k)]:[]))];
+    for (const k of sameBatch) if (!seen.has(k)) seen.set(k,i+1);
+    const candidates=ranked.filter(x=>x.priority>=70);
+    const omitScore=({priority,...entry})=>entry;
+    return {item:i+1,record,identifiers:keys,similarItems:earlier,
+      checkExisting:candidates.map(omitScore),compareWith:ranked.filter(x=>x.priority<70).slice(0,5).map(omitScore)};
+  });
+}

@@ -46,6 +46,7 @@ Science Misbelief & Pseudoscience Boundary Archive
 - [CONTRIBUTING.md](CONTRIBUTING.md): 採用基準、調査・編集・確認手順。
 - [templates/case.md](templates/case.md): 共通テンプレートの正本。
 - [scripts/validate.mjs](scripts/validate.mjs): 依存パッケージ不要の構造チェック。
+- [調査支援コマンド](docs/research-tools.md)で書誌候補を収集し、既存記事との重複や訂正・撤回を照合して再調査の順番を決められます。
 - [今後の調査候補](docs/research-queue.md): 題材の由来、確認状況、正式記事にするための残作業。
 
 ## 編集と確認

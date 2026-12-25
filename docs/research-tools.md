@@ -1,0 +1,71 @@
+# 調査と再評価の作業手順
+
+リポジトリのルートでNode.js 22以降を使う。追加パッケージ、アカウント、APIキーは不要。各コマンドの標準出力はJSON。エージェントも同じ形式で読み書きできる。収集、照合、再確認候補の抽出は必要な時に実行する。サイト閲覧、テスト、ビルド時に外部の調査サービスへの通信は発生しない。
+
+## 1　不足箇所を見つける
+
+```sh
+node scripts/manage.mjs audit
+node scripts/manage.mjs review --limit=10 --days=180
+node scripts/manage.mjs find "火星 運河"
+node scripts/manage.mjs info mars-canals
+```
+
+`audit` は分類、`review` は分野・比較軸・類型・出典の確認範囲を集計する。複数の分野や分類を持つ記事はそれぞれに1件として数える。`singleAbstract` は出典が要旨1項目だけの記事数。`abstractOrBibliographyOnly` は全出典が要旨または書誌のみの記事数。未検証候補は独立した配列に残す。経過日数はUTC基準。`--as-of=2026-12-25` のように基準日を固定できる。
+
+再確認の優先度は通知の種類ごとに90点、要旨・書誌しかない記事22点、出典1項目と期限到来が各20点、同じ識別子を複数番号で使う場合15点、未決着7点、書誌のみの項目あり6点、期限到来時に履歴なし4点、基準日より後の確認日1点を加算した編集作業用の目安。しきい値は既定で180日。出典の独立性、真偽や緊急性は、別途資料を読んで判断する。
+
+## 2　論文を探し、重複の可能性を調べる
+
+```sh
+node scripts/manage.mjs collect --limit=5 "Delay of gratification and adult outcomes"
+node scripts/manage.mjs collect --from=europepmc "TITLE:(marshmallow test)"
+node scripts/manage.mjs collect --from=crossref "planetary canals"
+```
+
+検索語は指定した書誌サービスに送る。公開可能な検索語を使う。既定は両方を検索し、各サービスから最大6件を取得する。`--limit` は各1〜30件。Europe PMCはPubMed由来の書誌、Crossrefは登録書誌を検索する。取得結果の `hasAbstract` は要旨データがあるかを表す。概要や本文を実際に読んだ範囲は編集時に記録する。
+
+手元にある資料を調べる場合は、標準入力でJSONオブジェクトまたは配列を渡す。通信は発生しない。題名または有効な識別子を少なくとも一つ記す。`aliases`、`topic`、`urls` を追加できる。
+
+```sh
+printf '%s\n' '[{"title":"火星運河仮説","topic":"信号と背景"},{"pmid":"39073534"}]' | node scripts/manage.mjs collect --stdin
+```
+
+- `checkExisting` は既存記事で照合したい箇所。出典番号、共通の識別子、題名の部分一致など理由を添える。近い題名は3文字ずつの部分列を比べて候補にする。検索語や著者名を変えた追加検索も行う。
+- `compareWith` は共通の別名や比較軸がある記事。本文の比較理由を選ぶ手掛かり。`similarItems` は今回の入力で先に出た同じ題名や識別子の項目番号。
+- PMID・PMCID・DOI・arXiv・通常のURLは表記をそろえて照合する。識別子の種類が異なると書誌データがない限り照合できない。arXivの版は照合用にはまとめ、内容を読む際に版と日付を区別する。同じ資料でも独立した事例を扱うことがある。
+
+## 3　訂正・撤回・資料の変化を調べる
+
+```sh
+node scripts/manage.mjs monitor mars-canals stap-cells
+node scripts/manage.mjs monitor --web mars-canals
+```
+
+slugを省くと未検証候補を含めた全記事の対象資料を調べる。`monitor` は記事内のURLから抽出したPMID・PMCID・DOIをまとめてEurope PMCに照会し、DOIはCrossrefでも照合する。`alerts` の `received` は対象の論文に対する通知、`issued` は通知から元の論文への参照。関連先の番号が記事の出典と照合できた場合は `citedAs` に表示する。`review` が真の行には、本文の留保で言及済みのもの、旧版へのリンク、対象論文を特定できない書誌も含む。`versions` は同じ著作が複数の番号に該当する候補。`noMatch` は照会失敗と未収載・照合不能を分けて返す。関連書誌の索引には漏れと遅れがあるため、出版社のページや調査機関の公表資料も確認する。
+
+`monitor --web` は [対象ホスト・パス](../scripts/check-reports.mjs) と一致する既存記事の公開URLだけを取得する。自動で転送先やページ内リンクを開かず、同じホストへの連続アクセスには間隔を置く。国会会議録は発言IDから国立国会図書館の会議録APIを引いて日付・発言者・発言本文を、arXivは要旨ページを照合する。容量制限、接続エラー、転送、取得保留は「未確認」に残す。HTTPの成功だけでは引用内容を検証できない。
+
+前回の取得結果を使えば変化の候補を抽出できる。観測記録は作業場所に保管する。`.drafts/` はGit管理とサイト生成の対象外。
+
+```sh
+mkdir -p .drafts
+node scripts/manage.mjs monitor > .drafts/notices.json
+node scripts/manage.mjs review --stdin --limit=20 < .drafts/notices.json
+node scripts/manage.mjs monitor --web > .drafts/first.json
+```
+
+後日、別のファイルに次の結果を保存する。
+
+```sh
+node scripts/manage.mjs monitor --web --baseline < .drafts/first.json > .drafts/second.json
+node scripts/manage.mjs review --stdin < .drafts/second.json
+```
+
+`changed` は前回と今回の両方で取得できた資料のダイジェストを比較した結果。比較できなければ `null`。表示書式の変更でも変化し得る。`review --stdin` は複数の点検結果をまとめたJSON配列にも対応する。古い結果を使う際は現在のslugと出典番号を照合する。
+
+書誌APIのエラーがあると、取得できた項目とエラーをJSONで出し、終了コードを2にする。入力エラーなどは1。公開ページの閲覧可否は `pages[].state` で判別する。プロキシ環境では、対応するNode.jsで `node --use-env-proxy --use-system-ca scripts/manage.mjs ...` と実行できる。
+
+## 4　記事を更新する
+
+確認できた点と留保を分け、[比較情報と出典](comparison.md)を更新する。再評価履歴には読んだ日、結論や解釈への影響、出典番号を残す。これらのツールは原稿の加筆、検証状態の昇格、記事の統合、コミットを行わない。最後に `node scripts/manage.mjs check` と `git diff --check` を実行する。

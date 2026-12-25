@@ -49,7 +49,7 @@
 
 1. 〔原著本文〕K. A. Kidd ほか（2007年）、[Collapse of a fish population after exposure to a synthetic estrogen](https://pmc.ncbi.nlm.nih.gov/articles/PMC1874224/)。PMC掲載版の要旨と導入で個体への影響と湖全体を調べる設計を確認。
 2. 〔要旨〕Blanchfield PJ et al. (2015), Recovery of a wild fish population from whole-lake additions of a synthetic estrogen. [Europe PMC](https://europepmc.org/article/MED/25658019)。収載要旨を確認。
-3. 〔公的総括資料〕S. Jobling、R. Owen、欧州環境庁（2013年）、[Late lessons from early warnings, Ethinyl oestradiol in the aquatic environment](https://www.eea.europa.eu/publications/late-lessons-2)。要約版PDF第13章23頁、下水経由の排出と費用をめぐる規制の議論を確認。
+3. 〔公的総括資料〕S. Jobling、R. Owen、欧州環境庁（2013年）、[Late lessons from early warnings, Ethinyl oestradiol in the aquatic environment](https://www.eea.europa.eu/en/analysis/publications/late-lessons-2)。要約版PDF第13章23頁、下水経由の排出と費用をめぐる規制の議論を確認。
 
 ## 留保・未確認事項（Limitations）
 

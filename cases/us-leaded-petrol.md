@@ -49,7 +49,7 @@
 
 ## 出典（Sources）
 
-1. 〔公的総括資料〕H. Needleman、D. Gee、欧州環境庁（2013年）、[Late lessons from early warnings, Lead in petrol](https://www.eea.europa.eu/publications/late-lessons-2)。要約版PDF第3章13頁、1925年の警告、研究資金と通常値をめぐる論争、段階的な廃止後の土壌を確認。
+1. 〔公的総括資料〕H. Needleman、D. Gee、欧州環境庁（2013年）、[Late lessons from early warnings, Lead in petrol](https://www.eea.europa.eu/en/analysis/publications/late-lessons-2)。要約版PDF第3章13頁、1925年の警告、研究資金と通常値をめぐる論争、段階的な廃止後の土壌を確認。
 2. 〔要旨〕Kovarik W. (2005), Ethyl-leaded gasoline: how a classic occupational disease became an international public health disaster. [Europe PMC](https://europepmc.org/article/MED/16350473)。収載要旨を確認。
 3. 〔原資料〕米環境保護庁（1973年11月28日）、[EPA Requires Phase-Out of Lead in All Grades of Gasoline](https://www.epa.gov/archive/epa/aboutepa/epa-requires-phase-out-lead-all-grades-gasoline.html)。規則公表時の説明とガソリン・塗料など複数の曝露源の評価を確認。
 4. 〔要旨〕Pirkle JL et al. (1994), The decline in blood lead levels in the United States. The National Health and Nutrition Examination Surveys (NHANES). [Europe PMC](https://europepmc.org/article/MED/8028141)。収載要旨を確認。

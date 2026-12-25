@@ -49,7 +49,7 @@ CDCの解説によると、1年以内に大手の製造者が排出と作業者�
 ## 出典（Sources）
 
 1. 〔原資料〕米疾病対策予防センター（CDC）、[Angiosarcoma of the Liver Among Polyvinyl Chloride Workers — Kentucky](https://www.cdc.gov/mmwr/preview/mmwrhtml/00046136.htm)。1974年2月のMMWR報告の再録と、後年に追記された基準・費用・技術対応の編集注を確認。
-2. 〔公的総括資料〕M. Soffritti ほか、欧州環境庁（2013年）、[Late lessons from early warnings, Vinyl chloride: a saga of secrecy](https://www.eea.europa.eu/publications/late-lessons-2)。要約版PDF第8章18頁、早期警告と業界内の見解の相違を確認。
+2. 〔公的総括資料〕M. Soffritti ほか、欧州環境庁（2013年）、[Late lessons from early warnings, Vinyl chloride: a saga of secrecy](https://www.eea.europa.eu/en/analysis/publications/late-lessons-2)。要約版PDF第8章18頁、早期警告と業界内の見解の相違を確認。
 3. 〔原著本文〕K. A. Mundt ほか（2017年）、[Quantitative estimated exposure to vinyl chloride and risk of angiosarcoma of the liver and hepatocellular cancer](https://pmc.ncbi.nlm.nih.gov/articles/PMC5629943/)。PMC掲載版の要旨、対象集団と追跡期間、資金・利益相反記載を確認。
 
 ## 留保・未確認事項（Limitations）

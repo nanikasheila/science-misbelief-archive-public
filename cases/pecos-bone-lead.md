@@ -49,7 +49,7 @@
 
 1. 〔要旨〕Ericson JE et al. (1991), Skeletal concentrations of lead, cadmium, zinc, and silver in ancient North American Pecos Indians. [Europe PMC](https://europepmc.org/article/MED/1773793)。収載要旨を確認。
 2. 〔要旨〕Patterson CC et al. (1987), Lead in ancient human bones and its relevance to historical developments of social problems with lead. [Europe PMC](https://europepmc.org/article/MED/3554506)。収載要旨を確認。
-3. 〔公的総括資料〕H. Needleman、D. Gee、欧州環境庁（2013年）、[Late lessons from early warnings, Lead in petrol](https://www.eea.europa.eu/publications/late-lessons-2)。要約版PDF第3章13頁、1925年の警告、研究資金と通常値をめぐる論争、段階的な廃止後の土壌を確認。
+3. 〔公的総括資料〕H. Needleman、D. Gee、欧州環境庁（2013年）、[Late lessons from early warnings, Lead in petrol](https://www.eea.europa.eu/en/analysis/publications/late-lessons-2)。要約版PDF第3章13頁、1925年の警告、研究資金と通常値をめぐる論争、段階的な廃止後の土壌を確認。
 
 ## 留保・未確認事項（Limitations）
 

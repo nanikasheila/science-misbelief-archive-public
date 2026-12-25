@@ -47,7 +47,7 @@
 
 ## 出典（Sources）
 
-1. 〔公的総括資料〕M. MacGarvin、欧州環境庁（2002年公開）、[Late lessons from early warnings, Fisheries: taking stock](https://www.eea.europa.eu/publications/environmental_issue_report_2001_22)。PDF第2章19〜20頁、州と連邦の評価、漁業者の意見の相違と報告の変化を確認。
+1. 〔公的総括資料〕M. MacGarvin、欧州環境庁（2002年公開）、[Late lessons from early warnings, Fisheries: taking stock](https://www.eea.europa.eu/en/analysis/publications/environmental_issue_report_2001_22)。PDF第2章19〜20頁、州と連邦の評価、漁業者の意見の相違と報告の変化を確認。
 2. 〔要旨〕Lindegren M et al. (2013), Climate, fishing, and fluctuations of sardine and anchovy in the California Current. [Europe PMC](https://europepmc.org/article/MED/23836661)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）

@@ -46,7 +46,7 @@ PriceとReadmanは欧州環境庁の報告で、一部は残留性を持ち、�
 
 ## 出典（Sources）
 
-1. 〔公的総括資料〕Andrew R. G. Price、James W. Readman（欧州環境庁、2013年）、[Late lessons from early warnings: science, precaution, innovation](https://www.eea.europa.eu/publications/late-lessons-2)。要約版PDFの第12章、22頁を確認。
+1. 〔公的総括資料〕Andrew R. G. Price、James W. Readman（欧州環境庁、2013年）、[Late lessons from early warnings: science, precaution, innovation](https://www.eea.europa.eu/en/analysis/publications/late-lessons-2)。要約版PDFの第12章、22頁を確認。
 
 ## 留保・未確認事項（Limitations）
 

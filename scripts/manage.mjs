@@ -6,6 +6,7 @@ import {spawnSync} from 'node:child_process';
 import {loadArchive,readInput,nonPublic} from './archive.mjs';
 import {graph,searchData} from './discovery.mjs';
 import finder from '../site/finder.js';
+import {research,researchCommands,researchHelp} from './research.mjs';
 
 const root=fileURLToPath(new URL('..',import.meta.url));
 const help=`node scripts/manage.mjs
@@ -14,6 +15,7 @@ const help=`node scripts/manage.mjs
   info <slug>                   出典URL・参照先・参照元・自動推薦を表示
   new <slug> <記事名>           .drafts/ に未検証の下書きを作成
   link <元slug> <先slug> <理由> [--write]  片側の関連リンクを提案、--write で追記
+${researchHelp}
   check                         全テストと公開ビルドを実行`;
 
 function requireValue(ok,message) {
@@ -130,6 +132,11 @@ if (process.argv[1] && path.resolve(process.argv[1])===fileURLToPath(import.meta
       ].join('\n\n');
       console.log(summary);
       if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,summary+'\n');
+    } else if (researchCommands.includes(command)) {
+      const report=await research(root,command,args);
+      if(command==='monitor') report.checkedAt=new Date().toISOString();
+      console.log(JSON.stringify(report,null,2));
+      if (report.errors?.length) process.exitCode=2;
     } else console.log(JSON.stringify(manage(root,command,args),null,2));
   } catch (error) {
     console.error(error.message);

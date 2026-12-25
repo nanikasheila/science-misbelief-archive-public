@@ -48,7 +48,7 @@
 ## 出典（Sources）
 
 1. 〔原著本文〕E. Resongles ほか（2021年）、[Strong evidence for the continued contribution of lead deposited during the 20th century to the atmospheric environment in London of today](https://pmc.ncbi.nlm.nih.gov/articles/PMC8256035/)。PMC掲載版の研究の意義、導入と要旨の同位体混合モデル、寄与率と不確実性を確認。
-2. 〔公的総括資料〕H. Needleman、D. Gee、欧州環境庁（2013年）、[Late lessons from early warnings, Lead in petrol](https://www.eea.europa.eu/publications/late-lessons-2)。要約版PDF第3章13頁、1925年の警告、研究資金と通常値をめぐる論争、段階的な廃止後の土壌を確認。
+2. 〔公的総括資料〕H. Needleman、D. Gee、欧州環境庁（2013年）、[Late lessons from early warnings, Lead in petrol](https://www.eea.europa.eu/en/analysis/publications/late-lessons-2)。要約版PDF第3章13頁、1925年の警告、研究資金と通常値をめぐる論争、段階的な廃止後の土壌を確認。
 
 ## 留保・未確認事項（Limitations）
 

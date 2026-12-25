@@ -48,7 +48,7 @@ EPAは記録と関係者の証言などを照合し、対象企業のDDTを含�
 
 ## 出典（Sources）
 
-1. 〔機関解説〕米環境保護庁（EPA）、[Southern California Ocean Disposal Site #2 Investigation](https://www.epa.gov/ocean-dumping/southern-california-ocean-disposal-site-2-investigation)。Task 1の記録・証言の照合、単位bblsの解釈を確認。
+1. 〔機関解説〕米環境保護庁（EPA）、[Southern California Ocean Disposal Site #2 Investigation](https://www.epa.gov/marine-protection-permitting/socal-ocean-disposal-site-2-investigation)。Task 1の記録・証言の照合、単位bblsの解釈を確認。
 2. 〔要旨〕Schmidt JT et al. (2024), Disentangling the History of Deep Ocean Disposal for DDT and Other Industrial Waste Off Southern California. [Europe PMC](https://europepmc.org/article/MED/38380834)。収載要旨を確認。
 3. 〔原資料〕J. T. Schmidt ほか（2024年）、[Correction to “Disentangling the History of Deep Ocean Disposal for DDT and Other Industrial Waste Off Southern California”](https://pmc.ncbi.nlm.nih.gov/articles/PMC11080049/)。PMC所収の訂正文冒頭で謝辞の変更と結果・結論への影響を確認。
 4. 〔原著本文〕M. S. C. Wu ほか（2025年）、[Geospatial and Temporal Inventory for Industrial DDT Waste Disposal to a Deep Coastal Ocean Environment](https://pmc.ncbi.nlm.nih.gov/articles/PMC12490018/)。PMC公開版の要旨と第3.4節、廃棄海域の決め方、深さと過去の分布の関係を確認。

@@ -48,7 +48,7 @@
 
 ## 出典（Sources）
 
-1. 〔公的総括資料〕D. Gee・M. Greenberg、欧州環境庁（2002年公開）、[Late lessons from early warnings, Asbestos: from ‘magic’ to malevolent mineral](https://www.eea.europa.eu/publications/environmental_issue_report_2001_22)。PDF第5章の初期の警告と行政対応、1931年の規制の範囲を論じた箇所を確認。
+1. 〔公的総括資料〕D. Gee・M. Greenberg、欧州環境庁（2002年公開）、[Late lessons from early warnings, Asbestos: from ‘magic’ to malevolent mineral](https://www.eea.europa.eu/en/analysis/publications/environmental_issue_report_2001_22)。PDF第5章の初期の警告と行政対応、1931年の規制の範囲を論じた箇所を確認。
 2. 〔要旨〕Bartrip PW. (2004), History of asbestos related disease. [Europe PMC](https://europepmc.org/article/MED/14970292)。収載要旨を確認。
 3. 〔要旨〕Newhouse ML・Thompson H（1965年）、[Mesothelioma of pleura and peritoneum following exposure to asbestos in the London area](https://pmc.ncbi.nlm.nih.gov/articles/PMC1069377/)。PMCの要旨で、職歴・居住歴が分かった人数、規制への該当と発症までの年数を確認。
 

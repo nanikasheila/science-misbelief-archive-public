@@ -48,7 +48,7 @@
 
 ## 出典（Sources）
 
-1. 〔公的総括資料〕E. Bingham、C. Monforton、欧州環境庁（2013年）、[Late lessons from early warnings, The pesticide DBCP and male infertility](https://www.eea.europa.eu/publications/late-lessons-2)。要約版PDF第9章19頁の研究・販売・規制の時系列を確認。
+1. 〔公的総括資料〕E. Bingham、C. Monforton、欧州環境庁（2013年）、[Late lessons from early warnings, The pesticide DBCP and male infertility](https://www.eea.europa.eu/en/analysis/publications/late-lessons-2)。要約版PDF第9章19頁の研究・販売・規制の時系列を確認。
 2. 〔要旨〕Whorton D et al. (1977), Infertility in male pesticide workers. [Europe PMC](https://europepmc.org/article/MED/73955)。収載要旨を確認。
 3. 〔要旨〕Whorton D et al. (1979), Testicular function in DBCP exposed pesticide workers. [Europe PMC](https://europepmc.org/article/MED/556420)。収載要旨を確認。
 
