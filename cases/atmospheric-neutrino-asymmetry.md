@@ -5,6 +5,11 @@
 - 検索語: 大気ニュートリノ, 梶田隆章, スーパーカミオカンデ, ニュートリノ振動, 神岡
 - カテゴリ: 原因帰属・モデルの不完全さ
 - 事例区分: 個別研究（粒子の種類が変わる証拠）
+- 類型: 範囲・解釈の修正
+- 比較軸: 独立した証拠
+- 比較の焦点: 粒子が通る距離の違いは生成量の見積もりと振動を区別できるか
+- 関連地域: JP[1]
+- 年表: 1998 大気ニュートリノ振動を発表[1][2]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,9 +47,9 @@
 
 ## 出典（Sources）
 
-1. 東京大学宇宙線研究所 スーパーカミオカンデ、[ニュートリノ振動](https://www-sk.icrr.u-tokyo.ac.jp/sk/neutrino/kajita/vibration/)。上下のミューニュートリノ数の違いと移動距離の説明を確認。
-2. Super-Kamiokande Collaboration（1998年）、[Evidence for oscillation of atmospheric neutrinos](https://arxiv.org/abs/hep-ex/9807003)。arXiv第2版の要旨を確認。
-3. スウェーデン王立科学アカデミー（2015年）、[The Nobel Prize in Physics 2015, Popular information](https://www.nobelprize.org/prizes/physics/2015/popular-information/)。大気・太陽ニュートリノの比較方法、振動と質量についての解説を確認。
+1. 〔機関解説〕東京大学宇宙線研究所 スーパーカミオカンデ、[ニュートリノ振動](https://www-sk.icrr.u-tokyo.ac.jp/sk/neutrino/kajita/vibration/)。上下のミューニュートリノ数の違いと移動距離の説明を確認。
+2. 〔要旨〕Super-Kamiokande Collaboration（1998年）、[Evidence for oscillation of atmospheric neutrinos](https://arxiv.org/abs/hep-ex/9807003)。arXiv第2版の要旨を確認。
+3. 〔機関解説〕スウェーデン王立科学アカデミー（2015年）、[The Nobel Prize in Physics 2015, Popular information](https://www.nobelprize.org/prizes/physics/2015/popular-information/)。大気・太陽ニュートリノの比較方法、振動と質量についての解説を確認。
 
 ## 留保・未確認事項（Limitations）
 

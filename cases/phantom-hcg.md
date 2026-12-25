@@ -5,6 +5,10 @@
 - 検索語: ファントムhCG, 異好抗体, 偽陽性, 絨毛性疾患
 - カテゴリ: 解析ミス・統計錯誤
 - 事例区分: 症例報告（免疫測定への干渉）
+- 類型: 範囲・解釈の修正
+- 比較軸: 測定と定義
+- 比較の焦点: 同じ結果が出続けるとき検体を変えて確かめられるか
+- 年表: 2016 血清での偽陽性を報告[1] | 2021 鑑別についての総説[2]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +46,8 @@ González Aguileraらの報告では、流産の1か月後から陽性が続き�
 
 ## 出典（Sources）
 
-1. González Aguilera B et al. (2016), Persistent low levels of serum hCG due to heterophilic mouse antibodies: an unrecognized pitfall in the diagnosis of trophoblastic disease. [Europe PMC](https://europepmc.org/article/MED/26792068)。収載要旨の該当記述を確認。
-2. Oyatogun O et al. (2021), A rational diagnostic approach to the "phantom hCG" and other clinical scenarios in which a patient is thought to be pregnant but is not. [Europe PMC](https://europepmc.org/article/MED/34179786)。収載要旨の該当記述を確認。
+1. 〔要旨〕González Aguilera B et al. (2016), Persistent low levels of serum hCG due to heterophilic mouse antibodies: an unrecognized pitfall in the diagnosis of trophoblastic disease. [Europe PMC](https://europepmc.org/article/MED/26792068)。収載要旨の該当記述を確認。
+2. 〔要旨〕Oyatogun O et al. (2021), A rational diagnostic approach to the "phantom hCG" and other clinical scenarios in which a patient is thought to be pregnant but is not. [Europe PMC](https://europepmc.org/article/MED/34179786)。収載要旨の該当記述を確認。
 
 ## 留保・未確認事項（Limitations）
 

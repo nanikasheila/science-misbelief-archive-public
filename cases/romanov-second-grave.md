@@ -5,6 +5,11 @@
 - 検索語: アナスタシア, マリア, ニコライ2世, ニコライ二世, アレクセイ, ロシア皇帝, エカテリンブルク, Romanov
 - カテゴリ: 文化的・宗教的誤認との交錯, 原因帰属・モデルの不完全さ
 - 事例区分: 生存説と二か所の埋葬の照合
+- 類型: 主張の否定
+- 比較軸: 独立した証拠
+- 比較の焦点: 最初の墓になかった遺骨は生存説を裏付けるか
+- 関連地域: RU[1]
+- 年表: 1991 最初の墓を公式に発掘[1] | 2007 別の場所で遺骨を発見[1] | 2009 二つの墓の照合結果を報告[1][2]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,9 +47,9 @@
 
 ## 出典（Sources）
 
-1. M. D. Coble ほか（2009年）、[Mystery Solved: The Identification of the Two Missing Romanov Children Using DNA Analysis](https://pmc.ncbi.nlm.nih.gov/articles/PMC2652717/)。PMC公開版の要旨、生存説と発見の経緯、娘の名前についての考察を確認。
-2. Rogaev EI et al. (2009), Genomic identification in the historical case of the Nicholas II royal family. [Europe PMC](https://europepmc.org/article/MED/19251637)。収載要旨を確認。
-3. Coble MD. (2011), The identification of the Romanovs: Can we (finally) put the controversies to rest? [Europe PMC](https://europepmc.org/article/MED/21943354)。収載要旨を確認。
+1. 〔原著本文〕M. D. Coble ほか（2009年）、[Mystery Solved: The Identification of the Two Missing Romanov Children Using DNA Analysis](https://pmc.ncbi.nlm.nih.gov/articles/PMC2652717/)。PMC公開版の要旨、生存説と発見の経緯、娘の名前についての考察を確認。
+2. 〔要旨〕Rogaev EI et al. (2009), Genomic identification in the historical case of the Nicholas II royal family. [Europe PMC](https://europepmc.org/article/MED/19251637)。収載要旨を確認。
+3. 〔要旨〕Coble MD. (2011), The identification of the Romanovs: Can we (finally) put the controversies to rest? [Europe PMC](https://europepmc.org/article/MED/21943354)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

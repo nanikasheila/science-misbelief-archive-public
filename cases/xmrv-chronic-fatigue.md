@@ -5,6 +5,11 @@
 - 検索語: 慢性疲労症候群, 筋痛性脳脊髄炎, ME/CFS
 - カテゴリ: 実験汚染
 - 事例区分: 病因関連の修正
+- 類型: 主張の否定, 追試で未再現
+- 比較軸: 混入と由来
+- 比較の焦点: 由来の確認と患者集団での関連の検証は同じ結論を支えるか
+- 年表: 2009 慢性疲労症候群との関連を報告[2][3] | 2011 由来を解析[1] | 2012 多施設での盲検研究[2] | 2024 再現性と混入の問題を回顧[4]
+- 年差: 1→3 報告から追試
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-09-30
 
@@ -43,10 +48,10 @@ XMRVをME/CFSの確立した原因とする主張は支持されていない。�
 
 ## 出典（Sources）
 
-1. Paprotka, T. et al.（2011）[Recombinant Origin of the Retrovirus XMRV](https://pmc.ncbi.nlm.nih.gov/articles/PMC3278917/), Science 333, 97–101. DOI: 10.1126/science.1205292。原研究の公開要旨・起源解析・結論と適用限界を確認。
-2. Alter, H. J. et al.（2012）[A multicenter blinded analysis indicates no association …](https://pmc.ncbi.nlm.nih.gov/articles/PMC3448165/), mBio 3, e00266-12. DOI: 10.1128/mBio.00266-12。原研究のAbstract、Importance、Introductionを確認。集団・盲検検査・結果と社会的背景を参照。
-3. Arias, M. / Fan, H.（2014）[The saga of XMRV: a virus that infects human cells but is not a human virus](https://pmc.ncbi.nlm.nih.gov/articles/PMC4008767/), Emerging Microbes & Infections 3, e16. DOI: 10.1038/emi.2014.25。学術回顧論文の公開本文を確認。関連報告の撤回と実験系でのウイルスの性質を参照。原報を置き換える一次資料ではない。
-4. Coffin, J. M. / Kearney, M. F.（2024）[False Alarm: XMRV, Cancer, and Chronic Fatigue Syndrome](https://www.annualreviews.org/content/journals/10.1146/annurev-virology-111821-125122), Annual Review of Virology 11, 261–281. DOI: 10.1146/annurev-virology-111821-125122。研究参加者による回顧の公開要旨を確認。再現失敗と汚染による説明の後年の評価。
+1. 〔原著本文〕Paprotka, T. et al.（2011）[Recombinant Origin of the Retrovirus XMRV](https://pmc.ncbi.nlm.nih.gov/articles/PMC3278917/), Science 333, 97–101. DOI: 10.1126/science.1205292。原研究の公開要旨・起源解析・結論と適用限界を確認。
+2. 〔原著本文〕Alter, H. J. et al.（2012）[A multicenter blinded analysis indicates no association …](https://pmc.ncbi.nlm.nih.gov/articles/PMC3448165/), mBio 3, e00266-12. DOI: 10.1128/mBio.00266-12。原研究のAbstract、Importance、Introductionを確認。集団・盲検検査・結果と社会的背景を参照。
+3. 〔総説・論評本文〕Arias, M. / Fan, H.（2014）[The saga of XMRV: a virus that infects human cells but is not a human virus](https://pmc.ncbi.nlm.nih.gov/articles/PMC4008767/), Emerging Microbes & Infections 3, e16. DOI: 10.1038/emi.2014.25。学術回顧論文の公開本文を確認。関連報告の撤回と実験系でのウイルスの性質を参照。原報を置き換える一次資料ではない。
+4. 〔要旨〕Coffin, J. M. / Kearney, M. F.（2024）[False Alarm: XMRV, Cancer, and Chronic Fatigue Syndrome](https://www.annualreviews.org/content/journals/10.1146/annurev-virology-111821-125122), Annual Review of Virology 11, 261–281. DOI: 10.1146/annurev-virology-111821-125122。研究参加者による回顧の公開要旨を確認。再現失敗と汚染による説明の後年の評価。
 
 ## 留保・未確認事項（Limitations）
 

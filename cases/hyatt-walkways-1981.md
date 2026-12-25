@@ -5,6 +5,12 @@
 - 検索語: ハイアットリージェンシー, 空中歩廊, ホテル崩落
 - カテゴリ: 安全設計・検証の不足
 - 事例区分: 科学・技術事故（構造と設計変更）
+- 類型: 安全対策の再検討
+- 比較軸: 複数の要因の連鎖
+- 比較の焦点: 設計変更後に接合部を通る荷重を計算し直したか
+- 関連地域: US[1]
+- 年表: 1981 ホテルの渡り廊下が崩落[1] | 1982 NBSが調査報告[1]
+- 年差: 1→2 発生から調査・対策
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-10-01
 
@@ -45,7 +51,7 @@
 
 ## 出典（Sources）
 
-1. R. D. Marshall et al., NBS (1982), *Investigation of the Kansas City Hyatt Regency Walkways Collapse*. [NIST公開PDF NBSIR 82-2465A](https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nbsir82-2465A.pdf)。付録巻に収録された報告要旨とNBS公式発表（PDF pp.103–107）を中心に、荷重、原設計、吊り棒変更の結論を確認。全試験記録の再解析ではない。
+1. 〔公的調査概要〕R. D. Marshall et al., NBS (1982), *Investigation of the Kansas City Hyatt Regency Walkways Collapse*. [NIST公開PDF NBSIR 82-2465A](https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nbsir82-2465A.pdf)。付録巻に収録された報告要旨とNBS公式発表（PDF pp.103–107）を中心に、荷重、原設計、吊り棒変更の結論を確認。全試験記録の再解析ではない。
 
 ## 留保・未確認事項（Limitations）
 

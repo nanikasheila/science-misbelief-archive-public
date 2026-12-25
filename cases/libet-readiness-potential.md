@@ -5,6 +5,11 @@
 - 検索語: 自由意志, 自由意思, 運動準備電位, リベット実験, Libet, readiness potential
 - カテゴリ: 技術的誤伝・概念誤解, 原因帰属・モデルの不完全さ
 - 事例区分: 脳波の時間差と意思決定の解釈
+- 類型: 未決着
+- 比較軸: 競合する説明
+- 比較の焦点: 平均波形の立ち上がりを各回の決断の時刻と読めるか
+- 年表: 1983 準備電位と自覚時刻を比較[1] | 2012 神経活動のゆらぎを使うモデルを報告[2]
+- 年差: 1→2 報告から再検討
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,10 +47,10 @@
 
 ## 出典（Sources）
 
-1. Libet B et al. (1983), Time of conscious intention to act in relation to onset of cerebral activity (readiness-potential). The unconscious initiation of a freely voluntary act. [Europe PMC](https://europepmc.org/article/MED/6640273)。収載要旨を確認。
-2. Schurger A et al. (2012), An accumulator model for spontaneous neural activity prior to self-initiated movement. [Europe PMC](https://europepmc.org/article/MED/22869750)。収載要旨を確認。
-3. Travers E et al. (2020), Do readiness potentials happen all the time? [Europe PMC](https://europepmc.org/article/MED/31629833)。収載要旨を確認。
-4. Schurger A et al. (2021), What Is the Readiness Potential? [Europe PMC](https://europepmc.org/article/MED/33931306)。収載要旨を確認。
+1. 〔要旨〕Libet B et al. (1983), Time of conscious intention to act in relation to onset of cerebral activity (readiness-potential). The unconscious initiation of a freely voluntary act. [Europe PMC](https://europepmc.org/article/MED/6640273)。収載要旨を確認。
+2. 〔要旨〕Schurger A et al. (2012), An accumulator model for spontaneous neural activity prior to self-initiated movement. [Europe PMC](https://europepmc.org/article/MED/22869750)。収載要旨を確認。
+3. 〔要旨〕Travers E et al. (2020), Do readiness potentials happen all the time? [Europe PMC](https://europepmc.org/article/MED/31629833)。収載要旨を確認。
+4. 〔要旨〕Schurger A et al. (2021), What Is the Readiness Potential? [Europe PMC](https://europepmc.org/article/MED/33931306)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

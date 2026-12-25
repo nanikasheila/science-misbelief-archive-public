@@ -5,6 +5,12 @@
 - 検索語: ザルツブルク, モーツァルテウム, Mozart, 三角頭蓋, 頭蓋縫合早期癒合症, 前頭縫合
 - カテゴリ: 観測誤認
 - 事例区分: 形態の判読と個人同定の限界
+- 類型: 範囲・解釈の修正
+- 比較軸: 測定と定義
+- 比較の焦点: 頭骨と肖像画の共通点は正常な範囲を外れた特徴か
+- 関連地域: AT[1]
+- 年表: 1989 肖像と頭骨の病的特徴を報告[1] | 1994 正常範囲とする再検討[2]
+- 年差: 1→2 報告から再検討
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +48,8 @@
 
 ## 出典（Sources）
 
-1. Puech B et al. (1989), Craniofacial dysmorphism in Mozart's skull. [Europe PMC](https://europepmc.org/article/MED/2651556)。収載要旨を確認。
-2. Hauser G, Kritscher H. (1994), Brief communication: the skull attributed to Mozart--craniosynostosis or not? [Europe PMC](https://europepmc.org/article/MED/8085616)。収載要旨を確認。
+1. 〔要旨〕Puech B et al. (1989), Craniofacial dysmorphism in Mozart's skull. [Europe PMC](https://europepmc.org/article/MED/2651556)。収載要旨を確認。
+2. 〔要旨〕Hauser G, Kritscher H. (1994), Brief communication: the skull attributed to Mozart--craniosynostosis or not? [Europe PMC](https://europepmc.org/article/MED/8085616)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

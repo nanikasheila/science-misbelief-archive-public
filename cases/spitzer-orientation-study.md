@@ -5,6 +5,12 @@
 - 検索語: 転向療法, 転換療法, 修正療法, 性的指向, コンバージョンセラピー, Spitzer, ex-gay
 - カテゴリ: 疑似科学への接近, 文化的・宗教的誤認との交錯, 解析ミス・統計錯誤
 - 事例区分: 参加者選択の問題と著者による結論の見直し
+- 類型: 裏付け不足
+- 比較軸: 集団の選び方
+- 比較の焦点: 変化を報告した人に限った調査から介入の効果が分かるか
+- 関連地域: GB[4]
+- 年表: 2003 200人の電話調査を発表[1] | 2012 著者が研究の限界を認める[3][4] | 2020 専門家声明[5] | 2021 英国政府が調査報告を公表[4]
+- 年差: 1→2 報告から再検討
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,11 +48,11 @@
 
 ## 出典（Sources）
 
-1. Spitzer RL. (2003), Can some gay men and lesbians change their sexual orientation? 200 participants reporting a change from homosexual to heterosexual orientation. [Europe PMC](https://europepmc.org/article/MED/14567650)。収載要旨を確認。
-2. Grace AP. (2008), The charisma and deception of reparative therapies: when medical science beds religion. [Europe PMC](https://europepmc.org/article/MED/19064479)。収載要旨を確認。
-3. R. L. Spitzer（2012年）、[Spitzer reassesses his 2003 study of reparative therapy of homosexuality](https://europepmc.org/article/MED/22622659)。Europe PMC書誌で再検討の文章の題名・著者・年のみを確認。
-4. 英国政府（2021年）、[Conversion therapy: an evidence assessment and qualitative study](https://www.gov.uk/government/publications/conversion-therapy-an-evidence-assessment-and-qualitative-study/conversion-therapy-an-evidence-assessment-and-qualitative-study)。政府公開の調査報告で被害に関する要旨と、2003年の研究及び2012年の本人の再評価についての記述を確認。
-5. Independent Forensic Expert Group. (2020), Statement on conversion therapy. [Europe PMC](https://europepmc.org/article/MED/32452446)。収載要旨を確認。
+1. 〔要旨〕Spitzer RL. (2003), Can some gay men and lesbians change their sexual orientation? 200 participants reporting a change from homosexual to heterosexual orientation. [Europe PMC](https://europepmc.org/article/MED/14567650)。収載要旨を確認。
+2. 〔要旨〕Grace AP. (2008), The charisma and deception of reparative therapies: when medical science beds religion. [Europe PMC](https://europepmc.org/article/MED/19064479)。収載要旨を確認。
+3. 〔書誌のみ〕R. L. Spitzer（2012年）、[Spitzer reassesses his 2003 study of reparative therapy of homosexuality](https://europepmc.org/article/MED/22622659)。Europe PMC書誌で再検討の文章の題名・著者・年のみを確認。
+4. 〔公的調査報告〕英国政府（2021年）、[Conversion therapy: an evidence assessment and qualitative study](https://www.gov.uk/government/publications/conversion-therapy-an-evidence-assessment-and-qualitative-study/conversion-therapy-an-evidence-assessment-and-qualitative-study)。政府公開の調査報告で被害に関する要旨と、2003年の研究及び2012年の本人の再評価についての記述を確認。
+5. 〔要旨〕Independent Forensic Expert Group. (2020), Statement on conversion therapy. [Europe PMC](https://europepmc.org/article/MED/32452446)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

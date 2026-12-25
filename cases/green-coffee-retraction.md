@@ -5,6 +5,12 @@
 - 検索語: 生コーヒー豆, ダイエットサプリ, クロロゲン酸, ドクター・オズ, グリーンコーヒー抽出物, Applied Food Sciences
 - カテゴリ: 社会的・政治的圧力, メディアによる熱狂
 - 事例区分: 出資企業の広報と研究データへの疑義、撤回
+- 類型: 期待・宣伝の先行
+- 比較軸: 情報の伝わり方
+- 比較の焦点: 出資者が試験を紹介した番組を再び宣伝に利用していないか
+- 関連地域: IN[2], US[2]
+- 年表: 2012 減量試験を発表[1] | 2014 データの有効性を保証できず撤回[3] | 2015 別の事業者について米連邦取引委員会が公表[4]
+- 年差: 1→2 公表から撤回
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,10 +48,10 @@
 
 ## 出典（Sources）
 
-1. Vinson JA et al. (2012), Randomized, double-blind, placebo-controlled, linear dose, crossover study to evaluate the efficacy and safety of a green coffee bean extract in overweight subjects. [Europe PMC](https://europepmc.org/article/MED/22291473)。収載要旨を確認。
-2. 米連邦取引委員会（FTC、2014年9月）、[Green Coffee Bean Manufacturer Settles FTC Charges of Pushing its Product Based on Results of “Seriously Flawed” Weight-Loss Study](https://www.ftc.gov/news-events/news/press-releases/2014/09/green-coffee-bean-manufacturer-settles-ftc-charges-pushing-its-product-based-results-seriously)。試験と広報についての申立ての概要、和解の条件と手続きの注記を確認。
-3. J. Vinson、B. Burnham（2014年）、[グリーンコーヒー豆抽出物の試験についての撤回告知](https://pmc.ncbi.nlm.nih.gov/articles/PMC4206203/)。PMC公開版でスポンサーによるデータの保証に関する撤回理由を確認。
-4. 米連邦取引委員会（FTC、2015年1月）、[Marketer Who Promoted a Green Coffee Bean Weight-Loss Supplement Agrees to Settle FTC Charges](https://www.ftc.gov/news-events/news/press-releases/2015/01/marketer-who-promoted-green-coffee-bean-weight-loss-supplement-agrees-settle-ftc-charges)。別の販売事業者の番組出演と広告、試験出資者の先の和解への言及を確認。
+1. 〔要旨〕Vinson JA et al. (2012), Randomized, double-blind, placebo-controlled, linear dose, crossover study to evaluate the efficacy and safety of a green coffee bean extract in overweight subjects. [Europe PMC](https://europepmc.org/article/MED/22291473)。収載要旨を確認。
+2. 〔原資料〕米連邦取引委員会（FTC、2014年9月）、[Green Coffee Bean Manufacturer Settles FTC Charges of Pushing its Product Based on Results of “Seriously Flawed” Weight-Loss Study](https://www.ftc.gov/news-events/news/press-releases/2014/09/green-coffee-bean-manufacturer-settles-ftc-charges-pushing-its-product-based-results-seriously)。試験と広報についての申立ての概要、和解の条件と手続きの注記を確認。
+3. 〔原資料〕J. Vinson、B. Burnham（2014年）、[グリーンコーヒー豆抽出物の試験についての撤回告知](https://pmc.ncbi.nlm.nih.gov/articles/PMC4206203/)。PMC公開版でスポンサーによるデータの保証に関する撤回理由を確認。
+4. 〔原資料〕米連邦取引委員会（FTC、2015年1月）、[Marketer Who Promoted a Green Coffee Bean Weight-Loss Supplement Agrees to Settle FTC Charges](https://www.ftc.gov/news-events/news/press-releases/2015/01/marketer-who-promoted-green-coffee-bean-weight-loss-supplement-agrees-settle-ftc-charges)。別の販売事業者の番組出演と広告、試験出資者の先の和解への言及を確認。
 
 ## 留保・未確認事項（Limitations）
 

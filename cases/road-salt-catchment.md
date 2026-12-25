@@ -5,6 +5,11 @@
 - 検索語: 融雪剤, 凍結防止剤, 塩化物イオン, 塩害, 塩水化
 - カテゴリ: 長期残留物質に対する誤評価, 原因帰属・モデルの不完全さ
 - 事例区分: 流域の物質収支（蓄積と時間差）
+- 類型: 範囲・解釈の修正
+- 比較軸: 長期の影響
+- 比較の焦点: 道路への散布量と河川に流れる塩の量の間に時間差があるか
+- 関連地域: US[1]
+- 年表: 1986 河川の観測期間の始まり[1] | 2005 観測期間の終わり[1] | 2008 塩化物濃度の上昇を報告[1] | 2024 蓄積を調べた研究を公表[3]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,9 +47,9 @@
 
 ## 出典（Sources）
 
-1. Kelly VR et al. (2008), Long-term sodium chloride retention in a rural watershed: legacy effects of road salt on streamwater concentration. [Europe PMC](https://europepmc.org/article/MED/18284139)。収載要旨を確認。
-2. Robinson HK, Hasenmueller EA. (2017), Transport of road salt contamination in karst aquifers and soils over multiple timescales. [Europe PMC](https://europepmc.org/article/MED/28623795)。収載要旨を確認。
-3. W. Ndlovu ほか（2024年）、[Accumulation of road salt in a calcareous fen: Kampoosa Bog, western Massachusetts](https://pmc.ncbi.nlm.nih.gov/articles/PMC11527221/)。PMC公開版の調査地、2018〜20年の収支と定常濃度の検討を確認。
+1. 〔要旨〕Kelly VR et al. (2008), Long-term sodium chloride retention in a rural watershed: legacy effects of road salt on streamwater concentration. [Europe PMC](https://europepmc.org/article/MED/18284139)。収載要旨を確認。
+2. 〔要旨〕Robinson HK, Hasenmueller EA. (2017), Transport of road salt contamination in karst aquifers and soils over multiple timescales. [Europe PMC](https://europepmc.org/article/MED/28623795)。収載要旨を確認。
+3. 〔原著本文〕W. Ndlovu ほか（2024年）、[Accumulation of road salt in a calcareous fen: Kampoosa Bog, western Massachusetts](https://pmc.ncbi.nlm.nih.gov/articles/PMC11527221/)。PMC公開版の調査地、2018〜20年の収支と定常濃度の検討を確認。
 
 ## 留保・未確認事項（Limitations）
 

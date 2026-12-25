@@ -5,6 +5,11 @@
 - 検索語: フロギストン, フロギストン説, ねんそせつ, 燃焼理論, ラボアジエ, ラヴォアジエ
 - カテゴリ: 理論バイアス
 - 事例区分: 理論の更新
+- 類型: 主張の否定
+- 比較軸: モデルの仮定
+- 比較の焦点: 固体だけでなく反応に加わる気体まで勘定に入れたか
+- 関連地域: FR[1], GB[2]
+- 年表: 1787 新しい命名法を公刊[1] | 1789 ラヴォアジエの教科書を刊行[1] | 1790 ラヴォアジエの教科書の英訳を刊行[2]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -45,8 +50,8 @@ Stahlらの燃素説では、可燃物は燃素を含み、燃焼はそれを失
 
 ## 出典（Sources）
 
-1. American Chemical Society（1999の史跡指定を紹介）[Antoine-Laurent Lavoisier: The Chemical Revolution](https://www.acs.org/education/whatischemistry/landmarks/lavoisier.html)。学会の科学史解説、燃素説・酸素・水・命名法・教科書の各節を確認。一次論文ではない。
-2. A. Lavoisier (1790). [Elements of Chemistry](https://www.gutenberg.org/files/30775/30775-h/30775-h.htm). Robert Kerr 英訳、Project Gutenberg 収録。水素の化合物表に続く論述の注40直前を確認。
+1. 〔機関解説〕American Chemical Society（1999の史跡指定を紹介）[Antoine-Laurent Lavoisier: The Chemical Revolution](https://www.acs.org/education/whatischemistry/landmarks/lavoisier.html)。学会の科学史解説、燃素説・酸素・水・命名法・教科書の各節を確認。一次論文ではない。
+2. 〔原資料〕A. Lavoisier (1790). [Elements of Chemistry](https://www.gutenberg.org/files/30775/30775-h/30775-h.htm). Robert Kerr 英訳、Project Gutenberg 収録。水素の化合物表に続く論述の注40直前を確認。
 
 ## 留保・未確認事項（Limitations）
 

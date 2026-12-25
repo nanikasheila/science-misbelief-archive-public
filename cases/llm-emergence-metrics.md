@@ -5,6 +5,11 @@
 - 検索語: LLM, 大規模言語モデル, 創発能力, BIG-Bench, スケーリング, 部分点, 完全一致, 突然賢くなる
 - カテゴリ: 解析ミス・統計錯誤, 検証困難・反証不能性
 - 事例区分: 能力の出現と成績の急上昇を見分ける条件をめぐる論争
+- 類型: 範囲・解釈の修正, 未決着
+- 比較軸: 測定と定義
+- 比較の焦点: 能力が突然現れたように見えるのは採点の境界によるものか
+- 年表: 2022 創発現象の整理[1] | 2023 指標を変えた検証[2]
+- 年差: 1→2 報告から再検討
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +47,8 @@ Schaefferらは整数演算などで、出力を固定しても採点法で曲�
 
 ## 出典（Sources）
 
-1. Jason Wei ほか（2022年）、[Emergent Abilities of Large Language Models（arXiv、PDF）](https://arxiv.org/pdf/2206.07682)。掲載版の要旨での創発の定義、指標と部分点、交差エントロピーを用いた考察を確認。
-2. Rylan Schaeffer ほか（2023年）、[Are Emergent Abilities of Large Language Models a Mirage?（arXiv、PDF）](https://arxiv.org/pdf/2304.15004)。掲載版の要旨と第2・3節で指標の違い、整数演算とテスト件数を変えた検討を確認。
+1. 〔原著本文〕Jason Wei ほか（2022年）、[Emergent Abilities of Large Language Models（arXiv、PDF）](https://arxiv.org/pdf/2206.07682)。掲載版の要旨での創発の定義、指標と部分点、交差エントロピーを用いた考察を確認。
+2. 〔原著本文〕Rylan Schaeffer ほか（2023年）、[Are Emergent Abilities of Large Language Models a Mirage?（arXiv、PDF）](https://arxiv.org/pdf/2304.15004)。掲載版の要旨と第2・3節で指標の違い、整数演算とテスト件数を変えた検討を確認。
 
 ## 留保・未確認事項（Limitations）
 

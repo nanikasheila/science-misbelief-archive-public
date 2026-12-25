@@ -5,6 +5,11 @@
 - 検索語: こっそうがく, 頭蓋骨, 性格診断, 頭の形
 - カテゴリ: 観測誤認, 疑似科学への接近
 - 事例区分: 疑似科学的診断体系
+- 類型: 裏付け不足
+- 比較軸: 代理指標
+- 比較の焦点: 頭の形が脳の構造や能力の目安になるか
+- 関連地域: GB[2]
+- 年表: 2018 MRIから頭の外形と脳の関係を検討[2]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-09-30
 
@@ -43,8 +48,8 @@ Gall、Spurzheim、Combeらの時代には、頭の場所ごとに異なる能�
 
 ## 出典（Sources）
 
-1. Thompson（2021）[Phrenology](https://ethos.lps.library.cmu.edu/article/id/482/), Encyclopedia of the History of Science。大学図書館の学術科学史記事。起源、普及、社会的文脈を本文で確認。一次実験資料ではない。
-2. Parker Jones, O., Alfaro-Almagro, F., Jbabdi, S.（2018）[An empirical, 21st century evaluation of phrenology](https://pmc.ncbi.nlm.nih.gov/articles/PMC6143440/), Cortex 106, 26–35. DOI: 10.1016/j.cortex.2018.04.011。原研究の公開本文、Introduction、方法、Results、Discussionを確認。
+1. 〔二次資料〕Thompson（2021）[Phrenology](https://ethos.lps.library.cmu.edu/article/id/482/), Encyclopedia of the History of Science。大学図書館の学術科学史記事。起源、普及、社会的文脈を本文で確認。一次実験資料ではない。
+2. 〔原著本文〕Parker Jones, O., Alfaro-Almagro, F., Jbabdi, S.（2018）[An empirical, 21st century evaluation of phrenology](https://pmc.ncbi.nlm.nih.gov/articles/PMC6143440/), Cortex 106, 26–35. DOI: 10.1016/j.cortex.2018.04.011。原研究の公開本文、Introduction、方法、Results、Discussionを確認。
 
 ## 留保・未確認事項（Limitations）
 

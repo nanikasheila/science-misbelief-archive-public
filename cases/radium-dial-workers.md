@@ -5,6 +5,11 @@
 - 検索語: ラジウムガールズ, 夜光時計, 職業病, 被ばく
 - カテゴリ: 危険認識・安全管理の不備
 - 事例区分: 職業被ばくと防護基準
+- 類型: 安全対策の再検討
+- 比較軸: 長期の影響
+- 比較の焦点: 仕事中の摂取が後の健康に与えた影響をどう調べるか
+- 関連地域: US[1]
+- 年表: 2022 長期追跡の計画を報告[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,7 +47,7 @@ Martinezらの歴史的整理によると、塗装工の多くは女性で、192
 
 ## 出典（Sources）
 
-1. Martinez NE et al. (2022), Radium dial workers: back to the future. [Europe PMC](https://europepmc.org/article/MED/33900890)。収載要旨の該当記述を確認。
+1. 〔要旨〕Martinez NE et al. (2022), Radium dial workers: back to the future. [Europe PMC](https://europepmc.org/article/MED/33900890)。収載要旨の該当記述を確認。
 
 ## 留保・未確認事項（Limitations）
 

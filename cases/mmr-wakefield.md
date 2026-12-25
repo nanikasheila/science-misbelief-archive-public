@@ -5,6 +5,12 @@
 - 検索語: ウェイクフィールド, はしか, 麻疹風疹おたふくかぜ, 自閉スペクトラム症, 新三種混合ワクチン, ランセット
 - カテゴリ: 意図的な捏造・不正, メディアによる熱狂, 社会的・政治的圧力
 - 事例区分: 撤回論文と独立した疫学研究
+- 類型: 主張の否定
+- 比較軸: 記録と原データ
+- 比較の焦点: 診療記録と論文の時系列は一致していたか
+- 関連地域: GB[4], DK[6]
+- 年表: 1998 症例報告を発表[1] | 2004 一部著者が解釈を撤回[2] | 2010 掲載誌が論文を撤回[3] | 2011 病歴と記載の不一致を報告[4][5] | 2019 デンマークで集団を追跡した研究を公表[6]
+- 年差: 1→3 公表から撤回
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,12 +48,12 @@ BMJの調査報道は、記録、草稿、公刊論文で取り上げられた�
 
 ## 出典（Sources）
 
-1. A. J. Wakefield ほか（1998年、撤回済み）、[The Lancet 351巻637〜641頁の論文（Brian Deerによる再掲）](https://briandeer.com/mmr/lancet-paper.htm)。結果と考察の関連についての留保を再掲版で確認。撤回については別に掲載誌の書誌を確認。
-2. S. H. Murch ほか（2004年）、[Retraction of an interpretation](https://europepmc.org/article/MED/15016483)。Europe PMCの書誌と対象論文へのリンクのみを確認。
-3. The Lancet（2010年）、[Retraction—Ileal-lymphoid-nodular hyperplasia, non-specific colitis, and pervasive developmental disorder in children](https://europepmc.org/article/MED/20137807)。Europe PMCの撤回書誌と対象論文へのリンクのみを確認。
-4. B. Deer（2011年）、[How the case against the MMR vaccine was fixed](https://www.bmj.com/content/342/bmj.c5347)。BMJ調査報道で診療記録、論文の草稿と公刊時の時系列の比較、本人の反論を確認。
-5. F. Godlee ほか（2011年）、[Wakefield’s article linking MMR vaccine and autism was fraudulent](https://www.bmj.com/content/342/bmj.c7452)。BMJ論説の不正と判断した理由、著者らの対応、報道に関する評価を確認。
-6. Hviid A et al. (2019), Measles, Mumps, Rubella Vaccination and Autism: A Nationwide Cohort Study. [Europe PMC](https://europepmc.org/article/MED/30831578)。収載要旨を確認。
+1. 〔原著本文〕A. J. Wakefield ほか（1998年、撤回済み）、[The Lancet 351巻637〜641頁の論文（Brian Deerによる再掲）](https://briandeer.com/mmr/lancet-paper.htm)。結果と考察の関連についての留保を再掲版で確認。撤回については別に掲載誌の書誌を確認。
+2. 〔書誌のみ〕S. H. Murch ほか（2004年）、[Retraction of an interpretation](https://europepmc.org/article/MED/15016483)。Europe PMCの書誌と対象論文へのリンクのみを確認。
+3. 〔書誌のみ〕The Lancet（2010年）、[Retraction—Ileal-lymphoid-nodular hyperplasia, non-specific colitis, and pervasive developmental disorder in children](https://europepmc.org/article/MED/20137807)。Europe PMCの撤回書誌と対象論文へのリンクのみを確認。
+4. 〔二次資料〕B. Deer（2011年）、[How the case against the MMR vaccine was fixed](https://www.bmj.com/content/342/bmj.c5347)。BMJ調査報道で診療記録、論文の草稿と公刊時の時系列の比較、本人の反論を確認。
+5. 〔総説・論評本文〕F. Godlee ほか（2011年）、[Wakefield’s article linking MMR vaccine and autism was fraudulent](https://www.bmj.com/content/342/bmj.c7452)。BMJ論説の不正と判断した理由、著者らの対応、報道に関する評価を確認。
+6. 〔要旨〕Hviid A et al. (2019), Measles, Mumps, Rubella Vaccination and Autism: A Nationwide Cohort Study. [Europe PMC](https://europepmc.org/article/MED/30831578)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

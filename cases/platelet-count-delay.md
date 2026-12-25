@@ -5,6 +5,11 @@
 - 検索語: 偽性血小板減少症, 血小板が低い, EDTA, 凝集, 検体輸送, 健診, 自動計数
 - カテゴリ: 実験汚染
 - 事例区分: 採血後の凝集が見かけの血小板減少を招いたと考えられた例
+- 類型: 範囲・解釈の修正
+- 比較軸: 混入と由来
+- 比較の焦点: 同じ測定器を使っても測定前の試料の状態は同じか
+- 関連地域: JP[1]
+- 年表: 2026 施設による測定差の症例報告[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +47,8 @@
 
 ## 出典（Sources）
 
-1. Nita M（2026年）、[Marked discrepancy of platelet counts between in-hospital and external laboratory testing due to pre-analytical factors: A case highlighting pseudothrombocytopenia](https://pmc.ncbi.nlm.nih.gov/articles/PMC13369410/)。PMC公開版で日本の施設、検査値の推移、装置の共通点、血小板の凝集、検討の限界と経過を確認。
-2. Lardinois B et al. (2021), Pseudothrombocytopenia-A Review on Causes, Occurrence and Clinical Implications. [Europe PMC](https://europepmc.org/article/MED/33557431)。収載要旨を確認。
+1. 〔原著本文〕Nita M（2026年）、[Marked discrepancy of platelet counts between in-hospital and external laboratory testing due to pre-analytical factors: A case highlighting pseudothrombocytopenia](https://pmc.ncbi.nlm.nih.gov/articles/PMC13369410/)。PMC公開版で日本の施設、検査値の推移、装置の共通点、血小板の凝集、検討の限界と経過を確認。
+2. 〔要旨〕Lardinois B et al. (2021), Pseudothrombocytopenia-A Review on Causes, Occurrence and Clinical Implications. [Europe PMC](https://europepmc.org/article/MED/33557431)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

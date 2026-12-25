@@ -5,6 +5,11 @@
 - 検索語: 霊視, 死者との交信, 霊能者, コールドリーディング, mediumship, サイキック
 - カテゴリ: 検証困難・反証不能性, 文化的・宗教的誤認との交錯
 - 事例区分: 否定的な返答の読み替えと採点条件
+- 類型: 範囲・解釈の修正
+- 比較軸: 検証可能な予測
+- 比較の焦点: 否定の返答も当たりと解釈すれば何を外れと数えられるか
+- 関連地域: GB[1], US[1]
+- 年表: 2018 テレビのやり取りの分析を公表[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,9 +47,9 @@
 
 ## 出典（Sources）
 
-1. Enoksen AE, Dickerson P. (2018), 'That proves my point': How mediums reconstrue disconfirmation in medium-sitter interactions. [Europe PMC](https://europepmc.org/article/MED/29460966)。収載要旨を確認。
-2. Kelly EW, Arcangel D. (2011), An investigation of mediums who claim to give information about deceased persons. [Europe PMC](https://europepmc.org/article/MED/21206241)。収載要旨を確認。
-3. Tressoldi P et al. (2025), Is There Someone in the Hereafter? Mediumship Accuracy of 100 Readings Obtained with a Triple Level of Blinding Protocol. [Europe PMC](https://europepmc.org/article/MED/36507932)。収載要旨を確認。
+1. 〔要旨〕Enoksen AE, Dickerson P. (2018), 'That proves my point': How mediums reconstrue disconfirmation in medium-sitter interactions. [Europe PMC](https://europepmc.org/article/MED/29460966)。収載要旨を確認。
+2. 〔要旨〕Kelly EW, Arcangel D. (2011), An investigation of mediums who claim to give information about deceased persons. [Europe PMC](https://europepmc.org/article/MED/21206241)。収載要旨を確認。
+3. 〔要旨〕Tressoldi P et al. (2025), Is There Someone in the Hereafter? Mediumship Accuracy of 100 Readings Obtained with a Triple Level of Blinding Protocol. [Europe PMC](https://europepmc.org/article/MED/36507932)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

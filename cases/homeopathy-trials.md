@@ -5,6 +5,11 @@
 - 検索語: ホメオパシー, ホメオパシィ, 同種療法, プラセボ
 - カテゴリ: 原因帰属・モデルの不完全さ
 - 事例区分: 臨床試験の再評価
+- 類型: 裏付け不足
+- 比較軸: 集団の選び方
+- 比較の焦点: 統合する試験の規模や質で推定が変わるか
+- 年表: 1997 試験を統合[1] | 2005 大規模で偏りの少ない試験に絞って再検討[2]
+- 年差: 1→2 報告から再検討
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +47,8 @@ Shangらは2005年、ホメオパシー110試験と、疾患や評価項目を�
 
 ## 出典（Sources）
 
-1. Linde K et al. (1997), Are the clinical effects of homeopathy placebo effects? A meta-analysis of placebo-controlled trials. [Europe PMC](https://europepmc.org/article/MED/9310601)。収載要旨の該当記述を確認。
-2. Shang A et al. (2005), Are the clinical effects of homoeopathy placebo effects? Comparative study of placebo-controlled trials of homoeopathy and allopathy. [Europe PMC](https://europepmc.org/article/MED/16125589)。収載要旨の該当記述を確認。
+1. 〔要旨〕Linde K et al. (1997), Are the clinical effects of homeopathy placebo effects? A meta-analysis of placebo-controlled trials. [Europe PMC](https://europepmc.org/article/MED/9310601)。収載要旨の該当記述を確認。
+2. 〔要旨〕Shang A et al. (2005), Are the clinical effects of homoeopathy placebo effects? Comparative study of placebo-controlled trials of homoeopathy and allopathy. [Europe PMC](https://europepmc.org/article/MED/16125589)。収載要旨の該当記述を確認。
 
 ## 留保・未確認事項（Limitations）
 

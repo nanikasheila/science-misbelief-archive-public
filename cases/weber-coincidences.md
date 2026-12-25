@@ -5,6 +5,11 @@
 - 検索語: ジョセフ・ウェーバー, ウェーバー棒, 同時計数, LIGO, 重力波検出
 - カテゴリ: 解析ミス・統計錯誤
 - 事例区分: 個別研究（独立追試と解析の照合）
+- 類型: 追試で未再現
+- 比較軸: 信号と背景
+- 比較の焦点: 別の方法での発見は当初の検出報告も裏付けるか
+- 関連地域: US[3]
+- 年表: 1969 検出を報告[1] | 2015 別方式の装置で異なる信号を観測[3][4]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,10 +47,10 @@
 
 ## 出典（Sources）
 
-1. J. Weber（1969年）、[Evidence for Discovery of Gravitational Radiation](https://api.crossref.org/works/10.1103/PhysRevLett.22.1320)。Crossref登録書誌（DOI 10.1103/PhysRevLett.22.1320）のみを確認。
-2. Stanford Encyclopedia of Philosophy、[Experiment in Physics](https://plato.stanford.edu/entries/physics-experiment/)。ウェーバーの重力波検出をめぐる論争、データ交換と校正試験を確認。
-3. スウェーデン王立科学アカデミー（2017年）、[Cosmic chirps](https://www.nobelprize.org/prizes/physics/2017/popular-information/)。ウェーバーの検出器とLIGOによる観測の経緯を確認。
-4. LIGO Scientific Collaboration、Virgo Collaboration（2016年）、[Observation of Gravitational Waves from a Binary Black Hole Merger](https://arxiv.org/abs/1602.03837)。arXiv公開版の要旨を確認。
+1. 〔書誌のみ〕J. Weber（1969年）、[Evidence for Discovery of Gravitational Radiation](https://api.crossref.org/works/10.1103/PhysRevLett.22.1320)。Crossref登録書誌（DOI 10.1103/PhysRevLett.22.1320）のみを確認。
+2. 〔二次資料〕Stanford Encyclopedia of Philosophy、[Experiment in Physics](https://plato.stanford.edu/entries/physics-experiment/)。ウェーバーの重力波検出をめぐる論争、データ交換と校正試験を確認。
+3. 〔機関解説〕スウェーデン王立科学アカデミー（2017年）、[Cosmic chirps](https://www.nobelprize.org/prizes/physics/2017/popular-information/)。ウェーバーの検出器とLIGOによる観測の経緯を確認。
+4. 〔要旨〕LIGO Scientific Collaboration、Virgo Collaboration（2016年）、[Observation of Gravitational Waves from a Binary Black Hole Merger](https://arxiv.org/abs/1602.03837)。arXiv公開版の要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

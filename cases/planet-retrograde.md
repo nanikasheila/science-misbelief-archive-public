@@ -5,6 +5,10 @@
 - 検索語: 惑星の逆行, 周転円, 天動説と地動説, コペルニクス的転回
 - カテゴリ: 理論バイアス, 技術的誤伝・概念誤解
 - 事例区分: 学説史（見かけの運動と基準の変更）
+- 類型: 範囲・解釈の修正
+- 比較軸: モデルの仮定
+- 比較の焦点: 観測者自身の運動を含めると逆行の説明はどう変わるか
+- 年表: 1543 『天球の回転について』刊行[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +46,8 @@
 
 ## 出典（Sources）
 
-1. Stanford Encyclopedia of Philosophy、[Nicolaus Copernicus](https://plato.stanford.edu/entries/copernicus/)。第2.1〜2.3節の惑星の逆行・配列・周転円と後代の天文表に関する記述を確認。
-2. 米航空宇宙局（NASA）、[Orbits and Kepler’s Laws](https://science.nasa.gov/solar-system/orbits-and-keplers-laws/)。Kepler and the Mars Problemのティコの体系、円軌道の仮定と楕円への変更を確認。
+1. 〔二次資料〕Stanford Encyclopedia of Philosophy、[Nicolaus Copernicus](https://plato.stanford.edu/entries/copernicus/)。第2.1〜2.3節の惑星の逆行・配列・周転円と後代の天文表に関する記述を確認。
+2. 〔機関解説〕米航空宇宙局（NASA）、[Orbits and Kepler’s Laws](https://science.nasa.gov/solar-system/orbits-and-keplers-laws/)。Kepler and the Mars Problemのティコの体系、円軌道の仮定と楕円への変更を確認。
 
 ## 留保・未確認事項（Limitations）
 

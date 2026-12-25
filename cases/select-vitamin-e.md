@@ -5,6 +5,11 @@
 - 検索語: ビタミンE, サプリメント, 前立腺癌
 - カテゴリ: 原因帰属・モデルの不完全さ
 - 事例区分: 予防仮説と安全性の再評価
+- 類型: 主張の否定
+- 比較軸: 長期の影響
+- 比較の焦点: 初期の有意差なしは安全性の確認になるか
+- 年表: 2009 予防効果を認めず[1] | 2011 追跡延長で発症の増加を報告[2]
+- 年差: 1→2 報告から再検討
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +47,8 @@
 
 ## 出典（Sources）
 
-1. Lippman SM et al. (2009), Effect of selenium and vitamin E on risk of prostate cancer and other cancers: the Selenium and Vitamin E Cancer Prevention Trial (SELECT). [Europe PMC](https://europepmc.org/article/MED/19066370)。収載要旨の該当記述を確認。
-2. Klein EA et al. (2011), Vitamin E and the risk of prostate cancer: the Selenium and Vitamin E Cancer Prevention Trial (SELECT). [Europe PMC](https://europepmc.org/article/MED/21990298)。収載要旨の該当記述を確認。
+1. 〔要旨〕Lippman SM et al. (2009), Effect of selenium and vitamin E on risk of prostate cancer and other cancers: the Selenium and Vitamin E Cancer Prevention Trial (SELECT). [Europe PMC](https://europepmc.org/article/MED/19066370)。収載要旨の該当記述を確認。
+2. 〔要旨〕Klein EA et al. (2011), Vitamin E and the risk of prostate cancer: the Selenium and Vitamin E Cancer Prevention Trial (SELECT). [Europe PMC](https://europepmc.org/article/MED/21990298)。収載要旨の該当記述を確認。
 
 ## 留保・未確認事項（Limitations）
 

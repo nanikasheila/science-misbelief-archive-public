@@ -5,6 +5,11 @@
 - 検索語: ロンドンスモッグ, ロンドンの大気汚染, ロンドン霧事件
 - カテゴリ: 危険認識・安全管理の不備, 原因帰属・モデルの不完全さ
 - 事例区分: 公害史（汚染の蓄積と健康影響評価）
+- 類型: 範囲・解釈の修正
+- 比較軸: 長期の影響
+- 比較の焦点: 観察期間を延ばすと死亡影響の推計はどう変わるか
+- 関連地域: GB[1]
+- 年表: 1952 ロンドンにスモッグが発生[1] | 1956 大気浄化法[1] | 2001 期間を延ばして死亡影響を再推計[2] | 2004 インフルエンザの寄与を再検討[3]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -47,9 +52,9 @@ Met Officeは1956年と1968年のClean Air Acts、燃料や暖房の変化を、
 
 ## 出典（Sources）
 
-1. Met Office, *The Great Smog of 1952*. [気象機関の解説](https://weather.metoffice.gov.uk/learn-about/weather/case-studies/great-smog)。発生条件、12月5–9日の経過、影響、政策対応の本文を確認。
-2. M. L. Bell, D. L. Davis (2001), *Reassessment of the lethal London fog of 1952*, Environmental Health Perspectives 109 Suppl.3, 389–394, doi:10.1289/ehp.01109s3389. [PubMed](https://pubmed.ncbi.nlm.nih.gov/11427388/)。書誌と公開要旨の資料・比較期間・推計・インフルエンザの検討を確認。統計モデルの全文査読や再計算は未実施。
-3. Bell ML et al. (2004), A retrospective assessment of mortality from the London smog episode of 1952: the role of influenza and pollution. [Europe PMC](https://europepmc.org/article/MED/14698923)。収載要旨で当初の説明、複数の推定法と感度分析の結論を確認。
+1. 〔機関解説〕Met Office, *The Great Smog of 1952*. [気象機関の解説](https://weather.metoffice.gov.uk/learn-about/weather/case-studies/great-smog)。発生条件、12月5–9日の経過、影響、政策対応の本文を確認。
+2. 〔要旨〕M. L. Bell, D. L. Davis (2001), *Reassessment of the lethal London fog of 1952*, Environmental Health Perspectives 109 Suppl.3, 389–394, doi:10.1289/ehp.01109s3389. [PubMed](https://pubmed.ncbi.nlm.nih.gov/11427388/)。書誌と公開要旨の資料・比較期間・推計・インフルエンザの検討を確認。統計モデルの全文査読や再計算は未実施。
+3. 〔要旨〕Bell ML et al. (2004), A retrospective assessment of mortality from the London smog episode of 1952: the role of influenza and pollution. [Europe PMC](https://europepmc.org/article/MED/14698923)。収載要旨で当初の説明、複数の推定法と感度分析の結論を確認。
 
 ## 留保・未確認事項（Limitations）
 

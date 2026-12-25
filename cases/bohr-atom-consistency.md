@@ -5,6 +5,10 @@
 - 検索語: ボーア模型, 定常状態, ラカトシュ, 水素スペクトル
 - カテゴリ: 検証困難・反証不能性
 - 事例区分: 対照例（理論の整合性と具体的予測）
+- 類型: 対照例
+- 比較軸: 検証可能な予測
+- 比較の焦点: 理論に矛盾が残っていても特定の線を予測できるか
+- 年表: 1913 水素原子模型を提案[1][2] | 1922 授賞式で予測を紹介[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,9 +46,9 @@
 
 ## 出典（Sources）
 
-1. S. A. アレニウス（1922年12月10日）、[Nobel Prize in Physics 1922, Presentation Speech](https://www.nobelprize.org/prizes/physics/1922/ceremony-speech/)。ノーベル賞授賞式の紹介演説、古典的な放射と原子模型の両立の問題を確認。
-2. Nobel Prize Outreach、[Niels Bohr – Facts](https://www.nobelprize.org/prizes/physics/1922/bohr/facts/)。Workの1913年のモデルと線スペクトルを確認。
-3. Stanford Encyclopedia of Philosophy、[Imre Lakatos](https://plato.stanford.edu/entries/lakatos/)。ボーアの理論とポパーの反証可能性の基準に関する解説を確認。
+1. 〔原資料〕S. A. アレニウス（1922年12月10日）、[Nobel Prize in Physics 1922, Presentation Speech](https://www.nobelprize.org/prizes/physics/1922/ceremony-speech/)。ノーベル賞授賞式の紹介演説、古典的な放射と原子模型の両立の問題を確認。
+2. 〔機関解説〕Nobel Prize Outreach、[Niels Bohr – Facts](https://www.nobelprize.org/prizes/physics/1922/bohr/facts/)。Workの1913年のモデルと線スペクトルを確認。
+3. 〔二次資料〕Stanford Encyclopedia of Philosophy、[Imre Lakatos](https://plato.stanford.edu/entries/lakatos/)。ボーアの理論とポパーの反証可能性の基準に関する解説を確認。
 
 ## 留保・未確認事項（Limitations）
 

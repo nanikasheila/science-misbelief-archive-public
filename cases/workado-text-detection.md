@@ -5,6 +5,11 @@
 - 検索語: Workado, Content at Scale, AI Content Detector, AIチェッカー, AI判定, 正解率, 再現率, AI生成検出
 - カテゴリ: メディアによる熱狂, 解析ミス・統計錯誤
 - 事例区分: 学術文の成績を一般向けの検出性能として示した広告への措置
+- 類型: 期待・宣伝の先行, 範囲・解釈の修正
+- 比較軸: 測定と定義
+- 比較の焦点: 人の文章も含めた正解率とAIの文を見つける割合を区別したか
+- 関連地域: US[1]
+- 年表: 2022 この年までに一般向けに提供[1] | 2025 FTCの最終命令[2][3]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,9 +47,9 @@
 
 ## 出典（Sources）
 
-1. 米連邦取引委員会（FTC、2025年）、[Workado, LLC, Complaint 232-3092（PDF）](https://www.ftc.gov/system/files/ftc_gov/pdf/complaint.pages_from_232_3092_-_content_at_scale_ai_consent_package_without_signatures.pdf)。第7・12〜17項で学術文と非学術文、全体の正解率とAI生成文を検出する割合の定義を確認。
-2. FTC（2025年8月21日）、[Workado, LLC, Decision and Order（PDF）](https://www.ftc.gov/system/files/ftc_gov/pdf/ContentatScaleAI-DecisionandOrder.pdf)。同意の範囲、効能表示の根拠、学習・評価用データの重複と用途への適合性に関する記録の保存を確認。
-3. FTC（2025年8月）、[FTC Approves Final Order against Workado, LLC](https://www.ftc.gov/news-events/news/press-releases/2025/08/ftc-approves-final-order-against-workado-llc-which-misrepresented-accuracy-its-artificial)。提訴時期、用途と学習条件のずれ、命令の対象を確認。
+1. 〔原資料〕米連邦取引委員会（FTC、2025年）、[Workado, LLC, Complaint 232-3092（PDF）](https://www.ftc.gov/system/files/ftc_gov/pdf/complaint.pages_from_232_3092_-_content_at_scale_ai_consent_package_without_signatures.pdf)。第7・12〜17項で学術文と非学術文、全体の正解率とAI生成文を検出する割合の定義を確認。
+2. 〔原資料〕FTC（2025年8月21日）、[Workado, LLC, Decision and Order（PDF）](https://www.ftc.gov/system/files/ftc_gov/pdf/ContentatScaleAI-DecisionandOrder.pdf)。同意の範囲、効能表示の根拠、学習・評価用データの重複と用途への適合性に関する記録の保存を確認。
+3. 〔原資料〕FTC（2025年8月）、[FTC Approves Final Order against Workado, LLC](https://www.ftc.gov/news-events/news/press-releases/2025/08/ftc-approves-final-order-against-workado-llc-which-misrepresented-accuracy-its-artificial)。提訴時期、用途と学習条件のずれ、命令の対象を確認。
 
 ## 留保・未確認事項（Limitations）
 

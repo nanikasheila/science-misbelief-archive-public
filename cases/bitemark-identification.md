@@ -5,6 +5,12 @@
 - 検索語: 咬傷痕, 咬痕鑑定, 歯型, 噛み跡, バイトマーク, 法歯科, NIST
 - カテゴリ: 観測誤認, 疑似科学への接近
 - 事例区分: 形の比較と個人識別の限界
+- 類型: 裏付け不足
+- 比較軸: 測定と定義
+- 比較の焦点: 歯の形の個人差が皮膚の跡にも正確に残るか
+- 関連地域: US[1], GB[1]
+- 年表: 1960 皮膚の跡による識別に歯科医が疑問を提示[1] | 2023 NISTが科学的基盤を検討[1]
+- 年差: 1→2 報告から再検討
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,9 +48,9 @@
 
 ## 出典（Sources）
 
-1. 米国標準技術研究所（NIST、2023年3月）、[Bitemark Analysis: A NIST Scientific Foundation Review（NIST IR 8352、PDF）](https://nvlpubs.nist.gov/nistpubs/ir/2023/NIST.IR.8352.pdf)。報告書のExecutive Summaryの目的・検討方法とKey Takeaways 1.1、2.1、4.1、4.4、4.5を確認。
-2. Bowers CM. (2019), Review of a forensic pseudoscience: Identification of criminals from bitemark patterns. [Europe PMC](https://europepmc.org/article/MED/30447642)。収載要旨を確認。
-3. Salazar-Aguilar P et al. (2023), Forensic odontology: Wrong convictions, "bad apples" and "the innocence files". [Europe PMC](https://europepmc.org/article/MED/37099885)。収載要旨を確認。
+1. 〔公的調査報告〕米国標準技術研究所（NIST、2023年3月）、[Bitemark Analysis: A NIST Scientific Foundation Review（NIST IR 8352、PDF）](https://nvlpubs.nist.gov/nistpubs/ir/2023/NIST.IR.8352.pdf)。報告書のExecutive Summaryの目的・検討方法とKey Takeaways 1.1、2.1、4.1、4.4、4.5を確認。
+2. 〔要旨〕Bowers CM. (2019), Review of a forensic pseudoscience: Identification of criminals from bitemark patterns. [Europe PMC](https://europepmc.org/article/MED/30447642)。収載要旨を確認。
+3. 〔要旨〕Salazar-Aguilar P et al. (2023), Forensic odontology: Wrong convictions, "bad apples" and "the innocence files". [Europe PMC](https://europepmc.org/article/MED/37099885)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

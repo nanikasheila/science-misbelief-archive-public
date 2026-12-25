@@ -5,6 +5,12 @@
 - 検索語: フローレス原人, ホビット, リアンブア洞窟, ホモ・フロレシエンシス, Homo floresiensis, ダウン症候群, インドネシア
 - カテゴリ: 観測誤認, 原因帰属・モデルの不完全さ
 - 事例区分: 種の判定をめぐる対照例と地層年代の改訂
+- 類型: 後に支持, 範囲・解釈の修正, 対照例
+- 比較軸: 競合する説明
+- 比較の焦点: 一部の特徴が似ているという説に骨格全体も整合するか
+- 関連地域: ID[1]
+- 年表: 2004 新種を記載[1] | 2014 既知の人類の病態とする説[2] | 2016 形態を再検討[3] | 2016 地層年代を改訂[4]
+- 年差: 1→3 提案から支持
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,10 +48,10 @@
 
 ## 出典（Sources）
 
-1. Brown P et al. (2004), A new small-bodied hominin from the Late Pleistocene of Flores, Indonesia. [Europe PMC](https://europepmc.org/article/MED/15514638)。収載要旨を確認。
-2. Henneberg M et al. (2014), Evolved developmental homeostasis disturbed in LB1 from Flores, Indonesia, denotes Down syndrome and not diagnostic traits of the invalid species Homo floresiensis. [Europe PMC](https://europepmc.org/article/MED/25092311)。収載要旨を確認。
-3. Baab KL et al. (2016), A Critical Evaluation of the Down Syndrome Diagnosis for LB1, Type Specimen of Homo floresiensis. [Europe PMC](https://europepmc.org/article/MED/27275928)。収載要旨を確認。
-4. Sutikna T et al. (2016), Revised stratigraphy and chronology for Homo floresiensis at Liang Bua in Indonesia. [Europe PMC](https://europepmc.org/article/MED/27027286)。収載要旨を確認。
+1. 〔要旨〕Brown P et al. (2004), A new small-bodied hominin from the Late Pleistocene of Flores, Indonesia. [Europe PMC](https://europepmc.org/article/MED/15514638)。収載要旨を確認。
+2. 〔要旨〕Henneberg M et al. (2014), Evolved developmental homeostasis disturbed in LB1 from Flores, Indonesia, denotes Down syndrome and not diagnostic traits of the invalid species Homo floresiensis. [Europe PMC](https://europepmc.org/article/MED/25092311)。収載要旨を確認。
+3. 〔要旨〕Baab KL et al. (2016), A Critical Evaluation of the Down Syndrome Diagnosis for LB1, Type Specimen of Homo floresiensis. [Europe PMC](https://europepmc.org/article/MED/27275928)。収載要旨を確認。
+4. 〔要旨〕Sutikna T et al. (2016), Revised stratigraphy and chronology for Homo floresiensis at Liang Bua in Indonesia. [Europe PMC](https://europepmc.org/article/MED/27027286)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

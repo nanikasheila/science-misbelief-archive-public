@@ -4,6 +4,12 @@
 - 分野: 天文学
 - 検索語: 火星の運河, かせいうんが, かせいのうんが, 火星人, 火星文明, ローウェル, スキアパレリ
 - カテゴリ: 観測誤認, 理論バイアス, 技術的誤伝・概念誤解
+- 類型: 主張の否定
+- 比較軸: 信号と背景
+- 比較の焦点: 望遠鏡で見た直線は近くから見てもつながるか
+- 関連地域: US[1]
+- 年表: 1888 スキアパレッリによる火星の地図[1] | 1907 ローウェルが新聞で知的生命の存在を主張[1] | 1909 観測後にアントニアディが懐疑的に[1] | 1965 マリナー4号の撮影[1] | 1969 後続の探査機が模様を再観測[2]
+- 年差: 2→4 報告から再検討
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -36,8 +42,8 @@ Antoniadiは1909年の観測後、運河説に懐疑的になった。1965年の
 
 ## 出典（Sources）
 
-1. NASA (2025). [Triumph of Mariner 4](https://science.nasa.gov/mars/triumph-of-mariner-4/)。探査機関の歴史解説。Schiaparelli、Lowell、Antoniadi、近接撮影の時期・範囲を確認。
-2. NASA. [Mars Mariner Missions](https://science.nasa.gov/mission/mariner-program/mars-mariner-missions/), Mariner 6 & 7。探査機関のミッション記録。1969年の探査と模様の再評価を確認。
+1. 〔機関解説〕NASA (2025). [Triumph of Mariner 4](https://science.nasa.gov/mars/triumph-of-mariner-4/)。探査機関の歴史解説。Schiaparelli、Lowell、Antoniadi、近接撮影の時期・範囲を確認。
+2. 〔原資料〕NASA. [Mars Mariner Missions](https://science.nasa.gov/mission/mariner-program/mars-mariner-missions/), Mariner 6 & 7。探査機関のミッション記録。1969年の探査と模様の再評価を確認。
 
 ## 留保・未確認事項（Limitations）
 

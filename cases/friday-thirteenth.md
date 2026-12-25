@@ -5,6 +5,11 @@
 - 検索語: 不吉な日, 手術日, 迷信, 人工股関節
 - カテゴリ: 文化的・宗教的誤認との交錯
 - 事例区分: 縁起と術後成績の検証
+- 類型: 裏付け不足
+- 比較軸: 比較対照
+- 比較の焦点: 縁起の悪い日と比べる日をどう選んだか
+- 関連地域: NL[2]
+- 年表: 2024 前後の金曜日と手術結果を比較[1] | 2025 人工股関節の登録データを検討[2]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +47,8 @@ Ranganathanらは、不吉とされる日程に患者が不安を抱くことに
 
 ## 出典（Sources）
 
-1. Ranganathan S et al. (2024), Superstition in Surgery: A Population-Based Cohort Study to Assess the Association Between Surgery on Friday the 13th and Postoperative Outcomes. [Europe PMC](https://europepmc.org/article/MED/38883950)。収載要旨の該当記述を確認。
-2. Van Egmond JC et al. (2025), Superstition in arthroplasty: does a suspicious size or surgery date have a higher revision rate? A Dutch arthroplasty register study. [Europe PMC](https://europepmc.org/article/MED/40827945)。収載要旨の該当記述を確認。
+1. 〔要旨〕Ranganathan S et al. (2024), Superstition in Surgery: A Population-Based Cohort Study to Assess the Association Between Surgery on Friday the 13th and Postoperative Outcomes. [Europe PMC](https://europepmc.org/article/MED/38883950)。収載要旨の該当記述を確認。
+2. 〔要旨〕Van Egmond JC et al. (2025), Superstition in arthroplasty: does a suspicious size or surgery date have a higher revision rate? A Dutch arthroplasty register study. [Europe PMC](https://europepmc.org/article/MED/40827945)。収載要旨の該当記述を確認。
 
 ## 留保・未確認事項（Limitations）
 

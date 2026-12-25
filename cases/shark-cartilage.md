@@ -5,6 +5,10 @@
 - 検索語: サメ軟骨, 鮫軟骨, 軟骨サプリ, シャークカーティリッジ
 - カテゴリ: 疑似科学への接近, メディアによる熱狂
 - 事例区分: 健康商品の宣伝と臨床試験
+- 類型: 期待・宣伝の先行
+- 比較軸: 一般化の範囲
+- 比較の焦点: 動物についての説は加工品の臨床効果を支えるか
+- 年表: 2004 宣伝の根拠を批判[2] | 2005 偽薬対照の結果を報告[3]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,9 +46,9 @@
 
 ## 出典（Sources）
 
-1. 米国立がん研究所（NCI）掲載、PDQ編集委員会、[Cartilage (Bovine and Shark), Health Professional Version](https://www.cancer.gov/about-cancer/treatment/cam/hp/cartilage-pdq)。サメの腫瘍、軟骨研究の歴史、Human/Clinical Studiesの83人の比較（更新終了資料）を確認。
-2. Ostrander GK et al. (2004), Shark cartilage, cancer and the growing threat of pseudoscience. [Europe PMC](https://europepmc.org/article/MED/15574750)。収載要旨を確認。
-3. Loprinzi CL et al. (2005), Evaluation of shark cartilage in patients with advanced cancer: a North Central Cancer Treatment Group trial. [Europe PMC](https://europepmc.org/article/MED/15912493)。収載要旨を確認。
+1. 〔機関解説〕米国立がん研究所（NCI）掲載、PDQ編集委員会、[Cartilage (Bovine and Shark), Health Professional Version](https://www.cancer.gov/about-cancer/treatment/cam/hp/cartilage-pdq)。サメの腫瘍、軟骨研究の歴史、Human/Clinical Studiesの83人の比較（更新終了資料）を確認。
+2. 〔要旨〕Ostrander GK et al. (2004), Shark cartilage, cancer and the growing threat of pseudoscience. [Europe PMC](https://europepmc.org/article/MED/15574750)。収載要旨を確認。
+3. 〔要旨〕Loprinzi CL et al. (2005), Evaluation of shark cartilage in patients with advanced cancer: a North Central Cancer Treatment Group trial. [Europe PMC](https://europepmc.org/article/MED/15912493)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

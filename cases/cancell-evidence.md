@@ -5,6 +5,12 @@
 - 検索語: Cancell, Cantron, Protocel, Entelev, キャンセルトリートメント
 - カテゴリ: 疑似科学への接近, 技術的誤伝・概念誤解
 - 事例区分: 製品の主張と前臨床データの限界
+- 類型: 期待・宣伝の先行
+- 比較軸: 一般化の範囲
+- 比較の焦点: 細胞で反応があった条件を人での効能に広げられるか
+- 関連地域: US[1]
+- 年表: 1984 キャンセル名で配布[1] | 1991 研究所による評価期間の末年[1]
+- 年差: 1→2 報告から再検討
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,7 +48,7 @@ PDQ編集委員会が調べた範囲では、体験談に対応する査読済�
 
 ## 出典（Sources）
 
-1. 米国立がん研究所（NCI）掲載、PDQ編集委員会、[Cancell/Cantron/Protocel, Health Professional Version](https://www.cancer.gov/about-cancer/treatment/cam/hp/cancell-pdq)。1984年の配布、差止め、実験結果に関する解釈と臨床試験の有無（更新終了資料）を確認。
+1. 〔機関解説〕米国立がん研究所（NCI）掲載、PDQ編集委員会、[Cancell/Cantron/Protocel, Health Professional Version](https://www.cancer.gov/about-cancer/treatment/cam/hp/cancell-pdq)。1984年の配布、差止め、実験結果に関する解釈と臨床試験の有無（更新終了資料）を確認。
 
 ## 留保・未確認事項（Limitations）
 

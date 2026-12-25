@@ -5,6 +5,12 @@
 - 検索語: アンチエイジング, 若返り注射, ヒト成長ホルモン, 加齢, HGH, 抗老化
 - カテゴリ: 疑似科学への接近, 技術的誤伝・概念誤解
 - 事例区分: 体組成と老化の抑制をめぐる主張
+- 類型: 期待・宣伝の先行
+- 比較軸: 代理指標
+- 比較の焦点: 体脂肪の減少を老化の逆転の証拠にできるか
+- 関連地域: US[2]
+- 年表: 1990 高齢男性の体組成を報告[1] | 2002 老化研究者が宣伝の問題を指摘[2] | 2007 健康な高齢者の試験を統合して評価[4]
+- 年差: 1→3 報告から再検討
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,10 +48,10 @@
 
 ## 出典（Sources）
 
-1. Rudman D et al. (1990), Effects of human growth hormone in men over 60 years old. [Europe PMC](https://europepmc.org/article/MED/2355952)。収載要旨を確認。
-2. Olshansky SJ et al. (2002), Position statement on human aging. [Europe PMC](https://europepmc.org/article/MED/12145354)。収載要旨を確認。
-3. Binstock RH. (2004), Anti-aging medicine and research: a realm of conflict and profound societal implications. [Europe PMC](https://europepmc.org/article/MED/15215257)。収載要旨を確認。
-4. Liu H et al. (2007), Systematic review: the safety and efficacy of growth hormone in the healthy elderly. [Europe PMC](https://europepmc.org/article/MED/17227934)。収載要旨を確認。
+1. 〔要旨〕Rudman D et al. (1990), Effects of human growth hormone in men over 60 years old. [Europe PMC](https://europepmc.org/article/MED/2355952)。収載要旨を確認。
+2. 〔要旨〕Olshansky SJ et al. (2002), Position statement on human aging. [Europe PMC](https://europepmc.org/article/MED/12145354)。収載要旨を確認。
+3. 〔要旨〕Binstock RH. (2004), Anti-aging medicine and research: a realm of conflict and profound societal implications. [Europe PMC](https://europepmc.org/article/MED/15215257)。収載要旨を確認。
+4. 〔要旨〕Liu H et al. (2007), Systematic review: the safety and efficacy of growth hormone in the healthy elderly. [Europe PMC](https://europepmc.org/article/MED/17227934)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

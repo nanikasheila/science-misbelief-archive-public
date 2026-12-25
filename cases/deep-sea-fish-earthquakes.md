@@ -5,6 +5,11 @@
 - 検索語: 深海魚, サケガシラ, 打ち上げ, 地震の前兆, 竜宮の使い, 迷信
 - カテゴリ: 文化的・宗教的誤認との交錯, 解析ミス・統計錯誤
 - 事例区分: 民間伝承の検証（珍しい出来事の相関）
+- 類型: 裏付け不足
+- 比較軸: 相関と因果
+- 比較の焦点: 深海魚の出現と地震は時間と場所の両方で対応するか
+- 関連地域: JP[1]
+- 年表: 2019 出現記録と地震の対応を報告[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +47,8 @@
 
 ## 出典（Sources）
 
-1. Y. Orihara ほか（2019年）、[Is Japanese Folklore Concerning Deep-Sea Fish Appearance a Real Precursor of Earthquakes?](https://doi.org/10.1785/0120190014)。DOIに対応するCrossref収載要旨のデータの出所と限界を確認。
-2. 気象庁、[地震予知について](https://www.jma.go.jp/jma/kishou/know/faq/faq24.html)。予測の三要素、動植物と地震雲に関する説明を確認。
+1. 〔要旨〕Y. Orihara ほか（2019年）、[Is Japanese Folklore Concerning Deep-Sea Fish Appearance a Real Precursor of Earthquakes?](https://doi.org/10.1785/0120190014)。DOIに対応するCrossref収載要旨のデータの出所と限界を確認。
+2. 〔機関解説〕気象庁、[地震予知について](https://www.jma.go.jp/jma/kishou/know/faq/faq24.html)。予測の三要素、動植物と地震雲に関する説明を確認。
 
 ## 留保・未確認事項（Limitations）
 

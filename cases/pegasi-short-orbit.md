@@ -5,6 +5,12 @@
 - 検索語: ペガサス座51番星, ペガスス座51番星b, 51 Peg b, ホットジュピター, 太陽系外惑星, 惑星移動, 視線速度
 - カテゴリ: 理論バイアス, 原因帰属・モデルの不完全さ
 - 事例区分: 太陽系からの予想に反した短周期の巨大惑星を確認した事例
+- 類型: 後に支持
+- 比較軸: 独立した証拠
+- 比較の焦点: 太陽系からの予想を外れた短い公転周期を別のチームも確認したか
+- 関連地域: FR[2]
+- 年表: 1995 巨大惑星の報告[1][2] | 1997 別のチームによる追認論文[3]
+- 年差: 1→2 提案から支持
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,10 +48,10 @@ NASAのカタログでは公転周期約4.2日の巨大ガス惑星として記�
 
 ## 出典（Sources）
 
-1. Mayor M・Queloz D（1995年）、[A Jupiter-mass companion to a solar-type star](https://doi.org/10.1038/378355a0)。Crossrefの書誌と2019年の受賞解説で原報の表題と出版年を確認。
-2. スウェーデン王立科学アカデミー物理学賞委員会（2019年）、[Physical cosmology and an exoplanet orbiting a solar-type star（PDF）](https://www.nobelprize.org/uploads/2019/10/advanced-physicsprize2019-3.pdf)。系外惑星の章で観測所と装置、図3の前後にある初期の疑念、追認と移動仮説を確認。
-3. Marcy GW ほか（1997年）、[The Planet around 51 Pegasi](https://iopscience.iop.org/article/10.1086/304088)。出版社の公開要旨で観測期間、速度変化の周期と恒星表面の現象に関する評価を確認。
-4. NASA、[51 Pegasi b](https://science.nasa.gov/exoplanet-catalog/51-pegasi-b/)。系外惑星カタログで公転周期と軌道の大きさ、天体の分類を確認。
+1. 〔書誌のみ〕Mayor M・Queloz D（1995年）、[A Jupiter-mass companion to a solar-type star](https://doi.org/10.1038/378355a0)。Crossrefの書誌と2019年の受賞解説で原報の表題と出版年を確認。
+2. 〔機関解説〕スウェーデン王立科学アカデミー物理学賞委員会（2019年）、[Physical cosmology and an exoplanet orbiting a solar-type star（PDF）](https://www.nobelprize.org/uploads/2019/10/advanced-physicsprize2019-3.pdf)。系外惑星の章で観測所と装置、図3の前後にある初期の疑念、追認と移動仮説を確認。
+3. 〔要旨〕Marcy GW ほか（1997年）、[The Planet around 51 Pegasi](https://iopscience.iop.org/article/10.1086/304088)。出版社の公開要旨で観測期間、速度変化の周期と恒星表面の現象に関する評価を確認。
+4. 〔機関解説〕NASA、[51 Pegasi b](https://science.nasa.gov/exoplanet-catalog/51-pegasi-b/)。系外惑星カタログで公転周期と軌道の大きさ、天体の分類を確認。
 
 ## 留保・未確認事項（Limitations）
 

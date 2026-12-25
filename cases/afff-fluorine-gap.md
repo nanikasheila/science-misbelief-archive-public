@@ -5,6 +5,11 @@
 - 検索語: 水成膜泡消火薬剤, AFFF, 有機フッ素, ノンターゲット分析, 前駆物質
 - カテゴリ: 長期残留物質に対する誤評価, 技術的誤伝・概念誤解
 - 事例区分: 分析対象の拡大とリスク評価の限界
+- 類型: 範囲・解釈の修正
+- 比較軸: 測定と定義
+- 比較の焦点: 選んだ化合物の測定で有機フッ素の全量をどこまで捉えたか
+- 関連地域: AU[1]
+- 年表: 2024 豪州の地下水で対象を広げて調査[1] | 2026 別研究が有機フッ素の収支を報告[2]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,9 +47,9 @@
 
 ## 出典（Sources）
 
-1. Ghorbani Gorji S et al. (2024), New PFASs Identified in AFFF Impacted Groundwater by Passive Sampling and Nontarget Analysis. [Europe PMC](https://europepmc.org/article/MED/38189783)。収載要旨を確認。
-2. Zhang C et al. (2026), Capturing the Organic Fluorine in Aqueous Film-Forming Foam (AFFF)-Impacted Groundwater: Suspect Screening, Extractable Organofluorine, and the Total Oxidizable Precursor Assay. [Europe PMC](https://europepmc.org/article/MED/42975447)。収載要旨を確認。
-3. Shaffer KW et al. (2026), Fate and transport of per- and polyfluoroalkyl substances (PFAS) across the groundwater-to-estuary continuum in an aqueous film forming foam (AFFF)-impacted watershed. [Europe PMC](https://europepmc.org/article/MED/41349945)。収載要旨を確認。
+1. 〔要旨〕Ghorbani Gorji S et al. (2024), New PFASs Identified in AFFF Impacted Groundwater by Passive Sampling and Nontarget Analysis. [Europe PMC](https://europepmc.org/article/MED/38189783)。収載要旨を確認。
+2. 〔要旨〕Zhang C et al. (2026), Capturing the Organic Fluorine in Aqueous Film-Forming Foam (AFFF)-Impacted Groundwater: Suspect Screening, Extractable Organofluorine, and the Total Oxidizable Precursor Assay. [Europe PMC](https://europepmc.org/article/MED/42975447)。収載要旨を確認。
+3. 〔要旨〕Shaffer KW et al. (2026), Fate and transport of per- and polyfluoroalkyl substances (PFAS) across the groundwater-to-estuary continuum in an aqueous film forming foam (AFFF)-impacted watershed. [Europe PMC](https://europepmc.org/article/MED/41349945)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

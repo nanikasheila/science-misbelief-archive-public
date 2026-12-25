@@ -5,6 +5,12 @@
 - 検索語: ベータカロチン, βカロチン, ベータカロテン, サプリメント
 - カテゴリ: 原因帰属・モデルの不完全さ
 - 事例区分: 予防仮説の反証
+- 類型: 主張の否定
+- 比較軸: 利益と害
+- 比較の焦点: 食品の摂取と特定成分の補充で同じ予防効果を得られるか
+- 関連地域: FI[1]
+- 年表: 1994 フィンランドの試験で肺がん増加[1] | 1996 併用試験の中止を報告[2] | 2004 併用試験の追跡を公表[3] | 2014 フィンランドの試験終了後18年の追跡を公表[4]
+- 年差: 1→4 報告から再検討
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -44,10 +50,10 @@
 
 ## 出典（Sources）
 
-1. Alpha-Tocopherol, Beta Carotene Cancer Prevention Study Group (1994), The effect of vitamin E and beta carotene on the incidence of lung cancer and other cancers in male smokers. [Europe PMC](https://europepmc.org/article/MED/8127329)。収載要旨の該当記述を確認。
-2. Omenn GS et al. (1996), Effects of a combination of beta carotene and vitamin A on lung cancer and cardiovascular disease. [Europe PMC](https://europepmc.org/article/MED/8602180)。収載要旨の該当記述を確認。
-3. Goodman GE et al. (2004), The Beta-Carotene and Retinol Efficacy Trial: incidence of lung cancer and cardiovascular disease mortality during 6-year follow-up after stopping beta-carotene and retinol supplements. [Europe PMC](https://europepmc.org/article/MED/15572756)。収載要旨で併用試験の投与中止後の肺がん罹患と追跡期間を確認。
-4. Virtamo J et al. (2014), Effects of α-tocopherol and β-carotene supplementation on cancer incidence and mortality: 18-year postintervention follow-up of the Alpha-tocopherol, Beta-carotene Cancer Prevention Study. [Europe PMC](https://europepmc.org/article/MED/24338499)。収載要旨でフィンランドの試験の投与終了後18年間の罹患を確認。
+1. 〔要旨〕Alpha-Tocopherol, Beta Carotene Cancer Prevention Study Group (1994), The effect of vitamin E and beta carotene on the incidence of lung cancer and other cancers in male smokers. [Europe PMC](https://europepmc.org/article/MED/8127329)。収載要旨の該当記述を確認。
+2. 〔要旨〕Omenn GS et al. (1996), Effects of a combination of beta carotene and vitamin A on lung cancer and cardiovascular disease. [Europe PMC](https://europepmc.org/article/MED/8602180)。収載要旨の該当記述を確認。
+3. 〔要旨〕Goodman GE et al. (2004), The Beta-Carotene and Retinol Efficacy Trial: incidence of lung cancer and cardiovascular disease mortality during 6-year follow-up after stopping beta-carotene and retinol supplements. [Europe PMC](https://europepmc.org/article/MED/15572756)。収載要旨で併用試験の投与中止後の肺がん罹患と追跡期間を確認。
+4. 〔要旨〕Virtamo J et al. (2014), Effects of α-tocopherol and β-carotene supplementation on cancer incidence and mortality: 18-year postintervention follow-up of the Alpha-tocopherol, Beta-carotene Cancer Prevention Study. [Europe PMC](https://europepmc.org/article/MED/24338499)。収載要旨でフィンランドの試験の投与終了後18年間の罹患を確認。
 
 ## 留保・未確認事項（Limitations）
 

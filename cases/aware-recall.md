@@ -5,6 +5,11 @@
 - 検索語: 臨死体験, 体外離脱, アウェア研究, 心肺蘇生, ニアデス, AWARE II, near death experience
 - カテゴリ: 文化的・宗教的誤認との交錯, 検証困難・反証不能性
 - 事例区分: 臨死体験で照合できる部分を限定した対照例
+- 類型: 未決着
+- 比較軸: 測定と定義
+- 比較の焦点: 体験を覚えていることと外の情報を識別できたことを区別したか
+- 年表: 2014 蘇生時の見聞について報告[1] | 2023 視聴覚の課題と面接を含む続報[2]
+- 年差: 1→2 報告から再検討
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +47,8 @@
 
 ## 出典（Sources）
 
-1. Parnia S et al. (2014), AWARE-AWAreness during REsuscitation-a prospective study. [Europe PMC](https://europepmc.org/article/MED/25301715)。収載要旨を確認。
-2. Parnia S et al. (2023), AWAreness during REsuscitation - II: A multi-center study of consciousness and awareness in cardiac arrest. [Europe PMC](https://europepmc.org/article/MED/37423492)。収載要旨を確認。
+1. 〔要旨〕Parnia S et al. (2014), AWARE-AWAreness during REsuscitation-a prospective study. [Europe PMC](https://europepmc.org/article/MED/25301715)。収載要旨を確認。
+2. 〔要旨〕Parnia S et al. (2023), AWAreness during REsuscitation - II: A multi-center study of consciousness and awareness in cardiac arrest. [Europe PMC](https://europepmc.org/article/MED/37423492)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

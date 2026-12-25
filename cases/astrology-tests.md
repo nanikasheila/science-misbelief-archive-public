@@ -5,6 +5,10 @@
 - 検索語: 星占い, ホロスコープ, 占いの検証
 - カテゴリ: 疑似科学への接近, 文化的・宗教的誤認との交錯
 - 事例区分: 疑似科学の評価をめぐる論争
+- 類型: 裏付け不足
+- 比較軸: 検証可能な予測
+- 比較の焦点: 予測が外れたとき理論をどう見直すか
+- 年表: 1985 占星術の予測を二重盲検で検討[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,7 +46,7 @@
 
 ## 出典（Sources）
 
-1. Stanford Encyclopedia of Philosophy、[Science and Pseudo-Science](https://plato.stanford.edu/entries/pseudo-science/)。第4.3・4.4節を確認。
+1. 〔二次資料〕Stanford Encyclopedia of Philosophy、[Science and Pseudo-Science](https://plato.stanford.edu/entries/pseudo-science/)。第4.3・4.4節を確認。
 
 ## 留保・未確認事項（Limitations）
 

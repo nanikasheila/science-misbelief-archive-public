@@ -4,6 +4,11 @@
 - 分野: 物理学
 - 検索語: エーテル説, 光の媒質, マイケルソン, モーリー
 - カテゴリ: 理論バイアス
+- 類型: 範囲・解釈の修正
+- 比較軸: モデルの仮定
+- 比較の焦点: 予測と合わなかった実験で理論のどの前提を見直せるか
+- 関連地域: US[1]
+- 年表: 1887 予測された大きさの効果を検出せず[1] | 1905 特殊相対論で媒質を不要と説明[2]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-09-30
 
@@ -36,8 +41,8 @@
 
 ## 出典（Sources）
 
-1. Michelson, A. A. & Morley, E. W. (1887). *On the Relative Motion of the Earth and the Luminiferous Ether*. American Journal of Science 34, 333–345. [出版社・DOI](https://doi.org/10.2475/ajs.s3-34.203.333) / [本文転記](https://en.wikisource.org/wiki/On_the_Relative_Motion_of_the_Earth_and_the_Luminiferous_Ether)。一次資料。書誌および本文転記の実験結果・結論を確認。
-2. Einstein, A. (1905). *Zur Elektrodynamik bewegter Körper*. Annalen der Physik 17, 891–921. [大学公開の英訳抜粋](https://sites.pitt.edu/~jdnorton/teaching/HPS_0410/chapters/origins_pathway/On-the_electrodynamics/index.html)。一次資料の英訳。導入の媒質・絶対静止系についての記述を確認。
+1. 〔原著本文〕Michelson, A. A. & Morley, E. W. (1887). *On the Relative Motion of the Earth and the Luminiferous Ether*. American Journal of Science 34, 333–345. [出版社・DOI](https://doi.org/10.2475/ajs.s3-34.203.333) / [本文転記](https://en.wikisource.org/wiki/On_the_Relative_Motion_of_the_Earth_and_the_Luminiferous_Ether)。一次資料。書誌および本文転記の実験結果・結論を確認。
+2. 〔原著本文〕Einstein, A. (1905). *Zur Elektrodynamik bewegter Körper*. Annalen der Physik 17, 891–921. [大学公開の英訳抜粋](https://sites.pitt.edu/~jdnorton/teaching/HPS_0410/chapters/origins_pathway/On-the_electrodynamics/index.html)。一次資料の英訳。導入の媒質・絶対静止系についての記述を確認。
 
 ## 留保・未確認事項（Limitations）
 

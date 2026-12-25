@@ -5,6 +5,11 @@
 - 検索語: 非小細胞肺がん, サブグループ解析, 悪液質, PS, 全身状態
 - カテゴリ: 解析ミス・統計錯誤
 - 事例区分: 追試（部分集団を次の試験対象にする）
+- 類型: 追試で未再現
+- 比較軸: 集団の選び方
+- 比較の焦点: 最初の試験で有望だった集団に絞れば差を再現できるか
+- 年表: 1990 部分集団で差を報告[1] | 1994 第3相試験を公表[2][3]
+- 年差: 1→2 報告から追試
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,9 +47,9 @@
 
 ## 出典（Sources）
 
-1. Chlebowski RT et al. (1990), Hydrazine sulfate influence on nutritional status and survival in non-small-cell lung cancer. [Europe PMC](https://europepmc.org/article/MED/1688616)。収載要旨を確認。
-2. Kosty MP et al. (1994), Cisplatin, vinblastine, and hydrazine sulfate in advanced, non-small-cell lung cancer: a randomized placebo-controlled, double-blind phase III study of the Cancer and Leukemia Group B. [Europe PMC](https://europepmc.org/article/MED/8201372)。収載要旨を確認。
-3. Loprinzi CL et al. (1994), Placebo-controlled trial of hydrazine sulfate in patients with newly diagnosed non-small-cell lung cancer. [Europe PMC](https://europepmc.org/article/MED/8201374)。収載要旨を確認。
+1. 〔要旨〕Chlebowski RT et al. (1990), Hydrazine sulfate influence on nutritional status and survival in non-small-cell lung cancer. [Europe PMC](https://europepmc.org/article/MED/1688616)。収載要旨を確認。
+2. 〔要旨〕Kosty MP et al. (1994), Cisplatin, vinblastine, and hydrazine sulfate in advanced, non-small-cell lung cancer: a randomized placebo-controlled, double-blind phase III study of the Cancer and Leukemia Group B. [Europe PMC](https://europepmc.org/article/MED/8201372)。収載要旨を確認。
+3. 〔要旨〕Loprinzi CL et al. (1994), Placebo-controlled trial of hydrazine sulfate in patients with newly diagnosed non-small-cell lung cancer. [Europe PMC](https://europepmc.org/article/MED/8201374)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

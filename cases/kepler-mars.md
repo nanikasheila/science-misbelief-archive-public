@@ -5,6 +5,11 @@
 - 検索語: ケプラーの第一法則, 楕円軌道, ティコ・ブラーエ, 火星の衝
 - カテゴリ: 理論バイアス, 文化的・宗教的誤認との交錯
 - 事例区分: 学説史（円運動の再検討）
+- 類型: 範囲・解釈の修正
+- 比較軸: 信号と背景
+- 比較の焦点: 観測誤差を超えるずれを軌道の形の手がかりにできるか
+- 関連地域: CZ[1]
+- 年表: 1609 『新天文学』刊行[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +47,8 @@
 
 ## 出典（Sources）
 
-1. Stanford Encyclopedia of Philosophy、[Johannes Kepler](https://plato.stanford.edu/entries/kepler/)。第4・5節、火星の観測誤差と第一・第二法則を確認。
-2. 米航空宇宙局（NASA）、[Orbits and Kepler’s Laws](https://science.nasa.gov/solar-system/orbits-and-keplers-laws/)。Kepler and the Mars Problemのティコの体系、円軌道の仮定と楕円への変更を確認。
+1. 〔二次資料〕Stanford Encyclopedia of Philosophy、[Johannes Kepler](https://plato.stanford.edu/entries/kepler/)。第4・5節、火星の観測誤差と第一・第二法則を確認。
+2. 〔機関解説〕米航空宇宙局（NASA）、[Orbits and Kepler’s Laws](https://science.nasa.gov/solar-system/orbits-and-keplers-laws/)。Kepler and the Mars Problemのティコの体系、円軌道の仮定と楕円への変更を確認。
 
 ## 留保・未確認事項（Limitations）
 

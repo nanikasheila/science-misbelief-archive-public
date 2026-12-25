@@ -5,6 +5,12 @@
 - 検索語: ニューカッスル中央駅, Class 185, 戸閉め, 障害物検知, 列車出発, ドア挟み, 引きずり
 - カテゴリ: 安全設計・検証の不足, 危険認識・安全管理の不備
 - 事例区分: 扉の規格適合と挟み込み検知の限界、危険の追跡漏れ
+- 類型: 対応の遅れ, 安全対策の再検討
+- 比較軸: 警告と初動
+- 比較の焦点: 扉が規格に適合しても検知できない場合を想定したか
+- 関連地域: GB[1]
+- 年表: 2004 設計や承認の関係者が危険を認識[1] | 2013 ニューカッスルで扉に挟まれる事故[1] | 2014 事故調査報告[2]
+- 年差: 2→3 発生から調査・対策
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +48,8 @@
 
 ## 出典（Sources）
 
-1. 英国鉄道事故調査局（RAIB、2014年）、[Report 19/2014: Passenger incident Newcastle Central station](https://www.gov.uk/raib-reports/passenger-becoming-trapped-in-a-train-door-and-dragged-a-short-distance-at-newcastle-central-station)。公式概要で規格との関係、2004年と2010年のリスク認識、事故時の対応と勧告を確認。
-2. RAIB（2014年）、[Newcastle Central station 調査報告書（PDF）](https://assets.publishing.service.gov.uk/media/547c8fb3e5274a4290000173/R192014_140918_Newcastle.pdf)。第142〜144項で扉の特性、乗客と乗務員の行動、リスク評価に関する判断を確認。
+1. 〔公的調査概要〕英国鉄道事故調査局（RAIB、2014年）、[Report 19/2014: Passenger incident Newcastle Central station](https://www.gov.uk/raib-reports/passenger-becoming-trapped-in-a-train-door-and-dragged-a-short-distance-at-newcastle-central-station)。公式概要で規格との関係、2004年と2010年のリスク認識、事故時の対応と勧告を確認。
+2. 〔公的調査報告〕RAIB（2014年）、[Newcastle Central station 調査報告書（PDF）](https://assets.publishing.service.gov.uk/media/547c8fb3e5274a4290000173/R192014_140918_Newcastle.pdf)。第142〜144項で扉の特性、乗客と乗務員の行動、リスク評価に関する判断を確認。
 
 ## 留保・未確認事項（Limitations）
 

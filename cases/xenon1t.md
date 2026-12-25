@@ -5,6 +5,11 @@
 - 検索語: キセノン, 暗黒物質, ダークマター
 - カテゴリ: 原因帰属・モデルの不完全さ
 - 事例区分: 信号候補の追跡検証
+- 類型: 追試で未再現
+- 比較軸: 信号と背景
+- 比較の焦点: 装置の背景を減らしても超過が残るか
+- 年表: 2020 背景を超える事象を報告[1] | 2022 後継装置の初回探索で超過なし[2]
+- 年差: 1→2 報告から追試
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +47,8 @@ Aprileらは特に2–3 keVで目立つ超過を報告した。太陽から飛�
 
 ## 出典（Sources）
 
-1. E. Aprile et al. (2020), Excess Electronic Recoil Events in XENON1T. [arXiv 2006.09721](https://arxiv.org/abs/2006.09721)。公開版の要旨を確認。
-2. E. Aprile et al. (2022), Search for New Physics in Electronic Recoil Data from XENONnT. [arXiv 2207.11330](https://arxiv.org/abs/2207.11330)。公開版の要旨を確認。
+1. 〔要旨〕E. Aprile et al. (2020), Excess Electronic Recoil Events in XENON1T. [arXiv 2006.09721](https://arxiv.org/abs/2006.09721)。公開版の要旨を確認。
+2. 〔要旨〕E. Aprile et al. (2022), Search for New Physics in Electronic Recoil Data from XENONnT. [arXiv 2207.11330](https://arxiv.org/abs/2207.11330)。公開版の要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

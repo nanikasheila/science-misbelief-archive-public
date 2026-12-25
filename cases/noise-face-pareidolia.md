@@ -5,6 +5,10 @@
 - 検索語: パレイドリア, 顔に見える, シミュラクラ現象, 紡錘状回
 - カテゴリ: 観測誤認
 - 事例区分: 対照実験（錯視の観測）
+- 類型: 対照例
+- 比較軸: 期待と暗示
+- 比較の焦点: 顔を見たときの脳の反応が画像内の顔の証拠になるか
+- 年表: 2014 雑音から顔と文字を読む実験[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,7 +46,7 @@
 
 ## 出典（Sources）
 
-1. Liu J et al. (2014), Seeing Jesus in toast: neural and behavioral correlates of face pareidolia. [Europe PMC](https://europepmc.org/article/MED/24583223)。収載要旨の該当記述を確認。
+1. 〔要旨〕Liu J et al. (2014), Seeing Jesus in toast: neural and behavioral correlates of face pareidolia. [Europe PMC](https://europepmc.org/article/MED/24583223)。収載要旨の該当記述を確認。
 
 ## 留保・未確認事項（Limitations）
 

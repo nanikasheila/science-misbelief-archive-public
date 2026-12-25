@@ -5,6 +5,12 @@
 - 検索語: ファーンホロウ橋, 落橋, 橋の事故
 - カテゴリ: 危険認識・安全管理の不備, 安全設計・検証の不足
 - 事例区分: 科学・技術事故
+- 類型: 安全対策の再検討, 対応の遅れ
+- 比較軸: 警告と初動
+- 比較の焦点: 点検で見つけた腐食が補修に結び付いたか
+- 関連地域: US[1]
+- 年表: 2022 ファーンホロー橋が崩落[1] | 2024 NTSBが調査結果を公表[1]
+- 年差: 1→2 発生から調査・対策
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,7 +48,7 @@ NTSBは点検の質、重要部材の特定漏れ、耐荷力計算の誤りに�
 
 ## 出典（Sources）
 
-1. 米国国家運輸安全委員会（NTSB）、[Collapse of the Fern Hollow Bridge](https://www.ntsb.gov/investigations/Pages/HWY22MH003.aspx)（HWY22MH003、HIR-24-02、2024年）。調査ページのWhat HappenedとWhat We Foundを確認。報告書全文は未照合。
+1. 〔公的調査概要〕米国国家運輸安全委員会（NTSB）、[Collapse of the Fern Hollow Bridge](https://www.ntsb.gov/investigations/Pages/HWY22MH003.aspx)（HWY22MH003、HIR-24-02、2024年）。調査ページのWhat HappenedとWhat We Foundを確認。報告書全文は未照合。
 
 ## 留保・未確認事項（Limitations）
 

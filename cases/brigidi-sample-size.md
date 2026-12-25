@@ -5,6 +5,12 @@
 - 検索語: Brigidi, 標本数の水増し, データ捏造
 - カテゴリ: 意図的な捏造・不正
 - 事例区分: 研究不正の公的認定
+- 類型: 研究不正の認定
+- 比較軸: 記録と原データ
+- 比較の焦点: 集計された標本数に対応する元データがあるか
+- 関連地域: US[1]
+- 年表: 2019 論文を公表[1] | 2024 標本数や画像に関する認定を公示[1]
+- 年差: 1→2 公表から不正認定
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,7 +48,7 @@
 
 ## 出典（Sources）
 
-1. 米研究公正局（ORI、2024年公示）、[Case Summary: Brigidi, Gian-Stefano](https://ori.hhs.gov/content/case-summary-brigidi-gian-stefano)。標本数と画像に関する認定、合意内容を確認。
+1. 〔公的調査概要〕米研究公正局（ORI、2024年公示）、[Case Summary: Brigidi, Gian-Stefano](https://ori.hhs.gov/content/case-summary-brigidi-gian-stefano)。標本数と画像に関する認定、合意内容を確認。
 
 ## 留保・未確認事項（Limitations）
 

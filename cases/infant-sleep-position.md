@@ -5,6 +5,11 @@
 - 検索語: 赤ちゃん, うつ伏せ寝, 乳幼児突然死症候群, SIDS
 - カテゴリ: 理論バイアス, 原因帰属・モデルの不完全さ
 - 事例区分: 健康助言の歴史的再評価
+- 類型: 対応の遅れ
+- 比較軸: 警告と初動
+- 比較の焦点: 勧められていた時期の資料からすでに危険を読み取れたか
+- 関連地域: US[2]
+- 年表: 1943 調査対象の育児書でうつぶせを推奨[1] | 2005 過去の助言と当時の証拠を再評価[1] | 2022 米国小児科学会が勧告を更新[2]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +47,8 @@ Gilbertらは1940–2002年の助言を調べ、1943年から1988年にかけて
 
 ## 出典（Sources）
 
-1. Gilbert R et al. (2005), Infant sleeping position and the sudden infant death syndrome: systematic review of observational studies and historical review of recommendations from 1940 to 2002. [Europe PMC](https://europepmc.org/article/MED/15843394)。収載要旨の該当記述を確認。
-2. Moon RY et al. (2022), Sleep-Related Infant Deaths: Updated 2022 Recommendations for Reducing Infant Deaths in the Sleep Environment. [Europe PMC](https://europepmc.org/article/MED/35726558)。収載要旨の該当記述を確認。
+1. 〔要旨〕Gilbert R et al. (2005), Infant sleeping position and the sudden infant death syndrome: systematic review of observational studies and historical review of recommendations from 1940 to 2002. [Europe PMC](https://europepmc.org/article/MED/15843394)。収載要旨の該当記述を確認。
+2. 〔要旨〕Moon RY et al. (2022), Sleep-Related Infant Deaths: Updated 2022 Recommendations for Reducing Infant Deaths in the Sleep Environment. [Europe PMC](https://europepmc.org/article/MED/35726558)。収載要旨の該当記述を確認。
 
 ## 留保・未確認事項（Limitations）
 

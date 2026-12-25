@@ -5,6 +5,10 @@
 - 検索語: はやぶさ2, 竜宮, 小惑星サンプル, 地球外生命, 糸状微生物, 地球由来の汚染
 - カテゴリ: 実験汚染
 - 事例区分: 対照例（地球外の有機物と地球由来の混入）
+- 類型: 対照例
+- 比較軸: 混入と由来
+- 比較の焦点: 小惑星の試料に付く物質も同じ場所に由来するか
+- 年表: 2024 時間変化を報告[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,7 +46,7 @@
 
 ## 出典（Sources）
 
-1. M. J. Genge ほか（2024年オンライン公開）、[Rapid colonization of a space-returned Ryugu sample by terrestrial microorganisms](https://doi.org/10.1111/maps.14288)。DOIに対応するCrossref収載要旨の形態、時間変化と由来の解釈を確認。
+1. 〔要旨〕M. J. Genge ほか（2024年オンライン公開）、[Rapid colonization of a space-returned Ryugu sample by terrestrial microorganisms](https://doi.org/10.1111/maps.14288)。DOIに対応するCrossref収載要旨の形態、時間変化と由来の解釈を確認。
 
 ## 留保・未確認事項（Limitations）
 

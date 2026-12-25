@@ -5,6 +5,12 @@
 - 検索語: バチビウス, バティビウス, 深海の原始生命
 - カテゴリ: 観測誤認, 実験汚染
 - 事例区分: 試料同定の修正
+- 類型: 主張の否定
+- 比較軸: 混入と由来
+- 比較の焦点: 採取時に存在した物質と保存時に生じた物質を区別できるか
+- 関連地域: GB[3]
+- 年表: 1868 原始生物として記載[2] | 1875 書簡で沈殿説に言及[3] | 1879 学会で自身の判断を保留[3]
+- 年差: 1→2 報告から再検討
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -47,9 +53,9 @@ Bathybiusを当時主張された独立の原始生物として扱う根拠は�
 
 ## 出典（Sources）
 
-1. Black, K., Ocean Challenge, Vol.9 No.1, [Marine snow and sea-floor fluffを含むBENBO解説](https://challenger-society.org.uk/wp-content/uploads/2026/03/V9_1_web.pdf), 印刷pp.19–20（PDFの21–22ページ）。Challenger Societyの学会誌本文を確認。Huxley、Buchanan、沈殿、Tony Riceによる植物遺骸の可能性の紹介を参照。歴史の二次解説。URLの2026年は記事の発表年として使わない。
-2. Leonard Huxley編、[Life and Letters of Thomas Henry Huxley 第1巻](https://www.gutenberg.org/cache/epub/5084/pg5084.txt)。Project Gutenberg版、1868年10月6日付のHaeckel宛書簡と原報の抜粋を確認。
-3. 同書[第2巻](https://www.gutenberg.org/cache/epub/5226/pg5226.txt)。1875年8月11日付のFoster宛書簡と、1879年シェフィールドの英国科学振興協会での発言（同書が8月28日付『Nature』を参照）を確認。
+1. 〔二次資料〕Black, K., Ocean Challenge, Vol.9 No.1, [Marine snow and sea-floor fluffを含むBENBO解説](https://challenger-society.org.uk/wp-content/uploads/2026/03/V9_1_web.pdf), 印刷pp.19–20（PDFの21–22ページ）。Challenger Societyの学会誌本文を確認。Huxley、Buchanan、沈殿、Tony Riceによる植物遺骸の可能性の紹介を参照。歴史の二次解説。URLの2026年は記事の発表年として使わない。
+2. 〔原資料〕Leonard Huxley編、[Life and Letters of Thomas Henry Huxley 第1巻](https://www.gutenberg.org/cache/epub/5084/pg5084.txt)。Project Gutenberg版、1868年10月6日付のHaeckel宛書簡と原報の抜粋を確認。
+3. 〔原資料〕同書[第2巻](https://www.gutenberg.org/cache/epub/5226/pg5226.txt)。1875年8月11日付のFoster宛書簡と、1879年シェフィールドの英国科学振興協会での発言（同書が8月28日付『Nature』を参照）を確認。
 
 ## 留保・未確認事項（Limitations）
 

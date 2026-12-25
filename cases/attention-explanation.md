@@ -5,6 +5,10 @@
 - 検索語: Attention, アテンション, 注意機構, 重みの可視化, 説明可能なAI, XAI, RNN
 - カテゴリ: 検証困難・反証不能性, 技術的誤伝・概念誤解
 - 事例区分: 何を予測の説明と呼ぶかで検証結果の意味が変わる例
+- 類型: 未決着
+- 比較軸: 測定と定義
+- 比較の焦点: 重要そうな単語を示せば答えを決めた理由も分かるか
+- 年表: 2019 二つの評価が公表[1][2]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +46,8 @@ WiegreffeとPinterは説明の定義を問い、重みを均一にした場合�
 
 ## 出典（Sources）
 
-1. Sarthak Jain・Byron C. Wallace（2019年）、[Attention is not Explanation（arXiv、PDF）](https://arxiv.org/pdf/1902.10186)。掲載版の要旨と冒頭の検証仮説、勾配による重要度や代替の重みとの比較を確認。
-2. Sarah Wiegreffe・Yuval Pinter（2019年）、[Attention is not not Explanation（arXiv、PDF）](https://arxiv.org/pdf/1908.04626)。掲載版の要旨と序論で説明の定義への異論、四つの検査と診断結果の解釈を確認。
+1. 〔原著本文〕Sarthak Jain・Byron C. Wallace（2019年）、[Attention is not Explanation（arXiv、PDF）](https://arxiv.org/pdf/1902.10186)。掲載版の要旨と冒頭の検証仮説、勾配による重要度や代替の重みとの比較を確認。
+2. 〔原著本文〕Sarah Wiegreffe・Yuval Pinter（2019年）、[Attention is not not Explanation（arXiv、PDF）](https://arxiv.org/pdf/1908.04626)。掲載版の要旨と序論で説明の定義への異論、四つの検査と診断結果の解釈を確認。
 
 ## 留保・未確認事項（Limitations）
 

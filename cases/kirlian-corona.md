@@ -5,6 +5,10 @@
 - 検索語: キルリアン写真, オーラ写真, コロナ放電
 - カテゴリ: 疑似科学への接近, 観測誤認
 - 事例区分: 画像の解釈と対照実験
+- 類型: 範囲・解釈の修正
+- 比較軸: 信号と背景
+- 比較の焦点: 画像の違いは被写体と撮影条件のどちらを反映するか
+- 年表: 1976 放電の像への水分の影響を報告[1] | 2000 画像の違いを比較[2]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,9 +46,9 @@
 
 ## 出典（Sources）
 
-1. Pehek JO et al. (1976), Image modulation in corona discharge photography. [Europe PMC](https://europepmc.org/article/MED/968480)。収載要旨の該当記述を確認。
-2. Treugut H et al. (2000), [Kirlian photography: accidental or person-specific pattern?]. [Europe PMC](https://europepmc.org/article/MED/10800247)。収載要旨の該当記述を確認。
-3. Stanford Encyclopedia of Philosophy、[Science and Pseudo-Science](https://plato.stanford.edu/entries/pseudo-science/)。第8節 Unity in diversity における評価を確認。
+1. 〔要旨〕Pehek JO et al. (1976), Image modulation in corona discharge photography. [Europe PMC](https://europepmc.org/article/MED/968480)。収載要旨の該当記述を確認。
+2. 〔要旨〕Treugut H et al. (2000), [Kirlian photography: accidental or person-specific pattern?]. [Europe PMC](https://europepmc.org/article/MED/10800247)。収載要旨の該当記述を確認。
+3. 〔二次資料〕Stanford Encyclopedia of Philosophy、[Science and Pseudo-Science](https://plato.stanford.edu/entries/pseudo-science/)。第8節 Unity in diversity における評価を確認。
 
 ## 留保・未確認事項（Limitations）
 

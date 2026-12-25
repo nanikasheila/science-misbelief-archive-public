@@ -5,6 +5,11 @@
 - 検索語: 見つめる目の効果, 見られている感覚, 正直箱, 無人販売, 独裁者ゲーム, watching eyes effect
 - カテゴリ: 原因帰属・モデルの不完全さ
 - 事例区分: 評判を意識するという説明の適用範囲
+- 類型: 範囲・解釈の修正
+- 比較軸: 一般化の範囲
+- 比較の焦点: 代金箱での支払いと他者への分配に同じ説明が使えるか
+- 年表: 2006 大学で代金箱への支払いを調査[1] | 2015 他者を助けるうそを検討[2] | 2021 分配を用いた事前登録研究を公表[3]
+- 年差: 1→3 報告から再検討
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,10 +47,10 @@
 
 ## 出典（Sources）
 
-1. Bateson M et al. (2006), Cues of being watched enhance cooperation in a real-world setting. [Europe PMC](https://europepmc.org/article/MED/17148417)。収載要旨を確認。
-2. Oda R et al. (2015), The Watching-Eye Effect on Prosocial Lying. [Europe PMC](https://europepmc.org/article/MED/37924187)。収載要旨を確認。
-3. Rotella A et al. (2021), No effect of 'watching eyes': An attempted replication and extension investigating individual differences. [Europe PMC](https://europepmc.org/article/MED/34613975)。収載要旨を確認。
-4. Lv J et al. (2026), Revisiting the Watching-Eyes Effect in the Ultimatum Game: The Role of Public Self-Awareness. [Europe PMC](https://europepmc.org/article/MED/42510298)。収載要旨を確認。
+1. 〔要旨〕Bateson M et al. (2006), Cues of being watched enhance cooperation in a real-world setting. [Europe PMC](https://europepmc.org/article/MED/17148417)。収載要旨を確認。
+2. 〔要旨〕Oda R et al. (2015), The Watching-Eye Effect on Prosocial Lying. [Europe PMC](https://europepmc.org/article/MED/37924187)。収載要旨を確認。
+3. 〔要旨〕Rotella A et al. (2021), No effect of 'watching eyes': An attempted replication and extension investigating individual differences. [Europe PMC](https://europepmc.org/article/MED/34613975)。収載要旨を確認。
+4. 〔要旨〕Lv J et al. (2026), Revisiting the Watching-Eyes Effect in the Ultimatum Game: The Role of Public Self-Awareness. [Europe PMC](https://europepmc.org/article/MED/42510298)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

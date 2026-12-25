@@ -4,6 +4,12 @@
 - 分野: 天文学
 - 検索語: バルカン星, ヴァルカン, 水星の近日点, 一般相対性理論
 - カテゴリ: 理論バイアス
+- 類型: 主張の否定
+- 比較軸: 競合する説明
+- 比較の焦点: 水星の軌道のずれを説明するにはもう一つの天体が必要か
+- 関連地域: FR[3], ES[3]
+- 年表: 1859 未発見の惑星や小惑星帯を提案[3] | 1860 スペインに日食観測の遠征[3] | 1915 一般相対性理論で残差を説明[3]
+- 年差: 1→3 報告から修正
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -37,9 +43,9 @@
 
 ## 出典（Sources）
 
-1. NASA Goddard, David P. Stern. [Our View of the Sun — Lesson Plan #37](https://pwg.gsfc.nasa.gov/stargaze/Lsun2vue.htm), “Total solar eclipses”。機関公開の教材。太陽付近の仮想惑星バルカンの探索と非確認を確認。
-2. Einstein, A. *Relativity: The Special and General Theory*, 英訳 Robert W. Lawson. [Project Gutenberg公開本文](https://www.gutenberg.org/files/5001/5001-h/5001-h.htm), §29および付録III(a)。一次資料（著者による解説の英訳）。水星の近日点移動の残差と一般相対性理論による説明を確認。
-3. J. J. O’Connor & E. F. Robertson (2014). [Urbain Le Verrier](https://mathshistory.st-andrews.ac.uk/Biographies/Le_Verrier/). University of St Andrews, MacTutor History of Mathematics. 1859年の提案、1860年の遠征、1915年の説明を確認。
+1. 〔機関解説〕NASA Goddard, David P. Stern. [Our View of the Sun — Lesson Plan #37](https://pwg.gsfc.nasa.gov/stargaze/Lsun2vue.htm), “Total solar eclipses”。機関公開の教材。太陽付近の仮想惑星バルカンの探索と非確認を確認。
+2. 〔原資料〕Einstein, A. *Relativity: The Special and General Theory*, 英訳 Robert W. Lawson. [Project Gutenberg公開本文](https://www.gutenberg.org/files/5001/5001-h/5001-h.htm), §29および付録III(a)。一次資料（著者による解説の英訳）。水星の近日点移動の残差と一般相対性理論による説明を確認。
+3. 〔機関解説〕J. J. O’Connor & E. F. Robertson (2014). [Urbain Le Verrier](https://mathshistory.st-andrews.ac.uk/Biographies/Le_Verrier/). University of St Andrews, MacTutor History of Mathematics. 1859年の提案、1860年の遠征、1915年の説明を確認。
 
 ## 留保・未確認事項（Limitations）
 

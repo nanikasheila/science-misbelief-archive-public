@@ -1,0 +1,72 @@
+import {csvFiles} from './public-data.mjs';
+import {scopes} from './comparison.mjs';
+
+export const escapeHTML = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const esc=escapeHTML;
+export const yearText=y => (y<0?'紀元前':'')+Math.abs(y)+'年';
+const cite=ids=>ids.map(i=>`<a class="citation" aria-label="出典 ${i}" href="#source-${i}">[${i}]</a>`).join('');
+const facet=(key,value)=>'../index.html?'+new URLSearchParams({[key]:value})+'#browse';
+
+export function comparisonPanel(c) {
+  const d=c.comparison;
+  if (!d) return '';
+  const span=d.interval;
+  const years=span ? `<p class="year-gap"><b>${esc(span.label)}</b>　${yearText(span.start)} → ${yearText(span.end)} <strong>${span.years===0?'同じ年':'年差 '+span.years+'年'}</strong>
+      <small>選んだ二つの出来事の西暦を比較しています。信じられた期間や正確な経過時間は分かりません。</small></p>` : '';
+  return `<section class="comparison" aria-labelledby="comparison"><h2 id="comparison">比較の視点</h2>
+    <div class="compare-question"><span>${esc(d.topic)}</span><p>${esc(d.focus)}？</p></div>
+    <div class="outcomes">類型 ${d.types.map(t=>`<a href="${facet('type',t)}">${esc(t)}</a>`).join('')}</div>
+    ${d.events.length?`<ol class="chronology" aria-label="出典付き年表">${d.events.map((e,i)=>`<li id="event-${i+1}"${span && [span.from,span.to].includes(i+1)?' class="endpoint"':''}>
+      <b>${yearText(e.year)}</b><span>${esc(e.label)}${cite(e.sources)}</span></li>`).join('')}</ol>`:''}
+    ${years}
+    ${d.places.length?`<div class="origins">関連地域 ${d.places.map(p=>`<span><a href="${facet('place',p.code)}">${esc(p.name)}</a>${cite(p.sources)}</span>`).join(' ')}</div>`:''}
+    <a class="topic-link" href="${facet('topic',d.topic)}">「${esc(d.topic)}」を扱う事例を探す →</a>
+  </section>`;
+}
+export function sourceHTML(text,inline) {
+  const match=text.match(/^〔([^〕]+)〕/);
+  if (!match) return inline(text);
+  const type=match[1];
+  const id=Object.keys(scopes).indexOf(type)+1;
+  return `<a class="scope-label" href="../data.html#scope-${id}" title="${esc(scopes[type])}">${esc(type)}</a> ${inline(text.slice(match[0].length))}`;
+}
+const dictionary=(id,definitions,counts)=>`<dl class="glossary">${Object.entries(definitions).map(([name,desc],i)=>
+  `<div id="${id}-${i+1}"><dt>${esc(name)}${counts?` <span>${counts(name).toLocaleString('ja-JP')}</span>`:''}</dt><dd>${esc(desc)}</dd></div>`).join('')}</dl>`;
+
+export function dataPage(data) {
+  const {counts,definitions,articles}=data;
+  const confirmed=articles.filter(c=>c.comparison);
+  const refs=articles.flatMap(c=>c.references);
+  const timed=confirmed.filter(c=>c.comparison.events.length);
+  const spans=confirmed.filter(c=>c.comparison.interval);
+  const located=confirmed.filter(c=>c.comparison.places.length);
+  const histories=articles.flatMap(c=>c.history);
+  return `<main id="main" class="wrap report-page">
+  <div class="report-title"><p class="kicker">DATA &amp; METHODS</p><h1>公開データと読み方</h1>
+  <p>出典確認済み ${counts.confirmed} 件と未検証候補 ${counts.candidates} 件を収録。確認状態は編集時に読めた資料を示します。未検証候補は歴史上の事実として引用しないでください。</p></div>
+  <div class="reading-layout"><article class="prose">
+  <h2 id="download">データを取得する</h2>
+  <p>共通の識別子は <code>slug</code> です。JSONには定義と記事ごとの比較情報、関連リンク、出典をまとめています。</p>
+  <div class="downloads"><a download href="data/archive.json"><strong>全${counts.total}件をまとめて取得</strong><span>JSON ↓</span></a>
+   ${Object.entries(csvFiles).map(([file,name])=>`<a download href="data/${file}">${name}<span>CSV ↓</span></a>`).join('')}</div>
+   <details class="notes"><summary>データ形式・結合方法</summary>
+   <p>記事のURLはサイトのトップを基準にした相対パスです。CSVはUTF-8（BOM付き）で、複数の値は <code> | </code> で区切ります。数式と誤認され得る文字列の先頭には安全のためアポストロフィを加えています。元の値はJSONで確認できます。</p>
+   <p>年表の <code>event</code> と出典の <code>number</code> は記事ごとの番号です。<code>sourceNumbers</code> は対応する出典番号を空白で区切っています。手動リンクは矢印の方向に1行、自動推薦は双方向の1組を1行にしています。</p>
+   <p>調査や授業で使う際は <code>status</code> が「出典確認済み」の行を選んでください。リンクは両端の記事の状態を確認してください。最終確認日の最新値は ${esc(data.latestReview)} です。</p></details>
+  <h2 id="outcomes">評価がどう変わったか</h2>
+  <p>類型は一つの記事に複数付くことがあります。数字は出典確認済みの事例数です。分類は誤認や検証の仕組みを示す別の項目です。</p>
+  ${dictionary('outcome',definitions.outcomes,name=>confirmed.filter(c=>c.comparison.types.includes(name)).length)}
+  <h2 id="sources">出典の確認範囲</h2>
+  <p>全記事の出典 ${refs.length.toLocaleString('ja-JP')} 項目を、読んだ資料と範囲で区別しています。同じ資料の再掲も数えています。資料の区分や数だけで結論の確かさや出典間の独立性は判断できません。</p>
+  ${dictionary('scope',definitions.scopes,name=>refs.filter(r=>r.scope===name).length)}
+  <h2 id="comparison">年表・年差・地域</h2>
+  <p>西暦を確認できた ${timed.length} 件に年表があり、${spans.length} 件では比較する二つの出来事を明示しています。例えば、提案が後に支持された年と、論文が撤回された年では意味が違います。年差は暦年の差で、同年は0、比較の根拠がない場合は空欄です。</p>
+  <p>関連地域を確認できた ${located.length} 件について、資料が示す現象、調査、発表、規制などの主な場所を記録しています。現在の国や地域名を目安にしており、一件が複数地域に含まれます。地域の件数には資料の得やすさや選定の偏りが影響します。</p>
+  <h2 id="reviews">再評価履歴</h2>
+  <p>出典や内容を再確認し、根拠を明記した ${histories.length} 件の見直しを掲載しています。書式の変更は含みません。記録を始める前の改稿には履歴がない場合があります。</p>
+  <h2 id="reuse">利用について</h2>
+  <p>本文のライセンスは未決定です。公開データの提供による新たなライセンスの付与はありません。引用先の資料の権利は各提供元に従います。</p>
+  </article><aside class="toc" aria-label="このページの目次"><details open><summary>このページの目次</summary>
+    <a href="#download">ダウンロード</a><a href="#outcomes">類型の定義</a><a href="#sources">出典の確認範囲</a><a href="#comparison">年表・年差・地域</a><a href="#reviews">再評価履歴</a><a href="#reuse">利用について</a>
+  </details></aside></div></main>`;
+}

@@ -5,6 +5,9 @@
 - 検索語: マルチバース, 人間原理, 宇宙定数, ポケット宇宙
 - カテゴリ: 検証困難・反証不能性
 - 事例区分: 未決着の論争（確率予測の条件）
+- 類型: 未決着
+- 比較軸: 検証可能な予測
+- 比較の焦点: あらゆる結果が起こり得る理論で予測の確率をどう定めるか
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,7 +45,7 @@
 
 ## 出典（Sources）
 
-1. Stanford Encyclopedia of Philosophy、[Philosophy of Cosmology](https://plato.stanford.edu/entries/cosmology/)。永遠のインフレーションの測度問題と宇宙定数の予測をめぐる評価を確認。
+1. 〔二次資料〕Stanford Encyclopedia of Philosophy、[Philosophy of Cosmology](https://plato.stanford.edu/entries/cosmology/)。永遠のインフレーションの測度問題と宇宙定数の予測をめぐる評価を確認。
 
 ## 留保・未確認事項（Limitations）
 

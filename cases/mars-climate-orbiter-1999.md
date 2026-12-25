@@ -5,6 +5,12 @@
 - 検索語: マーズクライメイトオービター, 火星探査機, 単位ミス, ヤードポンド法
 - カテゴリ: 安全設計・検証の不足, 危険認識・安全管理の不備
 - 事例区分: 科学・技術事故（データ仕様と運用の連携）
+- 類型: 安全対策の再検討
+- 比較軸: 測定と定義
+- 比較の焦点: 数値の受け渡しで両者が同じ単位を仮定したか
+- 関連地域: US[1]
+- 年表: 1999 探査機を喪失[1] | 1999 第I期の原因報告[1] | 2000 第II期の勧告[2]
+- 年差: 1→2 発生から調査・対策
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-10-01
 
@@ -47,8 +53,8 @@
 
 ## 出典（Sources）
 
-1. Mars Climate Orbiter Mishap Investigation Board (1999-11-10). *Phase I Report*. [NASA公式PDF](https://discovery.larc.nasa.gov/pdf_files/MCO_report_2.pdf)。Executive Summary、§4–5を中心に確認。原因認定と寄与要因を区別した一次調査報告。
-2. 同委員会 (2000-03-13). *Report on Project Management in NASA*. [NASA公式PDF](https://discovery.larc.nasa.gov/discovery/PDF_FILES/mars_climate_orbiter_phaseII.pdf)。Executive Summaryと§2の人員・資源・連絡の評価を確認。付録を含む全頁の通読ではない。
+1. 〔公的調査報告〕Mars Climate Orbiter Mishap Investigation Board (1999-11-10). *Phase I Report*. [NASA公式PDF](https://discovery.larc.nasa.gov/pdf_files/MCO_report_2.pdf)。Executive Summary、§4–5を中心に確認。原因認定と寄与要因を区別した一次調査報告。
+2. 〔公的調査報告〕同委員会 (2000-03-13). *Report on Project Management in NASA*. [NASA公式PDF](https://discovery.larc.nasa.gov/discovery/PDF_FILES/mars_climate_orbiter_phaseII.pdf)。Executive Summaryと§2の人員・資源・連絡の評価を確認。付録を含む全頁の通読ではない。
 
 ## 留保・未確認事項（Limitations）
 

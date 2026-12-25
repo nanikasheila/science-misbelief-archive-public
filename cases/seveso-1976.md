@@ -5,6 +5,12 @@
 - 検索語: セベソ, セヴェソ, ダイオキシン, 化学工場事故
 - カテゴリ: 安全設計・検証の不足, 危険認識・安全管理の不備
 - 事例区分: 科学・技術事故（反応制御と地域防護）
+- 類型: 安全対策の再検討
+- 比較軸: 複数の要因の連鎖
+- 比較の焦点: 工場での異常検知と周囲の防護はどうつながるか
+- 関連地域: IT[1]
+- 年表: 1976 セベソの工場事故[1] | 1982 欧州で重大事故を扱う指令[2]
+- 年差: 1→2 発生から調査・対策
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-10-01
 
@@ -47,9 +53,9 @@ HSEはTCDDに帰属する人の死亡は報告していない一方、健康被�
 
 ## 出典（Sources）
 
-1. UK Health and Safety Executive. *Icmesa chemical company, Seveso, Italy. 10th July 1976*. [事故解説](https://www.hse.gov.uk/comah/sragtech/caseseveso76.htm)。事故概要・技術的対策の不備を確認。Leesの技術書を参照した後年の公的解説で、原調査報告そのものではない。
-2. European Commission, Joint Research Centre. *The Seveso Directive*. [制度の公式解説](https://minerva.jrc.ec.europa.eu/en/content/minerva/ff6958de-16ad-455e-94f6-764e56668f58/the_seveso_directive)。1982年の成立、事業者・当局の役割の説明を確認。
-3. European Commission. *Industrial accidents*. [欧州委員会の政策ページ](https://environment.ec.europa.eu/topics/industrial-emissions-and-safety/industrial-accidents_en)。重大事故の予防と影響低減、緊急計画・公衆への情報に関する制度概要を確認。各国の運用全体を検証したものではない。
+1. 〔機関解説〕UK Health and Safety Executive. *Icmesa chemical company, Seveso, Italy. 10th July 1976*. [事故解説](https://www.hse.gov.uk/comah/sragtech/caseseveso76.htm)。事故概要・技術的対策の不備を確認。Leesの技術書を参照した後年の公的解説で、原調査報告そのものではない。
+2. 〔機関解説〕European Commission, Joint Research Centre. *The Seveso Directive*. [制度の公式解説](https://minerva.jrc.ec.europa.eu/en/content/minerva/ff6958de-16ad-455e-94f6-764e56668f58/the_seveso_directive)。1982年の成立、事業者・当局の役割の説明を確認。
+3. 〔機関解説〕European Commission. *Industrial accidents*. [欧州委員会の政策ページ](https://environment.ec.europa.eu/topics/industrial-emissions-and-safety/industrial-accidents_en)。重大事故の予防と影響低減、緊急計画・公衆への情報に関する制度概要を確認。各国の運用全体を検証したものではない。
 
 ## 留保・未確認事項（Limitations）
 

@@ -5,6 +5,10 @@
 - 検索語: バイオリズム, 要注意日, 危険日, 誕生日占い, 体内時計
 - カテゴリ: 疑似科学への接近, 技術的誤伝・概念誤解
 - 事例区分: 周期説の予測検証
+- 類型: 裏付け不足
+- 比較軸: 検証可能な予測
+- 比較の焦点: 生年月日から割り出した日付に事故や病気が集中するか
+- 年表: 1978 産業事故で検証[1] | 2011 心筋梗塞の入院日で検証[2] | 2026 バイオリズム説を回顧[3]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,9 +46,9 @@
 
 ## 出典（Sources）
 
-1. Persinger MA et al. (1978), No evidence for relationship between biorhythms and industrial accidents. [Europe PMC](https://europepmc.org/article/MED/662540)。収載要旨を確認。
-2. Joncas SX et al. (2011), Biorhythm theory does not predict admission for acute myocardial infarction. [Europe PMC](https://europepmc.org/article/MED/21299417)。収載要旨を確認。
-3. Touitou Y et al. (2026), The biorhythm concept revisited: A narrative critical review and epistemological analysis of a persisting but scientifically invalid term in chronobiology. [Europe PMC](https://europepmc.org/article/MED/41902722)。収載要旨を確認。
+1. 〔要旨〕Persinger MA et al. (1978), No evidence for relationship between biorhythms and industrial accidents. [Europe PMC](https://europepmc.org/article/MED/662540)。収載要旨を確認。
+2. 〔要旨〕Joncas SX et al. (2011), Biorhythm theory does not predict admission for acute myocardial infarction. [Europe PMC](https://europepmc.org/article/MED/21299417)。収載要旨を確認。
+3. 〔要旨〕Touitou Y et al. (2026), The biorhythm concept revisited: A narrative critical review and epistemological analysis of a persisting but scientifically invalid term in chronobiology. [Europe PMC](https://europepmc.org/article/MED/41902722)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

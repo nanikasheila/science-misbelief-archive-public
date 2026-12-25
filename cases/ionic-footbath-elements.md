@@ -5,6 +5,11 @@
 - 検索語: イオンデトックス, デトックスフットバス, 足湯, イオンクレンズ, IonCleanse, 老廃物
 - カテゴリ: 実験汚染
 - 事例区分: 装置だけを動かした対照との比較
+- 類型: 主張の否定
+- 比較軸: 比較対照
+- 比較の焦点: 足を入れなかった場合にも水中の金属が増えるか
+- 関連地域: CA[1]
+- 年表: 2010 足浴器の比較試験[1] | 2011 結果を公開[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,7 +47,7 @@
 
 ## 出典（Sources）
 
-1. D. A. Kennedy ほか（2011年公開、2012年巻）、[Objective Assessment of an Ionic Footbath (IonCleanse): Testing Its Ability to Remove Potentially Toxic Elements from the Body](https://pmc.ncbi.nlm.nih.gov/articles/PMC3228292/)。PMC公開版で要旨、足を入れない比較、腐食に関する議論、限界と結論を確認。
+1. 〔原著本文〕D. A. Kennedy ほか（2011年公開、2012年巻）、[Objective Assessment of an Ionic Footbath (IonCleanse): Testing Its Ability to Remove Potentially Toxic Elements from the Body](https://pmc.ncbi.nlm.nih.gov/articles/PMC3228292/)。PMC公開版で要旨、足を入れない比較、腐食に関する議論、限界と結論を確認。
 
 ## 留保・未確認事項（Limitations）
 

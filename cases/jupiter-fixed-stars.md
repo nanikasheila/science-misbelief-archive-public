@@ -5,6 +5,11 @@
 - 検索語: ガリレオ衛星, メディチ星, 木星の四大衛星, 星界の使者
 - カテゴリ: 観測誤認
 - 事例区分: 観測中の自己修正
+- 類型: 範囲・解釈の修正
+- 比較軸: 競合する説明
+- 比較の焦点: 明るい点の並びの変化から恒星と衛星を区別できるか
+- 関連地域: IT[1]
+- 年表: 1610 位置の変化を記録し公刊[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +47,8 @@
 
 ## 出典（Sources）
 
-1. ガリレオ（1610年、E. S. Carlos英訳、1880年）、[The Sidereal Messenger](https://www.gutenberg.org/files/46036/46036-h/46036-h.htm)。Project Gutenberg所収版の1月7〜11日の観測記録、45〜48頁付近を確認。
-2. Stanford Encyclopedia of Philosophy、[Galileo Galilei](https://plato.stanford.edu/entries/galileo/)。伝記部分のメディチ家との交渉と第3.2節の衛星の発表を確認。
+1. 〔原資料〕ガリレオ（1610年、E. S. Carlos英訳、1880年）、[The Sidereal Messenger](https://www.gutenberg.org/files/46036/46036-h/46036-h.htm)。Project Gutenberg所収版の1月7〜11日の観測記録、45〜48頁付近を確認。
+2. 〔二次資料〕Stanford Encyclopedia of Philosophy、[Galileo Galilei](https://plato.stanford.edu/entries/galileo/)。伝記部分のメディチ家との交渉と第3.2節の衛星の発表を確認。
 
 ## 留保・未確認事項（Limitations）
 

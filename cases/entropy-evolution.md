@@ -5,6 +5,9 @@
 - 検索語: 熱力学第2法則, 進化論, エントロピー, 創造論
 - カテゴリ: 技術的誤伝・概念誤解, 文化的・宗教的誤認との交錯
 - 事例区分: 物理法則の適用範囲
+- 類型: 主張の否定
+- 比較軸: 一般化の範囲
+- 比較の焦点: 周囲とエネルギーをやり取りする系にどの条件で法則を使えるか
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,7 +45,7 @@
 
 ## 出典（Sources）
 
-1. Stanford Encyclopedia of Philosophy、[Creationism](https://plato.stanford.edu/entries/creationism/)。創造科学の成立と第2節の反論の比較を確認。
+1. 〔二次資料〕Stanford Encyclopedia of Philosophy、[Creationism](https://plato.stanford.edu/entries/creationism/)。創造科学の成立と第2節の反論の比較を確認。
 
 ## 留保・未確認事項（Limitations）
 

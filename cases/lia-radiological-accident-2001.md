@@ -5,6 +5,12 @@
 - 検索語: 放射線事故, 被ばく, ジョージア
 - カテゴリ: 危険認識・安全管理の不備
 - 事例区分: 科学・技術事故（線源管理と危険認識）
+- 類型: 安全対策の再検討
+- 比較軸: 防護の前提
+- 比較の焦点: 管理を離れた物の危険を周囲の人が認識できるか
+- 関連地域: GE[1]
+- 年表: 2001 リアで住民が被ばく[1] | 2002 線源を回収[1]
+- 年差: 1→2 発生から調査・対策
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-10-01
 
@@ -53,8 +59,8 @@ IAEAは経験の共有、一般診療医への放射線障害の教育、専門�
 
 ## 出典（Sources）
 
-1. International Atomic Energy Agency (2014). *The Radiological Accident in Lia, Georgia*. STI/PUB/1660. [公式報告書PDF](https://www-pub.iaea.org/MTCD/Publications/PDF/Pub1660web-81061875.pdf)。当局提供情報、支援・事故調査・医療記録をまとめた一次的な調査報告。序文・編集注、§1.3、§2.2–2.3、§5.4、§6、§7.1、§9.5、§10を中心に確認。印刷頁3–9、36–42、136–138など。全166 PDFページを通読したわけではなく、治療法や付録の計算全体は独立検証していない。
-2. IPSN (2002-02-22). *Grave accident de source en Géorgie : l'un des irradiés est pris en charge par l'Hôpital d'Instruction des Armées Percy*. [ASNRが掲載する当時の公的発表](https://recherche-expertise.asnr.fr/actualites/grave-accident-source-georgie-lun-irradies-est-pris-charge-par-lhopital-dinstruction)。本文を確認。医療支援の経過を伝える同時代資料として用い、初期の線量・予後の推定を最終評価へ置き換えない。
+1. 〔公的調査報告〕International Atomic Energy Agency (2014). *The Radiological Accident in Lia, Georgia*. STI/PUB/1660. [公式報告書PDF](https://www-pub.iaea.org/MTCD/Publications/PDF/Pub1660web-81061875.pdf)。当局提供情報、支援・事故調査・医療記録をまとめた一次的な調査報告。序文・編集注、§1.3、§2.2–2.3、§5.4、§6、§7.1、§9.5、§10を中心に確認。印刷頁3–9、36–42、136–138など。全166 PDFページを通読したわけではなく、治療法や付録の計算全体は独立検証していない。
+2. 〔原資料〕IPSN (2002-02-22). *Grave accident de source en Géorgie : l'un des irradiés est pris en charge par l'Hôpital d'Instruction des Armées Percy*. [ASNRが掲載する当時の公的発表](https://recherche-expertise.asnr.fr/actualites/grave-accident-source-georgie-lun-irradies-est-pris-charge-par-lhopital-dinstruction)。本文を確認。医療支援の経過を伝える同時代資料として用い、初期の線量・予後の推定を最終評価へ置き換えない。
 
 ## 留保・未確認事項（Limitations）
 

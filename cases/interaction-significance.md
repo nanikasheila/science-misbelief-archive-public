@@ -5,6 +5,10 @@
 - 検索語: 交互作用, 有意差, P値, 統計の誤解
 - カテゴリ: 解析ミス・統計錯誤, 技術的誤伝・概念誤解
 - 事例区分: 統計手法の監査
+- 類型: 範囲・解釈の修正
+- 比較軸: 不確かさの解釈
+- 比較の焦点: 片方だけが有意なとき両者の差も有意か
+- 年表: 2011 神経科学の論文で差の検定を点検[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,7 +46,7 @@
 
 ## 出典（Sources）
 
-1. Nieuwenhuis S et al. (2011), Erroneous analyses of interactions in neuroscience: a problem of significance. [Europe PMC](https://europepmc.org/article/MED/21878926)。収載要旨の該当記述を確認。
+1. 〔要旨〕Nieuwenhuis S et al. (2011), Erroneous analyses of interactions in neuroscience: a problem of significance. [Europe PMC](https://europepmc.org/article/MED/21878926)。収載要旨の該当記述を確認。
 
 ## 留保・未確認事項（Limitations）
 

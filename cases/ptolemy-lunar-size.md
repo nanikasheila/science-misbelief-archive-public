@@ -5,6 +5,10 @@
 - 検索語: 月の視直径, 天動説, レギオモンタヌス, スーパームーン
 - カテゴリ: 理論バイアス, 原因帰属・モデルの不完全さ
 - 事例区分: 学説史（位置予測と距離の不整合）
+- 類型: 範囲・解釈の修正
+- 比較軸: 検証可能な予測
+- 比較の焦点: 月の位置を予測する模型は見かけの大きさにも合うか
+- 年表: 1463 注解が完成[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +46,8 @@
 
 ## 出典（Sources）
 
-1. Stanford Encyclopedia of Philosophy、[Nicolaus Copernicus](https://plato.stanford.edu/entries/copernicus/)。第2.1節の円運動、天体位置の予測、レギオモンタヌスによる批判を確認。
-2. 米航空宇宙局（NASA）、[Supermoons](https://science.nasa.gov/moon/supermoons/)。月の遠近と満月の見かけの大きさの比較を確認。
+1. 〔二次資料〕Stanford Encyclopedia of Philosophy、[Nicolaus Copernicus](https://plato.stanford.edu/entries/copernicus/)。第2.1節の円運動、天体位置の予測、レギオモンタヌスによる批判を確認。
+2. 〔機関解説〕米航空宇宙局（NASA）、[Supermoons](https://science.nasa.gov/moon/supermoons/)。月の遠近と満月の見かけの大きさの比較を確認。
 
 ## 留保・未確認事項（Limitations）
 

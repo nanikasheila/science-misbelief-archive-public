@@ -5,6 +5,10 @@
 - 検索語: TFA, 超短鎖PFAS, ブドウ, フッ素化合物
 - カテゴリ: 長期残留物質に対する誤評価
 - 事例区分: 曝露経路の再評価
+- 類型: 未決着
+- 比較軸: 長期の影響
+- 比較の焦点: 長期の濃度変化から健康影響をどこまで推論できるか
+- 年表: 2026 ワインの測定記録を総説で検討[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,7 +46,7 @@
 
 ## 出典（Sources）
 
-1. Moscato A et al. (2026), Occurrence of Trifluoroacetic Acid in Wine and Its Relevance for Dietary Exposure and Human Health: A Narrative Review. [Europe PMC](https://europepmc.org/article/MED/42347352)。収載要旨の該当記述を確認。
+1. 〔要旨〕Moscato A et al. (2026), Occurrence of Trifluoroacetic Acid in Wine and Its Relevance for Dietary Exposure and Human Health: A Narrative Review. [Europe PMC](https://europepmc.org/article/MED/42347352)。収載要旨の該当記述を確認。
 
 ## 留保・未確認事項（Limitations）
 

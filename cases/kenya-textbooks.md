@@ -5,6 +5,11 @@
 - 検索語: ケニア, 小学校, 学力, テストの点数, 教科書無償配布, 教材, 英語, 教育格差
 - カテゴリ: 解析ミス・統計錯誤, 原因帰属・モデルの不完全さ
 - 事例区分: 平均への期待と児童の習熟度による違い
+- 類型: 範囲・解釈の修正
+- 比較軸: 一般化の範囲
+- 比較の焦点: 配られた教科書を読んで使えるのはどの児童か
+- 関連地域: KE[2]
+- 年表: 1995 配布事業の開始[2] | 2009 研究論文の公表[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +47,8 @@
 
 ## 出典（Sources）
 
-1. Glewwe P・Kremer M・Moulin S（2009年）、[Many Children Left Behind? Textbooks and Test Scores in Kenya](https://www.aeaweb.org/articles?id=10.1257/app.1.1.112)。米国経済学会の収載要旨で平均点と開始時の成績別の結果、教科書の言語を確認。
-2. J-PAL、[Textbooks and Test Scores in Kenya](https://www.povertyactionlab.org/evaluation/textbooks-and-test-scores-kenya)。事業の開始年、対象校と無作為割付け、1年後の成績と教育課程への解釈を研究紹介で確認した上で、一次論文との対応を確認。
+1. 〔要旨〕Glewwe P・Kremer M・Moulin S（2009年）、[Many Children Left Behind? Textbooks and Test Scores in Kenya](https://www.aeaweb.org/articles?id=10.1257/app.1.1.112)。米国経済学会の収載要旨で平均点と開始時の成績別の結果、教科書の言語を確認。
+2. 〔機関解説〕J-PAL、[Textbooks and Test Scores in Kenya](https://www.povertyactionlab.org/evaluation/textbooks-and-test-scores-kenya)。事業の開始年、対象校と無作為割付け、1年後の成績と教育課程への解釈を研究紹介で確認した上で、一次論文との対応を確認。
 
 ## 留保・未確認事項（Limitations）
 

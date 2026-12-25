@@ -5,6 +5,12 @@
 - 検索語: カッター事件, ポリオワクチン, 小児まひ, 予防接種
 - カテゴリ: 安全設計・検証の不足, 危険認識・安全管理の不備
 - 事例区分: 医薬品製造事故（不活化と品質保証）
+- 類型: 安全対策の再検討
+- 比較軸: 防護の前提
+- 比較の焦点: 出荷時の試験で製造上の問題を捉えられたか
+- 関連地域: US[1]
+- 年表: 1955 特定の製造分で被害[1] | 1955 回収と監督強化[1]
+- 年差: 1→2 発生から調査・対策
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-10-01
 
@@ -45,8 +51,8 @@
 
 ## 出典（Sources）
 
-1. CDC (2024), *Historical Vaccine Concerns*. [Cutter Incident: 1955](https://www.cdc.gov/vaccine-safety/historical-concerns/index.html)。試験通過、回収、監督強化と再開の本文を確認。
-2. *Facility-Associated Release of Polioviruses*, Emerging Infectious Diseases 25 (2019). [CDC公開論文PDF](https://wwwnc.cdc.gov/eid/article/25/7/pdfs/18-1703.pdf)。Cutter事件の記述と表2、引用されたNathanson・Langmuirの1963年研究の書誌を確認。後者の全文を読んだという意味ではない。
+1. 〔機関解説〕CDC (2024), *Historical Vaccine Concerns*. [Cutter Incident: 1955](https://www.cdc.gov/vaccine-safety/historical-concerns/index.html)。試験通過、回収、監督強化と再開の本文を確認。
+2. 〔総説・論評本文〕*Facility-Associated Release of Polioviruses*, Emerging Infectious Diseases 25 (2019). [CDC公開論文PDF](https://wwwnc.cdc.gov/eid/article/25/7/pdfs/18-1703.pdf)。Cutter事件の記述と表2、引用されたNathanson・Langmuirの1963年研究の書誌を確認。後者の全文を読んだという意味ではない。
 
 ## 留保・未確認事項（Limitations）
 

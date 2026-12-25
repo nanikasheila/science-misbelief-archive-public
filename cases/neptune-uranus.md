@@ -5,6 +5,10 @@
 - 検索語: アダムズ, ルヴェリエ, 未知の惑星, 摂動
 - カテゴリ: 検証困難・反証不能性
 - 事例区分: 対照例（追加の予測による検証）
+- 類型: 後に支持
+- 比較軸: 独立した証拠
+- 比較の焦点: 知られている惑星の運動から新しい天体の位置を予測できるか
+- 年表: 1846 海王星を発見[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,7 +46,7 @@
 
 ## 出典（Sources）
 
-1. Stanford Encyclopedia of Philosophy、[Underdetermination of Scientific Theory](https://plato.stanford.edu/entries/scientific-underdetermination/)。天王星・水星の軌道と補助仮説の比較を確認。
+1. 〔二次資料〕Stanford Encyclopedia of Philosophy、[Underdetermination of Scientific Theory](https://plato.stanford.edu/entries/scientific-underdetermination/)。天王星・水星の軌道と補助仮説の比較を確認。
 
 ## 留保・未確認事項（Limitations）
 

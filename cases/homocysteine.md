@@ -5,6 +5,11 @@
 - 検索語: ホモシステイン, ビタミンB, 脳梗塞
 - カテゴリ: 原因帰属・モデルの不完全さ
 - 事例区分: 予防仮説の限定
+- 類型: 範囲・解釈の修正
+- 比較軸: 代理指標
+- 比較の焦点: 血液の指標を変えるとどの疾患を防げるか
+- 年表: 2006 濃度を下げる介入の試験[1] | 2017 転帰別のレビュー更新[2]
+- 年差: 1→2 報告から再検討
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +47,8 @@
 
 ## 出典（Sources）
 
-1. Lonn E et al. (2006), Homocysteine lowering with folic acid and B vitamins in vascular disease. [Europe PMC](https://europepmc.org/article/MED/16531613)。収載要旨の該当記述を確認。
-2. Martí-Carvajal AJ et al. (2017), Homocysteine-lowering interventions for preventing cardiovascular events. [Europe PMC](https://europepmc.org/article/MED/28816346)。収載要旨の該当記述を確認。
+1. 〔要旨〕Lonn E et al. (2006), Homocysteine lowering with folic acid and B vitamins in vascular disease. [Europe PMC](https://europepmc.org/article/MED/16531613)。収載要旨の該当記述を確認。
+2. 〔要旨〕Martí-Carvajal AJ et al. (2017), Homocysteine-lowering interventions for preventing cardiovascular events. [Europe PMC](https://europepmc.org/article/MED/28816346)。収載要旨の該当記述を確認。
 
 ## 留保・未確認事項（Limitations）
 

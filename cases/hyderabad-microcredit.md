@@ -5,6 +5,11 @@
 - 検索語: マイクロファイナンス, マイクロクレジット, 貧困削減, グループ融資, 女性の地位, インド, ハイデラバード
 - カテゴリ: 解析ミス・統計錯誤, 原因帰属・モデルの不完全さ
 - 事例区分: 期待された連鎖を複数の生活指標で検討した事例
+- 類型: 期待・宣伝の先行, 範囲・解釈の修正
+- 比較軸: 代理指標
+- 比較の焦点: サービスの利用率は生活全体の改善を表すか
+- 関連地域: IN[1]
+- 年表: 2006 対象地区への導入開始[1] | 2015 評価論文の公表[2]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +47,8 @@
 
 ## 出典（Sources）
 
-1. J-PAL、[Measuring the Impact of Microfinance in Hyderabad, India](https://www.povertyactionlab.org/evaluation/miracle-microfinance-evidence-randomized-evaluation)。研究紹介で小口融資への期待、地区の選定、導入時期と追跡結果を確認。
-2. Banerjee A ほか（2015年）、[The Miracle of Microfinance? Evidence from a Randomized Evaluation](https://www.aeaweb.org/articles?id=10.1257/app.20130533)。米国経済学会の収載要旨で無作為に選んだ地区、借入・事業・家計への効果と再調査を確認。
+1. 〔機関解説〕J-PAL、[Measuring the Impact of Microfinance in Hyderabad, India](https://www.povertyactionlab.org/evaluation/miracle-microfinance-evidence-randomized-evaluation)。研究紹介で小口融資への期待、地区の選定、導入時期と追跡結果を確認。
+2. 〔要旨〕Banerjee A ほか（2015年）、[The Miracle of Microfinance? Evidence from a Randomized Evaluation](https://www.aeaweb.org/articles?id=10.1257/app.20130533)。米国経済学会の収載要旨で無作為に選んだ地区、借入・事業・家計への効果と再調査を確認。
 
 ## 留保・未確認事項（Limitations）
 

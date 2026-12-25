@@ -5,6 +5,11 @@
 - 検索語: ブルーライト眼鏡, ブルーライトカットメガネ, 目の疲れ, PC眼鏡
 - カテゴリ: 原因帰属・モデルの不完全さ
 - 事例区分: 健康商品の効果検証
+- 類型: 裏付け不足
+- 比較軸: 代理指標
+- 比較の焦点: 光を減らす機能が眼精疲労も軽くするか
+- 年表: 2021 眼精疲労への効果を比較[1] | 2023 系統的レビュー[2]
+- 年差: 1→2 報告から再検討
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +47,8 @@ Singhらは症状のあるコンピューター利用者120人を対象に、青
 
 ## 出典（Sources）
 
-1. Singh S et al. (2021), Do Blue-blocking Lenses Reduce Eye Strain From Extended Screen Time? A Double-Masked Randomized Controlled Trial. [Europe PMC](https://europepmc.org/article/MED/33587901)。収載要旨の該当記述を確認。
-2. Singh S et al. (2023), Blue-light filtering spectacle lenses for visual performance, sleep, and macular health in adults. [Europe PMC](https://europepmc.org/article/MED/37593770)。収載要旨の該当記述を確認。
+1. 〔要旨〕Singh S et al. (2021), Do Blue-blocking Lenses Reduce Eye Strain From Extended Screen Time? A Double-Masked Randomized Controlled Trial. [Europe PMC](https://europepmc.org/article/MED/33587901)。収載要旨の該当記述を確認。
+2. 〔要旨〕Singh S et al. (2023), Blue-light filtering spectacle lenses for visual performance, sleep, and macular health in adults. [Europe PMC](https://europepmc.org/article/MED/37593770)。収載要旨の該当記述を確認。
 
 ## 留保・未確認事項（Limitations）
 

@@ -5,6 +5,11 @@
 - 検索語: ひのえうま, 昭和41年, 干支, 迷信, 出生数, 死亡率, 少子化, 1966年生まれ
 - カテゴリ: 文化的・宗教的誤認との交錯, 原因帰属・モデルの不完全さ
 - 事例区分: 迷信の社会的影響を利用した予測が外れた事例
+- 類型: 範囲・解釈の修正
+- 比較軸: 相関と因果
+- 比較の焦点: 出生数の急な減少から同じ世代の死亡リスクも推測できるか
+- 関連地域: JP[1]
+- 年表: 1966 出生数の落ち込み[1] | 2026 若い時期の死亡率分析の公表[3]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,9 +47,9 @@
 
 ## 出典（Sources）
 
-1. 厚生労働省、[令和6年人口動態統計月報年計（概数） 第1表 人口動態総覧の年次推移（PDF）](https://www.mhlw.go.jp/toukei/saikin/hw/jinkou/geppo/nengai24/dl/h1.pdf)。1965〜1967年の出生数と沖縄県に関する脚注を確認。
-2. Hara M et al. (2015), Cultural evolution of hinoeuma superstition controlling human mate choice: The role of half-believer. [Europe PMC](https://europepmc.org/article/MED/26334475)。収載要旨を確認。
-3. Catalano R et al. (2026), Using a fire-horse cohort to estimate mortality associated with dual inheritance stress. [Europe PMC](https://europepmc.org/article/MED/42632182)。収載要旨を確認。
+1. 〔原資料〕厚生労働省、[令和6年人口動態統計月報年計（概数） 第1表 人口動態総覧の年次推移（PDF）](https://www.mhlw.go.jp/toukei/saikin/hw/jinkou/geppo/nengai24/dl/h1.pdf)。1965〜1967年の出生数と沖縄県に関する脚注を確認。
+2. 〔要旨〕Hara M et al. (2015), Cultural evolution of hinoeuma superstition controlling human mate choice: The role of half-believer. [Europe PMC](https://europepmc.org/article/MED/26334475)。収載要旨を確認。
+3. 〔要旨〕Catalano R et al. (2026), Using a fire-horse cohort to estimate mortality associated with dual inheritance stress. [Europe PMC](https://europepmc.org/article/MED/42632182)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

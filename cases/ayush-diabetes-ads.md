@@ -5,6 +5,11 @@
 - 検索語: インド伝統医学, AYUSH, アーユルヴェーダ, 血糖値, 糖尿病広告, 自然療法
 - カテゴリ: メディアによる熱狂, 文化的・宗教的誤認との交錯
 - 事例区分: 印刷物とデジタル広告の内容分析
+- 類型: 期待・宣伝の先行
+- 比較軸: 権威と慣習
+- 比較の焦点: 伝統と科学に訴える広告に検証可能な説明が添えられているか
+- 関連地域: IN[1]
+- 年表: 2026 インドの紙媒体とデジタル広告を調査[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,7 +47,7 @@
 
 ## 出典（Sources）
 
-1. A. Das ほか（2026年）、[Misleading claims in the marketing of diabetes-related Ayush products: A content analysis of advertisements across print and digital media in India](https://pmc.ncbi.nlm.nih.gov/articles/PMC13877091/)。PMC公開版で要旨、媒体と調査時期、質的分析に用いた200件の選び方を確認。
+1. 〔原著本文〕A. Das ほか（2026年）、[Misleading claims in the marketing of diabetes-related Ayush products: A content analysis of advertisements across print and digital media in India](https://pmc.ncbi.nlm.nih.gov/articles/PMC13877091/)。PMC公開版で要旨、媒体と調査時期、質的分析に用いた200件の選び方を確認。
 
 ## 留保・未確認事項（Limitations）
 

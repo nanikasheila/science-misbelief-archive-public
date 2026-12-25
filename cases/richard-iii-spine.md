@@ -5,6 +5,11 @@
 - 検索語: シェイクスピア, レスター, リチャード三世, 脊柱側弯症, 猫背, Richard III, ボズワース
 - カテゴリ: 文化的・宗教的誤認との交錯, 技術的誤伝・概念誤解
 - 事例区分: 歴史的な人物像と身体所見の再評価
+- 類型: 後に支持, 範囲・解釈の修正
+- 比較軸: 史料の読み方
+- 比較の焦点: 戯曲に描かれた身体の特徴のどこまでが骨の所見と合うか
+- 関連地域: GB[2]
+- 年表: 2012 レスターで骨格を発掘[2] | 2014 身元について複数の証拠を報告[2]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,9 +47,9 @@
 
 ## 出典（Sources）
 
-1. University of Leicester、[Richard III: Discovery and identification – Scoliosis](https://le.ac.uk/richard-iii/identification/osteology/scoliosis)。発掘調査を行った大学の解説で戯曲との関係、脊柱の復元、外見と歩行に関する説明を確認。
-2. King TE et al. (2014), Identification of the remains of King Richard III. [Europe PMC](https://europepmc.org/article/MED/25463651)。収載要旨を確認。
-3. Byard RW. (2020), King Richard III revisited. [Europe PMC](https://europepmc.org/article/MED/31900841)。収載要旨を確認。
+1. 〔機関解説〕University of Leicester、[Richard III: Discovery and identification – Scoliosis](https://le.ac.uk/richard-iii/identification/osteology/scoliosis)。発掘調査を行った大学の解説で戯曲との関係、脊柱の復元、外見と歩行に関する説明を確認。
+2. 〔要旨〕King TE et al. (2014), Identification of the remains of King Richard III. [Europe PMC](https://europepmc.org/article/MED/25463651)。収載要旨を確認。
+3. 〔要旨〕Byard RW. (2020), King Richard III revisited. [Europe PMC](https://europepmc.org/article/MED/31900841)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

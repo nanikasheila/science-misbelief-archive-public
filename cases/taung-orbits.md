@@ -5,6 +5,12 @@
 - 検索語: タウング・チャイルド, タウングの子供, カンムリクマタカ, Taung child, アウストラロピテクス・アフリカヌス, 南アフリカ
 - カテゴリ: 観測誤認
 - 事例区分: 観察点の追加で仮説が支持された対照例
+- 類型: 後に支持, 対照例
+- 比較軸: 独立した証拠
+- 比較の焦点: 現生の動物の骨と比べると見落としていた傷が見えるか
+- 関連地域: ZA[2], CI[1]
+- 年表: 1995 大型猛禽類による捕食説[1] | 2006 現生のサルの骨と照合して眼窩の傷を報告[1][2]
+- 年差: 1→2 提案から支持
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +48,8 @@
 
 ## 出典（Sources）
 
-1. McGraw WS et al. (2006), Primate remains from African crowned eagle (Stephanoaetus coronatus) nests in Ivory Coast's Tai Forest: implications for primate predation and early hominid taphonomy in South Africa. [Europe PMC](https://europepmc.org/article/MED/16596589)。収載要旨を確認。
-2. Berger LR. (2006), Brief communication: predatory bird damage to the Taung type-skull of Australopithecus africanus Dart 1925. [Europe PMC](https://europepmc.org/article/MED/16739138)。収載要旨を確認。
+1. 〔要旨〕McGraw WS et al. (2006), Primate remains from African crowned eagle (Stephanoaetus coronatus) nests in Ivory Coast's Tai Forest: implications for primate predation and early hominid taphonomy in South Africa. [Europe PMC](https://europepmc.org/article/MED/16596589)。収載要旨を確認。
+2. 〔要旨〕Berger LR. (2006), Brief communication: predatory bird damage to the Taung type-skull of Australopithecus africanus Dart 1925. [Europe PMC](https://europepmc.org/article/MED/16739138)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

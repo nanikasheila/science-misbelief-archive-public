@@ -5,6 +5,11 @@
 - 検索語: エクソンバルデス号, 原油流出, プリンスウィリアム湾, Exxon Valdez
 - カテゴリ: 長期残留物質に対する誤評価
 - 事例区分: 環境事故後のリスク再評価
+- 類型: 範囲・解釈の修正
+- 比較軸: 長期の影響
+- 比較の焦点: 目に見える油が減れば生態系は回復したと言えるか
+- 関連地域: US[1]
+- 年表: 1989 原油流出[1] | 2003 長期曝露と間接的な影響を報告[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,7 +47,7 @@ Petersonらが2003年に振り返った当時の評価では、個体群への�
 
 ## 出典（Sources）
 
-1. Peterson CH et al. (2003), Long-term ecosystem response to the Exxon Valdez oil spill. [Europe PMC](https://europepmc.org/article/MED/14684812)。収載要旨の該当記述を確認。
+1. 〔要旨〕Peterson CH et al. (2003), Long-term ecosystem response to the Exxon Valdez oil spill. [Europe PMC](https://europepmc.org/article/MED/14684812)。収載要旨の該当記述を確認。
 
 ## 留保・未確認事項（Limitations）
 

@@ -5,6 +5,12 @@
 - 検索語: 宇宙の神秘, プラトン立体, 正多面体宇宙モデル, 惑星の数
 - カテゴリ: 理論バイアス
 - 事例区分: 学説史（既知の個数に合う説明）
+- 類型: 主張の否定
+- 比較軸: モデルの仮定
+- 比較の焦点: 既知の惑星の数を説明する規則は新しい惑星を許すか
+- 関連地域: AT[1]
+- 年表: 1596 正多面体仮説を公刊[1] | 1621 円からのずれの説明を断念したと追記[2] | 1781 天王星を発見[3]
+- 年差: 1→2 報告から修正
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,9 +48,9 @@
 
 ## 出典（Sources）
 
-1. セント・アンドルーズ大学 MacTutor、[Johannes Kepler](https://mathshistory.st-andrews.ac.uk/Biographies/Kepler/)。1596年の宇宙モデル、正多面体の順序と軌道の大きさの比較を確認。
-2. Stanford Encyclopedia of Philosophy、[Johannes Kepler](https://plato.stanford.edu/entries/kepler/)。第1・3節、正多面体仮説と1621年版の注に関する記述を確認。
-3. 米航空宇宙局（NASA）、[Uranus Facts](https://science.nasa.gov/uranus/facts/)。1781年の発見と惑星としての受容を確認。
+1. 〔機関解説〕セント・アンドルーズ大学 MacTutor、[Johannes Kepler](https://mathshistory.st-andrews.ac.uk/Biographies/Kepler/)。1596年の宇宙モデル、正多面体の順序と軌道の大きさの比較を確認。
+2. 〔二次資料〕Stanford Encyclopedia of Philosophy、[Johannes Kepler](https://plato.stanford.edu/entries/kepler/)。第1・3節、正多面体仮説と1621年版の注に関する記述を確認。
+3. 〔機関解説〕米航空宇宙局（NASA）、[Uranus Facts](https://science.nasa.gov/uranus/facts/)。1781年の発見と惑星としての受容を確認。
 
 ## 留保・未確認事項（Limitations）
 

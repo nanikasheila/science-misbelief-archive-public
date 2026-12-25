@@ -5,6 +5,11 @@
 - 検索語: 信用創造, 貨幣乗数, マネーサプライ, 融資, 銀行預金, 中央銀行, お金の仕組み
 - カテゴリ: 技術的誤伝・概念誤解
 - 事例区分: 銀行貸出と預金の成立順を取り違える通説
+- 類型: 範囲・解釈の修正
+- 比較軸: モデルの仮定
+- 比較の焦点: 銀行が貸し出すとき預金と負債はどう動くか
+- 関連地域: GB[1]
+- 年表: 2014 中央銀行の解説公表[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +47,8 @@
 
 ## 出典（Sources）
 
-1. イングランド銀行（2014年3月14日）、[Money creation in the modern economy](https://www.bankofengland.co.uk/quarterly-bulletin/2014/q1/money-creation-in-the-modern-economy)。公表日と公式概要で銀行の仲介・貨幣乗数に関する通説と金融政策の関係を確認。
-2. McLeay M・Radia A・Thomas R（2014年）、[Money creation in the modern economy（Quarterly Bulletin、PDF）](https://www.bankofengland.co.uk/-/media/boe/files/quarterly-bulletin/2014/money-creation-in-the-modern-economy.pdf)。冒頭の通説の整理、図1の説明で銀行と借り手の貸借対照表、融資を制約する要素を確認。
+1. 〔機関解説〕イングランド銀行（2014年3月14日）、[Money creation in the modern economy](https://www.bankofengland.co.uk/quarterly-bulletin/2014/q1/money-creation-in-the-modern-economy)。公表日と公式概要で銀行の仲介・貨幣乗数に関する通説と金融政策の関係を確認。
+2. 〔原資料〕McLeay M・Radia A・Thomas R（2014年）、[Money creation in the modern economy（Quarterly Bulletin、PDF）](https://www.bankofengland.co.uk/-/media/boe/files/quarterly-bulletin/2014/money-creation-in-the-modern-economy.pdf)。冒頭の通説の整理、図1の説明で銀行と借り手の貸借対照表、融資を制約する要素を確認。
 
 ## 留保・未確認事項（Limitations）
 

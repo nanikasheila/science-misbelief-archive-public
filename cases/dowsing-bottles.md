@@ -5,6 +5,10 @@
 - 検索語: 振り子占い, ダウジング, 二重盲検
 - カテゴリ: 文化的・宗教的誤認との交錯
 - 事例区分: 境界領域の対照試験
+- 類型: 裏付け不足
+- 比較軸: 比較対照
+- 比較の焦点: 中身を伏せても偶然を上回るか
+- 年表: 2002 二重盲検で瓶を判別する成績を検証[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,7 +46,7 @@ McCarneyらによれば、ホメオパシーの一部ではダウジングを処
 
 ## 出典（Sources）
 
-1. McCarney R et al. (2002), Can homeopaths detect homeopathic medicines by dowsing? A randomized, double-blind, placebo-controlled trial. [Europe PMC](https://europepmc.org/article/MED/11934908)。収載要旨の該当記述を確認。
+1. 〔要旨〕McCarney R et al. (2002), Can homeopaths detect homeopathic medicines by dowsing? A randomized, double-blind, placebo-controlled trial. [Europe PMC](https://europepmc.org/article/MED/11934908)。収載要旨の該当記述を確認。
 
 ## 留保・未確認事項（Limitations）
 

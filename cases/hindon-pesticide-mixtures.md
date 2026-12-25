@@ -5,6 +5,11 @@
 - 検索語: インド農地, 農薬の代謝物, 地中の残留農薬, ミミズ
 - カテゴリ: 長期残留物質に対する誤評価
 - 事例区分: 監視範囲の再評価
+- 類型: 範囲・解釈の修正
+- 比較軸: 代理指標
+- 比較の焦点: 計算上の生態リスクと現地での被害を区別できるか
+- 関連地域: IN[1]
+- 年表: 2024 土壌を採取[1] | 2026 深さと混合物を考慮した結果を公表[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,7 +47,7 @@ Shahらが問題にしたのは、表土にある元の農薬を中心にした�
 
 ## 出典（Sources）
 
-1. Shah SS et al. (2026), Pesticide and metabolite residue mixtures in subtropical agroecosystem soils: The inconvenient truth. [Europe PMC](https://europepmc.org/article/MED/41861458)。収載要旨の該当記述を確認。
+1. 〔要旨〕Shah SS et al. (2026), Pesticide and metabolite residue mixtures in subtropical agroecosystem soils: The inconvenient truth. [Europe PMC](https://europepmc.org/article/MED/41861458)。収載要旨の該当記述を確認。
 
 ## 留保・未確認事項（Limitations）
 

@@ -5,6 +5,12 @@
 - 検索語: CFC-11, フロン11, オゾン層, モントリオール議定書, 波照間島, コサン観測所, 山東省, 河北省
 - カテゴリ: 原因帰属・モデルの不完全さ
 - 事例区分: 減少速度の変化を手掛かりにした排出源の再評価
+- 類型: 範囲・解釈の修正
+- 比較軸: 測定と定義
+- 比較の焦点: 大気中濃度の低下と年間排出量の増加は両立するか
+- 関連地域: CN[2], JP[2], KR[2]
+- 年表: 2018 世界の排出増加を報告[1] | 2019 中国東部の寄与を推定[2] | 2021 中国東部の推定排出量の低下を報告[3]
+- 年差: 1→3 報告から再検討
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -43,9 +49,9 @@
 
 ## 出典（Sources）
 
-1. Montzka SA et al. (2018), An unexpected and persistent increase in global emissions of ozone-depleting CFC-11. [Europe PMC](https://europepmc.org/article/MED/29769666)。収載要旨を確認。
-2. Rigby M et al. (2019), Increase in CFC-11 emissions from eastern China based on atmospheric observations. [Europe PMC](https://europepmc.org/article/MED/31118523)。収載要旨を確認。
-3. Park S et al. (2021), A decline in emissions of CFC-11 and related chemicals from eastern China. [Europe PMC](https://europepmc.org/article/MED/33568814)。収載要旨を確認。
+1. 〔要旨〕Montzka SA et al. (2018), An unexpected and persistent increase in global emissions of ozone-depleting CFC-11. [Europe PMC](https://europepmc.org/article/MED/29769666)。収載要旨を確認。
+2. 〔要旨〕Rigby M et al. (2019), Increase in CFC-11 emissions from eastern China based on atmospheric observations. [Europe PMC](https://europepmc.org/article/MED/31118523)。収載要旨を確認。
+3. 〔要旨〕Park S et al. (2021), A decline in emissions of CFC-11 and related chemicals from eastern China. [Europe PMC](https://europepmc.org/article/MED/33568814)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

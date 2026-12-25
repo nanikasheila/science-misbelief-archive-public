@@ -5,6 +5,11 @@
 - 検索語: アーユルベーダ, インド伝統医学, 重金属
 - カテゴリ: 文化的・宗教的誤認との交錯, 危険認識・安全管理の不備
 - 事例区分: 伝統製剤の安全性評価
+- 類型: 安全対策の再検討
+- 比較軸: 防護の前提
+- 比較の焦点: 製造管理の表示から金属含有量の安全性まで分かるか
+- 関連地域: US[1], IN[2]
+- 年表: 2004 ボストンの製品を調査[1] | 2008 通信販売の製品を調査[2]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -44,10 +49,10 @@
 
 ## 出典（Sources）
 
-1. Saper RB et al. (2004), Heavy metal content of ayurvedic herbal medicine products. [Europe PMC](https://europepmc.org/article/MED/15598918)。収載要旨の該当記述を確認。
-2. Saper RB et al. (2008), Lead, mercury, and arsenic in US- and Indian-manufactured Ayurvedic medicines sold via the Internet. [PMC](https://pmc.ncbi.nlm.nih.gov/articles/PMC2755247/)。収載本文の表2と表4に関する記述で製造国別の比較、金属の検出割合と表示の範囲を確認。
-3. 米国国立補完統合衛生センター（NCCIH）、[Ayurvedic Medicine: In Depth](https://www.nccih.nih.gov/health/ayurvedic-medicine-in-depth)。伝統的な位置づけと一部製品の金属に関する注意を確認。
-4. JAMA（2008年）[Incorrect Numbers in Text](https://doi.org/10.1001/jama.300.14.1652-a)。Crossrefの同誌300巻14号1652頁の訂正題名と対象のみ確認。
+1. 〔要旨〕Saper RB et al. (2004), Heavy metal content of ayurvedic herbal medicine products. [Europe PMC](https://europepmc.org/article/MED/15598918)。収載要旨の該当記述を確認。
+2. 〔原著本文〕Saper RB et al. (2008), Lead, mercury, and arsenic in US- and Indian-manufactured Ayurvedic medicines sold via the Internet. [PMC](https://pmc.ncbi.nlm.nih.gov/articles/PMC2755247/)。収載本文の表2と表4に関する記述で製造国別の比較、金属の検出割合と表示の範囲を確認。
+3. 〔機関解説〕米国国立補完統合衛生センター（NCCIH）、[Ayurvedic Medicine: In Depth](https://www.nccih.nih.gov/health/ayurvedic-medicine-in-depth)。伝統的な位置づけと一部製品の金属に関する注意を確認。
+4. 〔書誌のみ〕JAMA（2008年）[Incorrect Numbers in Text](https://doi.org/10.1001/jama.300.14.1652-a)。Crossrefの同誌300巻14号1652頁の訂正題名と対象のみ確認。
 
 ## 留保・未確認事項（Limitations）
 

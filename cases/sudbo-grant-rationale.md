@@ -5,6 +5,12 @@
 - 検索語: Jon Sudbø, ヨン・スードボ, 口腔白板症, DNA量, 倍数性, 予後予測, 研究助成
 - カテゴリ: 意図的な捏造・不正
 - 事例区分: 予備データと研究進捗の虚偽報告
+- 類型: 研究不正の認定
+- 比較軸: 記録と原データ
+- 比較の焦点: 申請時の根拠とその後の進捗報告を両方確認したか
+- 関連地域: NO[1], US[1]
+- 年表: 2001 白板症の予後論文を発表[2] | 2006 同論文を撤回[3] | 2007 米国で除外措置に合意[1]
+- 年差: 1→2 公表から撤回
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,9 +48,9 @@
 
 ## 出典（Sources）
 
-1. 米研究公正局（ORI）、[Case Summary: Sudbo, Jon](https://ori.hhs.gov/case-summary-sudbo-jon)。公衆衛生局の判断、研究費申請と進捗報告の認定事項、論文への資金提供の区別、合意の内容を確認。
-2. Sudbø J et al. (2001), DNA content as a prognostic marker in patients with oral leukoplakia. [Europe PMC](https://europepmc.org/article/MED/11320386)。収載要旨を確認。
-3. Curfman GD ほか（2006年）、[Retraction: Sudbø J et al.（口腔白板症に関する2報）](https://europepmc.org/article/MED/17079770)。Europe PMCで撤回告知の書誌と対象の2001年、2004年の論文への対応を確認。
+1. 〔公的調査概要〕米研究公正局（ORI）、[Case Summary: Sudbo, Jon](https://ori.hhs.gov/case-summary-sudbo-jon)。公衆衛生局の判断、研究費申請と進捗報告の認定事項、論文への資金提供の区別、合意の内容を確認。
+2. 〔要旨〕Sudbø J et al. (2001), DNA content as a prognostic marker in patients with oral leukoplakia. [Europe PMC](https://europepmc.org/article/MED/11320386)。収載要旨を確認。
+3. 〔書誌のみ〕Curfman GD ほか（2006年）、[Retraction: Sudbø J et al.（口腔白板症に関する2報）](https://europepmc.org/article/MED/17079770)。Europe PMCで撤回告知の書誌と対象の2001年、2004年の論文への対応を確認。
 
 ## 留保・未確認事項（Limitations）
 

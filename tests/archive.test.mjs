@@ -273,3 +273,126 @@ test('source links preserve parenthesized paths and escaped queries through publ
   write(root,'_site/cases/alpha.html',html.replace(href,href.split(')')[0]));
   assert.match(run(root,'check-site.mjs').stderr,/alpha source URLs/);
 });
+
+function described(name) {
+  return article(name).replace('検査用の架空資料','天文学、統計学、天文学')
+    .replace('1. [検査用URL]', '1. 〔原著本文〕[検査用URL]')
+    .replace('- 年代:', [
+      '- 類型: 後に支持, 対照例',
+      '- 比較軸: 信号と背景',
+      '- 比較の焦点: 別の観察で裏付けられたか',
+      '- 関連地域: JP[1], US[1]',
+      '- 年表: 1900 提案[1] | 1900 再検証[1]',
+      '- 年差: 1→2 提案から支持',
+      '- 年代:'
+    ].join('\n'))+
+    '\n## 再評価履歴（Review History）\n\n- 2026-08-01 原著を再確認。[1]\n- 2026-09-30 説明を修正。[1]\n';
+}
+function describedFixture(t) {
+  const root=fixture(t);
+  for(const name of ['alpha','beta']) write(root,'cases/'+name+'.md',described(name));
+  return root;
+}
+test('one annotated article drives linked events, source scopes, filters, reviews, JSON and CSV',t=>{
+  const root=describedFixture(t);
+  build(root);
+  const html=read(root,'_site/cases/alpha.html');
+  const articleSearch=search(root).alpha;
+  assert.match(html,/id="comparison"/);
+  assert.match(html,/href="#source-1"/);
+  assert.match(html,/id="event-2"/);
+  assert.match(html,/id="review-history"/);
+  assert.match(html,/同じ年/);
+  assert.match(html,/href="\.\.\/data\.html#scope-\d+"/);
+  assert.deepEqual(articleSearch.subjects,['天文・宇宙','科学史・方法論']);
+  assert.deepEqual(articleSearch.places,['JP','US']);
+  assert.deepEqual(articleSearch.types,['後に支持','対照例']);
+  assert.deepEqual(articleSearch.scopes,['原著本文']);
+  const data=JSON.parse(read(root,'_site/data/archive.json'));
+  assert.deepEqual(data.counts,{total:2,confirmed:2,candidates:0});
+  assert.equal(data.articles[0].comparison.interval.years,0);
+  assert.equal(data.articles[0].comparison.events[0].label,'提案');
+  assert.deepEqual(data.articles[0].history.map(h=>h.date),['2026-08-01','2026-09-30']);
+  assert.deepEqual(data.articles[0].references[0].urls,['https://example.invalid/source']);
+  assert.equal(data.articles[1].links.automatic[0].slug,'alpha');
+  assert.equal(read(root,'_site/data/links.csv').match(/automatic/g).length,1);
+  assert(read(root,'_site/data/events.csv').includes('"alpha","2","1900","再検証","1"'));
+  assert.equal(read(root,'_site/data/places.csv').split('\r\n').length,6);
+  write(root,'_site/data/history.csv','');
+  assert.match(run(root,'check-site.mjs').stderr,/history.csv export/);
+});
+test('unlocated cases, optional spans, years BCE and dates spanning the era boundary',t=>{
+  const root=describedFixture(t);
+  write(root,'cases/alpha.md',described('alpha').replace(/^- (関連地域|年表|年差):.*\n/gm,''));
+  write(root,'cases/beta.md',described('beta').replace('1900 提案','-3 提案').replace('1900 再検証','2 再検証'));
+  const [a,b]=loadArchive(root).cases;
+  assert.deepEqual(a.comparison.places,[]);
+  assert.deepEqual(a.comparison.events,[]);
+  assert.equal(a.comparison.interval,null);
+  assert.equal(b.comparison.interval.years,4);
+  build(root);
+  assert.match(read(root,'_site/cases/beta.html'),/紀元前3年/);
+});
+test('validation fails on invented labels, misplaced citations, missing fields and inconsistent dates',t=>{
+  const root=describedFixture(t);
+  const check=(text,problem)=>{
+    write(root,'cases/alpha.md',text);
+    assert.throws(()=>loadArchive(root),problem);
+  };
+  const a=described('alpha');
+  for(const [before,after,problem] of [
+    ['原著本文','全文推定',/scope/],
+    ['〔原著本文〕','',/scope/],
+    ['後に支持, 対照例','後に支持, 後に支持',/類型/],
+    ['後に支持','未認定の評決',/類型/],
+    ['信号と背景','未定義',/比較軸/],
+    ['- 比較の焦点:', '- 誤記:',/incomplete comparison/],
+    ['JP[1]','JP',/関連地域/],
+    ['JP[1]','ZZ[1]',/関連地域/],
+    ['JP[1]','US[1]',/関連地域/],
+    ['JP[1]','JP[9]',/comparison citation/],
+    ['1900 提案','0 提案',/年表/],
+    ['1900 提案','1901 提案',/年表/],
+    ['再検証[1]','再検証',/年表/],
+    ['再検証[1]','提案[1]',/duplicate event/],
+    ['再検証[1]','再検証[1][1]',/comparison citation/],
+    ['1900 再検証','2030 再検証',/年表/],
+    ['1→2','2→1',/年差/],
+    ['1→2','1→3',/年差/],
+    ['提案から支持','疑問から断定',/年差/],
+    ['2026-08-01','2026-02-30',/history/],
+    ['2026-08-01','2026-10-01',/history/],
+    ['2026-09-30 説明','2026-07-31 説明',/history/],
+    ['原著を再確認。[1]','原著を再確認。[2]',/comparison citation/],
+    ['原著を再確認。[1]','原著を再確認。',/comparison citation/],
+    ['出典確認済み','未検証候補',/candidate must not/]
+  ]) check(a.replace(before,after),problem);
+  check(a.replaceAll('文章。[1]','文章。'),/inline citation/);
+  check(article('alpha'),/missing comparison/);
+});
+test('scope and dated review on a candidate do not imply identification or verification',t=>{
+  const root=describedFixture(t);
+  write(root,'cases/beta.md',article('beta','分類A','未検証候補')
+    .replace('1. [検査','1. 〔二次資料〕[検査')+
+    '\n## 再評価履歴（Review History）\n\n- 2026-09-30 別件と判明。[1]\n');
+  build(root);
+  const data=JSON.parse(read(root,'_site/data/archive.json'));
+  assert.equal(data.counts.confirmed,1);
+  assert.equal(data.articles[1].comparison,null);
+  assert.equal(data.articles[1].history.length,1);
+  assert(!read(root,'_site/data/events.csv').includes('"beta"'));
+  assert.deepEqual(data.articles[1].links.automatic,[]);
+});
+test('export handles quotes and newlines and prevents spreadsheet formulas while preserving numeric years',async()=>{
+  const {csv}=await import('../scripts/public-data.mjs');
+  const text=csv(['s','t','n'],[['x, "y"\nz','=123',-44],['+1','  ＠test','-a']]);
+  assert.equal(text,'\uFEFF"s","t","n"\r\n"x, ""y""\nz","\'=123","-44"\r\n"\'+1","\'  ＠test","\'-a"\r\n');
+});
+test('short English searches respect word boundaries without losing Japanese aliases',t=>{
+  const root=fixture(t);
+  write(root,'cases/alpha.md',article('alpha').replace('検査用の架空資料','生成ＡＩ・医療情報'));
+  const find=finder.prepare(searchData(loadArchive(root).cases));
+  for (const word of ['AI','人工知能','ＡＩ','えーあい']) {
+    assert.deepEqual(find(word).map(x=>x.slug),['alpha'],word+' should not match Claims');
+  }
+});

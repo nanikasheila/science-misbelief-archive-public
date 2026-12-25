@@ -5,6 +5,11 @@
 - 検索語: がん検診, 癌検診, 早期発見, リードタイム, 生存率
 - カテゴリ: 技術的誤伝・概念誤解, 解析ミス・統計錯誤
 - 事例区分: 検診指標の解釈
+- 類型: 範囲・解釈の修正
+- 比較軸: 代理指標
+- 比較の焦点: 診断からの生存率で死亡の減少を判断できるか
+- 関連地域: US[1]
+- 年表: 2008 生存率の解釈を検討[2] | 2012 米国の医師への調査を報告[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +47,8 @@ Wegwarthらの調査では、検診を受けた集団でより多くのがんが
 
 ## 出典（Sources）
 
-1. Wegwarth O et al. (2012), Do physicians understand cancer screening statistics? A national survey of primary care physicians in the United States. [Europe PMC](https://europepmc.org/article/MED/22393129)。収載要旨の該当記述を確認。
-2. Duffy SW et al. (2008), Correcting for lead time and length bias in estimating the effect of screen detection on cancer survival. [Europe PMC](https://europepmc.org/article/MED/18504245)。収載要旨の該当記述を確認。
+1. 〔要旨〕Wegwarth O et al. (2012), Do physicians understand cancer screening statistics? A national survey of primary care physicians in the United States. [Europe PMC](https://europepmc.org/article/MED/22393129)。収載要旨の該当記述を確認。
+2. 〔要旨〕Duffy SW et al. (2008), Correcting for lead time and length bias in estimating the effect of screen detection on cancer survival. [Europe PMC](https://europepmc.org/article/MED/18504245)。収載要旨の該当記述を確認。
 
 ## 留保・未確認事項（Limitations）
 

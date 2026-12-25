@@ -5,6 +5,11 @@
 - 検索語: ベンガルハゲワシ, ジクロフェナク, 家畜用医薬品, 腎不全, 猛禽類, 腐肉食
 - カテゴリ: 原因帰属・モデルの不完全さ
 - 事例区分: 因果関係の検証（死因から地域全体の減少へ）
+- 類型: 対照例
+- 比較軸: 独立した証拠
+- 比較の焦点: 個体の死因を特定すれば地域全体の減少率も説明できるか
+- 関連地域: PK[1], IN[3], NP[2]
+- 年表: 2004 パキスタンなどで原因を報告[1] | 2006 インドが動物用製造の許可を撤回[3]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,9 +47,9 @@
 
 ## 出典（Sources）
 
-1. Oaks JL et al. (2004), Diclofenac residues as the cause of vulture population decline in Pakistan. [Europe PMC](https://europepmc.org/article/MED/14745453)。収載要旨を確認。
-2. Shultz S et al. (2004), Diclofenac poisoning is widespread in declining vulture populations across the Indian subcontinent. [Europe PMC](https://europepmc.org/article/MED/15801603)。収載要旨を確認。
-3. R. E. Green ほか（2007年）、[Rate of Decline of the Oriental White-Backed Vulture Population in India Estimated from a Survey of Diclofenac Residues in Carcasses of Ungulates](https://pmc.ncbi.nlm.nih.gov/articles/PMC1930156/)。PMC公開版の要旨と序論・考察の家畜の薬と2006年のインドの措置を確認。
+1. 〔要旨〕Oaks JL et al. (2004), Diclofenac residues as the cause of vulture population decline in Pakistan. [Europe PMC](https://europepmc.org/article/MED/14745453)。収載要旨を確認。
+2. 〔要旨〕Shultz S et al. (2004), Diclofenac poisoning is widespread in declining vulture populations across the Indian subcontinent. [Europe PMC](https://europepmc.org/article/MED/15801603)。収載要旨を確認。
+3. 〔原著本文〕R. E. Green ほか（2007年）、[Rate of Decline of the Oriental White-Backed Vulture Population in India Estimated from a Survey of Diclofenac Residues in Carcasses of Ungulates](https://pmc.ncbi.nlm.nih.gov/articles/PMC1930156/)。PMC公開版の要旨と序論・考察の家畜の薬と2006年のインドの措置を確認。
 
 ## 留保・未確認事項（Limitations）
 

@@ -5,6 +5,11 @@
 - 検索語: グリホサート, アミノメチルホスホン酸, ナタネ, PRZM
 - カテゴリ: 長期残留物質に対する誤評価
 - 事例区分: 圃場観測による予測の再評価
+- 類型: 範囲・解釈の修正
+- 比較軸: モデルの仮定
+- 比較の焦点: 元の化合物が減ると分解産物も減るか
+- 関連地域: FR[1]
+- 年表: 2008 分解産物の予測量と実測を比較[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,7 +47,7 @@ Mamyらは、グリホサート耐性ナタネの導入に伴う除草剤の切�
 
 ## 出典（Sources）
 
-1. Mamy L et al. (2008), Measurement and modelling of glyphosate fate compared with that of herbicides replaced as a result of the introduction of glyphosate-resistant oilseed rape. [Europe PMC](https://europepmc.org/article/MED/18205189)。収載要旨の該当記述を確認。
+1. 〔要旨〕Mamy L et al. (2008), Measurement and modelling of glyphosate fate compared with that of herbicides replaced as a result of the introduction of glyphosate-resistant oilseed rape. [Europe PMC](https://europepmc.org/article/MED/18205189)。収載要旨の該当記述を確認。
 
 ## 留保・未確認事項（Limitations）
 

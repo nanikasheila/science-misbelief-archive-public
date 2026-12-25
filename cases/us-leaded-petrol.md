@@ -5,6 +5,12 @@
 - 検索語: 四エチル鉛, エチルガソリン, オクタン価, 無鉛化, ガソリン添加剤, TEL, NHANES
 - カテゴリ: 社会的・政治的圧力, 危険認識・安全管理の不備
 - 事例区分: 代替手段と健康影響をめぐる政策判断の遅れ
+- 類型: 対応の遅れ
+- 比較軸: 警告と初動
+- 比較の焦点: 既に汚染が広がった集団の平均値を安全の基準にしていないか
+- 関連地域: US[1]
+- 年表: 1925 ガソリンへの鉛添加に専門家が警告[1] | 1973 EPAが鉛の段階的削減を決定[3]
+- 年差: 1→2 警告から対応
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -43,11 +49,11 @@
 
 ## 出典（Sources）
 
-1. H. Needleman、D. Gee、欧州環境庁（2013年）、[Late lessons from early warnings, Lead in petrol](https://www.eea.europa.eu/publications/late-lessons-2)。要約版PDF第3章13頁、1925年の警告、研究資金と通常値をめぐる論争、段階的な廃止後の土壌を確認。
-2. Kovarik W. (2005), Ethyl-leaded gasoline: how a classic occupational disease became an international public health disaster. [Europe PMC](https://europepmc.org/article/MED/16350473)。収載要旨を確認。
-3. 米環境保護庁（1973年11月28日）、[EPA Requires Phase-Out of Lead in All Grades of Gasoline](https://www.epa.gov/archive/epa/aboutepa/epa-requires-phase-out-lead-all-grades-gasoline.html)。規則公表時の説明とガソリン・塗料など複数の曝露源の評価を確認。
-4. Pirkle JL et al. (1994), The decline in blood lead levels in the United States. The National Health and Nutrition Examination Surveys (NHANES). [Europe PMC](https://europepmc.org/article/MED/8028141)。収載要旨を確認。
-5. 米環境保護庁（1996年1月29日）、[EPA Takes Final Step in Phaseout of Leaded Gasoline](https://www.epa.gov/archive/epa/aboutepa/epa-takes-final-step-phaseout-leaded-gasoline.html)。削減基準と1996年の販売禁止の適用範囲、代替手段への言及を確認。
+1. 〔公的総括資料〕H. Needleman、D. Gee、欧州環境庁（2013年）、[Late lessons from early warnings, Lead in petrol](https://www.eea.europa.eu/publications/late-lessons-2)。要約版PDF第3章13頁、1925年の警告、研究資金と通常値をめぐる論争、段階的な廃止後の土壌を確認。
+2. 〔要旨〕Kovarik W. (2005), Ethyl-leaded gasoline: how a classic occupational disease became an international public health disaster. [Europe PMC](https://europepmc.org/article/MED/16350473)。収載要旨を確認。
+3. 〔原資料〕米環境保護庁（1973年11月28日）、[EPA Requires Phase-Out of Lead in All Grades of Gasoline](https://www.epa.gov/archive/epa/aboutepa/epa-requires-phase-out-lead-all-grades-gasoline.html)。規則公表時の説明とガソリン・塗料など複数の曝露源の評価を確認。
+4. 〔要旨〕Pirkle JL et al. (1994), The decline in blood lead levels in the United States. The National Health and Nutrition Examination Surveys (NHANES). [Europe PMC](https://europepmc.org/article/MED/8028141)。収載要旨を確認。
+5. 〔機関解説〕米環境保護庁（1996年1月29日）、[EPA Takes Final Step in Phaseout of Leaded Gasoline](https://www.epa.gov/archive/epa/aboutepa/epa-takes-final-step-phaseout-leaded-gasoline.html)。削減基準と1996年の販売禁止の適用範囲、代替手段への言及を確認。
 
 ## 留保・未確認事項（Limitations）
 

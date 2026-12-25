@@ -5,6 +5,12 @@
 - 検索語: Arunoday Bhan, ラパチニブ, iPS細胞, 電子顕微鏡写真
 - カテゴリ: 意図的な捏造・不正
 - 事例区分: 研究不正の行政認定
+- 類型: 研究不正の認定
+- 比較軸: 記録と原データ
+- 比較の焦点: 写真は説明された処置の結果を示すか
+- 関連地域: US[1]
+- 年表: 2021 画像を論文で公表[1] | 2024 撤回と公的認定[1][2]
+- 年差: 1→2 公表から撤回
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +48,8 @@ ORIによると、写真は提供者から得た、薬を載せていない血�
 
 ## 出典（Sources）
 
-1. 米研究公正局（ORI、2024年公示）、[Case Summary: Bhan, Arunoday K.](https://ori.hhs.gov/content/case-summary-bhan-arunoday-k)。顕微鏡写真の由来、対象論文と申請書、監督の合意を確認。
-2. Scientific Reports（2024年3月）、[血小板による薬剤送達の論文の撤回告知](https://europepmc.org/article/MED/38472273)。Europe PMC掲載の告知書誌と撤回対象の対応を確認。
+1. 〔公的調査概要〕米研究公正局（ORI、2024年公示）、[Case Summary: Bhan, Arunoday K.](https://ori.hhs.gov/content/case-summary-bhan-arunoday-k)。顕微鏡写真の由来、対象論文と申請書、監督の合意を確認。
+2. 〔書誌のみ〕Scientific Reports（2024年3月）、[血小板による薬剤送達の論文の撤回告知](https://europepmc.org/article/MED/38472273)。Europe PMC掲載の告知書誌と撤回対象の対応を確認。
 
 ## 留保・未確認事項（Limitations）
 

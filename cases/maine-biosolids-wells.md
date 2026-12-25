@@ -5,6 +5,11 @@
 - 検索語: 下水汚泥肥料, バイオソリッド, 有機フッ素化合物, PFOA, PFOS, 井戸水
 - カテゴリ: 長期残留物質に対する誤評価
 - 事例区分: 見過ごされた曝露経路（農地と自家用井戸）
+- 類型: 安全対策の再検討
+- 比較軸: 代替策の副作用
+- 比較の焦点: 汚泥を農地で再利用した後にどの経路から人に届くか
+- 関連地域: US[1]
+- 年表: 2020 州が井戸水検査を開始[1] | 2025 井戸水と血清の比較を報告[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +47,8 @@
 
 ## 出典（Sources）
 
-1. R. Criswell ほか（2025年）、[Concentrations of per- and polyfluoroalkyl substances (PFAS) in private well drinking water and serum of individuals exposed to PFAS through biosolids](https://pmc.ncbi.nlm.nih.gov/articles/PMC13195896/)。PMC掲載版のメイン州の調査経緯、検査対象と考察を確認。
-2. 米環境保護庁（EPA、2025年）、[Draft Sewage Sludge Risk Assessment for PFOA and PFOS](https://www.epa.gov/biosolids/draft-sewage-sludge-risk-assessment-perfluorooctanoic-acid-pfoa-and-perfluorooctane)。公表案の対象となる使用法と意見募集の告知を確認。
+1. 〔原著本文〕R. Criswell ほか（2025年）、[Concentrations of per- and polyfluoroalkyl substances (PFAS) in private well drinking water and serum of individuals exposed to PFAS through biosolids](https://pmc.ncbi.nlm.nih.gov/articles/PMC13195896/)。PMC掲載版のメイン州の調査経緯、検査対象と考察を確認。
+2. 〔原資料〕米環境保護庁（EPA、2025年）、[Draft Sewage Sludge Risk Assessment for PFOA and PFOS](https://www.epa.gov/biosolids/draft-sewage-sludge-risk-assessment-perfluorooctanoic-acid-pfoa-and-perfluorooctane)。公表案の対象となる使用法と意見募集の告知を確認。
 
 ## 留保・未確認事項（Limitations）
 

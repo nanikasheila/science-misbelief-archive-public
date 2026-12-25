@@ -5,6 +5,10 @@
 - 検索語: パワーストーン, 紅水晶, クリスタルヒーリング, 天然石, プラセボ
 - カテゴリ: 疑似科学への接近, 文化的・宗教的誤認との交錯
 - 事例区分: 個別試験（信念と割り付けの区別）
+- 類型: 裏付け不足
+- 比較軸: 期待と暗示
+- 比較の焦点: 症状の変化は石の種類と事前の信念のどちらに対応したか
+- 年表: 2025 外観を揃えた対照試験[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,7 +46,7 @@
 
 ## 出典（Sources）
 
-1. Escolà-Gascón Á et al. (2025), Placebo effects in alternative medical treatments for anxiety: false hope or healing potential? [Europe PMC](https://europepmc.org/article/MED/40855750)。収載要旨を確認。
+1. 〔要旨〕Escolà-Gascón Á et al. (2025), Placebo effects in alternative medical treatments for anxiety: false hope or healing potential? [Europe PMC](https://europepmc.org/article/MED/40855750)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

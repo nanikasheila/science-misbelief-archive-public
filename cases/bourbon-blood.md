@@ -5,6 +5,12 @@
 - 検索語: フランス革命, ブルボン家, ひょうたん, ルイ十六世, Louis XVI, Henri IV, 王家のDNA
 - カテゴリ: 文化的・宗教的誤認との交錯, 原因帰属・モデルの不完全さ
 - 事例区分: 由来の伝承と親族資料による再検討
+- 類型: 裏付け不足
+- 比較軸: 資料の真正性
+- 比較の焦点: 由来が未確定な遺物同士で身元を証明できるか
+- 関連地域: FR[1]
+- 年表: 2011 血痕について報告[1] | 2013 別の遺物と比較[2] | 2014 親族との不一致と追加の解析を公表[3][4]
+- 年差: 1→3 報告から再検討
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,10 +48,10 @@
 
 ## 出典（Sources）
 
-1. Lalueza-Fox C et al. (2011), Genetic analysis of the presumptive blood from Louis XVI, King of France. [Europe PMC](https://europepmc.org/article/MED/20940110)。収載要旨を確認。
-2. Charlier P et al. (2013), Genetic comparison of the head of Henri IV and the presumptive blood from Louis XVI (both Kings of France). [Europe PMC](https://europepmc.org/article/MED/23283403)。収載要旨を確認。
-3. Larmuseau MH et al. (2014), Genetic genealogy reveals true Y haplogroup of House of Bourbon contradicting recent identification of the presumed remains of two French Kings. [Europe PMC](https://europepmc.org/article/MED/24105374)。収載要旨を確認。
-4. Olalde I et al. (2014), Genomic analysis of the blood attributed to Louis XVI (1754-1793), king of France. [Europe PMC](https://europepmc.org/article/MED/24763138)。収載要旨を確認。
+1. 〔要旨〕Lalueza-Fox C et al. (2011), Genetic analysis of the presumptive blood from Louis XVI, King of France. [Europe PMC](https://europepmc.org/article/MED/20940110)。収載要旨を確認。
+2. 〔要旨〕Charlier P et al. (2013), Genetic comparison of the head of Henri IV and the presumptive blood from Louis XVI (both Kings of France). [Europe PMC](https://europepmc.org/article/MED/23283403)。収載要旨を確認。
+3. 〔要旨〕Larmuseau MH et al. (2014), Genetic genealogy reveals true Y haplogroup of House of Bourbon contradicting recent identification of the presumed remains of two French Kings. [Europe PMC](https://europepmc.org/article/MED/24105374)。収載要旨を確認。
+4. 〔要旨〕Olalde I et al. (2014), Genomic analysis of the blood attributed to Louis XVI (1754-1793), king of France. [Europe PMC](https://europepmc.org/article/MED/24763138)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

@@ -235,3 +235,84 @@ label .icon { position:absolute; pointer-events:none; color:#455959 }
 .related-suggestions small { display:block; color:var(--muted); line-height:1.7; margin-top:.15rem }
 .related-suggestions ul { margin-bottom:0 }
 .related-suggestions li+li { padding-top:.7em; border-top:1px solid var(--rule) }
+
+/* Reading aids and the data dictionary */
+.totals { display:flex; flex-wrap:wrap; align-items:center; gap:.35em 1.2em; margin-top:1em; font-size:.81rem; color:var(--muted) }
+.totals b { color:var(--accent); font-size:.89rem }
+.totals b::before { content:""; display:inline-block; vertical-align:.1em; border-radius:50%; background:currentColor; width:.48em; height:.48em; margin-right:.6em }
+#more-filters { grid-column:1/-1; min-width:0; line-height:1.6 }
+#more-filters summary { font-size:.85rem; color:var(--accent); font-weight:600; width:fit-content; padding:.2rem }
+#more-filters>div { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.7rem; margin-top:.8rem }
+#more-filters p { font-size:.8rem; margin:.7rem 0 0; color:var(--muted) }
+#more-count { color:#8f4e10 }
+.card h3 { overflow-wrap:anywhere }
+.comparison { margin:1.8rem 0 2.2rem; background:white; border:1px solid var(--rule); border-radius:12px; padding:1.35rem 1.6rem; font-size:.96rem; line-height:1.75 }
+.prose .comparison h2 { font-family:inherit; line-height:1.5; color:var(--accent); border:0; padding:0; margin:0 0 .75rem; font-size:.84rem; letter-spacing:.09em }
+.compare-question>span { display:block; font-size:.83rem; color:var(--muted) }
+.compare-question p { font:700 1.19rem/1.68 var(--serif); margin:.2rem 0 .65rem; text-wrap:pretty }
+.outcomes,.origins { display:flex; flex-wrap:wrap; align-items:center; gap:.5em .8em; color:var(--muted); font-size:.83rem }
+.origins { margin:1rem 0 0 }
+.outcomes a,.scope-label { background:#e9f3ef; color:#10544d; font-weight:600; font-size:.81rem; display:inline-block; border-radius:5px; padding:.12em .62em; text-decoration:none }
+.outcomes a:hover,.scope-label:hover { text-decoration:underline; background:#fff1d8 }
+.topic-link { display:inline-block; margin-top:.9rem; font-weight:600; font-size:.9rem }
+.prose .chronology { padding:0; margin:1rem 0 .6rem; list-style:none }
+.chronology li { position:relative; display:grid; grid-template-columns:5.4rem minmax(0,1fr); margin:0; padding:.45rem 0 .45rem 1.35rem; gap:.25rem }
+.chronology b { font-variant-numeric:tabular-nums; white-space:nowrap; font-weight:500; color:var(--muted) }
+.chronology li::before { content:""; position:absolute; left:4px; top:0; bottom:0; width:1px; background:#adc6bd }
+.chronology li:first-child::before { top:1.28rem }
+.chronology li:last-child::before { bottom:calc(100% - 1.28rem) }
+.chronology li::after { content:""; background:white; width:7px; height:7px; border:1px solid #6a9488; position:absolute; left:0; top:calc(1.28rem - 4px); border-radius:50% }
+.chronology li.endpoint::after { background:var(--accent); border-color:var(--accent) }
+.chronology .endpoint b { color:var(--accent); font-weight:700 }
+.prose .year-gap { margin:.55rem 0; border-left:3px solid #c4854c; border-radius:2px 6px 6px 2px; padding:.7rem 1rem; background:#faf6eb; color:#644425; font-size:.88rem }
+.year-gap strong { display:inline-block; padding-left:.45rem; font-weight:700 }
+.year-gap small { display:block; font-size:.79rem; line-height:1.6; color:#6b5941; margin-top:.25rem }
+.prose li[id^=source-] { margin-bottom:1.35rem }
+.prose .scope-label { font-size:.79rem; vertical-align:.1em }
+.related-suggestions li>span:not(.badge) { display:block; font-size:.87rem; margin:.2em 0 }
+.report-title { padding:2.6rem 0 1.5rem; border-bottom:1px solid var(--rule) }
+.report-title h1 { font:700 clamp(1.6rem,3vw,2.45rem)/1.5 var(--serif); margin:.3em 0 }
+.report-title>p:last-child { color:var(--muted); max-width:44rem }
+.kicker { color:var(--accent); font:700 .77rem/1.4 Georgia,serif; letter-spacing:.16em }
+.downloads { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.55rem; margin:1rem 0 1.25rem }
+.downloads a { display:flex; justify-content:space-between; align-items:center; gap:.8rem; background:white; border:1px solid var(--rule); border-radius:8px; font-size:.95rem; text-decoration:none; padding:.8rem 1rem }
+.downloads a:first-child { grid-column:1/-1; background:#0b625c; color:white }
+.downloads a:hover { border-color:var(--accent); text-decoration:underline }
+.downloads span { font-size:.78rem; white-space:nowrap; font-weight:bold }
+.notes { font-size:.92rem }
+.notes summary { color:var(--accent); font-weight:600; padding-block:.5em }
+.glossary { margin:1em 0; font-size:.94rem }
+.glossary div { display:grid; grid-template-columns:11rem 1fr; gap:1em; border-top:1px solid var(--rule); padding:1em .2em; line-height:1.7; scroll-margin-top:2rem }
+.glossary div:target { background:#ffedbf; border-color:#b07327; padding-inline:.8em }
+.glossary dt { font-weight:700 }
+.glossary dt span { display:inline-block; margin-left:.3em; color:var(--accent); font-weight:500; font-size:.84rem }
+.glossary dd { margin:0; color:#405555 }
+@media(max-width:930px){
+  #more-filters>div { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .masthead nav { gap:.95rem }
+  .brand { letter-spacing:0 }
+}
+@media(max-width:680px){
+  .wrap { width:min(91%,1160px) }
+  .masthead nav { gap:10px }
+  .downloads { grid-template-columns:1fr }
+  .comparison { padding:1.1rem 1rem; margin:1.4rem 0 }
+  .compare-question p { font-size:1.06rem }
+  .chronology li { grid-template-columns:4rem minmax(0,1fr); font-size:.87rem; padding-left:1.05rem }
+  .glossary div { display:block }
+  .glossary dd { margin-top:.3em }
+  .report-title { padding:1.7rem 0 1rem; font-size:.92rem }
+  .totals { margin-top:.45rem }
+  #more-filters>div { gap:.45rem }
+}
+@media(max-width:540px){
+  .masthead .wrap { display:flex; flex-direction:column; gap:.2rem; padding:10px 0 0; align-items:flex-start }
+  .masthead .brand { font-size:1.1rem; gap:9px }
+  .masthead nav { height:42px; align-items:center; justify-content:space-between; gap:.3rem; font-size:.81rem }
+  .masthead nav a:first-child { display:flex }
+  #shuffle { border:none; padding:0 5px; min-height:38px }
+  #shuffle span { display:inline; font-size:.79rem }
+  .hero { padding-top:1.25rem }
+  .hero img { width:min(74%,295px) }
+}
+@media(max-width:405px){ #shuffle span { display:none } }

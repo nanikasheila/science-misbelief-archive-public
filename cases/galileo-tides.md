@@ -5,6 +5,12 @@
 - 検索語: 天文対話, 潮の満ち干, 月の引力, ガリレイ
 - カテゴリ: 理論バイアス
 - 事例区分: 支持された結論と退けられた論拠
+- 類型: 主張の否定
+- 比較軸: 検証可能な予測
+- 比較の焦点: 地球の運動から導いた説明は実際の潮の時刻を予測するか
+- 関連地域: IT[1]
+- 年表: 1616 潮汐の草稿を回覧[1] | 1687 ニュートンが重力で説明[2]
+- 年差: 1→2 報告から修正
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,9 +48,9 @@
 
 ## 出典（Sources）
 
-1. Stanford Encyclopedia of Philosophy、[Galileo Galilei](https://plato.stanford.edu/entries/galileo/)。第3.2節と第5節、潮汐による論証と時刻のずれを確認。
-2. 米海洋大気庁（NOAA）、[What Causes Tides?](https://oceanservice.noaa.gov/education/tutorial_tides/tides02_cause.html)。1687年のニュートンの説明と月・太陽の引力を確認。
-3. 米海洋大気庁（NOAA）、[Types and Causes of Tidal Cycles](https://oceanservice.noaa.gov/education/tutorial_tides/tides07_cycles.html)。日周潮・半日周潮・混合潮と地形による違いを確認。
+1. 〔二次資料〕Stanford Encyclopedia of Philosophy、[Galileo Galilei](https://plato.stanford.edu/entries/galileo/)。第3.2節と第5節、潮汐による論証と時刻のずれを確認。
+2. 〔機関解説〕米海洋大気庁（NOAA）、[What Causes Tides?](https://oceanservice.noaa.gov/education/tutorial_tides/tides02_cause.html)。1687年のニュートンの説明と月・太陽の引力を確認。
+3. 〔機関解説〕米海洋大気庁（NOAA）、[Types and Causes of Tidal Cycles](https://oceanservice.noaa.gov/education/tutorial_tides/tides07_cycles.html)。日周潮・半日周潮・混合潮と地形による違いを確認。
 
 ## 留保・未確認事項（Limitations）
 

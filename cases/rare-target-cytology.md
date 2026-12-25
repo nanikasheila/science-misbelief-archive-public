@@ -5,6 +5,11 @@
 - 検索語: 低出現率効果, 視覚探索, 子宮頸がん検診, 細胞診, 偽陰性, low prevalence effect
 - カテゴリ: 観測誤認
 - 事例区分: 観察対象の頻度を変えた判定実験
+- 類型: 対照例
+- 比較軸: 集団の選び方
+- 比較の焦点: まれな対象を頻繁に出す試験で現場の見逃し率を予測できるか
+- 関連地域: US[1], GB[1]
+- 年表: 2005 まれな標的の見落としを報告[2] | 2011 専門家が細胞画像を判定した結果を公表[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,10 +47,10 @@
 
 ## 出典（Sources）
 
-1. Evans KK et al. (2011), Prevalence of abnormalities influences cytologists' error rates in screening for cervical cancer. [Europe PMC](https://europepmc.org/article/MED/22129183)。収載要旨を確認。
-2. Wolfe JM et al. (2005), Cognitive psychology: rare items often missed in visual searches. [Europe PMC](https://europepmc.org/article/MED/15917795)。収載要旨を確認。
-3. Wolfe JM et al. (2007), Low target prevalence is a stubborn source of errors in visual search tasks. [Europe PMC](https://europepmc.org/article/MED/17999575)。収載要旨を確認。
-4. Wolfe JM, Van Wert MJ. (2010), Varying target prevalence reveals two dissociable decision criteria in visual search. [Europe PMC](https://europepmc.org/article/MED/20079642)。収載要旨を確認。
+1. 〔要旨〕Evans KK et al. (2011), Prevalence of abnormalities influences cytologists' error rates in screening for cervical cancer. [Europe PMC](https://europepmc.org/article/MED/22129183)。収載要旨を確認。
+2. 〔要旨〕Wolfe JM et al. (2005), Cognitive psychology: rare items often missed in visual searches. [Europe PMC](https://europepmc.org/article/MED/15917795)。収載要旨を確認。
+3. 〔要旨〕Wolfe JM et al. (2007), Low target prevalence is a stubborn source of errors in visual search tasks. [Europe PMC](https://europepmc.org/article/MED/17999575)。収載要旨を確認。
+4. 〔要旨〕Wolfe JM, Van Wert MJ. (2010), Varying target prevalence reveals two dissociable decision criteria in visual search. [Europe PMC](https://europepmc.org/article/MED/20079642)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

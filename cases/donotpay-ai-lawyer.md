@@ -5,6 +5,11 @@
 - 検索語: DoNotPay, AI弁護士, ロボット弁護士, 自動法律相談, 専門職の代替, 弁護士並み
 - カテゴリ: メディアによる熱狂, 検証困難・反証不能性
 - 事例区分: 専門家の代替という広い訴求に必要な比較の範囲
+- 類型: 期待・宣伝の先行
+- 比較軸: 測定と定義
+- 比較の焦点: 弁護士と同等という主張をどの業務で何を基準に試したか
+- 関連地域: US[1]
+- 年表: 2024 申立ての公表[1][3] | 2025 最終命令[2]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,9 +47,9 @@
 
 ## 出典（Sources）
 
-1. 米連邦取引委員会（FTC、2024年）、[DoNotPay, Inc., Complaint 232-3042（PDF）](https://www.ftc.gov/system/files/ftc_gov/pdf/DoNotPayInc-Complaint.pdf)。ロボット弁護士としての広告、提供機能、第20項で人間の弁護士との比較試験と専門家の関与を確認。
-2. FTC（2025年）、[DoNotPay, Inc., Decision and Order（PDF）](https://www.ftc.gov/system/files/ftc_gov/pdf/2323042_donotpay_decision_and_order_0.pdf)。専門サービスと同様の性能を示す表示の制約、金銭的救済と消費者向け通知の文面を確認。
-3. FTC（2025年2月公表）、[FTC Finalizes Order with DoNotPay That Prohibits Deceptive ‘AI Lawyer’ Claims](https://www.ftc.gov/news-events/news/press-releases/2025/02/ftc-finalizes-order-donotpay-prohibits-deceptive-ai-lawyer-claims-imposes-monetary-relief-requires)。申立ての公表時期、最終命令の概要と通知対象を確認。
+1. 〔原資料〕米連邦取引委員会（FTC、2024年）、[DoNotPay, Inc., Complaint 232-3042（PDF）](https://www.ftc.gov/system/files/ftc_gov/pdf/DoNotPayInc-Complaint.pdf)。ロボット弁護士としての広告、提供機能、第20項で人間の弁護士との比較試験と専門家の関与を確認。
+2. 〔原資料〕FTC（2025年）、[DoNotPay, Inc., Decision and Order（PDF）](https://www.ftc.gov/system/files/ftc_gov/pdf/2323042_donotpay_decision_and_order_0.pdf)。専門サービスと同様の性能を示す表示の制約、金銭的救済と消費者向け通知の文面を確認。
+3. 〔原資料〕FTC（2025年2月公表）、[FTC Finalizes Order with DoNotPay That Prohibits Deceptive ‘AI Lawyer’ Claims](https://www.ftc.gov/news-events/news/press-releases/2025/02/ftc-finalizes-order-donotpay-prohibits-deceptive-ai-lawyer-claims-imposes-monetary-relief-requires)。申立ての公表時期、最終命令の概要と通知対象を確認。
 
 ## 留保・未確認事項（Limitations）
 

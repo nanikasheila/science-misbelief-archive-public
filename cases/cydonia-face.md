@@ -5,6 +5,11 @@
 - 検索語: シドニア地区, 火星の顔, バイキング1号, マーズ・エクスプレス
 - カテゴリ: 観測誤認
 - 事例区分: 地形写真の解釈と再観測
+- 類型: 範囲・解釈の修正
+- 比較軸: 信号と背景
+- 比較の焦点: 光の向きや撮影条件が変わっても人の顔に見えるか
+- 年表: 1976 火星の顔に見える画像を公表[1] | 1998 別の探査機で再撮影[2] | 2006 高解像度の画像を取得[1]
+- 年差: 1→2 報告から再検討
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +47,8 @@ NASAのマーズ・グローバル・サーベイヤーが1998年に再撮影し
 
 ## 出典（Sources）
 
-1. 欧州宇宙機関（ESA）、[Cydonia – the face on Mars](https://www.esa.int/Science_Exploration/Space_Science/Mars_Express/Cydonia_-_the_face_on_Mars)。1976年の発表、地形と影、再撮影の経緯を確認。
-2. 米航空宇宙局（NASA）、[Face on Mars](https://science.nasa.gov/resource/face-on-mars/)。1998年の撮影記録とバイキング画像上の撮影範囲を確認。
+1. 〔機関解説〕欧州宇宙機関（ESA）、[Cydonia – the face on Mars](https://www.esa.int/Science_Exploration/Space_Science/Mars_Express/Cydonia_-_the_face_on_Mars)。1976年の発表、地形と影、再撮影の経緯を確認。
+2. 〔原資料〕米航空宇宙局（NASA）、[Face on Mars](https://science.nasa.gov/resource/face-on-mars/)。1998年の撮影記録とバイキング画像上の撮影範囲を確認。
 
 ## 留保・未確認事項（Limitations）
 

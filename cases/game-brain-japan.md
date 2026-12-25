@@ -5,6 +5,11 @@
 - 検索語: ゲーム脳の恐怖, 前頭前野, ベータ波, キレる子, テレビゲーム, 脳波
 - カテゴリ: メディアによる熱狂, 技術的誤伝・概念誤解
 - 事例区分: 流行語と研究の射程（測定指標と長期の行動）
+- 類型: 期待・宣伝の先行, 裏付け不足
+- 比較軸: 代理指標
+- 比較の焦点: ゲーム中の脳活動から日常の性格や行動の変化まで分かるか
+- 関連地域: JP[1]
+- 年表: 2005 国会で根拠を質疑[1][2] | 2006 関連する脳血流の研究が掲載[4][5]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,11 +47,11 @@
 
 ## 出典（Sources）
 
-1. 山谷えり子（2005-03-02）、[参議院少子高齢社会に関する調査会第4号、国会会議録](https://kokkai.ndl.go.jp/txt/116214534X00420050302/44)。前頭前野の脳波と感情への影響を結び付ける質疑を確認。
-2. 無藤隆（2005-03-02）、[参議院少子高齢社会に関する調査会第4号、国会会議録](https://kokkai.ndl.go.jp/txt/116214534X00420050302/46)。無藤参考人の証拠に関する評価と睡眠・交友の説明を確認。
-3. 中山成彬（2005-03-17）、[衆議院文部科学委員会第7号、国会会議録](https://kokkai.ndl.go.jp/txt/116205124X00720050317/19)。ゲーム時間や行動の研究についての文部科学大臣答弁を確認。
-4. Matsuda G, Hiraki K. (2006), Sustained decrease in oxygenated hemoglobin during video games in the dorsal prefrontal cortex: a NIRS study of children. [Europe PMC](https://europepmc.org/article/MED/16230030)。収載要旨を確認。
-5. Nagamitsu S et al. (2006), Prefrontal cerebral blood volume patterns while playing video games--a near-infrared spectroscopy study. [Europe PMC](https://europepmc.org/article/MED/16481139)。収載要旨を確認。
+1. 〔原資料〕山谷えり子（2005-03-02）、[参議院少子高齢社会に関する調査会第4号、国会会議録](https://kokkai.ndl.go.jp/txt/116214534X00420050302/44)。前頭前野の脳波と感情への影響を結び付ける質疑を確認。
+2. 〔原資料〕無藤隆（2005-03-02）、[参議院少子高齢社会に関する調査会第4号、国会会議録](https://kokkai.ndl.go.jp/txt/116214534X00420050302/46)。無藤参考人の証拠に関する評価と睡眠・交友の説明を確認。
+3. 〔原資料〕中山成彬（2005-03-17）、[衆議院文部科学委員会第7号、国会会議録](https://kokkai.ndl.go.jp/txt/116205124X00720050317/19)。ゲーム時間や行動の研究についての文部科学大臣答弁を確認。
+4. 〔要旨〕Matsuda G, Hiraki K. (2006), Sustained decrease in oxygenated hemoglobin during video games in the dorsal prefrontal cortex: a NIRS study of children. [Europe PMC](https://europepmc.org/article/MED/16230030)。収載要旨を確認。
+5. 〔要旨〕Nagamitsu S et al. (2006), Prefrontal cerebral blood volume patterns while playing video games--a near-infrared spectroscopy study. [Europe PMC](https://europepmc.org/article/MED/16481139)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

@@ -42,9 +42,9 @@
 
 事件を裏付ける出典は未確認。旧稿そのものは調査対象であり根拠ではない。
 
-1. Scientific American, [Luminous Bacteria](https://doi.org/10.1038/scientificamerican09061902-22307supp), 1902年9月6日。出版社の題名・日付のみ確認。本文未照合。
-2. Debat L. ほか（1883年）[Observations sur la phosphorescence due à des Bactéries](https://doi.org/10.3406/linly.1883.14784)。リヨン植物学会の会報、1巻1号4頁。Perséeの掲載本文で発言の対象を確認。
-3. Harvey E. N.（1920年）[The Nature of Animal Light](https://www.gutenberg.org/files/34450/34450-h/34450-h.htm)。Project Gutenberg収録版、序文vii–viii頁。初期の説明に関する回顧を確認。
+1. 〔書誌のみ〕Scientific American, [Luminous Bacteria](https://doi.org/10.1038/scientificamerican09061902-22307supp), 1902年9月6日。出版社の題名・日付のみ確認。本文未照合。
+2. 〔原資料〕Debat L. ほか（1883年）[Observations sur la phosphorescence due à des Bactéries](https://doi.org/10.3406/linly.1883.14784)。リヨン植物学会の会報、1巻1号4頁。Perséeの掲載本文で発言の対象を確認。
+3. 〔二次資料〕Harvey E. N.（1920年）[The Nature of Animal Light](https://www.gutenberg.org/files/34450/34450-h/34450-h.htm)。Project Gutenberg収録版、序文vii–viii頁。初期の説明に関する回顧を確認。
 
 ## 留保・未確認事項（Limitations）
 

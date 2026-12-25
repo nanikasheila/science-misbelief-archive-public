@@ -5,6 +5,12 @@
 - 検索語: ペイズリー洞窟, オレゴン州, 先クローヴィス, コプロライト, アメリカ大陸, 糞便, 脂質
 - カテゴリ: 実験汚染, 原因帰属・モデルの不完全さ
 - 事例区分: 再検証で一部を支持（堆積物中の移動と試料の由来）
+- 類型: 後に支持, 範囲・解釈の修正
+- 比較軸: 独立した証拠
+- 比較の焦点: 分子が移動した可能性を別の物質の比較で検証できるか
+- 関連地域: US[1]
+- 年表: 2008 糞石のDNAを報告[1] | 2009 同定や年代に異論[2][3] | 2020 脂質の検討で一部の試料の人由来を支持[4]
+- 年差: 1→3 提案から支持
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,10 +48,10 @@
 
 ## 出典（Sources）
 
-1. Gilbert MT et al. (2008), DNA from pre-Clovis human coprolites in Oregon, North America. [Europe PMC](https://europepmc.org/article/MED/18388261)。収載要旨を確認。
-2. Goldberg P et al. (2009), Comment on "DNA from pre-Clovis human coprolites in Oregon, North America". [Europe PMC](https://europepmc.org/article/MED/19589984)。収載要旨を確認。
-3. Poinar H et al. (2009), Comment on "DNA from pre-Clovis human coprolites in Oregon, North America". [Europe PMC](https://europepmc.org/article/MED/19589985)。収載要旨を確認。
-4. L. M. Shillito ほか（2020年）、[Pre-Clovis occupation of the Americas identified by human fecal biomarkers in coprolites from Paisley Caves, Oregon](https://pmc.ncbi.nlm.nih.gov/articles/PMC7363456/)。PMC公開版の要旨、堆積物中での移動の検討と糞石別の判定を確認。
+1. 〔要旨〕Gilbert MT et al. (2008), DNA from pre-Clovis human coprolites in Oregon, North America. [Europe PMC](https://europepmc.org/article/MED/18388261)。収載要旨を確認。
+2. 〔要旨〕Goldberg P et al. (2009), Comment on "DNA from pre-Clovis human coprolites in Oregon, North America". [Europe PMC](https://europepmc.org/article/MED/19589984)。収載要旨を確認。
+3. 〔要旨〕Poinar H et al. (2009), Comment on "DNA from pre-Clovis human coprolites in Oregon, North America". [Europe PMC](https://europepmc.org/article/MED/19589985)。収載要旨を確認。
+4. 〔原著本文〕L. M. Shillito ほか（2020年）、[Pre-Clovis occupation of the Americas identified by human fecal biomarkers in coprolites from Paisley Caves, Oregon](https://pmc.ncbi.nlm.nih.gov/articles/PMC7363456/)。PMC公開版の要旨、堆積物中での移動の検討と糞石別の判定を確認。
 
 ## 留保・未確認事項（Limitations）
 

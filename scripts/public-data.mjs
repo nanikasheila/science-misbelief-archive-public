@@ -1,0 +1,84 @@
+// Only fields explicitly selected here are exported. No private working files.
+import {outcomes,scopes,topics,intervals} from './comparison.mjs';
+import {regions} from './geography.mjs';
+import {classify} from './presentation.mjs';
+import {plain} from './discovery.mjs';
+
+export const csvFiles = {
+  'articles.csv':'事例一覧', 'events.csv':'出典付き年表', 'sources.csv':'出典と確認範囲',
+  'links.csv':'手動リンクと自動推薦', 'history.csv':'再評価履歴', 'places.csv':'関連地域の根拠'
+};
+export const exportNames=['archive.json',...Object.keys(csvFiles)].map(name=>'data/'+name);
+
+function cell(value) {
+  let text=String(value??'');
+  // CSV quoting alone does not prevent spreadsheet formulas. Preserve numbers.
+  if (typeof value==='string' && (/^[\t\r\n]/.test(text)||/^[\s\u200b]*[=+@-]/u.test(text.normalize('NFKC')))) text="'"+text;
+  return '"'+text.replaceAll('"','""')+'"';
+}
+export function csv(header,rows) {
+  return '\uFEFF'+[header,...rows].map(row=>row.map(cell).join(',')).join('\r\n')+'\r\n';
+}
+const join=list=>(list??[]).join(' | ');
+const ids=list=>list.join(' ');
+const relatedNote=(article,slug)=>{
+  const entries=article.sections['関連事件（Related Cases）'].split(/\n(?=- )/);
+  const line=entries.find(s=>s.includes(']('+slug+'.md)'));
+  return line ? plain(line.replace(/^- /,'').trim()) : '';
+};
+export function publicRecords(archive,network) {
+  const articles=archive.cases.map(c=>{
+    const node=network.get(c.slug);
+    return {
+      slug:c.slug,url:'cases/'+c.slug+'.html',title:c.title,status:c.meta['検証状態'],reviewed:c.meta['最終確認日'],
+      era:c.meta['年代'],field:c.meta['分野'],subjects:classify(c.meta['分野']).subjects,
+      kind:c.meta['事例区分']??null,categories:c.tags,aliases:c.aliases,
+      summary:plain(c.sections['概要（Overview）']),
+      comparison:c.comparison,history:c.history,references:c.references,
+      links:{
+        editorial:node.outgoing.map(slug=>({slug,note:relatedNote(c,slug)})),
+        incoming:node.incoming,automatic:node.suggestions
+      }
+    };
+  });
+  const confirmed=articles.filter(a=>a.status==='出典確認済み');
+  const used=new Set(confirmed.flatMap(a=>a.comparison?.places.map(p=>p.code)??[]));
+  return {
+    schemaVersion:1,
+    latestReview:articles.map(a=>a.reviewed).sort().at(-1),
+    counts:{total:articles.length,confirmed:confirmed.length,candidates:articles.length-confirmed.length},
+    definitions:{outcomes,scopes,topics,intervals,categories:archive.categories,
+      regions:[...regions.values()].filter(r=>used.has(r.code))},
+    articles
+  };
+}
+
+export function exportData(data) {
+  const a=data.articles;
+  const files=new Map([['data/archive.json',JSON.stringify(data,null,2)+'\n']]);
+  files.set('data/articles.csv',csv(
+    ['slug','url','title','status','reviewed','era','field','subjects','kind','categories','aliases','summary',
+      'types','topic','focus','places','sourceCount','scopes','interval','fromEvent','toEvent','startYear','endYear','yearDifference'],
+    a.map(item=>{
+      const c=item.comparison, p=c?.interval;
+      return [item.slug,item.url,item.title,item.status,item.reviewed,item.era,item.field,join(item.subjects),
+        item.kind,join(item.categories),join(item.aliases),item.summary,join(c?.types),c?.topic,c?.focus,
+        join(c?.places.map(t=>t.code)),item.references.length,join([...new Set(item.references.map(r=>r.scope))]),
+        p?.label,p?.from,p?.to,p?.start,p?.end,p?.years];
+    })));
+  files.set('data/events.csv',csv(['slug','event','year','label','sourceNumbers'],
+    a.flatMap(c=>c.comparison?.events.map((event,i)=>[c.slug,i+1,event.year,event.label,ids(event.sources)])??[])));
+  files.set('data/places.csv',csv(['slug','code','name','sourceNumbers'],
+    a.flatMap(c=>c.comparison?.places.map(p=>[c.slug,p.code,p.name,ids(p.sources)])??[])));
+  files.set('data/sources.csv',csv(['slug','status','number','scope','description','urls'],
+    a.flatMap(c=>c.references.map(r=>[c.slug,c.status,r.number,r.scope,plain(r.description),join(r.urls)]))));
+  files.set('data/history.csv',csv(['slug','status','date','note','sourceNumbers'],
+    a.flatMap(c=>c.history.map(r=>[c.slug,c.status,r.date,r.note,ids(r.sources)]))));
+  files.set('data/links.csv',csv(['from','to','kind','note'],
+    a.flatMap(c=>[
+      ...c.links.editorial.map(r=>[c.slug,r.slug,'editorial',r.note]),
+      // Only one row per undirected suggestion. Reverse editorial links are derivable.
+      ...c.links.automatic.filter(r=>c.slug<r.slug).map(r=>[c.slug,r.slug,'automatic',join(r.reasons)])
+    ])));
+  return files;
+}

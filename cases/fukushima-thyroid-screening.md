@@ -5,6 +5,12 @@
 - 検索語: 小児甲状腺がん, 県民健康調査, スクリーニング効果, 福島第一原発, 過剰診断, 外部被ばく
 - カテゴリ: 解析ミス・統計錯誤, 原因帰属・モデルの不完全さ
 - 事例区分: 疫学的解釈の比較（検査による発見と被ばく）
+- 類型: 範囲・解釈の修正
+- 比較軸: 集団の選び方
+- 比較の焦点: 一斉検査で見つかる数と通常の年間罹患数を比べられるか
+- 関連地域: JP[1]
+- 年表: 2016 発見増加を検討した論文の掲載年[1] | 2024 外部被ばく線量と発見の関連を報告[5]
+- 年差: 1→2 報告から再検討
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,11 +48,11 @@
 
 ## 出典（Sources）
 
-1. Tsuda T et al. (2016), Thyroid Cancer Detection by Ultrasound Among Residents Ages 18 Years and Younger in Fukushima, Japan: 2011 to 2014. [Europe PMC](https://europepmc.org/article/MED/26441345)。収載要旨を確認。
-2. Takahashi H et al. (2017), Simulation of expected childhood and adolescent thyroid cancer cases in Japan using a cancer-progression model based on the National Cancer Registry: Application to the first-round thyroid examination of the Fukushima Health Management Survey. [Europe PMC](https://europepmc.org/article/MED/29310337)。収載要旨を確認。
-3. Ohtsuru A et al. (2019), Incidence of Thyroid Cancer Among Children and Young Adults in Fukushima, Japan, Screened With 2 Rounds of Ultrasonography Within 5 Years of the 2011 Fukushima Daiichi Nuclear Power Station Accident. [Europe PMC](https://europepmc.org/article/MED/30489622)。収載要旨を確認。
-4. 原子放射線の影響に関する国連科学委員会（UNSCEAR）、[UNSCEAR 2020/2021 Fukushima Report — Frequently Asked Questions and Answers](https://www.unscear.org/unscear/en/areas-of-work/fukushima-report-faq.html)。質問5の小児甲状腺がんに関する委員会の評価を確認。
-5. Takahashi H et al. (2024), Detection of thyroid cancer among children and adolescents in Fukushima, Japan: a population-based cohort study of the Fukushima Health Management Survey. [Europe PMC](https://europepmc.org/article/MED/39281102)。収載要旨を確認。
+1. 〔要旨〕Tsuda T et al. (2016), Thyroid Cancer Detection by Ultrasound Among Residents Ages 18 Years and Younger in Fukushima, Japan: 2011 to 2014. [Europe PMC](https://europepmc.org/article/MED/26441345)。収載要旨を確認。
+2. 〔要旨〕Takahashi H et al. (2017), Simulation of expected childhood and adolescent thyroid cancer cases in Japan using a cancer-progression model based on the National Cancer Registry: Application to the first-round thyroid examination of the Fukushima Health Management Survey. [Europe PMC](https://europepmc.org/article/MED/29310337)。収載要旨を確認。
+3. 〔要旨〕Ohtsuru A et al. (2019), Incidence of Thyroid Cancer Among Children and Young Adults in Fukushima, Japan, Screened With 2 Rounds of Ultrasonography Within 5 Years of the 2011 Fukushima Daiichi Nuclear Power Station Accident. [Europe PMC](https://europepmc.org/article/MED/30489622)。収載要旨を確認。
+4. 〔機関解説〕原子放射線の影響に関する国連科学委員会（UNSCEAR）、[UNSCEAR 2020/2021 Fukushima Report — Frequently Asked Questions and Answers](https://www.unscear.org/unscear/en/areas-of-work/fukushima-report-faq.html)。質問5の小児甲状腺がんに関する委員会の評価を確認。
+5. 〔要旨〕Takahashi H et al. (2024), Detection of thyroid cancer among children and adolescents in Fukushima, Japan: a population-based cohort study of the Fukushima Health Management Survey. [Europe PMC](https://europepmc.org/article/MED/39281102)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

@@ -5,6 +5,12 @@
 - 検索語: Epic Sepsis Model, ESM, 敗血症アラート, 電子カルテ, 早期警告, アラート疲労, 外的妥当性
 - カテゴリ: 解析ミス・統計錯誤, 技術的誤伝・概念誤解
 - 事例区分: 入院中の検出、早期の警告と評価負担の違い
+- 類型: 範囲・解釈の修正
+- 比較軸: 対策の実効性
+- 比較の焦点: 警告を出してから医療者が対応できる時間があったか
+- 関連地域: US[1]
+- 年表: 2021 入院記録で外部検証[1] | 2021 掲載誌が訂正を公表[2] | 2024 別の救急部門で検証[3]
+- 年差: 1→3 報告から再検討
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,9 +48,9 @@
 
 ## 出典（Sources）
 
-1. Wong A ほか（2021年）、[External Validation of a Widely Implemented Proprietary Sepsis Prediction Model in Hospitalized Patients](https://pmc.ncbi.nlm.nih.gov/articles/PMC8218233/)。PMCの訂正反映版で入院数と患者数、判定の基準、表2と図2の説明、警告と評価件数を確認。
-2. JAMA Internal Medicine（2021年8月2日）、[Errors in Table 2 and Results](https://pmc.ncbi.nlm.nih.gov/articles/PMC8329740/)。PMC公開の訂正告知で表2と結果欄の訂正値を確認。
-3. Ostermayer DG et al. (2024), External validation of the Epic sepsis predictive model in 2 county emergency departments. [Europe PMC](https://europepmc.org/article/MED/39545248)。収載要旨を確認。
+1. 〔原著本文〕Wong A ほか（2021年）、[External Validation of a Widely Implemented Proprietary Sepsis Prediction Model in Hospitalized Patients](https://pmc.ncbi.nlm.nih.gov/articles/PMC8218233/)。PMCの訂正反映版で入院数と患者数、判定の基準、表2と図2の説明、警告と評価件数を確認。
+2. 〔原資料〕JAMA Internal Medicine（2021年8月2日）、[Errors in Table 2 and Results](https://pmc.ncbi.nlm.nih.gov/articles/PMC8329740/)。PMC公開の訂正告知で表2と結果欄の訂正値を確認。
+3. 〔要旨〕Ostermayer DG et al. (2024), External validation of the Epic sepsis predictive model in 2 county emergency departments. [Europe PMC](https://europepmc.org/article/MED/39545248)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

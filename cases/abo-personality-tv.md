@@ -5,6 +5,11 @@
 - 検索語: 血液型占い, A型, B型, O型, AB型, ブラハラ, 血液型性格診断
 - カテゴリ: メディアによる熱狂, 解析ミス・統計錯誤, 文化的・宗教的誤認との交錯
 - 事例区分: 放送と研究の対照（関連の強さ）
+- 類型: 範囲・解釈の修正
+- 比較軸: 分析の選択
+- 比較の焦点: 多くの質問のうち差があったものだけを見ていないか
+- 関連地域: JP[1], US[2]
+- 年表: 2004 放送局への要望[1] | 2014 日米調査の分析を公表[2]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,9 +47,9 @@
 
 ## 出典（Sources）
 
-1. 放送倫理・番組向上機構（BPO）放送と青少年に関する委員会（2004年12月8日）、[「血液型を扱う番組」に対する要望](https://www.bpo.gr.jp/?p=5125)。要望本文と委員会の検討経緯を確認。
-2. 縄田健悟（2014年）、[血液型と性格の無関連性――日本と米国の大規模社会調査を用いた実証的論拠――（PDF）](https://www.jstage.jst.go.jp/article/jjpsy/85/2/85_85.13016/_pdf/-char/ja)。『心理学研究』85巻148〜156頁の集計、効果量と繰り返し検定の検討を確認。
-3. Tsuchimine S et al. (2015), ABO Blood Type and Personality Traits in Healthy Japanese Subjects. [Europe PMC](https://europepmc.org/article/MED/25978647)。収載要旨を確認。
+1. 〔原資料〕放送倫理・番組向上機構（BPO）放送と青少年に関する委員会（2004年12月8日）、[「血液型を扱う番組」に対する要望](https://www.bpo.gr.jp/?p=5125)。要望本文と委員会の検討経緯を確認。
+2. 〔原著本文〕縄田健悟（2014年）、[血液型と性格の無関連性――日本と米国の大規模社会調査を用いた実証的論拠――（PDF）](https://www.jstage.jst.go.jp/article/jjpsy/85/2/85_85.13016/_pdf/-char/ja)。『心理学研究』85巻148〜156頁の集計、効果量と繰り返し検定の検討を確認。
+3. 〔要旨〕Tsuchimine S et al. (2015), ABO Blood Type and Personality Traits in Healthy Japanese Subjects. [Europe PMC](https://europepmc.org/article/MED/25978647)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

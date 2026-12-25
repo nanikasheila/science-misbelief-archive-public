@@ -5,6 +5,12 @@
 - 検索語: ベガテスト, Vega, 電気皮膚検査, 経絡測定, 電気診断
 - カテゴリ: 疑似科学への接近
 - 事例区分: 診断法の主張と独立試験
+- 類型: 裏付け不足
+- 比較軸: 一般化の範囲
+- 比較の焦点: 試料を区別する試験から患者の診断能力が分かるか
+- 関連地域: GB[2]
+- 年表: 1997 試料識別の成績を報告[1] | 2001 英国で患者の識別を検証[2] | 2002 別の盲検試験で検証[3]
+- 年差: 1→2 報告から再検討
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,10 +48,10 @@ Quackwatchはこれらの盲検試験で診断能力を示せなかった点か�
 
 ## 出典（Sources）
 
-1. Krop J et al. (1997), A double blind, randomized, controlled investigation of electrodermal testing in the diagnosis of allergies. [Europe PMC](https://europepmc.org/article/MED/9430327)。収載要旨を確認。
-2. Lewith GT et al. (2001), Is electrodermal testing as effective as skin prick tests for diagnosing allergies? A double blind, randomised block design study. [Europe PMC](https://europepmc.org/article/MED/11159567)。収載要旨を確認。
-3. Semizzi M et al. (2002), A double-blind, placebo-controlled study on the diagnostic accuracy of an electrodermal test in allergic subjects. [Europe PMC](https://europepmc.org/article/MED/12047441)。収載要旨を確認。
-4. S. Barrett、Quackwatch（2018年）、[Quack “Electrodiagnostic” Devices](https://quackwatch.org/related/electro/)。Vega検査への評価と英国・イタリアの二重盲検試験についての記述を確認。
+1. 〔要旨〕Krop J et al. (1997), A double blind, randomized, controlled investigation of electrodermal testing in the diagnosis of allergies. [Europe PMC](https://europepmc.org/article/MED/9430327)。収載要旨を確認。
+2. 〔要旨〕Lewith GT et al. (2001), Is electrodermal testing as effective as skin prick tests for diagnosing allergies? A double blind, randomised block design study. [Europe PMC](https://europepmc.org/article/MED/11159567)。収載要旨を確認。
+3. 〔要旨〕Semizzi M et al. (2002), A double-blind, placebo-controlled study on the diagnostic accuracy of an electrodermal test in allergic subjects. [Europe PMC](https://europepmc.org/article/MED/12047441)。収載要旨を確認。
+4. 〔二次資料〕S. Barrett、Quackwatch（2018年）、[Quack “Electrodiagnostic” Devices](https://quackwatch.org/related/electro/)。Vega検査への評価と英国・イタリアの二重盲検試験についての記述を確認。
 
 ## 留保・未確認事項（Limitations）
 

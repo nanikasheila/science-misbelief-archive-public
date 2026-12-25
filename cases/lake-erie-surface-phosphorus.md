@@ -5,6 +5,11 @@
 - 検索語: 五大湖, アオコ, 有害藻類, 表層集積, 不耕起栽培, 再富栄養化, 溶存リン, オハイオ州
 - カテゴリ: 長期残留物質に対する誤評価, 原因帰属・モデルの不完全さ
 - 事例区分: 土壌管理の効果と異なる形のリンの流出
+- 類型: 範囲・解釈の修正
+- 比較軸: 代替策の副作用
+- 比較の焦点: 土粒子に付着したリンと溶けたリンに同じ対策が効くか
+- 関連地域: US[3], CA[3]
+- 年表: 2016 米加がリンの削減目標を設定[3] | 2017 表層と通常の土壌試料を比較した研究を公表[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,9 +47,9 @@
 
 ## 出典（Sources）
 
-1. Baker DB et al. (2017), Vertical Stratification of Soil Phosphorus as a Concern for Dissolved Phosphorus Runoff in the Lake Erie Basin. [Europe PMC](https://europepmc.org/article/MED/29293833)。収載要旨を確認。
-2. Muenich RL et al. (2016), Evaluating the Impact of Legacy P and Agricultural Conservation Practices on Nutrient Loads from the Maumee River Watershed. [Europe PMC](https://europepmc.org/article/MED/27322563)。収載要旨を確認。
-3. 米環境保護庁ほか、[U.S. Action Plan for Lake Erie: 2025 Milestone Report（PDF）](https://www.epa.gov/system/files/documents/2026-06/lake_erie_dap_final-6-15-26.pdf)。冒頭の進捗概況と主要河川別の傾向、土や河岸に蓄積したリンの流出経路を確認。
+1. 〔要旨〕Baker DB et al. (2017), Vertical Stratification of Soil Phosphorus as a Concern for Dissolved Phosphorus Runoff in the Lake Erie Basin. [Europe PMC](https://europepmc.org/article/MED/29293833)。収載要旨を確認。
+2. 〔要旨〕Muenich RL et al. (2016), Evaluating the Impact of Legacy P and Agricultural Conservation Practices on Nutrient Loads from the Maumee River Watershed. [Europe PMC](https://europepmc.org/article/MED/27322563)。収載要旨を確認。
+3. 〔機関解説〕米環境保護庁ほか、[U.S. Action Plan for Lake Erie: 2025 Milestone Report（PDF）](https://www.epa.gov/system/files/documents/2026-06/lake_erie_dap_final-6-15-26.pdf)。冒頭の進捗概況と主要河川別の傾向、土や河岸に蓄積したリンの流出経路を確認。
 
 ## 留保・未確認事項（Limitations）
 

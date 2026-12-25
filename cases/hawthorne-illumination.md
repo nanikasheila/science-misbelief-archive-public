@@ -5,6 +5,11 @@
 - 検索語: ホーソン効果, ホーソーン効果, ホーソン工場, 見られると頑張る, 観察者効果, 照度実験, 生産性
 - カテゴリ: 観測誤認, 解析ミス・統計錯誤
 - 事例区分: 後世に流布した実験の描写を記録から点検した事例
+- 類型: 範囲・解釈の修正
+- 比較軸: 史料の読み方
+- 比較の焦点: 教材で繰り返される照明実験の筋書きは元の記録に合っているか
+- 関連地域: US[1]
+- 年表: 2011 照明実験の資料を使った再分析[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +47,8 @@ LevittとListも、際立つ変化があったとする描写はデータに合�
 
 ## 出典（Sources）
 
-1. Levitt SD・List JA（2011年）、[Was There Really a Hawthorne Effect at the Hawthorne Plant? An Analysis of the Original Illumination Experiments](https://www.aeaweb.org/articles?id=10.1257/app.3.1.224)。米国経済学会の収載要旨で原データの再発見、通説の描写への批判と留保を確認。
-2. Izawa MR et al. (2011), Shining new light on the Hawthorne illumination experiments. [Europe PMC](https://europepmc.org/article/MED/22046725)。収載要旨を確認。
+1. 〔要旨〕Levitt SD・List JA（2011年）、[Was There Really a Hawthorne Effect at the Hawthorne Plant? An Analysis of the Original Illumination Experiments](https://www.aeaweb.org/articles?id=10.1257/app.3.1.224)。米国経済学会の収載要旨で原データの再発見、通説の描写への批判と留保を確認。
+2. 〔要旨〕Izawa MR et al. (2011), Shining new light on the Hawthorne illumination experiments. [Europe PMC](https://europepmc.org/article/MED/22046725)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

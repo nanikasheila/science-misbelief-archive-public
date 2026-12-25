@@ -5,6 +5,12 @@
 - 検索語: クロルデコーン, クロルデコン, ケポン, フランス領西インド諸島, マルティニーク, WISORCH, 検出限界, 定量下限
 - カテゴリ: 長期残留物質に対する誤評価, 解析ミス・統計錯誤
 - 事例区分: 長期残留の予測をめぐる論争と測定限界
+- 類型: 未決着
+- 比較軸: 不確かさの解釈
+- 比較の焦点: 何年残るかという推計は測定下限の変化に左右されるか
+- 関連地域: MQ[4]
+- 年表: 2009 土壌別の長期推計を公表[1] | 2022 消失を組み込んだモデルで推計を改訂[2] | 2023 残留との整合に疑問[3] | 2026 測定下限の扱いを検討[4]
+- 年差: 1→2 報告から再検討
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,10 +48,10 @@
 
 ## 出典（Sources）
 
-1. Cabidoche YM et al. (2009), Long-term pollution by chlordecone of tropical volcanic soils in the French West Indies: a simple leaching model accounts for current residue. [Europe PMC](https://europepmc.org/article/MED/19167793)。収載要旨を確認。
-2. Comte I et al. (2022), Long-term pollution by chlordecone of tropical volcanic soils in the French West Indies: New insights and improvement of previous predictions. [Europe PMC](https://europepmc.org/article/MED/35248621)。収載要旨を確認。
-3. Saaidi PL et al. (2023), Is a dissipation half-life of 5 years for chlordecone in soils of the French West Indies relevant? [Europe PMC](https://europepmc.org/article/MED/36804884)。収載要旨を確認。
-4. Lavarenne J ほか（2026年11月26日電子公開、2027年巻）、[Multi-Decadal Effective Decline of Chlordecone in Martinique Soils: Bayesian Inference from Left-Censored Monitoring Data](https://europepmc.org/article/MED/43098406)。Europe PMCの先行公開日と要旨の推定範囲、分析上の限界を確認。
+1. 〔要旨〕Cabidoche YM et al. (2009), Long-term pollution by chlordecone of tropical volcanic soils in the French West Indies: a simple leaching model accounts for current residue. [Europe PMC](https://europepmc.org/article/MED/19167793)。収載要旨を確認。
+2. 〔要旨〕Comte I et al. (2022), Long-term pollution by chlordecone of tropical volcanic soils in the French West Indies: New insights and improvement of previous predictions. [Europe PMC](https://europepmc.org/article/MED/35248621)。収載要旨を確認。
+3. 〔要旨〕Saaidi PL et al. (2023), Is a dissipation half-life of 5 years for chlordecone in soils of the French West Indies relevant? [Europe PMC](https://europepmc.org/article/MED/36804884)。収載要旨を確認。
+4. 〔要旨〕Lavarenne J ほか（2026年11月26日電子公開、2027年巻）、[Multi-Decadal Effective Decline of Chlordecone in Martinique Soils: Bayesian Inference from Left-Censored Monitoring Data](https://europepmc.org/article/MED/43098406)。Europe PMCの先行公開日と要旨の推定範囲、分析上の限界を確認。
 
 ## 留保・未確認事項（Limitations）
 

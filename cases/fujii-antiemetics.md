@@ -5,6 +5,12 @@
 - 検索語: 藤井善隆, Yoshitaka Fujii, PONV, 制吐薬, デキサメタゾン, グラニセトロン, ラモセトロン, 術後悪心嘔吐
 - カテゴリ: 意図的な捏造・不正
 - 事例区分: 不正を理由にした撤回と、別の薬を含む試験群の再評価
+- 類型: 研究不正の認定
+- 比較軸: 独立した証拠
+- 比較の焦点: 統合した結論が一つの研究グループの結果にどれだけ依存したか
+- 関連地域: JP[2]
+- 年表: 2007 乳房切除術の試験報告[1] | 2012 試験群の選択による影響を検討[3] | 2017 同報の撤回告知掲載号[2]
+- 年差: 1→3 公表から撤回
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,9 +48,9 @@
 
 ## 出典（Sources）
 
-1. Fujii Y, Nakayama M. (2007), Reduction of postoperative nausea and vomiting and analgesic requirement with dexamethasone in women undergoing general anesthesia for mastectomy. [Europe PMC](https://europepmc.org/article/MED/17983396)。収載要旨を確認。
-2. The Breast Journal（2017年）、[Retraction: Reduction of Postoperative Nausea and Vomiting and Analgesic Requirement with Dexamethasone…](https://europepmc.org/article/MED/28052613)。Europe PMCに収載された撤回理由、調査機関、原報と懸念表明への参照を確認。
-3. Carlisle JB. (2012), A meta-analysis of prevention of postoperative nausea and vomiting: randomised controlled trials by Fujii et al. compared with other authors. [Europe PMC](https://europepmc.org/article/MED/22734848)。収載要旨を確認。
+1. 〔要旨〕Fujii Y, Nakayama M. (2007), Reduction of postoperative nausea and vomiting and analgesic requirement with dexamethasone in women undergoing general anesthesia for mastectomy. [Europe PMC](https://europepmc.org/article/MED/17983396)。収載要旨を確認。
+2. 〔原資料〕The Breast Journal（2017年）、[Retraction: Reduction of Postoperative Nausea and Vomiting and Analgesic Requirement with Dexamethasone…](https://europepmc.org/article/MED/28052613)。Europe PMCに収載された撤回理由、調査機関、原報と懸念表明への参照を確認。
+3. 〔要旨〕Carlisle JB. (2012), A meta-analysis of prevention of postoperative nausea and vomiting: randomised controlled trials by Fujii et al. compared with other authors. [Europe PMC](https://europepmc.org/article/MED/22734848)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

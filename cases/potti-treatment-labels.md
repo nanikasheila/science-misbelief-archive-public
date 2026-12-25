@@ -5,6 +5,12 @@
 - 検索語: アニル・ポッティ, Anil Potti, デューク大学, 抗がん薬, 遺伝子発現, 治療反応予測, 正解ラベル, がん再発
 - カテゴリ: 意図的な捏造・不正, 解析ミス・統計錯誤
 - 事例区分: 検証用の治療反応と再発記録の改変に関する認定
+- 類型: 研究不正の認定
+- 比較軸: 評価データの独立性
+- 比較の焦点: 予測を検証する側の正解データが元の記録を保っているか
+- 関連地域: US[3]
+- 年表: 2006 治療効果予測論文の公表[1] | 2011 同論文の撤回[2] | 2015 認定を官報に掲載[3]
+- 年差: 1→2 公表から撤回
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,9 +48,9 @@
 
 ## 出典（Sources）
 
-1. Potti A et al. (2006), Genomic signatures to guide the use of chemotherapeutics. [Europe PMC](https://europepmc.org/article/MED/17057710)。収載要旨を確認。
-2. Potti A ほか（2011年）、[Retraction: Genomic signatures to guide the use of chemotherapeutics](https://europepmc.org/article/MED/21217686)。Europe PMCの書誌で撤回通知の表題、掲載誌と原報との対応を確認。
-3. 米国保健福祉省（2015年11月9日）、[Findings of Research Misconduct（80 FR 69230–69231）](https://www.govinfo.gov/content/pkg/FR-2015-11-09/html/2015-28437.htm)。連邦官報2015-28437でORIの認定1〜3、研究費申請・投稿原稿・公表論文の区別と合意の条件を確認。
+1. 〔要旨〕Potti A et al. (2006), Genomic signatures to guide the use of chemotherapeutics. [Europe PMC](https://europepmc.org/article/MED/17057710)。収載要旨を確認。
+2. 〔書誌のみ〕Potti A ほか（2011年）、[Retraction: Genomic signatures to guide the use of chemotherapeutics](https://europepmc.org/article/MED/21217686)。Europe PMCの書誌で撤回通知の表題、掲載誌と原報との対応を確認。
+3. 〔公的調査概要〕米国保健福祉省（2015年11月9日）、[Findings of Research Misconduct（80 FR 69230–69231）](https://www.govinfo.gov/content/pkg/FR-2015-11-09/html/2015-28437.htm)。連邦官報2015-28437でORIの認定1〜3、研究費申請・投稿原稿・公表論文の区別と合意の条件を確認。
 
 ## 留保・未確認事項（Limitations）
 

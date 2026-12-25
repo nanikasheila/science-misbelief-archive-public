@@ -5,6 +5,10 @@
 - 検索語: 高濃度酸素水, 酸素入り飲料, 酸素飽和度, 乳酸, 持久力
 - カテゴリ: 技術的誤伝・概念誤解, 原因帰属・モデルの不完全さ
 - 事例区分: 商品への期待と代替指標の比較
+- 類型: 裏付け不足
+- 比較軸: 代理指標
+- 比較の焦点: 酸素飽和度の変化に歩行や競技の成績も伴うか
+- 年表: 2005 低酸素環境の自転車試験[2] | 2022 歩行距離と酸素飽和度を比較[4]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,10 +46,10 @@
 
 ## 出典（Sources）
 
-1. Leibetseder V et al. (2006), Does oxygenated water support aerobic performance and lactate kinetics? [Europe PMC](https://europepmc.org/article/MED/16541380)。収載要旨を確認。
-2. Wing-Gaia SL et al. (2005), Effects of purified oxygenated water on exercise performance during acute hypoxic exposure. [Europe PMC](https://europepmc.org/article/MED/16521851)。収載要旨を確認。
-3. Fleming N et al. (2017), Ingestion of oxygenated water enhances lactate clearance kinetics in trained runners. [Europe PMC](https://europepmc.org/article/MED/28360825)。収載要旨を確認。
-4. Izawa H et al. (2022), Effects of Drinking Oxygenated Water on Blood Oxygen Saturation During Exercise Under Normobaric Hypoxic Conditions: A Randomized Placebo-controlled Single-blinded Trial. [Europe PMC](https://europepmc.org/article/MED/39021722)。収載要旨を確認。
+1. 〔要旨〕Leibetseder V et al. (2006), Does oxygenated water support aerobic performance and lactate kinetics? [Europe PMC](https://europepmc.org/article/MED/16541380)。収載要旨を確認。
+2. 〔要旨〕Wing-Gaia SL et al. (2005), Effects of purified oxygenated water on exercise performance during acute hypoxic exposure. [Europe PMC](https://europepmc.org/article/MED/16521851)。収載要旨を確認。
+3. 〔要旨〕Fleming N et al. (2017), Ingestion of oxygenated water enhances lactate clearance kinetics in trained runners. [Europe PMC](https://europepmc.org/article/MED/28360825)。収載要旨を確認。
+4. 〔要旨〕Izawa H et al. (2022), Effects of Drinking Oxygenated Water on Blood Oxygen Saturation During Exercise Under Normobaric Hypoxic Conditions: A Randomized Placebo-controlled Single-blinded Trial. [Europe PMC](https://europepmc.org/article/MED/39021722)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

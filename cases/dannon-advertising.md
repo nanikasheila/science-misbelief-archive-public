@@ -5,6 +5,11 @@
 - 検索語: ダノン, ヨーグルト, 乳酸菌, 誇大広告
 - カテゴリ: メディアによる熱狂, 技術的誤伝・概念誤解
 - 事例区分: 広告と試験条件
+- 類型: 期待・宣伝の先行
+- 比較軸: 情報の伝わり方
+- 比較の焦点: 広告に示した効果の条件が試験と一致しているか
+- 関連地域: US[1]
+- 年表: 2010 FTCが広告の根拠と同意案を公表[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,7 +47,7 @@
 
 ## 出典（Sources）
 
-1. 米連邦取引委員会（FTC、2010年12月）、[Dannon Agrees to Drop Exaggerated Health Claims for Activia Yogurt and DanActive Dairy Drink](https://www.ftc.gov/news-events/news/press-releases/2010/12/dannon-agrees-drop-exaggerated-health-claims-activia-yogurt-danactive-dairy-drink)。当局発表中の申立てと同意案の条件を確認。
+1. 〔原資料〕米連邦取引委員会（FTC、2010年12月）、[Dannon Agrees to Drop Exaggerated Health Claims for Activia Yogurt and DanActive Dairy Drink](https://www.ftc.gov/news-events/news/press-releases/2010/12/dannon-agrees-drop-exaggerated-health-claims-activia-yogurt-danactive-dairy-drink)。当局発表中の申立てと同意案の条件を確認。
 
 ## 留保・未確認事項（Limitations）
 

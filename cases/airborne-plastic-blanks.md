@@ -5,6 +5,10 @@
 - 検索語: 空試験, ブランク試料, 空中の微細プラスチック, 繊維くず
 - カテゴリ: 実験汚染
 - 事例区分: 空試験による混入の検証
+- 類型: 対照例
+- 比較軸: 混入と由来
+- 比較の焦点: 試料を置かなくても測定中にどれだけ粒子が加わるか
+- 年表: 2024 空試験で背景の粒子を評価[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,7 +46,7 @@
 
 ## 出典（Sources）
 
-1. Bhat MA et al. (2024), How can contamination be prevented during laboratory analysis of atmospheric samples for microplastics? [Europe PMC](https://europepmc.org/article/MED/38231440)。収載要旨の該当記述を確認。
+1. 〔要旨〕Bhat MA et al. (2024), How can contamination be prevented during laboratory analysis of atmospheric samples for microplastics? [Europe PMC](https://europepmc.org/article/MED/38231440)。収載要旨の該当記述を確認。
 
 ## 留保・未確認事項（Limitations）
 

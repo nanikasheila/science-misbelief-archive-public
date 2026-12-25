@@ -5,6 +5,10 @@
 - 検索語: イヤーキャンドル, イヤーコーニング, 耳掃除, 耳垢吸引
 - カテゴリ: 疑似科学への接近, 実験汚染
 - 事例区分: 作用機序と残留物の検証
+- 類型: 主張の否定
+- 比較軸: 混入と由来
+- 比較の焦点: 残留物は耳とろうそくのどちらから来たか
+- 年表: 1996 耳の模型と使用後の変化を調査[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +46,8 @@ Quackwatchは耳を使わない比較でも残留物がろうそく由来だっ�
 
 ## 出典（Sources）
 
-1. Seely DR et al. (1996), Ear candles--efficacy and safety. [Europe PMC](https://europepmc.org/article/MED/8849790)。収載要旨の該当記述を確認。
-2. Quackwatch、[Why Ear Candling Is Not a Good Idea](https://quackwatch.org/related/candling/)。残留物の比較、陰圧と耳の構造についての批判を確認。
+1. 〔要旨〕Seely DR et al. (1996), Ear candles--efficacy and safety. [Europe PMC](https://europepmc.org/article/MED/8849790)。収載要旨の該当記述を確認。
+2. 〔二次資料〕Quackwatch、[Why Ear Candling Is Not a Good Idea](https://quackwatch.org/related/candling/)。残留物の比較、陰圧と耳の構造についての批判を確認。
 
 ## 留保・未確認事項（Limitations）
 

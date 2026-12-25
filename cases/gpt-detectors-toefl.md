@@ -5,6 +5,11 @@
 - 検索語: TOEFL, 英語非母語話者, AI検出器, GPT判定, 生成AI, 不正判定, 英作文, 偽陽性率
 - カテゴリ: 解析ミス・統計錯誤, 技術的誤伝・概念誤解
 - 事例区分: 作文の集団ごとの偽陽性と、人を判定する用途の限界
+- 類型: 範囲・解釈の修正
+- 比較軸: 集団の選び方
+- 比較の焦点: 異なる書き手の集団で人間の作文の誤判定率を調べたか
+- 関連地域: US[1]
+- 年表: 2023 英作文の誤判定を比較[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +47,8 @@ Liangらは人が書いた英作文を7種類のGPT検出器にかけた。米�
 
 ## 出典（Sources）
 
-1. Weixin Liang ほか（2023年）、[GPT detectors are biased against non-native English writers（arXiv、PDF）](https://arxiv.org/pdf/2304.02819)。掲載版の比較した作文の出所、図1の誤判定数、標本数と検出器の世代に関する限界を確認。
-2. OpenAI（2023年1月31日、7月20日更新）、[New AI classifier for indicating AI-written text](https://openai.com/index/new-ai-classifier-for-indicating-ai-written-text/)。英語評価セットでの判定割合、用途の制限、公開停止に関する追記を確認。
+1. 〔原著本文〕Weixin Liang ほか（2023年）、[GPT detectors are biased against non-native English writers（arXiv、PDF）](https://arxiv.org/pdf/2304.02819)。掲載版の比較した作文の出所、図1の誤判定数、標本数と検出器の世代に関する限界を確認。
+2. 〔原資料〕OpenAI（2023年1月31日、7月20日更新）、[New AI classifier for indicating AI-written text](https://openai.com/index/new-ai-classifier-for-indicating-ai-written-text/)。英語評価セットでの判定割合、用途の制限、公開停止に関する追記を確認。
 
 ## 留保・未確認事項（Limitations）
 

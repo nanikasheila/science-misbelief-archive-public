@@ -5,6 +5,10 @@
 - 検索語: 水のクラスター, アルカリイオン水, 電解還元水, 六角水, 分子集団, マイクロクラスター, 低分子水
 - カテゴリ: 疑似科学への接近, 技術的誤伝・概念誤解
 - 事例区分: 分子の集まり方をめぐる販売説明の検討
+- 類型: 裏付け不足
+- 比較軸: 競合する説明
+- 比較の焦点: 実演で見える色や測定した信号から水分子の集まりを特定できるか
+- 年表: 2022 実演と測定結果の別解釈を整理[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,7 +46,7 @@
 
 ## 出典（Sources）
 
-1. T. W. LeBaron ほか（2022年）、[Electrolyzed–Reduced Water: Review I. Molecular Hydrogen Is the Exclusive Agent Responsible for the Therapeutic Effects](https://pmc.ncbi.nlm.nih.gov/articles/PMC9738607/)。PMC公開版で要旨、電解水の呼び名、第4.2節の核磁気共鳴と茶の実演に関する議論を確認。
+1. 〔総説・論評本文〕T. W. LeBaron ほか（2022年）、[Electrolyzed–Reduced Water: Review I. Molecular Hydrogen Is the Exclusive Agent Responsible for the Therapeutic Effects](https://pmc.ncbi.nlm.nih.gov/articles/PMC9738607/)。PMC公開版で要旨、電解水の呼び名、第4.2節の核磁気共鳴と茶の実演に関する議論を確認。
 
 ## 留保・未確認事項（Limitations）
 

@@ -5,6 +5,10 @@
 - 検索語: 右脳派, 左脳派, 右脳人間, 左脳人間, 脳タイプ診断, 左右差, 利き脳, left brain right brain
 - カテゴリ: メディアによる熱狂, 技術的誤伝・概念誤解
 - 事例区分: 一般向けの類型と脳画像の比較
+- 類型: 主張の否定
+- 比較軸: 一般化の範囲
+- 比較の焦点: 脳の個々の機能の左右差は人を二種類に分ける根拠になるか
+- 年表: 2013 安静時の脳画像で個人単位の左右差を検討[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +46,8 @@
 
 ## 出典（Sources）
 
-1. J. A. Nielsen ほか（2013年）、[An Evaluation of the Left-Brain vs. Right-Brain Hypothesis with Resting State Functional Connectivity Magnetic Resonance Imaging](https://pmc.ncbi.nlm.nih.gov/articles/PMC3743825/)。PMC公開版の要旨と考察での一般向け報道における左右のイメージの説明を確認。
-2. Corballis MC. (2014), Left brain, right brain: facts and fantasies. [Europe PMC](https://europepmc.org/article/MED/24465175)。収載要旨を確認。
+1. 〔原著本文〕J. A. Nielsen ほか（2013年）、[An Evaluation of the Left-Brain vs. Right-Brain Hypothesis with Resting State Functional Connectivity Magnetic Resonance Imaging](https://pmc.ncbi.nlm.nih.gov/articles/PMC3743825/)。PMC公開版の要旨と考察での一般向け報道における左右のイメージの説明を確認。
+2. 〔要旨〕Corballis MC. (2014), Left brain, right brain: facts and fantasies. [Europe PMC](https://europepmc.org/article/MED/24465175)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

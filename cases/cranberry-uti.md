@@ -5,6 +5,11 @@
 - 検索語: 膀胱炎, 尿路感染症, クランベリージュース
 - カテゴリ: 原因帰属・モデルの不完全さ
 - 事例区分: 対照例（証拠の蓄積）
+- 類型: 後に支持, 範囲・解釈の修正
+- 比較軸: 不確かさの解釈
+- 比較の焦点: 推定値が同じでも結論をどこまで絞れるか
+- 年表: 2012 再発予防のレビュー[1] | 2023 追加研究で推定の精度が向上[2]
+- 年差: 1→2 報告から再検討
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +47,8 @@
 
 ## 出典（Sources）
 
-1. Jepson RG et al. (2012), Cranberries for preventing urinary tract infections. [Europe PMC](https://europepmc.org/article/MED/23076891)。収載要旨の該当記述を確認。
-2. Williams G et al. (2023), Cranberries for preventing urinary tract infections. [Europe PMC](https://europepmc.org/article/MED/37947276)。収載要旨の該当記述を確認。
+1. 〔要旨〕Jepson RG et al. (2012), Cranberries for preventing urinary tract infections. [Europe PMC](https://europepmc.org/article/MED/23076891)。収載要旨の該当記述を確認。
+2. 〔要旨〕Williams G et al. (2023), Cranberries for preventing urinary tract infections. [Europe PMC](https://europepmc.org/article/MED/37947276)。収載要旨の該当記述を確認。
 
 ## 留保・未確認事項（Limitations）
 

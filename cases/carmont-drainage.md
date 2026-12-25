@@ -5,6 +5,12 @@
 - 検索語: カーモント, スコットランド, アバディーン, 豪雨, 排水溝, 竣工図, 保守台帳, 砂利の流出
 - カテゴリ: 安全設計・検証の不足, 危険認識・安全管理の不備
 - 事例区分: 排水設計と実際の水の流れ、維持管理台帳のずれ
+- 類型: 安全対策の再検討
+- 比較軸: 防護の前提
+- 比較の焦点: 設計した排水経路どおりに水が流れるか施工後に確かめたか
+- 関連地域: GB[1]
+- 年表: 2020 豪雨時の脱線[1] | 2022 調査報告[2]
+- 年差: 1→2 発生から調査・対策
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +48,8 @@
 
 ## 出典（Sources）
 
-1. 英国鉄道事故調査局（RAIB、2022年）、[Report 02/2022: Derailment of a passenger train at Carmont](https://www.gov.uk/raib-reports/report-02-slash-2022-derailment-of-a-passenger-train-at-carmont)。公式概要で当日の運行、脱線後の被害と勧告の対象を確認。
-2. RAIB（2022年）、[Derailment of a passenger train at Carmont, Aberdeenshire, Synopsis（PDF）](https://assets.publishing.service.gov.uk/media/62274faa8fa8f526def96f5c/R022022_220310_Carmont_Synopsis.pdf)。報告書概要版で脱線経緯、S11〜15の排水路の設計と施工の比較、S23〜24の台帳と検査の限界を確認。
+1. 〔公的調査概要〕英国鉄道事故調査局（RAIB、2022年）、[Report 02/2022: Derailment of a passenger train at Carmont](https://www.gov.uk/raib-reports/report-02-slash-2022-derailment-of-a-passenger-train-at-carmont)。公式概要で当日の運行、脱線後の被害と勧告の対象を確認。
+2. 〔公的調査概要〕RAIB（2022年）、[Derailment of a passenger train at Carmont, Aberdeenshire, Synopsis（PDF）](https://assets.publishing.service.gov.uk/media/62274faa8fa8f526def96f5c/R022022_220310_Carmont_Synopsis.pdf)。報告書概要版で脱線経緯、S11〜15の排水路の設計と施工の比較、S23〜24の台帳と検査の限界を確認。
 
 ## 留保・未確認事項（Limitations）
 

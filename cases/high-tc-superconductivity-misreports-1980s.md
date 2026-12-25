@@ -42,11 +42,11 @@
 
 以下は背景資料であり、本候補の誤報を裏付ける出典ではない。
 
-1. Bednorz, J. G. & Müller, K. A. (1986). *Possible high Tc superconductivity in the Ba-La-Cu-O system*. [IBM Research公開要旨](https://research.ibm.com/publications/possible-high-tlessinfgreaterclessinfgreater-superconductivity-in-the-ba-la-cu-o-system) / [DOI](https://doi.org/10.1007/BF01303701)。一次資料。1986年の原報の書誌・要旨を確認。
-2. U.S. Department of Energy. [DOE Explains…Superconductivity](https://www.energy.gov/science/doe-explainssuperconductivity)。機関解説。電気抵抗と磁場排除について確認。
-3. Caplin, D. (1987), [Superconductivity and Hype-Superconductivity](https://iopscience.iop.org/article/10.1088/0031-9112/38/12/022), Physics Bulletin 38, 450。当時の論説の書誌と公開要旨を確認。報道状況の背景に限る。
-4. Robinson A. L.（1987年）[New evidence at Wayne State for superconductivity at 240 K](https://europepmc.org/article/MED/17759201)。Science誌の報道記事。書誌のみ確認。
-5. Science（1987年）[Erratum: New Evidence at Wayne State for Superconductivity at 240 K](https://doi.org/10.1126/science.236.4801.508.b)。Crossrefに収載された訂正文で、対象記事・段落・訂正後の一文を確認。
+1. 〔要旨〕Bednorz, J. G. & Müller, K. A. (1986). *Possible high Tc superconductivity in the Ba-La-Cu-O system*. [IBM Research公開要旨](https://research.ibm.com/publications/possible-high-tlessinfgreaterclessinfgreater-superconductivity-in-the-ba-la-cu-o-system) / [DOI](https://doi.org/10.1007/BF01303701)。一次資料。1986年の原報の書誌・要旨を確認。
+2. 〔機関解説〕U.S. Department of Energy. [DOE Explains…Superconductivity](https://www.energy.gov/science/doe-explainssuperconductivity)。機関解説。電気抵抗と磁場排除について確認。
+3. 〔要旨〕Caplin, D. (1987), [Superconductivity and Hype-Superconductivity](https://iopscience.iop.org/article/10.1088/0031-9112/38/12/022), Physics Bulletin 38, 450。当時の論説の書誌と公開要旨を確認。報道状況の背景に限る。
+4. 〔書誌のみ〕Robinson A. L.（1987年）[New evidence at Wayne State for superconductivity at 240 K](https://europepmc.org/article/MED/17759201)。Science誌の報道記事。書誌のみ確認。
+5. 〔原資料〕Science（1987年）[Erratum: New Evidence at Wayne State for Superconductivity at 240 K](https://doi.org/10.1126/science.236.4801.508.b)。Crossrefに収載された訂正文で、対象記事・段落・訂正後の一文を確認。
 
 ## 留保・未確認事項（Limitations）
 

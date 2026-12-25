@@ -5,6 +5,12 @@
 - 検索語: ジブロモクロロプロパン, 男性不妊, ばく露, 農薬工場, カリフォルニア
 - カテゴリ: 危険認識・安全管理の不備
 - 事例区分: 職業曝露の評価（早期警告と労働者の訴え）
+- 類型: 対応の遅れ
+- 比較軸: 警告と初動
+- 比較の焦点: 動物で分かった生殖への影響は働く人の調査に結び付いたか
+- 関連地域: US[1]
+- 年表: 1961 動物での早期警告が揃う[1] | 1977 工場労働者の調査を報告[2] | 1979 対象を増やして比較[3]
+- 年差: 1→2 警告から対応
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,9 +48,9 @@
 
 ## 出典（Sources）
 
-1. E. Bingham、C. Monforton、欧州環境庁（2013年）、[Late lessons from early warnings, The pesticide DBCP and male infertility](https://www.eea.europa.eu/publications/late-lessons-2)。要約版PDF第9章19頁の研究・販売・規制の時系列を確認。
-2. Whorton D et al. (1977), Infertility in male pesticide workers. [Europe PMC](https://europepmc.org/article/MED/73955)。収載要旨を確認。
-3. Whorton D et al. (1979), Testicular function in DBCP exposed pesticide workers. [Europe PMC](https://europepmc.org/article/MED/556420)。収載要旨を確認。
+1. 〔公的総括資料〕E. Bingham、C. Monforton、欧州環境庁（2013年）、[Late lessons from early warnings, The pesticide DBCP and male infertility](https://www.eea.europa.eu/publications/late-lessons-2)。要約版PDF第9章19頁の研究・販売・規制の時系列を確認。
+2. 〔要旨〕Whorton D et al. (1977), Infertility in male pesticide workers. [Europe PMC](https://europepmc.org/article/MED/73955)。収載要旨を確認。
+3. 〔要旨〕Whorton D et al. (1979), Testicular function in DBCP exposed pesticide workers. [Europe PMC](https://europepmc.org/article/MED/556420)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

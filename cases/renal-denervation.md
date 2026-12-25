@@ -5,6 +5,11 @@
 - 検索語: 腎除神経, 高血圧, 偽手術
 - カテゴリ: 原因帰属・モデルの不完全さ
 - 事例区分: 治療効果の再評価
+- 類型: 範囲・解釈の修正
+- 比較軸: 比較対照
+- 比較の焦点: 対照と血圧の測定条件で効果の見積もりが変わるか
+- 年表: 2010 従来治療と比較[1] | 2014 模擬処置を設けて検討[2] | 2020 服薬しない条件での試験[3]
+- 年差: 1→2 報告から再検討
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,9 +47,9 @@
 
 ## 出典（Sources）
 
-1. Symplicity HTN-2 Investigators (2010), Renal sympathetic denervation in patients with treatment-resistant hypertension (The Symplicity HTN-2 Trial): a randomised controlled trial. [Europe PMC](https://europepmc.org/article/MED/21093036)。収載要旨の該当記述を確認。
-2. Bhatt DL et al. (2014), A controlled trial of renal denervation for resistant hypertension. [Europe PMC](https://europepmc.org/article/MED/24678939)。収載要旨の該当記述を確認。
-3. Böhm M et al. (2020), Efficacy of catheter-based renal denervation in the absence of antihypertensive medications (SPYRAL HTN-OFF MED Pivotal): a multicentre, randomised, sham-controlled trial. [Europe PMC](https://europepmc.org/article/MED/32234534)。収載要旨の該当記述を確認。
+1. 〔要旨〕Symplicity HTN-2 Investigators (2010), Renal sympathetic denervation in patients with treatment-resistant hypertension (The Symplicity HTN-2 Trial): a randomised controlled trial. [Europe PMC](https://europepmc.org/article/MED/21093036)。収載要旨の該当記述を確認。
+2. 〔要旨〕Bhatt DL et al. (2014), A controlled trial of renal denervation for resistant hypertension. [Europe PMC](https://europepmc.org/article/MED/24678939)。収載要旨の該当記述を確認。
+3. 〔要旨〕Böhm M et al. (2020), Efficacy of catheter-based renal denervation in the absence of antihypertensive medications (SPYRAL HTN-OFF MED Pivotal): a multicentre, randomised, sham-controlled trial. [Europe PMC](https://europepmc.org/article/MED/32234534)。収載要旨の該当記述を確認。
 
 ## 留保・未確認事項（Limitations）
 

@@ -5,6 +5,12 @@
 - 検索語: 日本航空, ボーイング787, リチウムイオン電池, バッテリー事故
 - カテゴリ: 安全設計・検証の不足
 - 事例区分: 科学・技術事故
+- 類型: 安全対策の再検討
+- 比較軸: 複数の要因の連鎖
+- 比較の焦点: 一つのセルで起きた異常が隣に広がる可能性を見込んだか
+- 関連地域: US[1]
+- 年表: 2013 ボストンで駐機中に電池が発火[1] | 2014 NTSBが調査報告[1]
+- 年差: 1→2 発生から調査・対策
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,7 +48,7 @@ NTSBが認証時の前提として検討したのは、リチウムイオン電�
 
 ## 出典（Sources）
 
-1. 米国国家運輸安全委員会（NTSB）、[Boeing 787 Battery Fire](https://www.ntsb.gov/investigations/Pages/DCA13IA037.aspx)（DCA13IA037、AIR-14-01、2014年）。調査ページのWhat HappenedとWhat We Foundを確認。報告書全文は未照合。
+1. 〔公的調査概要〕米国国家運輸安全委員会（NTSB）、[Boeing 787 Battery Fire](https://www.ntsb.gov/investigations/Pages/DCA13IA037.aspx)（DCA13IA037、AIR-14-01、2014年）。調査ページのWhat HappenedとWhat We Foundを確認。報告書全文は未照合。
 
 ## 留保・未確認事項（Limitations）
 

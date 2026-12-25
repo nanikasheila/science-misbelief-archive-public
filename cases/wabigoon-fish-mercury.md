@@ -5,6 +5,11 @@
 - 検索語: カナダ水俣病, グラッシーナロウズ, オンタリオ州, ワビグーン川, イングリッシュ川
 - カテゴリ: 長期残留物質に対する誤評価
 - 事例区分: 水系の長期監視（低下の鈍化）
+- 類型: 範囲・解釈の修正
+- 比較軸: 長期の影響
+- 比較の焦点: 汚染が初期の速さのまま減り続けると仮定できるか
+- 関連地域: CA[1]
+- 年表: 1970 解析した監視記録の始まり[1] | 2010 解析対象の最終年[1] | 2012 水銀の長期変化を報告[1] | 2024 後続研究を報告[3]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,9 +47,9 @@
 
 ## 出典（Sources）
 
-1. Neff MR et al. (2012), Long-term changes in fish mercury levels in the historically impacted English-Wabigoon River system (Canada). [Europe PMC](https://europepmc.org/article/MED/22785387)。収載要旨を確認。
-2. Kinghorn A et al. (2007), Temporal and spatial trends of mercury in fish collected in the English-Wabigoon river system in Ontario, Canada. [Europe PMC](https://europepmc.org/article/MED/17161450)。収載要旨を確認。
-3. McGovarin S, Hintelmann H. (2024), Tracking mercury sources in the Wabigoon River: Use of stable mercury isotopes in bioindicator organisms. [Europe PMC](https://europepmc.org/article/MED/39306108)。収載要旨を確認。
+1. 〔要旨〕Neff MR et al. (2012), Long-term changes in fish mercury levels in the historically impacted English-Wabigoon River system (Canada). [Europe PMC](https://europepmc.org/article/MED/22785387)。収載要旨を確認。
+2. 〔要旨〕Kinghorn A et al. (2007), Temporal and spatial trends of mercury in fish collected in the English-Wabigoon river system in Ontario, Canada. [Europe PMC](https://europepmc.org/article/MED/17161450)。収載要旨を確認。
+3. 〔要旨〕McGovarin S, Hintelmann H. (2024), Tracking mercury sources in the Wabigoon River: Use of stable mercury isotopes in bioindicator organisms. [Europe PMC](https://europepmc.org/article/MED/39306108)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

@@ -5,6 +5,11 @@
 - 検索語: 画像の使い回し, 図の改ざん, 研究費申請
 - カテゴリ: 意図的な捏造・不正
 - 事例区分: 研究不正の公的認定
+- 類型: 研究不正の認定
+- 比較軸: 記録と原データ
+- 比較の焦点: 改稿をまたいで画像の出所と表示を追えたか
+- 関連地域: US[1]
+- 年表: 2024 取引参加制限を提案[1] | 2025 取引参加と諮問業務を制限[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -44,7 +49,7 @@ EMBO Reportsへの初回投稿と再投稿、Cell Reportsへの投稿、米国�
 
 ## 出典（Sources）
 
-1. 米研究公正局（ORI、2025年公示）、[Case Summary: Zhang, Liping](https://ori.hhs.gov/content/case-summary-zhang-liping)。投稿原稿と申請書の図番号、認定内容と行政措置を確認。
+1. 〔公的調査概要〕米研究公正局（ORI、2025年公示）、[Case Summary: Zhang, Liping](https://ori.hhs.gov/content/case-summary-zhang-liping)。投稿原稿と申請書の図番号、認定内容と行政措置を確認。
 
 ## 留保・未確認事項（Limitations）
 

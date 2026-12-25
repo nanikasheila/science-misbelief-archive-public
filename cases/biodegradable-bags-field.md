@@ -5,6 +5,11 @@
 - 検索語: 生分解性プラスチック, 酸化型生分解, レジ袋, コンポスト, 海洋ごみ
 - カテゴリ: 長期残留物質に対する誤評価, 技術的誤伝・概念誤解
 - 事例区分: 表示からの一般化と屋外試験
+- 類型: 範囲・解釈の修正
+- 比較軸: 一般化の範囲
+- 比較の焦点: 分解するという表示の試験条件は実際に置かれる環境と合うか
+- 関連地域: GB[2]
+- 年表: 2019 屋外での比較結果を報告[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +47,8 @@
 
 ## 出典（Sources）
 
-1. Napper IE, Thompson RC. (2019), Environmental Deterioration of Biodegradable, Oxo-biodegradable, Compostable, and Conventional Plastic Carrier Bags in the Sea, Soil, and Open-Air Over a 3-Year Period. [Europe PMC](https://europepmc.org/article/MED/31030509)。収載要旨を確認。
-2. プリマス大学（2019年）、[Biodegradable bags can hold a full load of shopping three years after being discarded in the environment](https://www.plymouth.ac.uk/news/biodegradable-bags-can-hold-a-full-load-of-shopping-three-years-after-being-discarded-in-the-environment)。対象製品、調べた変化と研究者の解釈を確認。
+1. 〔要旨〕Napper IE, Thompson RC. (2019), Environmental Deterioration of Biodegradable, Oxo-biodegradable, Compostable, and Conventional Plastic Carrier Bags in the Sea, Soil, and Open-Air Over a 3-Year Period. [Europe PMC](https://europepmc.org/article/MED/31030509)。収載要旨を確認。
+2. 〔二次資料〕プリマス大学（2019年）、[Biodegradable bags can hold a full load of shopping three years after being discarded in the environment](https://www.plymouth.ac.uk/news/biodegradable-bags-can-hold-a-full-load-of-shopping-three-years-after-being-discarded-in-the-environment)。対象製品、調べた変化と研究者の解釈を確認。
 
 ## 留保・未確認事項（Limitations）
 

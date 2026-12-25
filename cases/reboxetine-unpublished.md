@@ -5,6 +5,12 @@
 - 検索語: レボキセチン, リボキセチン, Edronax, 抗うつ薬, 出版バイアス, 未発表試験, SSRI, IQWiG
 - カテゴリ: 解析ミス・統計錯誤, 社会的・政治的圧力
 - 事例区分: 公表の偏りによる薬の有効性の過大評価
+- 類型: 範囲・解釈の修正
+- 比較軸: 選択的な報告
+- 比較の焦点: 未公表だった試験を入れると効果の見積もりはどう変わるか
+- 関連地域: DE[2]
+- 年表: 2008 他剤との比較の研究統合[1] | 2010 未公表データを含む再検討[2]
+- 年差: 1→2 報告から再検討
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +48,8 @@
 
 ## 出典（Sources）
 
-1. Papakostas GI et al. (2008), A meta-analysis of clinical trials comparing reboxetine, a norepinephrine reuptake inhibitor, with selective serotonin reuptake inhibitors for the treatment of major depressive disorder. [Europe PMC](https://europepmc.org/article/MED/17719752)。収載要旨を確認。
-2. Eyding D ほか（2010年）、[Reboxetine for acute treatment of major depression: systematic review and meta-analysis of published and unpublished placebo and selective serotonin reuptake inhibitor controlled trials](https://pmc.ncbi.nlm.nih.gov/articles/PMC2954275/)。PMC公開版でドイツの医療技術評価、未公表データの入手経緯、図6の比較と結果を確認。
+1. 〔要旨〕Papakostas GI et al. (2008), A meta-analysis of clinical trials comparing reboxetine, a norepinephrine reuptake inhibitor, with selective serotonin reuptake inhibitors for the treatment of major depressive disorder. [Europe PMC](https://europepmc.org/article/MED/17719752)。収載要旨を確認。
+2. 〔原著本文〕Eyding D ほか（2010年）、[Reboxetine for acute treatment of major depression: systematic review and meta-analysis of published and unpublished placebo and selective serotonin reuptake inhibitor controlled trials](https://pmc.ncbi.nlm.nih.gov/articles/PMC2954275/)。PMC公開版でドイツの医療技術評価、未公表データの入手経緯、図6の比較と結果を確認。
 
 ## 留保・未確認事項（Limitations）
 

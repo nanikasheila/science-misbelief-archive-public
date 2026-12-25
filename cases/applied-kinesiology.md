@@ -5,6 +5,11 @@
 - 検索語: アプライドキネシオロジー, 筋反射テスト, AK検査, 筋力テスト
 - カテゴリ: 疑似科学への接近
 - 事例区分: 代替診断法の対照試験
+- 類型: 裏付け不足
+- 比較軸: 期待と暗示
+- 比較の焦点: 手掛かりを伏せても筋力で物質の違いを識別できるか
+- 年表: 1964 応用キネシオロジーを提唱[1] | 2005 歯科材料の盲検試験[2] | 2014 容器の中身を伏せた識別試験[3]
+- 年差: 1→2 報告から再検討
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,9 +47,9 @@ Quackwatchは対照試験で試験物質と偽の試料を識別できない点�
 
 ## 出典（Sources）
 
-1. Quackwatch、[Applied Kinesiology: Phony Muscle-Testing for “Allergies” and “Nutrient Deficiencies”](https://quackwatch.org/related/tests/ak/)。提唱者、通常の運動学との区別、対照試験に基づく評価を確認。
-2. Staehle HJ et al. (2005), Double-blind study on materials testing with applied kinesiology. [Europe PMC](https://europepmc.org/article/MED/16246943)。収載要旨の該当記述を確認。
-3. Schwartz SA et al. (2014), A double-blind, randomized study to assess the validity of applied kinesiology (AK) as a diagnostic tool and as a nonlocal proximity effect. [Europe PMC](https://europepmc.org/article/MED/24607076)。収載要旨の該当記述を確認。
+1. 〔二次資料〕Quackwatch、[Applied Kinesiology: Phony Muscle-Testing for “Allergies” and “Nutrient Deficiencies”](https://quackwatch.org/related/tests/ak/)。提唱者、通常の運動学との区別、対照試験に基づく評価を確認。
+2. 〔要旨〕Staehle HJ et al. (2005), Double-blind study on materials testing with applied kinesiology. [Europe PMC](https://europepmc.org/article/MED/16246943)。収載要旨の該当記述を確認。
+3. 〔要旨〕Schwartz SA et al. (2014), A double-blind, randomized study to assess the validity of applied kinesiology (AK) as a diagnostic tool and as a nonlocal proximity effect. [Europe PMC](https://europepmc.org/article/MED/24607076)。収載要旨の該当記述を確認。
 
 ## 留保・未確認事項（Limitations）
 

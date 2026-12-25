@@ -5,6 +5,12 @@
 - 検索語: イノシシのパラドックス, 放射性降下物, 核実験, チェルノブイリ, チョルノービリ, セシウム137, ドイツ, 野生鳥獣
 - カテゴリ: 長期残留物質に対する誤評価, 原因帰属・モデルの不完全さ
 - 事例区分: 時期の異なる降下物と発生源の再推定
+- 類型: 範囲・解釈の修正
+- 比較軸: 不確かさの解釈
+- 比較の焦点: 過去の放出の寄与は基準値を動かすとどれほど変わるか
+- 関連地域: DE[1]
+- 年表: 2023 過去の核実験の寄与を推計[1] | 2026 基準値を見直して再計算[2]
+- 年差: 1→2 報告から再検討
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +48,8 @@
 
 ## 出典（Sources）
 
-1. Stäger F et al. (2023), Disproportionately High Contributions of 60 Year Old Weapons-137Cs Explain the Persistence of Radioactive Contamination in Bavarian Wild Boars. [Europe PMC](https://europepmc.org/article/MED/37646445)。収載要旨を確認。
-2. Blenke T et al. (2026), 40 Years after Chornobyl: New insights into the wild boar paradox. [Europe PMC](https://europepmc.org/article/MED/42660485)。収載要旨を確認。
+1. 〔要旨〕Stäger F et al. (2023), Disproportionately High Contributions of 60 Year Old Weapons-137Cs Explain the Persistence of Radioactive Contamination in Bavarian Wild Boars. [Europe PMC](https://europepmc.org/article/MED/37646445)。収載要旨を確認。
+2. 〔要旨〕Blenke T et al. (2026), 40 Years after Chornobyl: New insights into the wild boar paradox. [Europe PMC](https://europepmc.org/article/MED/42660485)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

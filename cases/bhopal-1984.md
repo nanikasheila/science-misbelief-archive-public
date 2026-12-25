@@ -5,6 +5,11 @@
 - 検索語: ボパール, ボーパール, インドのガス事故, 化学工場事故
 - カテゴリ: 危険認識・安全管理の不備, 安全設計・検証の不足
 - 事例区分: 科学・技術事故（化学プラントと周辺住民の防護）
+- 類型: 安全対策の再検討
+- 比較軸: 複数の要因の連鎖
+- 比較の焦点: 工場の防護が破れた後に周囲の住民をどう守るか
+- 関連地域: IN[1]
+- 年表: 1984 ボパールで工場から漏出[1] | 1985 補償請求制度[2] | 1989 救済資金の支払い[2]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-10-01
 
@@ -47,8 +52,8 @@ HSEは短期間に約2,000人が死亡し、多数が負傷したとする一方
 
 ## 出典（Sources）
 
-1. UK Health and Safety Executive. *Union Carbide India Ltd, Bhopal, India. 3rd December 1984*. [公的機関の事故解説](https://www.hse.gov.uk/comah/sragtech/caseuncarbide84.htm)。Accident summaryとFailings in technical measuresを確認。Leesの技術書に依拠する後年の整理で、インドの原事故調査報告そのものではない。
-2. Government of India, Department of Chemicals and Petrochemicals. *Bhopal Gas Leak Disaster*. [救済制度の公式記録](https://chemicals.gov.in/bhopal-gas-leak-disaster)。制度開始・1989年の支払いと、2024年7月までの日付を持つ集計を確認。掲載統計を2026年現在の最終総数とは扱わない。
+1. 〔機関解説〕UK Health and Safety Executive. *Union Carbide India Ltd, Bhopal, India. 3rd December 1984*. [公的機関の事故解説](https://www.hse.gov.uk/comah/sragtech/caseuncarbide84.htm)。Accident summaryとFailings in technical measuresを確認。Leesの技術書に依拠する後年の整理で、インドの原事故調査報告そのものではない。
+2. 〔原資料〕Government of India, Department of Chemicals and Petrochemicals. *Bhopal Gas Leak Disaster*. [救済制度の公式記録](https://chemicals.gov.in/bhopal-gas-leak-disaster)。制度開始・1989年の支払いと、2024年7月までの日付を持つ集計を確認。掲載統計を2026年現在の最終総数とは扱わない。
 
 ## 留保・未確認事項（Limitations）
 

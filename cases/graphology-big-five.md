@@ -5,6 +5,11 @@
 - 検索語: 筆跡学, 筆相, グラフォロジー, ビッグファイブ, 性格鑑定
 - カテゴリ: 疑似科学への接近, 理論バイアス
 - 事例区分: 人物評価の妥当性と錯誤相関
+- 類型: 裏付け不足
+- 比較軸: 期待と暗示
+- 比較の焦点: 筆跡を表す言葉の連想だけで性格との対応が生まれるか
+- 関連地域: DE[3]
+- 年表: 2000 対応の思い込みを実験[2] | 2009 性格尺度と照合[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,9 +47,9 @@
 
 ## 出典（Sources）
 
-1. Dazzi C, Pedrabissi L. (2009), Graphology and personality: an empirical study on validity of handwriting analysis. [Europe PMC](https://europepmc.org/article/MED/20229925)。収載要旨を確認。
-2. King RN, Koehler DJ. (2000), Illusory correlations in graphological inference. [Europe PMC](https://europepmc.org/article/MED/11218342)。収載要旨を確認。
-3. Schlicht L. (2020), Graphology in Germany in the 1920s and 1930s : Amateurs, Psychologists, and the Police on the Scientific Nature of Graphology. [Europe PMC](https://europepmc.org/article/MED/32333033)。収載要旨を確認。
+1. 〔要旨〕Dazzi C, Pedrabissi L. (2009), Graphology and personality: an empirical study on validity of handwriting analysis. [Europe PMC](https://europepmc.org/article/MED/20229925)。収載要旨を確認。
+2. 〔要旨〕King RN, Koehler DJ. (2000), Illusory correlations in graphological inference. [Europe PMC](https://europepmc.org/article/MED/11218342)。収載要旨を確認。
+3. 〔要旨〕Schlicht L. (2020), Graphology in Germany in the 1920s and 1930s : Amateurs, Psychologists, and the Police on the Scientific Nature of Graphology. [Europe PMC](https://europepmc.org/article/MED/32333033)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

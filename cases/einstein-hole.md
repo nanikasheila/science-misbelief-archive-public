@@ -5,6 +5,11 @@
 - 検索語: 穴の議論, ホール論法, 点一致論法, 一般相対性理論
 - カテゴリ: 検証困難・反証不能性
 - 事例区分: 理論構築中の自己修正
+- 類型: 範囲・解釈の修正
+- 比較軸: 測定と定義
+- 比較の焦点: 座標表示の違いは物理的な違いを表すか
+- 年表: 1913 穴の議論で一般共変性を疑問視[1] | 1915 一般共変な形で理論を完成[1] | 1916 事象の一致から説明[1]
+- 年差: 1→3 報告から修正
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,7 +47,7 @@
 
 ## 出典（Sources）
 
-1. Stanford Encyclopedia of Philosophy、[The Hole Argument](https://plato.stanford.edu/entries/spacetime-holearg/)。第3.2節と第8節の観測量、1913年から1916年にかけての見解の変化を確認。
+1. 〔二次資料〕Stanford Encyclopedia of Philosophy、[The Hole Argument](https://plato.stanford.edu/entries/spacetime-holearg/)。第3.2節と第8節の観測量、1913年から1916年にかけての見解の変化を確認。
 
 ## 留保・未確認事項（Limitations）
 

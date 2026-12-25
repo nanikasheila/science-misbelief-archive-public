@@ -5,6 +5,11 @@
 - 検索語: 自然言語推論, 含意関係, SNLI, MultiNLI, MNLI, BERT, HANS, 注釈バイアス, ショートカット学習
 - カテゴリ: 検証困難・反証不能性, 解析ミス・統計錯誤
 - 事例区分: 推論能力と作問の手掛かりを区別する検査
+- 類型: 範囲・解釈の修正
+- 比較軸: 評価データの独立性
+- 比較の焦点: 文章の片方を隠しても作問時の手がかりだけで正解できるか
+- 年表: 2018 前提を隠したテスト[1] | 2019 近道が通用しないテスト[2]
+- 年差: 1→2 報告から再検討
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +47,8 @@ McCoyらは別の検査HANSで、単語が同じでも主語と目的語を取�
 
 ## 出典（Sources）
 
-1. Suchin Gururangan ほか（2018年）、[Annotation Artifacts in Natural Language Inference Data（arXiv、PDF）](https://arxiv.org/pdf/1803.02324)。掲載版の要旨、表2の前提文なしの分類成績、単語選択と作問手順の分析を確認。
-2. R. Thomas McCoy ほか（2019年）、[Right for the Wrong Reasons: Diagnosing Syntactic Heuristics in Natural Language Inference（arXiv、PDF）](https://arxiv.org/pdf/1902.01007)。掲載版の要旨と表1・2、HANSでの成績と主語・目的語の入れ替え例の分析を確認。
+1. 〔原著本文〕Suchin Gururangan ほか（2018年）、[Annotation Artifacts in Natural Language Inference Data（arXiv、PDF）](https://arxiv.org/pdf/1803.02324)。掲載版の要旨、表2の前提文なしの分類成績、単語選択と作問手順の分析を確認。
+2. 〔原著本文〕R. Thomas McCoy ほか（2019年）、[Right for the Wrong Reasons: Diagnosing Syntactic Heuristics in Natural Language Inference（arXiv、PDF）](https://arxiv.org/pdf/1902.01007)。掲載版の要旨と表1・2、HANSでの成績と主語・目的語の入れ替え例の分析を確認。
 
 ## 留保・未確認事項（Limitations）
 

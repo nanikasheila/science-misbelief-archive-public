@@ -5,6 +5,11 @@
 - 検索語: トルコ, カライン村, トゥズキョイ, エリオナイト, 毛沸石, 悪性胸膜中皮腫, 繊維状鉱物, 家族集積
 - カテゴリ: 原因帰属・モデルの不完全さ
 - 事例区分: 診断と環境要因の再検討
+- 類型: 範囲・解釈の修正
+- 比較軸: 競合する説明
+- 比較の焦点: 既知の原因が少ない地域の患者の集積を何が説明するか
+- 関連地域: TR[1]
+- 年表: 1975 カライン村で現地調査[1] | 1978 中皮腫の集積を報告[2]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,9 +47,9 @@
 
 ## 出典（Sources）
 
-1. Emri SA（2017年）、[The Cappadocia mesothelioma epidemic: its influence in Turkey and abroad](https://pmc.ncbi.nlm.nih.gov/articles/PMC5497117/)。調査当事者の回顧のうちKarainでの診断、石綿との比較、エリオナイトの同定とTuzkoyの移転を確認。
-2. Baris YI et al. (1978), An outbreak of pleural mesothelioma and chronic fibrosing pleurisy in the village of Karain/Urgüp in Anatolia. [Europe PMC](https://europepmc.org/article/MED/663877)。収載要旨を確認。
-3. Dogan AU et al. (2006), Genetic predisposition to fiber carcinogenesis causes a mesothelioma epidemic in Turkey. [Europe PMC](https://europepmc.org/article/MED/16707428)。収載要旨を確認。
+1. 〔総説・論評本文〕Emri SA（2017年）、[The Cappadocia mesothelioma epidemic: its influence in Turkey and abroad](https://pmc.ncbi.nlm.nih.gov/articles/PMC5497117/)。調査当事者の回顧のうちKarainでの診断、石綿との比較、エリオナイトの同定とTuzkoyの移転を確認。
+2. 〔要旨〕Baris YI et al. (1978), An outbreak of pleural mesothelioma and chronic fibrosing pleurisy in the village of Karain/Urgüp in Anatolia. [Europe PMC](https://europepmc.org/article/MED/663877)。収載要旨を確認。
+3. 〔要旨〕Dogan AU et al. (2006), Genetic predisposition to fiber carcinogenesis causes a mesothelioma epidemic in Turkey. [Europe PMC](https://europepmc.org/article/MED/16707428)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

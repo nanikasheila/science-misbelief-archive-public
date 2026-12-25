@@ -5,6 +5,11 @@
 - 検索語: 環境ホルモン, EE2, エチニルエストラジオール, ファットヘッドミノー, ピル, 生殖
 - カテゴリ: 原因帰属・モデルの不完全さ
 - 事例区分: 対照例（個体の指標から集団の消長へ）
+- 類型: 対照例
+- 比較軸: 一般化の範囲
+- 比較の焦点: 個体の反応から集団の存続や回復をどう確かめたか
+- 関連地域: CA[1]
+- 年表: 2007 湖の個体群の激減を報告[1] | 2015 回復過程を報告[2]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,9 +47,9 @@
 
 ## 出典（Sources）
 
-1. K. A. Kidd ほか（2007年）、[Collapse of a fish population after exposure to a synthetic estrogen](https://pmc.ncbi.nlm.nih.gov/articles/PMC1874224/)。PMC掲載版の要旨と導入で個体への影響と湖全体を調べる設計を確認。
-2. Blanchfield PJ et al. (2015), Recovery of a wild fish population from whole-lake additions of a synthetic estrogen. [Europe PMC](https://europepmc.org/article/MED/25658019)。収載要旨を確認。
-3. S. Jobling、R. Owen、欧州環境庁（2013年）、[Late lessons from early warnings, Ethinyl oestradiol in the aquatic environment](https://www.eea.europa.eu/publications/late-lessons-2)。要約版PDF第13章23頁、下水経由の排出と費用をめぐる規制の議論を確認。
+1. 〔原著本文〕K. A. Kidd ほか（2007年）、[Collapse of a fish population after exposure to a synthetic estrogen](https://pmc.ncbi.nlm.nih.gov/articles/PMC1874224/)。PMC掲載版の要旨と導入で個体への影響と湖全体を調べる設計を確認。
+2. 〔要旨〕Blanchfield PJ et al. (2015), Recovery of a wild fish population from whole-lake additions of a synthetic estrogen. [Europe PMC](https://europepmc.org/article/MED/25658019)。収載要旨を確認。
+3. 〔公的総括資料〕S. Jobling、R. Owen、欧州環境庁（2013年）、[Late lessons from early warnings, Ethinyl oestradiol in the aquatic environment](https://www.eea.europa.eu/publications/late-lessons-2)。要約版PDF第13章23頁、下水経由の排出と費用をめぐる規制の議論を確認。
 
 ## 留保・未確認事項（Limitations）
 

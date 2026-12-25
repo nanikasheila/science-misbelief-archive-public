@@ -5,6 +5,10 @@
 - 検索語: EPRパラドックス, 局所隠れ変数, 量子もつれ, CHSH不等式
 - カテゴリ: 検証困難・反証不能性
 - 事例区分: 対照例（説明の違いから測定可能な制約へ）
+- 類型: 主張の否定
+- 比較軸: 検証可能な予測
+- 比較の焦点: 相関の上限を導く前提のどれを実験で評価できるか
+- 年表: 1935 量子力学の記述の完全性を問う[1] | 1964 ベルの定理[2] | 1972 光子対で不等式の破れを報告[1] | 2015 電子スピンを用いて検証[3]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,9 +46,9 @@
 
 ## 出典（Sources）
 
-1. スウェーデン王立科学アカデミー（2022年）、[How entanglement has become a powerful tool](https://www.nobelprize.org/prizes/physics/2022/popular-information/)。EPRの問題提起とクラウザーら、アスペらの実験史を確認。
-2. Stanford Encyclopedia of Philosophy、[Bell’s Theorem](https://plato.stanford.edu/entries/bell-theorem/)。導入部・第3節の局所性と測定設定の独立性、2015年の実験の位置付けを確認。
-3. B. Hensen ほか（2015年）、[Experimental loophole-free violation of a Bell inequality using entangled electron spins separated by 1.3 km](https://arxiv.org/abs/1508.05949)。arXiv公開版の要旨、検出・局所性と試行数を確認。
+1. 〔機関解説〕スウェーデン王立科学アカデミー（2022年）、[How entanglement has become a powerful tool](https://www.nobelprize.org/prizes/physics/2022/popular-information/)。EPRの問題提起とクラウザーら、アスペらの実験史を確認。
+2. 〔二次資料〕Stanford Encyclopedia of Philosophy、[Bell’s Theorem](https://plato.stanford.edu/entries/bell-theorem/)。導入部・第3節の局所性と測定設定の独立性、2015年の実験の位置付けを確認。
+3. 〔要旨〕B. Hensen ほか（2015年）、[Experimental loophole-free violation of a Bell inequality using entangled electron spins separated by 1.3 km](https://arxiv.org/abs/1508.05949)。arXiv公開版の要旨、検出・局所性と試行数を確認。
 
 ## 留保・未確認事項（Limitations）
 

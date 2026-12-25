@@ -5,6 +5,10 @@
 - 検索語: 二重使用, 脳画像解析, 循環分析, ダブルディッピング
 - カテゴリ: 解析ミス・統計錯誤
 - 事例区分: 解析手順の検証
+- 類型: 範囲・解釈の修正
+- 比較軸: 評価データの独立性
+- 比較の焦点: 分析する場所を選ぶときに評価用の情報まで使っていないか
+- 年表: 2009 同じデータによる領域選択と検定を検証[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,7 +46,7 @@
 
 ## 出典（Sources）
 
-1. Kriegeskorte N et al. (2009), Circular analysis in systems neuroscience: the dangers of double dipping. [Europe PMC](https://europepmc.org/article/MED/19396166)。収載要旨の該当記述を確認。
+1. 〔要旨〕Kriegeskorte N et al. (2009), Circular analysis in systems neuroscience: the dangers of double dipping. [Europe PMC](https://europepmc.org/article/MED/19396166)。収載要旨の該当記述を確認。
 
 ## 留保・未確認事項（Limitations）
 

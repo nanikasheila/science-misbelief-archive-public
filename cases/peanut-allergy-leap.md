@@ -5,6 +5,12 @@
 - 検索語: ピーナッツアレルギー, 落花生, 食物アレルギー, 離乳食
 - カテゴリ: 原因帰属・モデルの不完全さ
 - 事例区分: 対照例（予防方針の更新）
+- 類型: 後に支持, 範囲・解釈の修正
+- 比較軸: 独立した証拠
+- 比較の焦点: 国による有病率の差から得た仮説を介入でも確かめられるか
+- 関連地域: GB[1], IL[1], US[4]
+- 年表: 2008 二国間の有病率の差を報告[1] | 2015 LEAP試験で予防効果を検討[2] | 2016 追跡結果を報告[3] | 2017 米国の追加指針[4]
+- 年差: 1→2 提案から支持
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,11 +48,11 @@ LEAPでは重い湿疹や卵アレルギーのある乳児640人を割り付け�
 
 ## 出典（Sources）
 
-1. Du Toit G et al. (2008), Early consumption of peanuts in infancy is associated with a low prevalence of peanut allergy. [Europe PMC](https://europepmc.org/article/MED/19000582)。収載要旨の該当記述を確認。
-2. Du Toit G et al. (2015), Randomized trial of peanut consumption in infants at risk for peanut allergy. [PMC](https://pmc.ncbi.nlm.nih.gov/articles/PMC4416404/)。収載本文の主要評価項目、図1・図2に対応する人数と割合を確認。
-3. Du Toit G et al. (2016), Effect of Avoidance on Peanut Allergy after Early Peanut Consumption. [Europe PMC](https://europepmc.org/article/MED/26942922)。収載要旨の該当記述を確認。
-4. Togias A et al. (2017), Addendum guidelines for the prevention of peanut allergy in the United States: Report of the National Institute of Allergy and Infectious Diseases-sponsored expert panel. [Europe PMC](https://europepmc.org/article/MED/28065278)。収載要旨の該当記述を確認。
-5. New England Journal of Medicine（2016年）[Randomized Trial of Peanut Consumption in Infants at Risk for Peanut Allergy](https://europepmc.org/article/MED/27464222)。訂正と対象原報の書誌上の対応を確認。
+1. 〔要旨〕Du Toit G et al. (2008), Early consumption of peanuts in infancy is associated with a low prevalence of peanut allergy. [Europe PMC](https://europepmc.org/article/MED/19000582)。収載要旨の該当記述を確認。
+2. 〔原著本文〕Du Toit G et al. (2015), Randomized trial of peanut consumption in infants at risk for peanut allergy. [PMC](https://pmc.ncbi.nlm.nih.gov/articles/PMC4416404/)。収載本文の主要評価項目、図1・図2に対応する人数と割合を確認。
+3. 〔要旨〕Du Toit G et al. (2016), Effect of Avoidance on Peanut Allergy after Early Peanut Consumption. [Europe PMC](https://europepmc.org/article/MED/26942922)。収載要旨の該当記述を確認。
+4. 〔要旨〕Togias A et al. (2017), Addendum guidelines for the prevention of peanut allergy in the United States: Report of the National Institute of Allergy and Infectious Diseases-sponsored expert panel. [Europe PMC](https://europepmc.org/article/MED/28065278)。収載要旨の該当記述を確認。
+5. 〔書誌のみ〕New England Journal of Medicine（2016年）[Randomized Trial of Peanut Consumption in Infants at Risk for Peanut Allergy](https://europepmc.org/article/MED/27464222)。訂正と対象原報の書誌上の対応を確認。
 
 ## 留保・未確認事項（Limitations）
 

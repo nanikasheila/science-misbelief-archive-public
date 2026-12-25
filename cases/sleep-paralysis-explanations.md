@@ -5,6 +5,11 @@
 - 検索語: かなしばり, 金しばり, 睡眠麻痺, 眠りから覚めても動けない, ジン, 幻覚, レム睡眠, 心霊現象
 - カテゴリ: 文化的・宗教的誤認との交錯, 原因帰属・モデルの不完全さ
 - 事例区分: 体験の報告とその原因の解釈を区別した事例
+- 類型: 範囲・解釈の修正
+- 比較軸: 競合する説明
+- 比較の焦点: 体験の鮮明さと文化による原因の説明を区別できるか
+- 関連地域: EG[1], DK[1]
+- 年表: 2014 睡眠麻痺経験者への比較調査[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +47,8 @@
 
 ## 出典（Sources）
 
-1. Jalal B et al. (2014), Explanations of sleep paralysis among Egyptian college students and the general population in Egypt and Denmark. [Europe PMC](https://europepmc.org/article/MED/24084761)。収載要旨を確認。
-2. Stefani A, Tang Q. (2024), Recurrent Isolated Sleep Paralysis. [Europe PMC](https://europepmc.org/article/MED/38368058)。収載要旨を確認。
+1. 〔要旨〕Jalal B et al. (2014), Explanations of sleep paralysis among Egyptian college students and the general population in Egypt and Denmark. [Europe PMC](https://europepmc.org/article/MED/24084761)。収載要旨を確認。
+2. 〔要旨〕Stefani A, Tang Q. (2024), Recurrent Isolated Sleep Paralysis. [Europe PMC](https://europepmc.org/article/MED/38368058)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

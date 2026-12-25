@@ -5,6 +5,10 @@
 - 検索語: サブリミナルテープ, 潜在意識, ダイエット音声, 閾下刺激, 自己啓発
 - カテゴリ: 解析ミス・統計錯誤
 - 事例区分: 商品検証（無介入群を含む比較）
+- 類型: 裏付け不足
+- 比較軸: 比較対照
+- 比較の焦点: 偽薬を受けた人の変化を何もしない場合と比べたか
+- 年表: 1992 三群の比較を公表[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,7 +46,7 @@
 
 ## 出典（Sources）
 
-1. Merikle PM, Skanes HE. (1992), Subliminal self-help audiotapes: a search for placebo effects. [Europe PMC](https://europepmc.org/article/MED/1429349)。収載要旨を確認。
+1. 〔要旨〕Merikle PM, Skanes HE. (1992), Subliminal self-help audiotapes: a search for placebo effects. [Europe PMC](https://europepmc.org/article/MED/1429349)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

@@ -5,6 +5,12 @@
 - 検索語: ダイビング船, 船舶火災, 旅客船事故
 - カテゴリ: 危険認識・安全管理の不備, 安全設計・検証の不足
 - 事例区分: 科学・技術事故
+- 類型: 安全対策の再検討
+- 比較軸: 複数の要因の連鎖
+- 比較の焦点: 一つの火災で二つの脱出経路が同時に使えなくならないか
+- 関連地域: US[1]
+- 年表: 2019 コンセプション号火災[1] | 2020 NTSBが調査報告[1]
+- 年差: 1→2 発生から調査・対策
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,7 +48,7 @@ NTSBは運航会社の監督が不十分で、巡回が確保されず火災が�
 
 ## 出典（Sources）
 
-1. 米国国家運輸安全委員会（NTSB）、[Fire Aboard Small Passenger Vessel Conception](https://www.ntsb.gov/investigations/Pages/DCA19MM047.aspx)（DCA19MM047、MAR-20-03、2020年）。調査ページのWhat HappenedとWhat We Foundを確認。報告書全文は未照合。
+1. 〔公的調査概要〕米国国家運輸安全委員会（NTSB）、[Fire Aboard Small Passenger Vessel Conception](https://www.ntsb.gov/investigations/Pages/DCA19MM047.aspx)（DCA19MM047、MAR-20-03、2020年）。調査ページのWhat HappenedとWhat We Foundを確認。報告書全文は未照合。
 
 ## 留保・未確認事項（Limitations）
 

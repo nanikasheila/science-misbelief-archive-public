@@ -5,6 +5,12 @@
 - 検索語: コロンビア号, スペースシャトル, 宇宙船事故, 大気圏再突入
 - カテゴリ: 危険認識・安全管理の不備, 安全設計・検証の不足
 - 事例区分: 科学・技術事故（熱防護と組織的判断）
+- 類型: 安全対策の再検討
+- 比較軸: 警告と初動
+- 比較の焦点: これまで無事だった異常を今回も許容できるか
+- 関連地域: US[1]
+- 年表: 2003 コロンビア号事故[1] | 2003 CAIBが損傷と組織の問題を報告[1]
+- 年差: 1→2 発生から調査・対策
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-10-01
 
@@ -47,7 +53,7 @@
 
 ## 出典（Sources）
 
-1. Columbia Accident Investigation Board (2003). *Report*, Vol. I. [NASA掲載の公式報告書](https://www.nasa.gov/wp-content/uploads/static/history/columbia/reports/CAIBreportv1.pdf)。Executive Summary、衝突試験の記述、Chapter 7の原因記述と提言を中心に確認。全248 PDFページや付属巻を通読したものではない。報告書の一次的な原因認定を要約した。
+1. 〔公的調査報告〕Columbia Accident Investigation Board (2003). *Report*, Vol. I. [NASA掲載の公式報告書](https://www.nasa.gov/wp-content/uploads/static/history/columbia/reports/CAIBreportv1.pdf)。Executive Summary、衝突試験の記述、Chapter 7の原因記述と提言を中心に確認。全248 PDFページや付属巻を通読したものではない。報告書の一次的な原因認定を要約した。
 
 ## 留保・未確認事項（Limitations）
 

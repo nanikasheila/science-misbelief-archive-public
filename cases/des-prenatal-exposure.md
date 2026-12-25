@@ -5,6 +5,11 @@
 - 検索語: ジエチルスチルベストロール, ホルモン剤, 妊娠中の薬
 - カテゴリ: 安全設計・検証の不足, 危険認識・安全管理の不備
 - 事例区分: 薬害（有効性評価と遅発影響）
+- 類型: 対応の遅れ, 範囲・解釈の修正
+- 比較軸: 長期の影響
+- 比較の焦点: 母親への投与の影響を次の世代まで追えたか
+- 関連地域: US[1]
+- 年表: 1940 米国で妊婦への処方が始まる[1] | 1971 娘のがんとの関連を報告しFDAが通知[1] | 2025 がんの部位別の追跡結果を報告[2]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -47,8 +52,8 @@
 
 ## 出典（Sources）
 
-1. National Cancer Institute, *Diethylstilbestrol (DES) Exposure and Cancer*. [研究機関のエビデンス解説](https://www.cancer.gov/about-cancer/causes-prevention/risk/hormones/des-fact-sheet)。使用史、有効性研究、1971年の転機、世代別リスク、第三世代の限界を確認。原研究を引用する機関の総合解説であり、個々の原論文を全文照合したものではない。
-2. Boekel NB et al. (2025), Cancer risk after in utero exposure to diethylstilbestrol. [Europe PMC](https://europepmc.org/article/MED/40426001)。収載要旨で集団、一般人口との比較、曝露のない姉妹との比較を確認。
+1. 〔機関解説〕National Cancer Institute, *Diethylstilbestrol (DES) Exposure and Cancer*. [研究機関のエビデンス解説](https://www.cancer.gov/about-cancer/causes-prevention/risk/hormones/des-fact-sheet)。使用史、有効性研究、1971年の転機、世代別リスク、第三世代の限界を確認。原研究を引用する機関の総合解説であり、個々の原論文を全文照合したものではない。
+2. 〔要旨〕Boekel NB et al. (2025), Cancer risk after in utero exposure to diethylstilbestrol. [Europe PMC](https://europepmc.org/article/MED/40426001)。収載要旨で集団、一般人口との比較、曝露のない姉妹との比較を確認。
 
 ## 留保・未確認事項（Limitations）
 

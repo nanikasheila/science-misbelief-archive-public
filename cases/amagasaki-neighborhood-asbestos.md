@@ -5,6 +5,12 @@
 - 検索語: クボタショック, 旧神崎工場, アスベスト, 近隣曝露, 石綿セメント, 青石綿, 兵庫県, 中皮腫
 - カテゴリ: 危険認識・安全管理の不備, 原因帰属・モデルの不完全さ
 - 事例区分: 工場周辺での曝露範囲を再評価した疫学調査
+- 類型: 安全対策の再検討
+- 比較軸: 長期の影響
+- 比較の焦点: 職歴では分からない工場周辺での曝露をどう捉えたか
+- 関連地域: JP[1]
+- 年表: 2005 工場周辺の健康相談を国会で報告[1] | 2008 距離と風向を考慮した死亡リスクの分析を発表[2]
+- 年差: 1→2 報告から再検討
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,9 +48,9 @@
 
 ## 出典（Sources）
 
-1. 第162回国会・衆議院厚生労働委員会第35号（2005年7月20日）、[滝澤秀次郎政府参考人の答弁](https://kokkai.ndl.go.jp/txt/116204260X03520050720/109)。クボタの旧神崎工場についての聞き取り、周辺の相談と職歴調査の予定を確認。
-2. Kurumatani N, Kumagai S. (2008), Mapping the risk of mesothelioma due to neighborhood asbestos exposure. [Europe PMC](https://europepmc.org/article/MED/18556631)。収載要旨を確認。
-3. Kitamura Y ほか（2023年）、[Association of mesothelioma deaths with neighborhood asbestos exposure due to a large-scale asbestos-cement plant](https://pmc.ncbi.nlm.nih.gov/articles/PMC10323100/)。要旨、尼崎市での調査の発端、曝露経路別の評価と、回答者・死亡票に関する限界を確認。
+1. 〔原資料〕第162回国会・衆議院厚生労働委員会第35号（2005年7月20日）、[滝澤秀次郎政府参考人の答弁](https://kokkai.ndl.go.jp/txt/116204260X03520050720/109)。クボタの旧神崎工場についての聞き取り、周辺の相談と職歴調査の予定を確認。
+2. 〔要旨〕Kurumatani N, Kumagai S. (2008), Mapping the risk of mesothelioma due to neighborhood asbestos exposure. [Europe PMC](https://europepmc.org/article/MED/18556631)。収載要旨を確認。
+3. 〔原著本文〕Kitamura Y ほか（2023年）、[Association of mesothelioma deaths with neighborhood asbestos exposure due to a large-scale asbestos-cement plant](https://pmc.ncbi.nlm.nih.gov/articles/PMC10323100/)。要旨、尼崎市での調査の発端、曝露経路別の評価と、回答者・死亡票に関する限界を確認。
 
 ## 留保・未確認事項（Limitations）
 

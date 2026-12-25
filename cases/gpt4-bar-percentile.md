@@ -5,6 +5,12 @@
 - 検索語: GPT4, 司法試験, 米国統一司法試験, Uniform Bar Exam, UBE, 上位1割, パーセンタイル, 母集団
 - カテゴリ: メディアによる熱狂, 解析ミス・統計錯誤
 - 事例区分: 試験の合格点と、比較集団によって変わる順位の区別
+- 類型: 範囲・解釈の修正
+- 比較軸: 集団の選び方
+- 比較の焦点: 初回受験者だけと比べても順位は同じか
+- 関連地域: US[1]
+- 年表: 2023 上位約1割と公表[1] | 2024 比較集団ごとの再評価論文[3]
+- 年差: 1→2 報告から再検討
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,9 +48,9 @@ Martínezは、イリノイ州の2月試験に基づく換算では公表され�
 
 ## 出典（Sources）
 
-1. OpenAI（2023年3月14日）、[GPT-4](https://openai.com/index/gpt-4-research/)。公表時の記事で模擬司法試験の順位、試験成績の図の説明と実務場面への留保を確認。
-2. Katz DM et al. (2024), GPT-4 passes the bar exam. [Europe PMC](https://europepmc.org/article/MED/38403056)。収載要旨を確認。
-3. Martínez E（2024年）、[Re-evaluating GPT-4’s bar exam performance](https://doi.org/10.1007/s10506-024-09396-9)。DOIに対応するCrossref収載要旨で比較集団別の順位推定、選択式の再現と記述式評価の留保を確認。
+1. 〔原資料〕OpenAI（2023年3月14日）、[GPT-4](https://openai.com/index/gpt-4-research/)。公表時の記事で模擬司法試験の順位、試験成績の図の説明と実務場面への留保を確認。
+2. 〔要旨〕Katz DM et al. (2024), GPT-4 passes the bar exam. [Europe PMC](https://europepmc.org/article/MED/38403056)。収載要旨を確認。
+3. 〔要旨〕Martínez E（2024年）、[Re-evaluating GPT-4’s bar exam performance](https://doi.org/10.1007/s10506-024-09396-9)。DOIに対応するCrossref収載要旨で比較集団別の順位推定、選択式の再現と記述式評価の留保を確認。
 
 ## 留保・未確認事項（Limitations）
 

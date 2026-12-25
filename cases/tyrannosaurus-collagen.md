@@ -5,6 +5,11 @@
 - 検索語: ティラノサウルス, T. rex, ペプチド, マストドン, 化石タンパク質, 交差汚染
 - カテゴリ: 実験汚染, 解析ミス・統計錯誤
 - 事例区分: 未決着の由来判定（現生種との一致）
+- 類型: 未決着
+- 比較軸: 混入と由来
+- 比較の焦点: 恐竜のものとされた配列は現生鳥類にも見られるか
+- 年表: 2007 恐竜由来の配列を報告[1] | 2017 現生鳥類との識別を再検討[5]
+- 年差: 1→2 報告から再検討
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,11 +47,11 @@
 
 ## 出典（Sources）
 
-1. Asara JM et al. (2007), Protein sequences from mastodon and Tyrannosaurus rex revealed by mass spectrometry. [Europe PMC](https://europepmc.org/article/MED/17431180)。収載要旨を確認。
-2. Buckley M et al. (2008), Comment on "Protein sequences from mastodon and Tyrannosaurus rex revealed by mass spectrometry". [Europe PMC](https://europepmc.org/article/MED/18174420)。収載要旨を確認。
-3. Pevzner PA et al. (2008), Comment on "Protein sequences from mastodon and Tyrannosaurus rex revealed by mass spectrometry". [Europe PMC](https://europepmc.org/article/MED/18719266)。収載要旨を確認。
-4. Bern M et al. (2009), Reanalysis of Tyrannosaurus rex Mass Spectra. [Europe PMC](https://europepmc.org/article/MED/19603827)。収載要旨を確認。
-5. Buckley M et al. (2017), A fossil protein chimera; difficulties in discriminating dinosaur peptide sequences from modern cross-contamination. [Europe PMC](https://europepmc.org/article/MED/28566488)。収載要旨を確認。
+1. 〔要旨〕Asara JM et al. (2007), Protein sequences from mastodon and Tyrannosaurus rex revealed by mass spectrometry. [Europe PMC](https://europepmc.org/article/MED/17431180)。収載要旨を確認。
+2. 〔要旨〕Buckley M et al. (2008), Comment on "Protein sequences from mastodon and Tyrannosaurus rex revealed by mass spectrometry". [Europe PMC](https://europepmc.org/article/MED/18174420)。収載要旨を確認。
+3. 〔要旨〕Pevzner PA et al. (2008), Comment on "Protein sequences from mastodon and Tyrannosaurus rex revealed by mass spectrometry". [Europe PMC](https://europepmc.org/article/MED/18719266)。収載要旨を確認。
+4. 〔要旨〕Bern M et al. (2009), Reanalysis of Tyrannosaurus rex Mass Spectra. [Europe PMC](https://europepmc.org/article/MED/19603827)。収載要旨を確認。
+5. 〔要旨〕Buckley M et al. (2017), A fossil protein chimera; difficulties in discriminating dinosaur peptide sequences from modern cross-contamination. [Europe PMC](https://europepmc.org/article/MED/28566488)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

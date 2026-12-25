@@ -5,6 +5,12 @@
 - 検索語: トリノの聖布, 聖遺物, キリスト, 放射性炭素年代測定, C14, Shroud of Turin
 - カテゴリ: 解析ミス・統計錯誤, 文化的・宗教的誤認との交錯
 - 事例区分: 年代の幅と試料の代表性をめぐる論争
+- 類型: 未決着
+- 比較軸: 集団の選び方
+- 比較の焦点: 布の端から採った試料が全体を代表すると言えるか
+- 関連地域: IT[1]
+- 年表: 1988 3機関が試料を測定[1] | 1989 中世に当たる年代を報告[1][2] | 2017 公表値を再解析[3] | 2020 試料の位置と測定値を検討[1] | 2026 当時の試料の断片の調査を公表[4]
+- 年差: 2→4 報告から再検討
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,10 +48,10 @@
 
 ## 出典（Sources）
 
-1. P. Di Lazzaro ほか（2020年）、[Statistical and Proactive Analysis of an Inter-Laboratory Comparison: The Radiocarbon Dating of the Shroud of Turin](https://pmc.ncbi.nlm.nih.gov/articles/PMC7597180/)。PMC公開版の要旨と1988年の採取箇所、年代の範囲、測定機関の間の差の分析を確認。
-2. P. E. Damon ほか（1989年）、[Radiocarbon dating of the Shroud of Turin](https://doi.org/10.1038/337611a0)。Crossrefで著者・題名・年・DOIの書誌のみを確認。
-3. D. Arachige（2017年）、[Revisiting the Analysis of 1988 Radiocarbon Dating of the Shroud of Turin](https://doi.org/10.14738/assrj.413.3418)。Crossref収載要旨の公表値に基づく再解析の結論を確認。
-4. R. Freer-Waters ほか（2026年）、[Analysis of textile fragments from the 1988 radiocarbon samples of the Turin Shroud](https://doi.org/10.1038/s40494-026-02530-7)。Crossref収載要旨のアリゾナ大学分の断片2点についての所見を確認。
+1. 〔原著本文〕P. Di Lazzaro ほか（2020年）、[Statistical and Proactive Analysis of an Inter-Laboratory Comparison: The Radiocarbon Dating of the Shroud of Turin](https://pmc.ncbi.nlm.nih.gov/articles/PMC7597180/)。PMC公開版の要旨と1988年の採取箇所、年代の範囲、測定機関の間の差の分析を確認。
+2. 〔書誌のみ〕P. E. Damon ほか（1989年）、[Radiocarbon dating of the Shroud of Turin](https://doi.org/10.1038/337611a0)。Crossrefで著者・題名・年・DOIの書誌のみを確認。
+3. 〔要旨〕D. Arachige（2017年）、[Revisiting the Analysis of 1988 Radiocarbon Dating of the Shroud of Turin](https://doi.org/10.14738/assrj.413.3418)。Crossref収載要旨の公表値に基づく再解析の結論を確認。
+4. 〔要旨〕R. Freer-Waters ほか（2026年）、[Analysis of textile fragments from the 1988 radiocarbon samples of the Turin Shroud](https://doi.org/10.1038/s40494-026-02530-7)。Crossref収載要旨のアリゾナ大学分の断片2点についての所見を確認。
 
 ## 留保・未確認事項（Limitations）
 

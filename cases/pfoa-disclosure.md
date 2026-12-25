@@ -5,6 +5,11 @@
 - 検索語: PFAS, 有機フッ素化合物, 永遠の化学物質, 残留性
 - カテゴリ: 長期残留物質に対する誤評価, 社会的・政治的圧力
 - 事例区分: リスク情報の公開と管理
+- 類型: 対応の遅れ
+- 比較軸: 利害関係と制度
+- 比較の焦点: 企業と社会で危険を知り得た時期はどう違ったか
+- 関連地域: US[2]
+- 年表: 2006 米国で自主削減計画が始まる[2] | 2023 企業内の把握と情報公開の時期を比較[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +47,8 @@ Gaberらは企業文書を公衆衛生の文献と比較し、1970年までに�
 
 ## 出典（Sources）
 
-1. Gaber N et al. (2023), The Devil they Knew: Chemical Documents Analysis of Industry Influence on PFAS Science. [Europe PMC](https://europepmc.org/article/MED/37273487)。収載要旨の該当記述を確認。
-2. 米環境保護庁（EPA）、[Fact Sheet: 2010/2015 PFOA Stewardship Program](https://www.epa.gov/assessing-and-managing-chemicals-under-tsca/fact-sheet-20102015-pfoa-stewardship-program)。計画の背景、参加要請と削減目標を確認。
+1. 〔要旨〕Gaber N et al. (2023), The Devil they Knew: Chemical Documents Analysis of Industry Influence on PFAS Science. [Europe PMC](https://europepmc.org/article/MED/37273487)。収載要旨の該当記述を確認。
+2. 〔機関解説〕米環境保護庁（EPA）、[Fact Sheet: 2010/2015 PFOA Stewardship Program](https://www.epa.gov/assessing-and-managing-chemicals-under-tsca/fact-sheet-20102015-pfoa-stewardship-program)。計画の背景、参加要請と削減目標を確認。
 
 ## 留保・未確認事項（Limitations）
 

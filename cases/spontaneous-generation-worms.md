@@ -4,6 +4,10 @@
 - 分野: 生物学、微生物学
 - 検索語: 自然発生説, パスツール, 白鳥の首, スワンネック
 - カテゴリ: 実験汚染, 観測誤認
+- 類型: 主張の否定
+- 比較軸: 混入と由来
+- 比較の焦点: 外気は通して微粒子の侵入だけを減らすと何が起こるか
+- 年表: 1862 パスツールが実験を報告[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-09-30
 
@@ -35,7 +39,7 @@
 
 ## 出典（Sources）
 
-1. Institut Pasteur (2016). [The middle years 1862–1877](https://www.pasteur.fr/en/about-us/middle-years-1862-1877), “Spontaneous generation – the big debate”。研究機関による歴史解説。フラスコが空気を通すこと、塵・微生物の捕捉、1862年の報告を確認。
+1. 〔機関解説〕Institut Pasteur (2016). [The middle years 1862–1877](https://www.pasteur.fr/en/about-us/middle-years-1862-1877), “Spontaneous generation – the big debate”。研究機関による歴史解説。フラスコが空気を通すこと、塵・微生物の捕捉、1862年の報告を確認。
 
 ## 留保・未確認事項（Limitations）
 

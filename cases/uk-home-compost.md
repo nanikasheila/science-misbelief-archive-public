@@ -5,6 +5,11 @@
 - 検索語: ホームコンポスト, 生ごみ処理, 堆肥化可能プラスチック, OK compost HOME, ビッグコンポスト実験
 - カテゴリ: 技術的誤伝・概念誤解, 長期残留物質に対する誤評価
 - 事例区分: 表示の理解と実際の利用条件の調査
+- 類型: 範囲・解釈の修正
+- 比較軸: 対策の実効性
+- 比較の焦点: 認証された材料が家庭での堆肥化でも崩れるか
+- 関連地域: GB[1]
+- 年表: 2019 市民調査を開始[1] | 2022 結果を公表[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,7 +47,7 @@
 
 ## 出典（Sources）
 
-1. D. Purkiss ほか（2022年）、[The Big Compost Experiment](https://www.frontiersin.org/journals/sustainability/articles/10.3389/frsus.2022.942724/full)。本文の調査期間、回答・完了者数、図7・13の説明と限界を確認。
+1. 〔原著本文〕D. Purkiss ほか（2022年）、[The Big Compost Experiment](https://www.frontiersin.org/journals/sustainability/articles/10.3389/frsus.2022.942724/full)。本文の調査期間、回答・完了者数、図7・13の説明と限界を確認。
 
 ## 留保・未確認事項（Limitations）
 

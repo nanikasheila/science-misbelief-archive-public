@@ -8,7 +8,7 @@
 
 ## 最小手順
 
-1. [テンプレート](templates/case.md)を `cases/<slug>.md` にコピーし、メタデータ・各節・出典を記入する。YAML front matterは不要。
+1. [テンプレート](templates/case.md)を `cases/<slug>.md` にコピーし、メタデータ・各節・出典を記入する。[比較情報と出典の記録方法](docs/comparison.md)に沿って確認範囲を記す。確認済みの記事には類型・比較軸・比較の焦点を付ける。
 2. `node scripts/build.mjs` を実行する。検査とWebページ・Markdown索引・検索・関連記事候補の生成をまとめて行う。
 3. 記事の差分を確認してローカルでコミットし、mainへpushする。CIが検証・生成し、成功後にサイトも自動配信する。PRを使う場合もCIで検証する。`index.md` や記事名の許可リストの編集、生成物のコミットは不要。
 
@@ -44,8 +44,7 @@
 Node.js 22以降で、リポジトリのルートから実行する。追加パッケージは不要。
 
 ```sh
-node scripts/build.mjs
-node --test tests/archive.test.mjs
+node scripts/manage.mjs check
 git diff --check
 git diff --stat
 git diff

@@ -5,6 +5,11 @@
 - 検索語: FC法, 筆談支援, 無意識の誘導, 介助者
 - カテゴリ: 疑似科学への接近, 技術的誤伝・概念誤解
 - 事例区分: 支援技法の検証
+- 類型: 裏付け不足
+- 比較軸: 期待と暗示
+- 比較の焦点: 本人の動作への参加と情報の発信を区別できるか
+- 関連地域: FI[1], US[3]
+- 年表: 2014 支援者の知識の影響を検討[1][2] | 2018 学会声明[3] | 2020 入力中の動きを測定[4]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,10 +47,10 @@
 
 ## 出典（Sources）
 
-1. Saloviita T et al. (2014), Authorship in facilitated communication: an analysis of 11 cases. [Europe PMC](https://europepmc.org/article/MED/24946681)。収載要旨の該当記述を確認。
-2. Schlosser RW et al. (2014), Facilitated communication and authorship: a systematic review. [Europe PMC](https://europepmc.org/article/MED/25384895)。収載要旨の該当記述を確認。
-3. 米国言語聴覚協会（ASHA、2018年）、[Facilitated Communication](https://www.asha.org/policy/ps2018-00352/)。公式見解の根拠、疑似科学とする評価、適用範囲を確認。
-4. Faure P et al. (2020), Evidence of Authorship on Messages in Facilitated Communication: A Case Report Using Accelerometry. [Europe PMC](https://europepmc.org/article/MED/33519537)。収載要旨の該当記述を確認。
+1. 〔要旨〕Saloviita T et al. (2014), Authorship in facilitated communication: an analysis of 11 cases. [Europe PMC](https://europepmc.org/article/MED/24946681)。収載要旨の該当記述を確認。
+2. 〔要旨〕Schlosser RW et al. (2014), Facilitated communication and authorship: a systematic review. [Europe PMC](https://europepmc.org/article/MED/25384895)。収載要旨の該当記述を確認。
+3. 〔原資料〕米国言語聴覚協会（ASHA、2018年）、[Facilitated Communication](https://www.asha.org/policy/ps2018-00352/)。公式見解の根拠、疑似科学とする評価、適用範囲を確認。
+4. 〔要旨〕Faure P et al. (2020), Evidence of Authorship on Messages in Facilitated Communication: A Case Report Using Accelerometry. [Europe PMC](https://europepmc.org/article/MED/33519537)。収載要旨の該当記述を確認。
 
 ## 留保・未確認事項（Limitations）
 

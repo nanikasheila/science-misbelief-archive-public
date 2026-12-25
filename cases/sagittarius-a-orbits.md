@@ -5,6 +5,11 @@
 - 検索語: いて座Aスター, 射手座A*, Sgr A*, 天の川銀河, 銀河中心, ブラックホールの影, S2, EHT, イベントホライズンテレスコープ
 - カテゴリ: 原因帰属・モデルの不完全さ
 - 事例区分: 複数の観測が超大質量ブラックホール説を支えた対照例
+- 類型: 後に支持, 対照例
+- 比較軸: 独立した証拠
+- 比較の焦点: 星の運動で求めた質量と広がりは影の画像とも合っているか
+- 関連地域: CL[2], US[2]
+- 年表: 2002 恒星S2の最接近を観測[1][2] | 2008 28個の星の軌道を検討[3] | 2022 中心天体の影の画像を公表[4]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,10 +47,10 @@
 
 ## 出典（Sources）
 
-1. スウェーデン王立科学アカデミー物理学賞委員会（2020年）、[Theoretical foundation for black holes and the supermassive compact object at the Galactic Centre（PDF）](https://www.nobelprize.org/uploads/2020/10/advanced-physicsprize2020.pdf)。星の集団と単一の天体に対する軌道の違い、S2の観測、図8・9に対応する記述を確認。
-2. 欧州南天天文台（2002年10月16日）、[Surfing a Black Hole](https://www.eso.org/public/news/eso0226/)。観測発表でチリとハワイでの追跡、2002年の接近と他の候補の検討を確認。
-3. Gillessen S ほか（2008年公開）、[Monitoring stellar orbits around the Massive Black Hole in the Galactic Center](https://arxiv.org/abs/0810.4674)。arXiv要旨で16年間の観測、軌道を定めた恒星数、S2の一周と質量分布の結果を確認。
-4. 欧州南天天文台（2022年5月12日）、[Astronomers reveal first image of the black hole at the heart of our galaxy](https://www.eso.org/public/news/eso2208/)。共同観測の発表で観測年、公表日、中心の影と周りの光、理論との比較を確認。
+1. 〔機関解説〕スウェーデン王立科学アカデミー物理学賞委員会（2020年）、[Theoretical foundation for black holes and the supermassive compact object at the Galactic Centre（PDF）](https://www.nobelprize.org/uploads/2020/10/advanced-physicsprize2020.pdf)。星の集団と単一の天体に対する軌道の違い、S2の観測、図8・9に対応する記述を確認。
+2. 〔原資料〕欧州南天天文台（2002年10月16日）、[Surfing a Black Hole](https://www.eso.org/public/news/eso0226/)。観測発表でチリとハワイでの追跡、2002年の接近と他の候補の検討を確認。
+3. 〔要旨〕Gillessen S ほか（2008年公開）、[Monitoring stellar orbits around the Massive Black Hole in the Galactic Center](https://arxiv.org/abs/0810.4674)。arXiv要旨で16年間の観測、軌道を定めた恒星数、S2の一周と質量分布の結果を確認。
+4. 〔原資料〕欧州南天天文台（2022年5月12日）、[Astronomers reveal first image of the black hole at the heart of our galaxy](https://www.eso.org/public/news/eso2208/)。共同観測の発表で観測年、公表日、中心の影と周りの光、理論との比較を確認。
 
 ## 留保・未確認事項（Limitations）
 

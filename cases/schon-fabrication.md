@@ -5,6 +5,11 @@
 - 検索語: シェーン事件, シェーン, データ捏造, 論文捏造, ベル研究所
 - カテゴリ: 意図的な捏造・不正
 - 事例区分: 研究不正
+- 類型: 研究不正の認定
+- 比較軸: 記録と原データ
+- 比較の焦点: 異なる条件の曲線が細かな揺らぎまで同じなのはなぜか
+- 関連地域: US[1]
+- 年表: 2002 調査委員会が不正認定を報告[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-09-30
 
@@ -43,7 +48,7 @@ Bell LabsのHendrik Schönらによる多数のデバイス・物性報告では
 
 ## 出典（Sources）
 
-1. Beasley, M. R. et al.（2002）[Report of the Investigation Committee on the Possibility of Scientific Misconduct in the Work of Hendrik Schön and Coauthors](https://journals.aps.org/reports/lucentrep.pdf)。調査報告一次資料、APS所蔵。129ページのPDFを取得し、Executive Summary（印刷pp.2–4）、Conclusions（pp.14–19）を確認。所在とDOIは[APS案内](https://journals.aps.org/reports/lucentreport.html)、DOI: 10.1103/APS.Reports.Lucent。
+1. 〔調査委員会報告〕Beasley, M. R. et al.（2002）[Report of the Investigation Committee on the Possibility of Scientific Misconduct in the Work of Hendrik Schön and Coauthors](https://journals.aps.org/reports/lucentrep.pdf)。調査報告一次資料、APS所蔵。129ページのPDFを取得し、Executive Summary（印刷pp.2–4）、Conclusions（pp.14–19）を確認。所在とDOIは[APS案内](https://journals.aps.org/reports/lucentreport.html)、DOI: 10.1103/APS.Reports.Lucent。
 
 ## 留保・未確認事項（Limitations）
 

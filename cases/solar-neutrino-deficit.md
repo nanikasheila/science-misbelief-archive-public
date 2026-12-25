@@ -5,6 +5,12 @@
 - 検索語: ホームステイク, デービス, カミオカンデII, サドベリー, SNO, 標準太陽模型
 - カテゴリ: 原因帰属・モデルの不完全さ
 - 事例区分: 学説史（模型の予測と検出できる成分）
+- 類型: 範囲・解釈の修正
+- 比較軸: 測定と定義
+- 比較の焦点: 一種類の粒子が少ないことから総量の不足まで言えるか
+- 関連地域: US[3], JP[1], CA[2]
+- 年表: 1988 カミオカンデIIの観測報告[1] | 2002 SNOが電子型以外の成分を報告[2]
+- 年差: 1→2 報告から再検討
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,9 +48,9 @@
 
 ## 出典（Sources）
 
-1. 東京大学宇宙線研究所 スーパーカミオカンデ、[研究内容](https://www-sk.icrr.u-tokyo.ac.jp/sk/about/research/)。太陽ニュートリノの項、ホームステイクとカミオカンデ、後続観測の経緯を確認。
-2. SNO Collaboration（2002年）、[Direct Evidence for Neutrino Flavor Transformation from Neutral-Current Interactions in the Sudbury Neutrino Observatory](https://arxiv.org/abs/nucl-ex/0204008)。arXiv第2版の要旨を確認。
-3. スウェーデン王立科学アカデミー（2015年）、[The Nobel Prize in Physics 2015, Popular information](https://www.nobelprize.org/prizes/physics/2015/popular-information/)。大気・太陽ニュートリノの比較方法、振動と質量についての解説を確認。
+1. 〔機関解説〕東京大学宇宙線研究所 スーパーカミオカンデ、[研究内容](https://www-sk.icrr.u-tokyo.ac.jp/sk/about/research/)。太陽ニュートリノの項、ホームステイクとカミオカンデ、後続観測の経緯を確認。
+2. 〔要旨〕SNO Collaboration（2002年）、[Direct Evidence for Neutrino Flavor Transformation from Neutral-Current Interactions in the Sudbury Neutrino Observatory](https://arxiv.org/abs/nucl-ex/0204008)。arXiv第2版の要旨を確認。
+3. 〔機関解説〕スウェーデン王立科学アカデミー（2015年）、[The Nobel Prize in Physics 2015, Popular information](https://www.nobelprize.org/prizes/physics/2015/popular-information/)。大気・太陽ニュートリノの比較方法、振動と質量についての解説を確認。
 
 ## 留保・未確認事項（Limitations）
 

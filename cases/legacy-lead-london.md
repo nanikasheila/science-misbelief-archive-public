@@ -5,6 +5,11 @@
 - 検索語: 鉛入りガソリン, 道路粉じん, 再飛散, 鉛同位体, ロンドン
 - カテゴリ: 長期残留物質に対する誤評価
 - 事例区分: 汚染源の再評価（過去の沈着物）
+- 類型: 範囲・解釈の修正
+- 比較軸: 長期の影響
+- 比較の焦点: 新たな排出を減らした後にかつての鉛がどれだけ舞い戻るか
+- 関連地域: GB[1]
+- 年表: 1999 英国が有鉛ガソリンを段階的に廃止[1] | 2021 再飛散の寄与を公表[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +47,8 @@
 
 ## 出典（Sources）
 
-1. E. Resongles ほか（2021年）、[Strong evidence for the continued contribution of lead deposited during the 20th century to the atmospheric environment in London of today](https://pmc.ncbi.nlm.nih.gov/articles/PMC8256035/)。PMC掲載版の研究の意義、導入と要旨の同位体混合モデル、寄与率と不確実性を確認。
-2. H. Needleman、D. Gee、欧州環境庁（2013年）、[Late lessons from early warnings, Lead in petrol](https://www.eea.europa.eu/publications/late-lessons-2)。要約版PDF第3章13頁、1925年の警告、研究資金と通常値をめぐる論争、段階的な廃止後の土壌を確認。
+1. 〔原著本文〕E. Resongles ほか（2021年）、[Strong evidence for the continued contribution of lead deposited during the 20th century to the atmospheric environment in London of today](https://pmc.ncbi.nlm.nih.gov/articles/PMC8256035/)。PMC掲載版の研究の意義、導入と要旨の同位体混合モデル、寄与率と不確実性を確認。
+2. 〔公的総括資料〕H. Needleman、D. Gee、欧州環境庁（2013年）、[Late lessons from early warnings, Lead in petrol](https://www.eea.europa.eu/publications/late-lessons-2)。要約版PDF第3章13頁、1925年の警告、研究資金と通常値をめぐる論争、段階的な廃止後の土壌を確認。
 
 ## 留保・未確認事項（Limitations）
 

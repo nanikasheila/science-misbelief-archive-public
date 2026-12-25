@@ -5,6 +5,11 @@
 - 検索語: ネオニコチノイド, イミダクロプリド, クロチアニジン, ミツバチ, ハチミツ, ナタネ, 花粉媒介者, 残留農薬
 - カテゴリ: 長期残留物質に対する誤評価
 - 事例区分: 農薬の使用制限と実際の曝露の比較
+- 類型: 範囲・解釈の修正
+- 比較軸: 長期の影響
+- 比較の焦点: 現在の使用を制限した作物に以前の残留物が移っていないか
+- 関連地域: GB[1], FR[2]
+- 年表: 2013 一部の作物への使用を制限[1] | 2020 フランスで制限期間の花蜜を調べた報告[2]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +47,8 @@
 
 ## 出典（Sources）
 
-1. Woodcock BA ほか（2018年）、[Neonicotinoid residues in UK honey despite European Union moratorium](https://pmc.ncbi.nlm.nih.gov/articles/PMC5751988/)。要旨、背景、調査前の仮説と提供試料を選んだ基準を確認。
-2. Wintermantel D et al. (2020), Neonicotinoid-induced mortality risk for bees foraging on oilseed rape nectar persists despite EU moratorium. [Europe PMC](https://europepmc.org/article/MED/31836223)。収載要旨を確認。
+1. 〔原著本文〕Woodcock BA ほか（2018年）、[Neonicotinoid residues in UK honey despite European Union moratorium](https://pmc.ncbi.nlm.nih.gov/articles/PMC5751988/)。要旨、背景、調査前の仮説と提供試料を選んだ基準を確認。
+2. 〔要旨〕Wintermantel D et al. (2020), Neonicotinoid-induced mortality risk for bees foraging on oilseed rape nectar persists despite EU moratorium. [Europe PMC](https://europepmc.org/article/MED/31836223)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

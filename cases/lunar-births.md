@@ -5,6 +5,11 @@
 - 検索語: 月の満ち欠け, 月齢と出産, お産, 満月の夜
 - カテゴリ: 文化的・宗教的誤認との交錯
 - 事例区分: 暦にまつわる通説の検証
+- 類型: 裏付け不足
+- 比較軸: 相関と因果
+- 比較の焦点: 月相と出産頻度の関連は異なる地域や時代でも見えるか
+- 関連地域: IN[1], DE[2]
+- 年表: 2012 インドの分娩記録を分析[1] | 2013 ドイツの長期記録を分析[2]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +47,8 @@ Bharatiらは月の満ち欠けが出産数の増加をもたらすという、�
 
 ## 出典（Sources）
 
-1. Bharati S et al. (2012), The effect of the lunar cycle on frequency of births: a retrospective observational study in Indian population. [Europe PMC](https://europepmc.org/article/MED/22910625)。収載要旨の該当記述を確認。
-2. Bauer TK et al. (2013), The lunar cycle, sunspots and the frequency of births in Germany, 1920-1989. [Europe PMC](https://europepmc.org/article/MED/23261260)。収載要旨の該当記述を確認。
+1. 〔要旨〕Bharati S et al. (2012), The effect of the lunar cycle on frequency of births: a retrospective observational study in Indian population. [Europe PMC](https://europepmc.org/article/MED/22910625)。収載要旨の該当記述を確認。
+2. 〔要旨〕Bauer TK et al. (2013), The lunar cycle, sunspots and the frequency of births in Germany, 1920-1989. [Europe PMC](https://europepmc.org/article/MED/23261260)。収載要旨の該当記述を確認。
 
 ## 留保・未確認事項（Limitations）
 

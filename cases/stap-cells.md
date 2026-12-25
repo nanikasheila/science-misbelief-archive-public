@@ -5,6 +5,11 @@
 - 検索語: STAP, スタップ細胞, すたっぷさいぼう, 幹細胞, 研究不正, 論文撤回
 - カテゴリ: 実験汚染, 意図的な捏造・不正
 - 事例区分: 研究不正・試料検証
+- 類型: 研究不正の認定, 主張の否定
+- 比較軸: 混入と由来
+- 比較の焦点: 画像の問題と細胞の由来を別々に調べたか
+- 関連地域: JP[1]
+- 年表: 2014 理研が2項目を不正と認定[1] | 2015 保管細胞のゲノムを比較[2]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-09-30
 
@@ -43,8 +48,8 @@
 
 ## 出典（Sources）
 
-1. RIKEN（2014-04-01）[Statement regarding the investigation of the STAP cell papers](https://www.riken.jp/en/news_pubs/research_news/pr/2014/20140401_2/)。調査機関の一次発表。調査項目、2項目の認定、共同研究者への評価の本文を確認。
-2. Konno, A. et al.（2015）[STAP cells are derived from ES cells](https://www.nature.com/articles/nature15366?error=cookies_not_supported), Nature 525, E4–E5. DOI: 10.1038/nature15366。原研究の公開導入本文と拡張データ説明を確認。保管試料、ゲノム比較、混入の結論を参照。
+1. 〔公的調査概要〕RIKEN（2014-04-01）[Statement regarding the investigation of the STAP cell papers](https://www.riken.jp/en/news_pubs/research_news/pr/2014/20140401_2/)。調査機関の一次発表。調査項目、2項目の認定、共同研究者への評価の本文を確認。
+2. 〔原著本文〕Konno, A. et al.（2015）[STAP cells are derived from ES cells](https://www.nature.com/articles/nature15366?error=cookies_not_supported), Nature 525, E4–E5. DOI: 10.1038/nature15366。原研究の公開導入本文と拡張データ説明を確認。保管試料、ゲノム比較、混入の結論を参照。
 
 ## 留保・未確認事項（Limitations）
 

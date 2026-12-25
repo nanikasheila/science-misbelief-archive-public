@@ -5,6 +5,11 @@
 - 検索語: スピイ洞窟, ベルギー, Spy 572a, 膠, コラーゲン, ネアンデルタール人
 - カテゴリ: 実験汚染
 - 事例区分: 標本の再評価（骨と同じ成分を含む保存剤）
+- 類型: 範囲・解釈の修正
+- 比較軸: 混入と由来
+- 比較の焦点: 保存に使った物質と骨に由来する物質を区別したか
+- 関連地域: BE[1]
+- 年表: 2021 標本群の再評価を公表[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +47,8 @@
 
 ## 出典（Sources）
 
-1. T. Devièse ほか（2021年）、[Reevaluating the timing of Neanderthal disappearance in Northwest Europe](https://pmc.ncbi.nlm.nih.gov/articles/PMC7999949/)。PMC公開版の要旨と結果、Spy 737aと572aの保存歴やウシ科由来の物質の検討を確認。
-2. Nicholson GJ et al. (2002), Detection of bone glue treatment as a major source of contamination in ancient DNA analyses. [Europe PMC](https://europepmc.org/article/MED/12012364)。収載要旨を確認。
+1. 〔原著本文〕T. Devièse ほか（2021年）、[Reevaluating the timing of Neanderthal disappearance in Northwest Europe](https://pmc.ncbi.nlm.nih.gov/articles/PMC7999949/)。PMC公開版の要旨と結果、Spy 737aと572aの保存歴やウシ科由来の物質の検討を確認。
+2. 〔要旨〕Nicholson GJ et al. (2002), Detection of bone glue treatment as a major source of contamination in ancient DNA analyses. [Europe PMC](https://europepmc.org/article/MED/12012364)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

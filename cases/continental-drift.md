@@ -5,6 +5,11 @@
 - 検索語: 大陸移動説, たいりくいどうせつ, ウェゲナー, ヴェーゲナー, プレート理論
 - カテゴリ: 理論バイアス
 - 事例区分: 対照例・後に支持された説
+- 類型: 後に支持, 範囲・解釈の修正
+- 比較軸: 独立した証拠
+- 比較の焦点: 大陸の移動を陸上の化石と海底の記録から確かめられるか
+- 年表: 1912 大陸移動説を提案[1] | 1966 海洋底拡大を支持する磁気異常を報告[3]
+- 年差: 1→2 提案から支持
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -45,9 +50,9 @@ USGSの解説は、海洋底が若く起伏に富むこと、地磁気の反転�
 
 ## 出典（Sources）
 
-1. Kious, W. J. / Tilling, R. I., USGS（1996）[This Dynamic Earth: Historical perspective](https://pubs.usgs.gov/gip/dynamic/historical.html)。公的地質機関の解説本文。Wegenerの証拠、機構の難点、地球科学への影響を確認。
-2. 同書 [Developing the theory](https://pubs.usgs.gov/gip/dynamic/developing.html)。海洋底・地磁気・海洋底拡大などの本文を確認。一次実験論文ではなく歴史と機構の機関解説。書籍DOI: 10.3133/7000097。
-3. Pitman WC, Heirtzler JR. (1966), Magnetic Anomalies over the Pacific-Antarctic Ridge. [Europe PMC](https://europepmc.org/article/MED/17780036)。収載要旨で四つの測線、海嶺を挟む対称性、地磁気の逆転との整合を確認。
+1. 〔機関解説〕Kious, W. J. / Tilling, R. I., USGS（1996）[This Dynamic Earth: Historical perspective](https://pubs.usgs.gov/gip/dynamic/historical.html)。公的地質機関の解説本文。Wegenerの証拠、機構の難点、地球科学への影響を確認。
+2. 〔機関解説〕同書 [Developing the theory](https://pubs.usgs.gov/gip/dynamic/developing.html)。海洋底・地磁気・海洋底拡大などの本文を確認。一次実験論文ではなく歴史と機構の機関解説。書籍DOI: 10.3133/7000097。
+3. 〔要旨〕Pitman WC, Heirtzler JR. (1966), Magnetic Anomalies over the Pacific-Antarctic Ridge. [Europe PMC](https://europepmc.org/article/MED/17780036)。収載要旨で四つの測線、海嶺を挟む対称性、地磁気の逆転との整合を確認。
 
 ## 留保・未確認事項（Limitations）
 

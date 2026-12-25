@@ -5,6 +5,10 @@
 - 検索語: 成長思考, グロースマインドセット, 教育効果
 - カテゴリ: 技術的誤伝・概念誤解
 - 事例区分: 統合研究の読み比べ
+- 類型: 範囲・解釈の修正
+- 比較軸: 集団の選び方
+- 比較の焦点: どの対象者と実施条件を選んだときの平均か
+- 年表: 2023 二つのレビューで選択基準により推定が分かれる[1][2]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +46,8 @@ Macnamaraらが最も質が高いとした6研究での標準化平均差は0.02
 
 ## 出典（Sources）
 
-1. Macnamara BN et al. (2023), Do growth mindset interventions impact students' academic achievement? A systematic review and meta-analysis with recommendations for best practices. [Europe PMC](https://europepmc.org/article/MED/36326645)。収載要旨の該当記述を確認。
-2. Burnette JL et al. (2023), A systematic review and meta-analysis of growth mindset interventions: For whom, how, and why might such interventions work? [Europe PMC](https://europepmc.org/article/MED/36227318)。収載要旨の該当記述を確認。
+1. 〔要旨〕Macnamara BN et al. (2023), Do growth mindset interventions impact students' academic achievement? A systematic review and meta-analysis with recommendations for best practices. [Europe PMC](https://europepmc.org/article/MED/36326645)。収載要旨の該当記述を確認。
+2. 〔要旨〕Burnette JL et al. (2023), A systematic review and meta-analysis of growth mindset interventions: For whom, how, and why might such interventions work? [Europe PMC](https://europepmc.org/article/MED/36227318)。収載要旨の該当記述を確認。
 
 ## 留保・未確認事項（Limitations）
 

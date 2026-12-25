@@ -5,6 +5,12 @@
 - 検索語: カドミウム, 神通川, 四大公害病, 公害
 - カテゴリ: 危険認識・安全管理の不備
 - 事例区分: 公害史（病因解明・環境対策・救済）
+- 類型: 安全対策の再検討
+- 比較軸: 長期の影響
+- 比較の焦点: 慢性の曝露と最終的な死因はどう結び付くか
+- 関連地域: JP[1]
+- 年表: 1955 医学的に報告[1] | 1968 政府が病因の見解を公表[1] | 2017 剖検記録も使った長期追跡を報告[3]
+- 年差: 1→2 観察から原因の特定
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -49,9 +55,9 @@
 
 ## 出典（Sources）
 
-1. 環境庁 (1973)『昭和48年版環境白書』イタイイタイ病の記述。[当時の行政報告](https://www.env.go.jp/policy/hakusyo/s48/1226.html)。病因研究、1968年見解、司法判断までの本文を確認。
-2. 富山県『イタイイタイ病に学ぶ』（公開PDF、令和8年3月版の刊記）。[県の副読本](https://www.pref.toyama.jp/documents/10661/cyuugakusei-hukudokuhonn_2025.pdf)。農地復元、第5章、巻末年表を確認。URLの数字と実際の刊記は異なる。
-3. Nishijo M et al.（2017年）[Causes of death in patients with Itai-itai disease suffering from severe chronic cadmium poisoning](https://pmc.ncbi.nlm.nih.gov/articles/PMC5734474/)。本文の対象者と死因の特定方法、表2、研究の限界を確認。
+1. 〔機関解説〕環境庁 (1973)『昭和48年版環境白書』イタイイタイ病の記述。[当時の行政報告](https://www.env.go.jp/policy/hakusyo/s48/1226.html)。病因研究、1968年見解、司法判断までの本文を確認。
+2. 〔機関解説〕富山県『イタイイタイ病に学ぶ』（公開PDF、令和8年3月版の刊記）。[県の副読本](https://www.pref.toyama.jp/documents/10661/cyuugakusei-hukudokuhonn_2025.pdf)。農地復元、第5章、巻末年表を確認。URLの数字と実際の刊記は異なる。
+3. 〔原著本文〕Nishijo M et al.（2017年）[Causes of death in patients with Itai-itai disease suffering from severe chronic cadmium poisoning](https://pmc.ncbi.nlm.nih.gov/articles/PMC5734474/)。本文の対象者と死因の特定方法、表2、研究の限界を確認。
 
 ## 留保・未確認事項（Limitations）
 

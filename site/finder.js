@@ -16,14 +16,31 @@ const archiveFinder = (() => {
     ['実験汚染','コンタミ','コンタミネーション','試料汚染'],
     ['オカルト','超常現象'], ['公害','環境汚染'], ['リスク','危険性'],
     ['水銀','すいぎん'], ['ヒ素','砒素'], ['ふっ素','弗素'],
-    ['大気汚染','空気汚染'], ['石綿','アスベスト'], ['栄養補助食品','サプリメント','サプリ']
+    ['大気汚染','空気汚染'], ['石綿','アスベスト'], ['栄養補助食品','サプリメント','サプリ'],
+    ['研究不正','不正研究','研究の不正','研究データの不正'], ['研究倫理','研究公正'],
+    ['誤報','誤った報道','報道の誤り'], ['偽造','にせもの','贋作'], ['撤回','取り下げ','取下げ','リトラクション'],
+    ['比較対照','対照群','コントロール群'], ['二重盲検','ダブルブラインド','二重マスク'],
+    ['後に支持','再評価で支持','後から支持','後に正しい','逆転事例'],
+    ['混入','汚染','コンタミネーション'], ['利害関係','利益相反','COI'],
+    ['空飛ぶ円盤','UFO','未確認飛行物体'], ['異常気象','気象災害'],
+    ['測定機器','計測器','測定器'], ['発掘','出土','遺跡'], ['炭素年代','放射性炭素年代','炭素14','C14'],
+    ['ネアンデルタール','ネアンデルタル'],['アスピリン','アセチルサリチル酸'],
+    ['うそ','嘘','ウソ'],['発がん','発癌'],['血液型','けつえきがた'],
+    ['人工知能','AI','えーあい'], ['大規模言語モデル','LLM'], ['生成AI','生成系AI'],
+    ['テストデータ','評価データ','試験データ'], ['機械学習','マシンラーニング'],
+    ['系統的レビュー','システマティックレビュー','システマチックレビュー'],
+    ['米国','アメリカ','アメリカ合衆国'],['英国','イギリス'],
+    ['事故調査','調査報告書'], ['津波','つなみ'],['地震','じしん'],['隕石','いん石','いんせき']
   ];
   const normalize = value => value.normalize('NFKC').toLowerCase()
     .replace(/[ァ-ヶ]/gu,letter=>String.fromCharCode(letter.charCodeAt(0)-96))
     .normalize('NFD').replace(/[\u0300-\u036f]/gu,'').normalize('NFC')
     .replace(/[\s・･_‐‑‒–—―−-]+/gu,'');
   const alternatives = new Map();
-  for (const group of groups) for (const word of group) alternatives.set(normalize(word),group);
+  for (const group of groups) for (const word of group) {
+    const key=normalize(word);
+    alternatives.set(key,[...new Set([...(alternatives.get(key)??[]), ...group])]);
+  }
 
   // One insertion, deletion, substitution or adjacent transposition.
   function near(a,b) {
@@ -40,12 +57,17 @@ const archiveFinder = (() => {
     const rows=Object.entries(data).map(([slug,item])=>{
       const candidates=[...item.aliases,...item.title.split(/[\s（）、。のと「」—]+/u),...slug.split('-')];
       const terms=[...new Set(candidates)].map(label=>({label,key:normalize(label)}));
-      return {slug,title:normalize(item.title),aliases:item.aliases.map(normalize),
-        meta:normalize(item.meta),text:item.text.split('\n').map(normalize).join('\n'),slugKey:normalize(slug),
+      // Keep word boundaries before stripping spaces. A short acronym such as
+      // AI must not match the middle of the English heading "Claims".
+      const shortWords=new Set([slug,item.text,item.title,item.meta,...item.aliases,...(item.subjects??[])]
+        .join(' ').normalize('NFKC').toLowerCase().match(/(?<![a-z0-9])[a-z]{1,3}(?![a-z0-9])/g)??[]);
+      return {slug,shortWords,title:normalize(item.title),aliases:item.aliases.map(normalize),
+        meta:normalize(item.meta+' '+(item.subjects??[]).join(' ')),text:item.text.split('\n').map(normalize).join('\n'),slugKey:normalize(slug),
         terms:terms.filter(t=>t.key.length>=4 && t.key.length<=32 && !/\d/.test(t.key))};
     });
     function exact(row,key) {
       if (row.slugKey===key || row.title===key) return 130;
+      if (/^[a-z]{1,3}$/.test(key)&&!row.shortWords.has(key)&&!row.aliases.includes(key)) return 0;
       if (row.title.includes(key)) return 110;
       if (row.aliases.includes(key)) return 105;
       if (row.aliases.some(alias=>alias.includes(key))) return 90;
@@ -57,10 +79,12 @@ const archiveFinder = (() => {
     function match(row,key) {
       const score=exact(row,key);
       if (score) return {score};
+      let best=null;
       for (const label of alternatives.get(key) || []) {
         const weight=exact(row,normalize(label));
-        if (weight) return {score:weight/4,label};
+        if (weight && (!best||weight/4>best.score)) best={score:weight/4,label};
       }
+      if (best) return best;
       if (key.length>=4 && key.length<=32 && !/\d/.test(key)) {
         const hit=row.terms.find(term=>near(key,term.key));
         if (hit) return {score:5,label:hit.label};

@@ -5,6 +5,10 @@
 - 検索語: ボーム力学, パイロット波, ド・ブロイ, 二重スリット実験
 - カテゴリ: 検証困難・反証不能性
 - 事例区分: 対照例（観測結果と理論の選択）
+- 類型: 対照例
+- 比較軸: 一般化の範囲
+- 比較の焦点: 集団の平均から個別の光子の経路を確定できるか
+- 年表: 2011 光子集団の平均的な経路を再構成[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +46,8 @@
 
 ## 出典（Sources）
 
-1. Kocsis S et al. (2011), Observing the average trajectories of single photons in a two-slit interferometer. [Europe PMC](https://europepmc.org/article/MED/21636767)。収載要旨の該当記述を確認。
-2. Stanford Encyclopedia of Philosophy、[Bohmian Mechanics](https://plato.stanford.edu/entries/qm-bohm/)。速度の式と経験的同値性、弱測定による軌跡の再構成を論じる箇所を確認。
+1. 〔要旨〕Kocsis S et al. (2011), Observing the average trajectories of single photons in a two-slit interferometer. [Europe PMC](https://europepmc.org/article/MED/21636767)。収載要旨の該当記述を確認。
+2. 〔二次資料〕Stanford Encyclopedia of Philosophy、[Bohmian Mechanics](https://plato.stanford.edu/entries/qm-bohm/)。速度の式と経験的同値性、弱測定による軌跡の再構成を論じる箇所を確認。
 
 ## 留保・未確認事項（Limitations）
 

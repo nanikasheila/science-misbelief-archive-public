@@ -5,6 +5,12 @@
 - 検索語: 米ぬか油, ライスオイル, 油症事件, ダイオキシン類, PeCDF, ペンタクロロジベンゾフラン, 生物学的半減期, PCB
 - カテゴリ: 長期残留物質に対する誤評価
 - 事例区分: 長期追跡で見えた体内残留の個人差
+- 類型: 範囲・解釈の修正
+- 比較軸: 一般化の範囲
+- 比較の焦点: 集団から求めた半減期を一人ひとりの経過に使えるか
+- 関連地域: JP[3]
+- 年表: 2009 血中濃度の低下に大きな個人差を報告[1] | 2015 395人の経過を分析して公表[2]
+- 年差: 1→2 報告から再検討
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,9 +48,9 @@
 
 ## 出典（Sources）
 
-1. Matsumoto S et al. (2009), Variation in half-life of penta-chlorodibenzofuran (PeCDF) blood level among Yusho patients. [Europe PMC](https://europepmc.org/article/MED/19748112)。収載要旨を確認。
-2. Matsumoto S ほか（2015年）、[Unexpectedly long half-lives of blood 2,3,4,7,8-pentachlorodibenzofuran (PeCDF) levels in Yusho patients](https://pmc.ncbi.nlm.nih.gov/articles/PMC4574225/)。要旨と対象者の選択基準、濃度と半減期の分布の考察を確認。
-3. 第221回国会・参議院厚生労働委員会第18号（2026年7月14日）、[大坪寛子政府参考人の答弁](https://kokkai.ndl.go.jp/txt/122114260X01820260714/80)。カネミ油症の診断基準、従来の半減期の推定、長い半減期を報告した研究と個人差への言及を確認。
+1. 〔要旨〕Matsumoto S et al. (2009), Variation in half-life of penta-chlorodibenzofuran (PeCDF) blood level among Yusho patients. [Europe PMC](https://europepmc.org/article/MED/19748112)。収載要旨を確認。
+2. 〔原著本文〕Matsumoto S ほか（2015年）、[Unexpectedly long half-lives of blood 2,3,4,7,8-pentachlorodibenzofuran (PeCDF) levels in Yusho patients](https://pmc.ncbi.nlm.nih.gov/articles/PMC4574225/)。要旨と対象者の選択基準、濃度と半減期の分布の考察を確認。
+3. 〔原資料〕第221回国会・参議院厚生労働委員会第18号（2026年7月14日）、[大坪寛子政府参考人の答弁](https://kokkai.ndl.go.jp/txt/122114260X01820260714/80)。カネミ油症の診断基準、従来の半減期の推定、長い半減期を報告した研究と個人差への言及を確認。
 
 ## 留保・未確認事項（Limitations）
 

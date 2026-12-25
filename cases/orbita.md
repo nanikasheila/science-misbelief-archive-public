@@ -5,6 +5,12 @@
 - 検索語: 狭心症, ステント, 偽手術
 - カテゴリ: 原因帰属・モデルの不完全さ
 - 事例区分: 対照例（条件による効果の違い）
+- 類型: 範囲・解釈の修正
+- 比較軸: 比較対照
+- 比較の焦点: 服薬と評価項目を変えても同じ問いに答えたことになるか
+- 関連地域: GB[1]
+- 年表: 2018 ORBITAが運動時間を評価[1] | 2023 ORBITA-2が症状を評価[2]
+- 年差: 1→2 報告から再検討
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +48,8 @@ Al-Lameeらは、PCI後にしばしば経験される症状改善のうち、模
 
 ## 出典（Sources）
 
-1. Al-Lamee R et al. (2018), Percutaneous coronary intervention in stable angina (ORBITA): a double-blind, randomised controlled trial. [Europe PMC](https://europepmc.org/article/MED/29103656)。収載要旨の該当記述を確認。
-2. Rajkumar CA et al. (2023), A Placebo-Controlled Trial of Percutaneous Coronary Intervention for Stable Angina. [Europe PMC](https://europepmc.org/article/MED/38015442)。収載要旨の該当記述を確認。
+1. 〔要旨〕Al-Lamee R et al. (2018), Percutaneous coronary intervention in stable angina (ORBITA): a double-blind, randomised controlled trial. [Europe PMC](https://europepmc.org/article/MED/29103656)。収載要旨の該当記述を確認。
+2. 〔要旨〕Rajkumar CA et al. (2023), A Placebo-Controlled Trial of Percutaneous Coronary Intervention for Stable Angina. [Europe PMC](https://europepmc.org/article/MED/38015442)。収載要旨の該当記述を確認。
 
 ## 留保・未確認事項（Limitations）
 

@@ -5,6 +5,11 @@
 - 検索語: 喫煙科学研究財団, SRF, JT, 日本たばこ産業, 受動喫煙, 研究費, 利益相反
 - カテゴリ: 社会的・政治的圧力
 - 事例区分: 研究助成機関と設立を支えた業界の関係
+- 類型: 範囲・解釈の修正
+- 比較軸: 利害関係と制度
+- 比較の焦点: 財団が別組織なら研究支援は業界から独立しているか
+- 関連地域: JP[1]
+- 年表: 1986 財団設立[1][2] | 2018 業界文書から設立経緯を分析[2] | 2024 助成についての研究を報告[3]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,9 +47,9 @@ JTが財団の独立性と中立性を強調してきたとする歴史研究が
 
 ## 出典（Sources）
 
-1. 公益財団法人喫煙科学研究財団、[財団について](https://www.srf.or.jp/about/about.html)。「喫煙科学研究財団とは」の設立、審査、資金と運営の独立性に関する現行の説明を確認。
-2. Iida K・Proctor RN（2018年）、[‘The industry must be inconspicuous’: Japan Tobacco’s corruption of science and health policy via the Smoking Research Foundation](https://pmc.ncbi.nlm.nih.gov/articles/PMC6073917/)。要旨、設立前後の経緯、独立性に関する説明と1986年・1988年の文書を対照した箇所を確認。
-3. Shiga R ほか（2024年）、[An analysis of research grants allocated to researchers by the Smoking Research Foundation funded by Japan Tobacco Inc. in 2018](https://pmc.ncbi.nlm.nih.gov/articles/PMC11274627/)。2018年の受給者の集計と表1、研究費の推計に使った仮定を確認。
+1. 〔原資料〕公益財団法人喫煙科学研究財団、[財団について](https://www.srf.or.jp/about/about.html)。「喫煙科学研究財団とは」の設立、審査、資金と運営の独立性に関する現行の説明を確認。
+2. 〔原著本文〕Iida K・Proctor RN（2018年）、[‘The industry must be inconspicuous’: Japan Tobacco’s corruption of science and health policy via the Smoking Research Foundation](https://pmc.ncbi.nlm.nih.gov/articles/PMC6073917/)。要旨、設立前後の経緯、独立性に関する説明と1986年・1988年の文書を対照した箇所を確認。
+3. 〔原著本文〕Shiga R ほか（2024年）、[An analysis of research grants allocated to researchers by the Smoking Research Foundation funded by Japan Tobacco Inc. in 2018](https://pmc.ncbi.nlm.nih.gov/articles/PMC11274627/)。2018年の受給者の集計と表1、研究費の推計に使った仮定を確認。
 
 ## 留保・未確認事項（Limitations）
 

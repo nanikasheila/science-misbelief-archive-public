@@ -5,6 +5,12 @@
 - 検索語: カンブリア海岸線, ウェールズ, 臨時速度制限, ERTMS, 単一障害点, ダブルチェック, 信号システム
 - カテゴリ: 安全設計・検証の不足
 - 事例区分: 独立に見えた確認手段が同時に機能を失った事例
+- 類型: 安全対策の再検討
+- 比較軸: 独立した証拠
+- 比較の焦点: 確認表示と確認対象が同じ故障の影響を受けないか
+- 関連地域: GB[1]
+- 年表: 2017 速度制限が未送信[1] | 2019 調査報告[2]
+- 年差: 1→2 発生から調査・対策
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +48,8 @@
 
 ## 出典（Sources）
 
-1. 英国鉄道事故調査局（RAIB、2019年）、[Report 17/2019: Loss of safety critical signalling data on the Cambrian Coast line](https://www.gov.uk/raib-reports/report-17-2019-loss-of-safety-critical-signalling-data-on-the-cambrian-coast-line)。公式概要の一時速度制限、表示と送信の共通の故障、設計・審査の経緯と勧告を確認。
-2. RAIB（2019年）、[Cambrian Coast line 調査報告書（PDF）](https://assets.publishing.service.gov.uk/media/5df8fa1be5274a08de86827d/R172019_191219_Cambrian_Coast_line.pdf)。第142〜143項の直接原因、データの異常に関する確度、独立した検証と設計上の原因を確認。
+1. 〔公的調査概要〕英国鉄道事故調査局（RAIB、2019年）、[Report 17/2019: Loss of safety critical signalling data on the Cambrian Coast line](https://www.gov.uk/raib-reports/report-17-2019-loss-of-safety-critical-signalling-data-on-the-cambrian-coast-line)。公式概要の一時速度制限、表示と送信の共通の故障、設計・審査の経緯と勧告を確認。
+2. 〔公的調査報告〕RAIB（2019年）、[Cambrian Coast line 調査報告書（PDF）](https://assets.publishing.service.gov.uk/media/5df8fa1be5274a08de86827d/R172019_191219_Cambrian_Coast_line.pdf)。第142〜143項の直接原因、データの異常に関する確度、独立した検証と設計上の原因を確認。
 
 ## 留保・未確認事項（Limitations）
 

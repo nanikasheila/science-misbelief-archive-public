@@ -5,6 +5,11 @@
 - 検索語: 胸部X線, CNN, 肺炎診断, 病院識別, 外部検証, マウントサイナイ, 施設差, 深層学習
 - カテゴリ: 解析ミス・統計錯誤, 原因帰属・モデルの不完全さ
 - 事例区分: 複数施設のデータを混ぜたときに生じる交絡
+- 類型: 範囲・解釈の修正
+- 比較軸: 評価データの独立性
+- 比較の焦点: 訓練と評価で同じ病院の特徴が病名を当てる手がかりになっていないか
+- 関連地域: US[1]
+- 年表: 2018 3施設で比較[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,7 +47,7 @@ Zechらは画像だけで二つの施設をほぼ完全に識別できると示�
 
 ## 出典（Sources）
 
-1. Zech JR ほか（2018年）、[Variable generalization performance of a deep learning model to detect pneumonia in chest radiographs: A cross-sectional study](https://pmc.ncbi.nlm.nih.gov/articles/PMC6219764/)。PMC公開版で3施設の内訳、学習・評価の組合せ、施設間の比率を変えた実験と結論を確認。
+1. 〔原著本文〕Zech JR ほか（2018年）、[Variable generalization performance of a deep learning model to detect pneumonia in chest radiographs: A cross-sectional study](https://pmc.ncbi.nlm.nih.gov/articles/PMC6219764/)。PMC公開版で3施設の内訳、学習・評価の組合せ、施設間の比率を変えた実験と結論を確認。
 
 ## 留保・未確認事項（Limitations）
 

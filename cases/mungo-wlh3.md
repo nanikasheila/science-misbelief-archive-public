@@ -5,6 +5,12 @@
 - 検索語: マンゴ・マン, ムンゴマン, ウィランドラ湖群, Mungo Man, Lake Mungo 3, WLH3, オーストラリア
 - カテゴリ: 実験汚染
 - 事例区分: 原報の誤記訂正と別研究での混入の検討
+- 類型: 範囲・解釈の修正
+- 比較軸: 混入と由来
+- 比較の焦点: 人骨が古ければ検出した分子も同じ時代に由来するか
+- 関連地域: AU[1]
+- 年表: 2001 深く分岐した系統を報告[1] | 2002 表と本文を訂正[2] | 2016 同じ人骨群を再検討[3]
+- 年差: 1→3 報告から再検討
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,9 +48,9 @@
 
 ## 出典（Sources）
 
-1. Adcock GJ et al. (2001), Mitochondrial DNA sequences in ancient Australians: Implications for modern human origins. [Europe PMC](https://europepmc.org/article/MED/11209053)。収載要旨を確認。
-2. PNAS（2002年）、[Correction, 99(1), 541](https://pmc.ncbi.nlm.nih.gov/articles/PMC117498/)。表1と本文の訂正、系統解析への影響に関する著者の説明を確認。
-3. T. H. Heupink ほか（2016年）、[Ancient mtDNA sequences from the First Australians revisited](https://pmc.ncbi.nlm.nih.gov/articles/PMC4922152/)。PMC公開版のSignificanceと要旨、出土個体ごとの比較結果を確認。
+1. 〔要旨〕Adcock GJ et al. (2001), Mitochondrial DNA sequences in ancient Australians: Implications for modern human origins. [Europe PMC](https://europepmc.org/article/MED/11209053)。収載要旨を確認。
+2. 〔原資料〕PNAS（2002年）、[Correction, 99(1), 541](https://pmc.ncbi.nlm.nih.gov/articles/PMC117498/)。表1と本文の訂正、系統解析への影響に関する著者の説明を確認。
+3. 〔原著本文〕T. H. Heupink ほか（2016年）、[Ancient mtDNA sequences from the First Australians revisited](https://pmc.ncbi.nlm.nih.gov/articles/PMC4922152/)。PMC公開版のSignificanceと要旨、出土個体ごとの比較結果を確認。
 
 ## 留保・未確認事項（Limitations）
 

@@ -5,6 +5,11 @@
 - 検索語: 感情解放テクニック, タッピング, エネルギー心理学, 経絡, Emotional Freedom Techniques, EFT
 - カテゴリ: 解析ミス・統計錯誤, 疑似科学への接近
 - 事例区分: 統合分析の訂正と評価時点の変更
+- 類型: 未決着
+- 比較軸: 分析の選択
+- 比較の焦点: 数値の誤りの訂正と比較する時点の変更の影響を分けたか
+- 年表: 2018 固有の効果を支持する統合分析[1] | 2020 標準偏差などを訂正し再解析[2][3] | 2022 再解析をめぐる反論と応答[4][5] | 2024 根拠を再評価[6]
+- 年差: 1→2 報告から再検討
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,12 +47,12 @@
 
 ## 出典（Sources）
 
-1. Church D et al. (2018), Is Tapping on Acupuncture Points an Active Ingredient in Emotional Freedom Techniques? A Systematic Review and Meta-analysis of Comparative Studies. [Europe PMC](https://europepmc.org/article/MED/30273275)。収載要旨を確認。
-2. Spielmans GI et al. (2020), Tapping Away at a Misleading Meta-analysis: No Evidence for Specificity of Acupoint Tapping. [Europe PMC](https://europepmc.org/article/MED/32740560)。収載要旨を確認。
-3. Church D et al. (2020), Corrigendum to: Is Tapping on Acupuncture Points an Active Ingredient in Emotional Freedom Techniques: A Systematic Review and Meta-Analysis of Comparative Studies. [Europe PMC](https://europepmc.org/article/MED/32740561)。収載要旨を確認。
-4. Spielmans GI, Rosen GM. (2022), Corrigendum Compounds Errors and Again Fails to Support the Specificity of Acupoint Tapping. [Europe PMC](https://europepmc.org/article/MED/35080521)。収載要旨を確認。
-5. Church D et al. (2022), Corrigendum Supports Therapeutic Contribution of Acupoint Tapping to EFTs' Observed Effects: Response to Spielmans (2021). [Europe PMC](https://europepmc.org/article/MED/35080522)。収載要旨を確認。
-6. Boness CL et al. (2024), Acupressure in Psychotherapy as an Unsinkable Rubber Duck: A reply to. [Europe PMC](https://europepmc.org/article/MED/39006869)。収載要旨を確認。
+1. 〔要旨〕Church D et al. (2018), Is Tapping on Acupuncture Points an Active Ingredient in Emotional Freedom Techniques? A Systematic Review and Meta-analysis of Comparative Studies. [Europe PMC](https://europepmc.org/article/MED/30273275)。収載要旨を確認。
+2. 〔要旨〕Spielmans GI et al. (2020), Tapping Away at a Misleading Meta-analysis: No Evidence for Specificity of Acupoint Tapping. [Europe PMC](https://europepmc.org/article/MED/32740560)。収載要旨を確認。
+3. 〔要旨〕Church D et al. (2020), Corrigendum to: Is Tapping on Acupuncture Points an Active Ingredient in Emotional Freedom Techniques: A Systematic Review and Meta-Analysis of Comparative Studies. [Europe PMC](https://europepmc.org/article/MED/32740561)。収載要旨を確認。
+4. 〔要旨〕Spielmans GI, Rosen GM. (2022), Corrigendum Compounds Errors and Again Fails to Support the Specificity of Acupoint Tapping. [Europe PMC](https://europepmc.org/article/MED/35080521)。収載要旨を確認。
+5. 〔要旨〕Church D et al. (2022), Corrigendum Supports Therapeutic Contribution of Acupoint Tapping to EFTs' Observed Effects: Response to Spielmans (2021). [Europe PMC](https://europepmc.org/article/MED/35080522)。収載要旨を確認。
+6. 〔要旨〕Boness CL et al. (2024), Acupressure in Psychotherapy as an Unsinkable Rubber Duck: A reply to. [Europe PMC](https://europepmc.org/article/MED/39006869)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

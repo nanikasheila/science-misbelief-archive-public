@@ -5,6 +5,11 @@
 - 検索語: 多発性硬化症, 静脈狭窄, 血管形成術
 - カテゴリ: 原因帰属・モデルの不完全さ
 - 事例区分: 病因仮説と治療の検証
+- 類型: 裏付け不足
+- 比較軸: 比較対照
+- 比較の焦点: 血管への処置は模擬処置を上回る利益をもたらすか
+- 年表: 2009 静脈の異常と疾患との関連を報告[1] | 2019 模擬処置と比べた試験を統合[2]
+- 年差: 1→2 報告から再検討
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +47,8 @@ Zamboniらは多発性硬化症患者65人と対照235人を調べ、慢性脳�
 
 ## 出典（Sources）
 
-1. Zamboni P et al. (2009), Chronic cerebrospinal venous insufficiency in patients with multiple sclerosis. [Europe PMC](https://europepmc.org/article/MED/19060024)。収載要旨の該当記述を確認。
-2. Jagannath VA et al. (2019), Percutaneous transluminal angioplasty for treatment of chronic cerebrospinal venous insufficiency (CCSVI) in people with multiple sclerosis. [Europe PMC](https://europepmc.org/article/MED/31150100)。収載要旨の該当記述を確認。
+1. 〔要旨〕Zamboni P et al. (2009), Chronic cerebrospinal venous insufficiency in patients with multiple sclerosis. [Europe PMC](https://europepmc.org/article/MED/19060024)。収載要旨の該当記述を確認。
+2. 〔要旨〕Jagannath VA et al. (2019), Percutaneous transluminal angioplasty for treatment of chronic cerebrospinal venous insufficiency (CCSVI) in people with multiple sclerosis. [Europe PMC](https://europepmc.org/article/MED/31150100)。収載要旨の該当記述を確認。
 
 ## 留保・未確認事項（Limitations）
 

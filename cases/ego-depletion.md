@@ -5,6 +5,10 @@
 - 検索語: 意志力, 自制心, 自我枯渇, 心理学の再現性
 - カテゴリ: 原因帰属・モデルの不完全さ
 - 事例区分: 再現性と効果量の再評価
+- 類型: 範囲・解釈の修正
+- 比較軸: 不確かさの解釈
+- 比較の焦点: 有意差の有無と効果の大きさはどう違うか
+- 年表: 2016 多施設追試を報告[1] | 2021 別の課題による追試を報告[2]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +46,8 @@ Haggerらの23研究室2141人の追試では、標準化した差は0.04、95�
 
 ## 出典（Sources）
 
-1. Hagger MS et al. (2016), A Multilab Preregistered Replication of the Ego-Depletion Effect. [Europe PMC](https://europepmc.org/article/MED/27474142)。収載要旨の該当記述を確認。
-2. Dang J et al. (2021), A Multilab Replication of the Ego Depletion Effect. [Europe PMC](https://europepmc.org/article/MED/34113424)。収載要旨の該当記述を確認。
+1. 〔要旨〕Hagger MS et al. (2016), A Multilab Preregistered Replication of the Ego-Depletion Effect. [Europe PMC](https://europepmc.org/article/MED/27474142)。収載要旨の該当記述を確認。
+2. 〔要旨〕Dang J et al. (2021), A Multilab Replication of the Ego Depletion Effect. [Europe PMC](https://europepmc.org/article/MED/34113424)。収載要旨の該当記述を確認。
 
 ## 留保・未確認事項（Limitations）
 

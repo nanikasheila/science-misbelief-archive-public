@@ -5,6 +5,11 @@
 - 検索語: オワニー, オワニ, ベルギー, 聖遺物箱, 枢機卿, 脛骨, Jacques de Vitry
 - カテゴリ: 文化的・宗教的誤認との交錯
 - 事例区分: 伝来への疑問と独立した資料による対照例
+- 類型: 後に支持, 対照例
+- 比較軸: 独立した証拠
+- 比較の焦点: 別々に伝わった骨が同じ人物のものという説をどう検証したか
+- 関連地域: BE[1]
+- 年表: 2015 聖遺物箱を開封[1] | 2019 学際的な比較結果を報告[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,7 +47,7 @@
 
 ## 出典（Sources）
 
-1. Decorte R et al. (2019), An interdisciplinary study around the reliquary of the late cardinal Jacques de Vitry. [Europe PMC](https://europepmc.org/article/MED/30794540)。収載要旨を確認。
+1. 〔要旨〕Decorte R et al. (2019), An interdisciplinary study around the reliquary of the late cardinal Jacques de Vitry. [Europe PMC](https://europepmc.org/article/MED/30794540)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

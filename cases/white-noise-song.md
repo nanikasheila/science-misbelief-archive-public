@@ -5,6 +5,10 @@
 - 検索語: ホワイト・クリスマス実験, ホワイトノイズ, 幻聴, 空耳, 聞き間違い, White Christmas test
 - カテゴリ: 観測誤認
 - 事例区分: 期待と報告の傾向を調べた対照実験
+- 類型: 対照例
+- 比較軸: 期待と暗示
+- 比較の焦点: 聞こえたという答えから知覚の変化と答え方の偏りを区別できるか
+- 年表: 2001 44人を対象とした実験を報告[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,7 +46,7 @@
 
 ## 出典（Sources）
 
-1. Merckelbach H, van de Ven V. (2001), Another White Christmas: fantasy proneness and reports of 'hallucinatory experiences' in undergraduate students. [Europe PMC](https://europepmc.org/article/MED/11934126)。収載要旨を確認。
+1. 〔要旨〕Merckelbach H, van de Ven V. (2001), Another White Christmas: fantasy proneness and reports of 'hallucinatory experiences' in undergraduate students. [Europe PMC](https://europepmc.org/article/MED/11934126)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

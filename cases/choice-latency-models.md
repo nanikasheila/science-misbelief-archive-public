@@ -5,6 +5,10 @@
 - 検索語: 拡散意思決定モデル, 反応時間, 証拠蓄積, 二者択一, LBA, drift diffusion model
 - カテゴリ: 検証困難・反証不能性
 - 事例区分: モデルの仮定と反証可能性の論争
+- 類型: 未決着
+- 比較軸: モデルの仮定
+- 比較の焦点: 制約のあるモデルとないモデルを区別して批判したか
+- 年表: 2014 反応時間モデルの批判と応答[1][2][3][4]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,10 +46,10 @@
 
 ## 出典（Sources）
 
-1. Jones M, Dzhafarov EN. (2014), Unfalsifiability and mutual translatability of major modeling schemes for choice reaction time. [Europe PMC](https://europepmc.org/article/MED/24079307)。収載要旨を確認。
-2. Heathcote A et al. (2014), The falsifiability of actual decision-making models. [Europe PMC](https://europepmc.org/article/MED/25347313)。収載要旨を確認。
-3. Smith PL et al. (2014), The diffusion model is not a deterministic growth model: comment on Jones and Dzhafarov (2014). [Europe PMC](https://europepmc.org/article/MED/25347314)。収載要旨を確認。
-4. Jones M, Dzhafarov EN. (2014), Analyzability, ad hoc restrictions, and excessive flexibility of evidence-accumulation models: reply to two critical commentaries. [Europe PMC](https://europepmc.org/article/MED/25347315)。収載要旨を確認。
+1. 〔要旨〕Jones M, Dzhafarov EN. (2014), Unfalsifiability and mutual translatability of major modeling schemes for choice reaction time. [Europe PMC](https://europepmc.org/article/MED/24079307)。収載要旨を確認。
+2. 〔要旨〕Heathcote A et al. (2014), The falsifiability of actual decision-making models. [Europe PMC](https://europepmc.org/article/MED/25347313)。収載要旨を確認。
+3. 〔要旨〕Smith PL et al. (2014), The diffusion model is not a deterministic growth model: comment on Jones and Dzhafarov (2014). [Europe PMC](https://europepmc.org/article/MED/25347314)。収載要旨を確認。
+4. 〔要旨〕Jones M, Dzhafarov EN. (2014), Analyzability, ad hoc restrictions, and excessive flexibility of evidence-accumulation models: reply to two critical commentaries. [Europe PMC](https://europepmc.org/article/MED/25347315)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

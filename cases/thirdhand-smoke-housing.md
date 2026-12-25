@@ -5,6 +5,10 @@
 - 検索語: 三次喫煙, サードハンドスモーク, 残留受動喫煙, ハウスダスト, 退去後, 禁煙住宅, THS
 - カテゴリ: 長期残留物質に対する誤評価
 - 事例区分: 住人の交代と清掃後の残留物の追跡
+- 類型: 範囲・解釈の修正
+- 比較軸: 対策の実効性
+- 比較の焦点: 清掃直後に減った値はその後も保たれたか
+- 年表: 2011 退去前後の比較を報告[1] | 2021 清掃効果を追跡した研究を掲載[3]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,9 +46,9 @@
 
 ## 出典（Sources）
 
-1. Matt GE et al. (2011), When smokers move out and non-smokers move in: residential thirdhand smoke pollution and exposure. [Europe PMC](https://europepmc.org/article/MED/21037269)。収載要旨を確認。
-2. Matt GE et al. (2016), When smokers quit: exposure to nicotine and carcinogens persists from thirdhand smoke pollution. [Europe PMC](https://europepmc.org/article/MED/27655249)。収載要旨を確認。
-3. Matt GE ほか（2021年）、[Remediating Thirdhand Smoke Pollution in Multiunit Housing: Temporary Reductions and the Challenges of Persistent Reservoirs](https://pmc.ncbi.nlm.nih.gov/articles/PMC7822102/)。要旨、参加条件、表3の比較と再上昇の別の説明を含む考察を確認。
+1. 〔要旨〕Matt GE et al. (2011), When smokers move out and non-smokers move in: residential thirdhand smoke pollution and exposure. [Europe PMC](https://europepmc.org/article/MED/21037269)。収載要旨を確認。
+2. 〔要旨〕Matt GE et al. (2016), When smokers quit: exposure to nicotine and carcinogens persists from thirdhand smoke pollution. [Europe PMC](https://europepmc.org/article/MED/27655249)。収載要旨を確認。
+3. 〔原著本文〕Matt GE ほか（2021年）、[Remediating Thirdhand Smoke Pollution in Multiunit Housing: Temporary Reductions and the Challenges of Persistent Reservoirs](https://pmc.ncbi.nlm.nih.gov/articles/PMC7822102/)。要旨、参加条件、表3の比較と再上昇の別の説明を含む考察を確認。
 
 ## 留保・未確認事項（Limitations）
 

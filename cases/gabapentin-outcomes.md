@@ -5,6 +5,10 @@
 - 検索語: ガバペンチン適応外使用, 主要評価項目の変更, アウトカム報告バイアス, 試験計画書
 - カテゴリ: 解析ミス・統計錯誤, 社会的・政治的圧力
 - 事例区分: 企業内資料と論文の比較
+- 類型: 範囲・解釈の修正
+- 比較軸: 選択的な報告
+- 比較の焦点: 試験前に重視した結果が論文でも報告されているか
+- 年表: 2009 計画書と公表した評価項目を比較[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,7 +46,7 @@ VedulaらはPfizerとParke-Davisが資金を出した片頭痛予防や疼痛な
 
 ## 出典（Sources）
 
-1. Vedula SS et al. (2009), Outcome reporting in industry-sponsored trials of gabapentin for off-label use. [Europe PMC](https://europepmc.org/article/MED/19907043)。収載要旨の該当記述を確認。
+1. 〔要旨〕Vedula SS et al. (2009), Outcome reporting in industry-sponsored trials of gabapentin for off-label use. [Europe PMC](https://europepmc.org/article/MED/19907043)。収載要旨の該当記述を確認。
 
 ## 留保・未確認事項（Limitations）
 

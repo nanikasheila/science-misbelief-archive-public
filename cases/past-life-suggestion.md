@@ -5,6 +5,10 @@
 - 検索語: 退行催眠, 前世療法, 生まれ変わり, 偽記憶, 輪廻転生
 - カテゴリ: 文化的・宗教的誤認との交錯, 疑似科学への接近
 - 事例区分: 対照実験（暗示と記憶の由来）
+- 類型: 範囲・解釈の修正
+- 比較軸: 期待と暗示
+- 比較の焦点: 催眠中の語りに聞き手の示唆が入り込んでいないか
+- 年表: 2009 文化的背景との関連を報告[1] | 2015 人物を示唆した実験を報告[2]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,9 +46,9 @@
 
 ## 出典（Sources）
 
-1. Pyun YD, Kim YJ. (2009), Experimental production of past-life memories in hypnosis. [Europe PMC](https://europepmc.org/article/MED/19459088)。収載要旨を確認。
-2. Pyun YD. (2015), Creating past-life identity in hypnotic regression. [Europe PMC](https://europepmc.org/article/MED/25978087)。収載要旨を確認。
-3. Andrade G. (2017), Is past life regression therapy ethical? [Europe PMC](https://europepmc.org/article/MED/29416831)。収載要旨を確認。
+1. 〔要旨〕Pyun YD, Kim YJ. (2009), Experimental production of past-life memories in hypnosis. [Europe PMC](https://europepmc.org/article/MED/19459088)。収載要旨を確認。
+2. 〔要旨〕Pyun YD. (2015), Creating past-life identity in hypnotic regression. [Europe PMC](https://europepmc.org/article/MED/25978087)。収載要旨を確認。
+3. 〔要旨〕Andrade G. (2017), Is past life regression therapy ethical? [Europe PMC](https://europepmc.org/article/MED/29416831)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

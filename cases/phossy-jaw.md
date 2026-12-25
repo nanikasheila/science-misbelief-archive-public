@@ -5,6 +5,10 @@
 - 検索語: 黄燐, マッチ工場, リン顎, 職業病
 - カテゴリ: 危険認識・安全管理の不備
 - 事例区分: 職業病と規制の歴史
+- 類型: 対応の遅れ
+- 比較軸: 警告と初動
+- 比較の焦点: 発症まで時間がかかる職業病をどう把握したか
+- 年表: 1906 国際的な禁止の転機[1] | 2023 歴史的な発症記録を検討[2]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +46,8 @@ NIOSHは1906年に国際的な禁止の対象となったことを転機に挙�
 
 ## 出典（Sources）
 
-1. CDC/NIOSH (2019)、職業病を扱う図4前後について[Workplace Accidents, Occupational Illness and the Long Road to Workers' Compensation and Safety Policies around the World（機関解説）](https://www.cdc.gov/niosh/bulletin/2019/workplace-comp-history.html)の本文を確認。
-2. Devlin H. (2023), A historical review of 'phossy jaw'. [Europe PMC](https://europepmc.org/article/MED/37291314)。収載要旨の該当記述を確認。
+1. 〔機関解説〕CDC/NIOSH (2019)、職業病を扱う図4前後について[Workplace Accidents, Occupational Illness and the Long Road to Workers' Compensation and Safety Policies around the World（機関解説）](https://www.cdc.gov/niosh/bulletin/2019/workplace-comp-history.html)の本文を確認。
+2. 〔要旨〕Devlin H. (2023), A historical review of 'phossy jaw'. [Europe PMC](https://europepmc.org/article/MED/37291314)。収載要旨の該当記述を確認。
 
 ## 留保・未確認事項（Limitations）
 

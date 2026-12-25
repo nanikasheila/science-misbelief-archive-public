@@ -1,15 +1,23 @@
 // Browsing groups are separate from the editorial taxonomy in taxonomy.md.
 const subjects = [
-  ['天文・宇宙', /天文|宇宙論|惑星|太陽物理|宇宙航行/, 'galaxy'],
-  ['心理・行動', /心理/, 'mind'],
-  ['工学・交通', /工学|航空|鉄道|設計|船舶|建築|パイプライン|ガス輸送|核燃料|ソフトウェア/, 'gears'],
-  ['環境・安全', /環境|労働衛生|^放射線防護|化学工業|化学安全|プラント|食品製造/, 'factory'],
-  ['医学・健康', /医|臨床|疫学|看護|薬|小児|感染症|病因|がん|疼痛/, 'scope'],
-  ['生物・地球', /生物|地球|遺伝|細胞|免疫|人類/, 'cell'],
-  ['物理・化学', /物理|化学|電磁気|光学/, 'flask'],
+  ['AI・情報', /AI|人工知能|情報科学|情報工学|画像認識|機械学習|自然言語処理|情報検索|予測アルゴリズム|データ科学|コンピュータ|自動運転|医療情報/, 'gears'],
+  ['考古・歴史', /考古|古代|古生物|古人類|文化財|歴史学|文献学|史料|思想史|古病理|進化人類|歴史人類/, 'plant'],
+  ['天文・宇宙', /天文|宇宙|惑星|太陽物理|天体|隕石|相対論的宇宙/, 'galaxy'],
+  ['工学・交通', /工学|航空|鉄道|交通安全|宇宙開発|設計|船舶|建築|パイプライン|ガス輸送|核燃料|ソフトウェア|機械安全|構造力学|ロケット|原子力安全/, 'gears'],
+  ['環境・安全', /環境|労働衛生|産業保健|公害|廃棄物|放射線防護|化学工業|化学安全|プラント|食品製造|汚染|大気|水文|流域|資源循環|気候|生態毒性|放射生態|土壌|食品安全|生物保全|保全生物|水産資源/, 'factory'],
+  ['法科学・社会', /法科学|法中毒|法医|法歯|調査報道|報道|広告|消費者|科学捜査|法律|裁判|社会科学|研究倫理|科学コミュニケーション|人口統計|社会学|放送|教育(?!心理)|出版/, 'mind'],
+  ['経済・政策', /経済|金融|貨幣|公共政策|都市政策|財政|労働市場|開発援助/, 'factory'],
+  ['心理・行動', /心理|行動科学|行動神経|認知|意識|会話分析|脳科学|神経科学|超常|知覚|言語聴覚|スポーツ|運動生理/, 'mind'],
+  ['医学・健康', /医|臨床|疫学|看護|薬|小児|感染症|病因|がん|癌|疼痛|治療|内分泌|糖尿病|療法|麻酔|蘇生|保健|歯科|衛生|栄養|アレルギー|腫瘍|耳鼻|神経学|皮膚|診断|ワクチン|健康|放射線科学|中毒|病理/, 'scope'],
+  ['生物・地球', /生物|地球|遺伝|細胞|免疫|人類|生命科学|地質|生態|生理|地震|気象|氷河|ウイルス|動物|農学|生化学|組織分析|微生物|顕微鏡|地理学/, 'cell'],
+  ['物理・化学', /物理|化学|電磁気|光学|量子|相対|熱学|力学|物性|高分子|結晶|素粒子/, 'flask'],
+  ['科学史・方法論', /科学史|科学哲学|統計|測定|科学論|研究評価|科学方法|計量|科学教育|実験計画/, 'scope'],
 ];
 export function classify(field) {
-  const [subject,,defaultPlate] = subjects.find(([,pattern])=>pattern.test(field)) ?? ['その他',null,'scope'];
+  const order=field.split(/[,、，]/).map(value=>value.trim());
+  const matches=order.map(value=>subjects.find(([,pattern])=>pattern.test(value))).filter(Boolean);
+  const selected=matches[0];
+  const [subject,,defaultPlate] = selected ?? ['その他',null,'scope'];
   const plate = /惑星|^天文学$/.test(field) ? 'planet'
     : /橋梁|土木/.test(field) ? 'bridge'
     : /航空/.test(field) ? 'plane'
@@ -17,7 +25,7 @@ export function classify(field) {
     : /農学|栄養|予防医学/.test(field) ? 'plant'
     : /素粒子|高エネルギー/.test(field) ? 'gears'
     : defaultPlate;
-  return {subject, plate};
+  return {subject, subjects:[...new Set([subject,...matches.map(([name])=>name)])], plate};
 }
 
 const paths = {

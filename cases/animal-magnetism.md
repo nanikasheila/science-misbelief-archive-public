@@ -5,6 +5,11 @@
 - 検索語: メスメル, メスメリズム, 動物磁気説
 - カテゴリ: 観測誤認, 疑似科学への接近
 - 事例区分: 治療機構の検証
+- 類型: 主張の否定
+- 比較軸: 期待と暗示
+- 比較の焦点: 本人が受けたと信じる施術と実際の施術を分けられるか
+- 関連地域: FR[1]
+- 年表: 1780 比較試験を提案[2] | 1784 委員会が施術と予告の効果を検討[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-09-30
 
@@ -43,8 +48,8 @@ RCPEの解説は治療への需要、医師間の対立、政府による調査�
 
 ## 出典（Sources）
 
-1. 王立委員会（1784-08-11）[Report of the Royal Commission to Investigate Animal Magnetism: Résumé with Extracts](https://founders.archives.gov/documents/Franklin/01-42-02-0304), Founders Online / US National Archives。一次報告の抜粋と学術編集による要約・解説。Deslonの施術、目隠し、施術の予告を変えた比較、結論の範囲を本文で確認。原報全体の逐語訳ではない。
-2. Donaldson, I. M. L. / Royal College of Physicians of Edinburgh [Anton Mesmer and his Animal Magnetism](https://www.rcpe.ac.uk/heritage/heritage-blog/anton-mesmer-and-his-animal-magnetism)。機関の医学史解説本文。1780年の提案、1784年の調査、後世の催眠との区別を確認。
+1. 〔公的調査報告〕王立委員会（1784-08-11）[Report of the Royal Commission to Investigate Animal Magnetism: Résumé with Extracts](https://founders.archives.gov/documents/Franklin/01-42-02-0304), Founders Online / US National Archives。一次報告の抜粋と学術編集による要約・解説。Deslonの施術、目隠し、施術の予告を変えた比較、結論の範囲を本文で確認。原報全体の逐語訳ではない。
+2. 〔機関解説〕Donaldson, I. M. L. / Royal College of Physicians of Edinburgh [Anton Mesmer and his Animal Magnetism](https://www.rcpe.ac.uk/heritage/heritage-blog/anton-mesmer-and-his-animal-magnetism)。機関の医学史解説本文。1780年の提案、1784年の調査、後世の催眠との区別を確認。
 
 ## 留保・未確認事項（Limitations）
 

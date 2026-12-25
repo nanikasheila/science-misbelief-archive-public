@@ -5,6 +5,10 @@
 - 検索語: Lost in the Middle, ロングコンテキスト, コンテキストウィンドウ, 検索拡張生成, RAG, 長文読解, 中間の情報
 - カテゴリ: 技術的誤伝・概念誤解, 解析ミス・統計錯誤
 - 事例区分: 入力可能な長さと、根拠の位置に依存する回答成績の違い
+- 類型: 範囲・解釈の修正
+- 比較軸: 一般化の範囲
+- 比較の焦点: 長文のどこに置いても答えに必要な情報を利用できるか
+- 年表: 2023 文書の位置を変えた検査[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,7 +46,7 @@ Liuらは、複数の文書をまとめて言語モデルに渡すとき、答�
 
 ## 出典（Sources）
 
-1. Nelson F. Liu ほか（2023年）、[Lost in the Middle: How Language Models Use Long Contexts（arXiv、PDF）](https://arxiv.org/pdf/2307.03172)。掲載版の要旨、複数文書から答える課題の設定と付録G.2の表6を確認。
+1. 〔原著本文〕Nelson F. Liu ほか（2023年）、[Lost in the Middle: How Language Models Use Long Contexts（arXiv、PDF）](https://arxiv.org/pdf/2307.03172)。掲載版の要旨、複数文書から答える課題の設定と付録G.2の表6を確認。
 
 ## 留保・未確認事項（Limitations）
 

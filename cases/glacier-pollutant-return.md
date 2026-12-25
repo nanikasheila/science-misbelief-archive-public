@@ -5,6 +5,12 @@
 - 検索語: オーバーアール湖, アルプス, 氷河融解, DDT, PCB, 残留性有機汚染物質, POPs, シルヴレッタ
 - カテゴリ: 長期残留物質に対する誤評価
 - 事例区分: 汚染物質の二次的な供給源とその範囲
+- 類型: 範囲・解釈の修正
+- 比較軸: 長期の影響
+- 比較の焦点: 氷河に取り込まれた物質はその後どこへ移るか
+- 関連地域: CH[1]
+- 年表: 2009 氷河からの再放出仮説を湖底記録から報告[1] | 2011 氷河の有無が異なる二つの流域で比較[2]
+- 年差: 1→2 報告から再検討
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,10 +48,10 @@
 
 ## 出典（Sources）
 
-1. Bogdal C et al. (2009), Blast from the past: melting glaciers as a relevant source for persistent organic pollutants. [Europe PMC](https://europepmc.org/article/MED/19924940)。収載要旨を確認。
-2. Schmid P et al. (2011), The missing piece: sediment records in remote Mountain lakes confirm glaciers being secondary sources of persistent organic pollutants. [Europe PMC](https://europepmc.org/article/MED/21077604)。収載要旨を確認。
-3. Pavlova PA et al. (2016), Release of PCBs from Silvretta glacier (Switzerland) investigated in lake sediments and meltwater. [Europe PMC](https://europepmc.org/article/MED/26638969)。収載要旨を確認。
-4. Steinlin C et al. (2016), A Temperate Alpine Glacier as a Reservoir of Polychlorinated Biphenyls: Model Results of Incorporation, Transport, and Release. [Europe PMC](https://europepmc.org/article/MED/27164482)。収載要旨を確認。
+1. 〔要旨〕Bogdal C et al. (2009), Blast from the past: melting glaciers as a relevant source for persistent organic pollutants. [Europe PMC](https://europepmc.org/article/MED/19924940)。収載要旨を確認。
+2. 〔要旨〕Schmid P et al. (2011), The missing piece: sediment records in remote Mountain lakes confirm glaciers being secondary sources of persistent organic pollutants. [Europe PMC](https://europepmc.org/article/MED/21077604)。収載要旨を確認。
+3. 〔要旨〕Pavlova PA et al. (2016), Release of PCBs from Silvretta glacier (Switzerland) investigated in lake sediments and meltwater. [Europe PMC](https://europepmc.org/article/MED/26638969)。収載要旨を確認。
+4. 〔要旨〕Steinlin C et al. (2016), A Temperate Alpine Glacier as a Reservoir of Polychlorinated Biphenyls: Model Results of Incorporation, Transport, and Release. [Europe PMC](https://europepmc.org/article/MED/27164482)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

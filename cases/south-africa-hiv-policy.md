@@ -5,6 +5,11 @@
 - 検索語: 南アフリカ共和国, ムベキ政権, HIV否認, エイズ否認論, 抗レトロウイルス療法, ART, 治療アクセス
 - カテゴリ: 社会的・政治的圧力, 危険認識・安全管理の不備, 原因帰属・モデルの不完全さ
 - 事例区分: 病因と社会背景を対立させた説明と治療普及の遅れ
+- 類型: 主張の否定, 対応の遅れ
+- 比較軸: 警告と初動
+- 比較の焦点: 社会的な危険因子と病因を競合する説明と捉えた影響は何か
+- 関連地域: ZA[2]
+- 年表: 1999 ムベキ政権の発足[2] | 2003 治療拡大計画の承認[2]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,11 +47,11 @@ WHOはHIV感染の進行と抗レトロウイルス療法の有効性を説明�
 
 ## 出典（Sources）
 
-1. Sember R. (2008), The social construction of ARVs in South Africa. [Europe PMC](https://europepmc.org/article/MED/19288353)。収載要旨を確認。
-2. Gow JA（2009年）、[The adequacy of policy responses to the treatment needs of South Africans living with HIV (1999-2008): a case study](https://pmc.ncbi.nlm.nih.gov/articles/PMC2804692/)。PMC公開版の政策史で患者団体の活動、2003年の実施計画承認と医療供給体制の課題を確認。
-3. Chigwedere P et al. (2008), Estimating the lost benefits of antiretroviral drug use in South Africa. [Europe PMC](https://europepmc.org/article/MED/19186354)。収載要旨を確認。
-4. Bor J et al. (2013), Increases in adult life expectancy in rural South Africa: valuing the scale-up of HIV treatment. [Europe PMC](https://europepmc.org/article/MED/23430655)。収載要旨を確認。
-5. 世界保健機関（WHO）、[HIV and AIDS](https://www.who.int/news-room/fact-sheets/detail/hiv-aids)。公式解説の冒頭でHIV感染からエイズへの進行と抗レトロウイルス療法の位置付けを確認。
+1. 〔要旨〕Sember R. (2008), The social construction of ARVs in South Africa. [Europe PMC](https://europepmc.org/article/MED/19288353)。収載要旨を確認。
+2. 〔総説・論評本文〕Gow JA（2009年）、[The adequacy of policy responses to the treatment needs of South Africans living with HIV (1999-2008): a case study](https://pmc.ncbi.nlm.nih.gov/articles/PMC2804692/)。PMC公開版の政策史で患者団体の活動、2003年の実施計画承認と医療供給体制の課題を確認。
+3. 〔要旨〕Chigwedere P et al. (2008), Estimating the lost benefits of antiretroviral drug use in South Africa. [Europe PMC](https://europepmc.org/article/MED/19186354)。収載要旨を確認。
+4. 〔要旨〕Bor J et al. (2013), Increases in adult life expectancy in rural South Africa: valuing the scale-up of HIV treatment. [Europe PMC](https://europepmc.org/article/MED/23430655)。収載要旨を確認。
+5. 〔機関解説〕世界保健機関（WHO）、[HIV and AIDS](https://www.who.int/news-room/fact-sheets/detail/hiv-aids)。公式解説の冒頭でHIV感染からエイズへの進行と抗レトロウイルス療法の位置付けを確認。
 
 ## 留保・未確認事項（Limitations）
 

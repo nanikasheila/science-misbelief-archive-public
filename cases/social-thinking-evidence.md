@@ -5,6 +5,11 @@
 - 検索語: ソーシャルシンキング, Social Thinking, 自閉スペクトラム, 社会的スキル, エビデンスに基づく実践, EBP
 - カテゴリ: 疑似科学への接近, 技術的誤伝・概念誤解
 - 事例区分: 支援手法の評価基準をめぐる論評と訂正
+- 類型: 未決着
+- 比較軸: 測定と定義
+- 比較の焦点: 研究を参考にした実践と実践自体の効果の検証を区別したか
+- 年表: 2016 批評と訂正、提案者側の応答[1][2][3] | 2018 批評側の再反論[4]
+- 年差: 1→2 報告から再検討
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,11 +47,11 @@
 
 ## 出典（Sources）
 
-1. J. B. Leaf ほか（2016年）、[Social Thinking®: Science, Pseudoscience, or Antiscience?](https://pmc.ncbi.nlm.nih.gov/articles/PMC4893033/)。PMC公開版の要旨と当時の2研究の設計に関する批評を確認。
-2. J. B. Leaf ほか（2016年）、[Erratum to: Social Thinking®: Science, Pseudoscience, or Antiscience?](https://pmc.ncbi.nlm.nih.gov/articles/PMC4893035/)。PMC公開版で資格認定団体の倫理規定をめぐる段落の訂正前後を確認。
-3. P. J. Crooke、M. G. Winner（2016年）、[Social Thinking® Methodology: Evidence-Based or Empirically Supported? A Response to Leaf et al. (2016)](https://pmc.ncbi.nlm.nih.gov/articles/PMC5118262/)。PMC公開版で研究・臨床経験・当事者の意向を合わせる定義と実験的な裏づけとの区別を確認。
-4. Leaf JB et al. (2018), Social Thinking®, Pseudoscientific, Not Empirically Supported, and Non-Evidence Based: a Reply to Crooke and Winner. [Europe PMC](https://europepmc.org/article/MED/30538922)。収載要旨を確認。
-5. Crooke PJ, Winner MG. (2022), Social Thinking Metacognitive Strategies to Support Self-Determined Social Goals in Autistic Youth. [Europe PMC](https://europepmc.org/article/MED/35896406)。収載要旨を確認。
+1. 〔総説・論評本文〕J. B. Leaf ほか（2016年）、[Social Thinking®: Science, Pseudoscience, or Antiscience?](https://pmc.ncbi.nlm.nih.gov/articles/PMC4893033/)。PMC公開版の要旨と当時の2研究の設計に関する批評を確認。
+2. 〔原資料〕J. B. Leaf ほか（2016年）、[Erratum to: Social Thinking®: Science, Pseudoscience, or Antiscience?](https://pmc.ncbi.nlm.nih.gov/articles/PMC4893035/)。PMC公開版で資格認定団体の倫理規定をめぐる段落の訂正前後を確認。
+3. 〔総説・論評本文〕P. J. Crooke、M. G. Winner（2016年）、[Social Thinking® Methodology: Evidence-Based or Empirically Supported? A Response to Leaf et al. (2016)](https://pmc.ncbi.nlm.nih.gov/articles/PMC5118262/)。PMC公開版で研究・臨床経験・当事者の意向を合わせる定義と実験的な裏づけとの区別を確認。
+4. 〔要旨〕Leaf JB et al. (2018), Social Thinking®, Pseudoscientific, Not Empirically Supported, and Non-Evidence Based: a Reply to Crooke and Winner. [Europe PMC](https://europepmc.org/article/MED/30538922)。収載要旨を確認。
+5. 〔要旨〕Crooke PJ, Winner MG. (2022), Social Thinking Metacognitive Strategies to Support Self-Determined Social Goals in Autistic Youth. [Europe PMC](https://europepmc.org/article/MED/35896406)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

@@ -5,6 +5,11 @@
 - 検索語: Duke University, デューク大学, Potts Kant, flexiVent, 共同利用, 機器出力, 生データ
 - カテゴリ: 意図的な捏造・不正
 - 事例区分: 共用の測定データを通じて多数の研究に及んだ捏造・改ざん
+- 類型: 研究不正の認定
+- 比較軸: 記録と原データ
+- 比較の焦点: 複数の研究に配った値は共用装置の出力と一致するか
+- 関連地域: US[1]
+- 年表: 2019 公的事業からの除外に合意[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +47,8 @@
 
 ## 出典（Sources）
 
-1. 米研究公正局（ORI）、[Case Summary: Potts Kant, Erin N.](https://ori.hhs.gov/content/case-summary-potts-kant-erin-n)。認定対象の規模、測定機器出力に関する認定、研究者への提供と助成申請、合意の記載を確認。
-2. 米司法省（2019年3月25日）、[Duke University Agrees to Pay U.S. $112.5 Million to Settle False Claims Act Allegations Related to Scientific Research Misconduct](https://www.justice.gov/opa/pr/duke-university-agrees-pay-us-1125-million-settle-false-claims-act-allegations-related)。大学との民事和解、対象の研究室と助成申請、責任についての留保を確認。
+1. 〔公的調査概要〕米研究公正局（ORI）、[Case Summary: Potts Kant, Erin N.](https://ori.hhs.gov/content/case-summary-potts-kant-erin-n)。認定対象の規模、測定機器出力に関する認定、研究者への提供と助成申請、合意の記載を確認。
+2. 〔原資料〕米司法省（2019年3月25日）、[Duke University Agrees to Pay U.S. $112.5 Million to Settle False Claims Act Allegations Related to Scientific Research Misconduct](https://www.justice.gov/opa/pr/duke-university-agrees-pay-us-1125-million-settle-false-claims-act-allegations-related)。大学との民事和解、対象の研究室と助成申請、責任についての留保を確認。
 
 ## 留保・未確認事項（Limitations）
 

@@ -5,6 +5,10 @@
 - 検索語: 学習スタイル, 視覚優位, 聴覚優位, 教育効果
 - カテゴリ: 技術的誤伝・概念誤解, 解析ミス・統計錯誤
 - 事例区分: 学習仮説の検証
+- 類型: 範囲・解釈の修正
+- 比較軸: 一般化の範囲
+- 比較の焦点: 平均的な差から個人に向く教材を選べるか
+- 年表: 2024 一致させた教材の効果を統合[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,7 +46,7 @@ Clinton-Lisellらは21研究1,712人の結果を統合し、一致条件の平�
 
 ## 出典（Sources）
 
-1. Clinton-Lisell V et al. (2024), Is it really a neuromyth? A meta-analysis of the learning styles matching hypothesis. [Europe PMC](https://europepmc.org/article/MED/39055994)。収載要旨の該当記述を確認。
+1. 〔要旨〕Clinton-Lisell V et al. (2024), Is it really a neuromyth? A meta-analysis of the learning styles matching hypothesis. [Europe PMC](https://europepmc.org/article/MED/39055994)。収載要旨の該当記述を確認。
 
 ## 留保・未確認事項（Limitations）
 

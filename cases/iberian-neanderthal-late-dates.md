@@ -5,6 +5,11 @@
 - 検索語: スペイン, サファラヤ洞窟, ハラマVI, エブロ川, ムステリアン, ネアンデルタール人
 - カテゴリ: 実験汚染, 原因帰属・モデルの不完全さ
 - 事例区分: 年代の再評価（人骨を直接測れないときの限界）
+- 類型: 範囲・解釈の修正
+- 比較軸: 一般化の範囲
+- 比較の焦点: 近くで見つけた骨の年代を人の生存時期に使えるか
+- 関連地域: ES[1]
+- 年表: 2013 ハラマVIとサファラヤの再検討を発表[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,7 +47,7 @@
 
 ## 出典（Sources）
 
-1. R. E. Wood ほか（2013年）、[Radiocarbon dating casts doubt on the late chronology of the Middle to Upper Palaeolithic transition in southern Iberia](https://pmc.ncbi.nlm.nih.gov/articles/PMC3581959/)。PMC公開版の要旨、ハラマVIとサファラヤの年代比較と試料の出土層の留保を確認。
+1. 〔原著本文〕R. E. Wood ほか（2013年）、[Radiocarbon dating casts doubt on the late chronology of the Middle to Upper Palaeolithic transition in southern Iberia](https://pmc.ncbi.nlm.nih.gov/articles/PMC3581959/)。PMC公開版の要旨、ハラマVIとサファラヤの年代比較と試料の出土層の留保を確認。
 
 ## 留保・未確認事項（Limitations）
 

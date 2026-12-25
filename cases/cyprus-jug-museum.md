@@ -5,6 +5,11 @@
 - 検索語: キプロス, 青銅器, 赤色磨研土器, 博物館資料, 残留物, アヘン, 収蔵品, 後世の付着
 - カテゴリ: 実験汚染
 - 事例区分: 現代の付着物と古代由来かもしれない成分を区別した対照例
+- 類型: 対照例, 未決着
+- 比較軸: 混入と由来
+- 比較の焦点: 共通の汚れを除けば残った物質を土器と同じ時代に帰せるか
+- 関連地域: CY[1]
+- 年表: 2026 収蔵された土器8点の比較報告[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,7 +47,7 @@
 
 ## 出典（Sources）
 
-1. Greco E et al. (2026), Separating ancient residue from museum contamination: a putative opium alkaloid in an Early Bronze Age Cypriot jug. [Europe PMC](https://europepmc.org/article/MED/43208856)。収載要旨を確認。
+1. 〔要旨〕Greco E et al. (2026), Separating ancient residue from museum contamination: a putative opium alkaloid in an Early Bronze Age Cypriot jug. [Europe PMC](https://europepmc.org/article/MED/43208856)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

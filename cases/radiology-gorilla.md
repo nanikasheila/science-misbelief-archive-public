@@ -5,6 +5,10 @@
 - 検索語: 非注意性盲目, 見えないゴリラ, 選択的注意, 放射線科医
 - カテゴリ: 観測誤認
 - 事例区分: 対照実験（注意による見落とし）
+- 類型: 対照例
+- 比較軸: 信号と背景
+- 比較の焦点: 視線を向けた物なら必ず気づくか
+- 年表: 1999 特定の課題に集中する影響を研究[1] | 2013 専門医の画像判読で検討[2]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +46,8 @@
 
 ## 出典（Sources）
 
-1. Simons DJ, Chabris CF (1999), Gorillas in our midst: sustained inattentional blindness for dynamic events. [Europe PMC](https://europepmc.org/article/MED/10694957)。収載要旨の該当記述を確認。
-2. Drew T et al. (2013), The invisible gorilla strikes again: sustained inattentional blindness in expert observers. [Europe PMC](https://europepmc.org/article/MED/23863753)。収載要旨の該当記述を確認。
+1. 〔要旨〕Simons DJ, Chabris CF (1999), Gorillas in our midst: sustained inattentional blindness for dynamic events. [Europe PMC](https://europepmc.org/article/MED/10694957)。収載要旨の該当記述を確認。
+2. 〔要旨〕Drew T et al. (2013), The invisible gorilla strikes again: sustained inattentional blindness in expert observers. [Europe PMC](https://europepmc.org/article/MED/23863753)。収載要旨の該当記述を確認。
 
 ## 留保・未確認事項（Limitations）
 

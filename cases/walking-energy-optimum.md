@@ -5,6 +5,11 @@
 - 検索語: 歩調, 歩行, エネルギー消費, 外骨格, 最適制御, 歩数, optimal gait
 - カテゴリ: 検証困難・反証不能性
 - 事例区分: 最適化の説明を試験できる形にした対照例
+- 類型: 範囲・解釈の修正
+- 比較軸: 検証可能な予測
+- 比較の焦点: 歩き方を変える前に最適化の条件を定められるか
+- 年表: 2015 消費量の小さい歩調を動かす実験[1] | 2019 歩調を変え始める条件を比較[2]
+- 年差: 1→2 報告から再検討
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,9 +47,9 @@
 
 ## 出典（Sources）
 
-1. Selinger JC et al. (2015), Humans Can Continuously Optimize Energetic Cost during Walking. [Europe PMC](https://europepmc.org/article/MED/26365256)。収載要旨を確認。
-2. Selinger JC et al. (2019), How humans initiate energy optimization and converge on their optimal gaits. [Europe PMC](https://europepmc.org/article/MED/31488623)。収載要旨を確認。
-3. Mangalam M. (2025), The myth of optimality in human movement science. [Europe PMC](https://europepmc.org/article/MED/40930339)。収載要旨を確認。
+1. 〔要旨〕Selinger JC et al. (2015), Humans Can Continuously Optimize Energetic Cost during Walking. [Europe PMC](https://europepmc.org/article/MED/26365256)。収載要旨を確認。
+2. 〔要旨〕Selinger JC et al. (2019), How humans initiate energy optimization and converge on their optimal gaits. [Europe PMC](https://europepmc.org/article/MED/31488623)。収載要旨を確認。
+3. 〔要旨〕Mangalam M. (2025), The myth of optimality in human movement science. [Europe PMC](https://europepmc.org/article/MED/40930339)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

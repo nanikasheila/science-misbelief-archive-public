@@ -5,6 +5,11 @@
 - 検索語: 二光子, LHC, 素粒子実験
 - カテゴリ: 原因帰属・モデルの不完全さ
 - 事例区分: 新粒子候補の追跡検証
+- 類型: 裏付け不足
+- 比較軸: 不確かさの解釈
+- 比較の焦点: 増えたデータでも新粒子を示す山が残るか
+- 年表: 2016 初期データの超過を報告[1] | 2017 追加データで有意なずれなし[3]
+- 年差: 1→2 報告から再検討
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,9 +47,9 @@ Franceschiniらは初期の兆候を新しいボソンと仮定し、可能な�
 
 ## 出典（Sources）
 
-1. ATLAS Collaboration (2016), Search for resonances in diphoton events at √s=13 TeV with the ATLAS detector. [arXiv 1606.03833](https://arxiv.org/abs/1606.03833)。公開版の要旨を確認。
-2. Roberto Franceschini et al. (2015), What is the gamma gamma resonance at 750 GeV? [arXiv 1512.04933](https://arxiv.org/abs/1512.04933)。公開版の要旨を確認。
-3. ATLAS Collaboration (2017), Search for new phenomena in high-mass diphoton final states using 37 fb⁻¹ of proton-proton collisions collected at $\sqrt{s}=13$ TeV with the ATLAS detector. [arXiv 1707.04147](https://arxiv.org/abs/1707.04147)。公開版の要旨を確認。
+1. 〔要旨〕ATLAS Collaboration (2016), Search for resonances in diphoton events at √s=13 TeV with the ATLAS detector. [arXiv 1606.03833](https://arxiv.org/abs/1606.03833)。公開版の要旨を確認。
+2. 〔要旨〕Roberto Franceschini et al. (2015), What is the gamma gamma resonance at 750 GeV? [arXiv 1512.04933](https://arxiv.org/abs/1512.04933)。公開版の要旨を確認。
+3. 〔要旨〕ATLAS Collaboration (2017), Search for new phenomena in high-mass diphoton final states using 37 fb⁻¹ of proton-proton collisions collected at $\sqrt{s}=13$ TeV with the ATLAS detector. [arXiv 1707.04147](https://arxiv.org/abs/1707.04147)。公開版の要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

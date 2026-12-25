@@ -5,6 +5,11 @@
 - 検索語: パワーポージング, 力強い姿勢, テストステロン, コルチゾール, 身体化, power posing
 - カテゴリ: 解析ミス・統計錯誤, 原因帰属・モデルの不完全さ
 - 事例区分: 対照条件と測定項目別の再検討
+- 類型: 追試で未再現, 範囲・解釈の修正
+- 比較軸: 比較対照
+- 比較の焦点: 二つの姿勢の差は中立の状態と比べてどちらが変化したためか
+- 年表: 2010 姿勢で生理と行動が変わると報告[1] | 2019 反復した姿勢とホルモンを検討[2] | 2022 中立姿勢との比較を統合[3]
+- 年差: 1→2 報告から追試
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,10 +47,10 @@
 
 ## 出典（Sources）
 
-1. Carney DR et al. (2010), Power posing: brief nonverbal displays affect neuroendocrine levels and risk tolerance. [Europe PMC](https://europepmc.org/article/MED/20855902)。収載要旨を確認。
-2. Metzler H, Grèzes J. (2019), Repeatedly adopting power postures does not affect hormonal correlates of dominance and affiliative behavior. [Europe PMC](https://europepmc.org/article/MED/31245173)。収載要旨を確認。
-3. Elkjær E et al. (2022), Expansive and Contractive Postures and Movement: A Systematic Review and Meta-Analysis of the Effect of Motor Displays on Affective and Behavioral Responses. [Europe PMC](https://europepmc.org/article/MED/32569503)。収載要旨を確認。
-4. Barel E et al. (2024), The effects of power posing on neuroendocrine levels and risk-taking. [Europe PMC](https://europepmc.org/article/MED/39633430)。収載要旨を確認。
+1. 〔要旨〕Carney DR et al. (2010), Power posing: brief nonverbal displays affect neuroendocrine levels and risk tolerance. [Europe PMC](https://europepmc.org/article/MED/20855902)。収載要旨を確認。
+2. 〔要旨〕Metzler H, Grèzes J. (2019), Repeatedly adopting power postures does not affect hormonal correlates of dominance and affiliative behavior. [Europe PMC](https://europepmc.org/article/MED/31245173)。収載要旨を確認。
+3. 〔要旨〕Elkjær E et al. (2022), Expansive and Contractive Postures and Movement: A Systematic Review and Meta-Analysis of the Effect of Motor Displays on Affective and Behavioral Responses. [Europe PMC](https://europepmc.org/article/MED/32569503)。収載要旨を確認。
+4. 〔要旨〕Barel E et al. (2024), The effects of power posing on neuroendocrine levels and risk-taking. [Europe PMC](https://europepmc.org/article/MED/39633430)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

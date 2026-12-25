@@ -5,6 +5,11 @@
 - 検索語: 満月効果, 月の引力, 救急車, 院外心停止, 交通事故, 月齢
 - カテゴリ: 文化的・宗教的誤認との交錯, 解析ミス・統計錯誤
 - 事例区分: 対照例（出来事の種類と比較日の選択）
+- 類型: 範囲・解釈の修正
+- 比較軸: 一般化の範囲
+- 比較の焦点: 月と事故の関連を別の救急搬送にも当てはめられるか
+- 関連地域: JP[1]
+- 年表: 2018 交通事故の救急搬送を報告[2] | 2019 院外心停止を報告[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +47,8 @@
 
 ## 出典（Sources）
 
-1. Sado J et al. (2019), Full Moon and Out-of-Hospital Cardiac Arrest in Japan - Population-Based, Double-Controlled Case Series Analysis. [Europe PMC](https://europepmc.org/article/MED/33693140)。収載要旨を確認。
-2. Onozuka D et al. (2018), Full moon and traffic accident-related emergency ambulance transport: A nationwide case-crossover study. [Europe PMC](https://europepmc.org/article/MED/29990928)。収載要旨を確認。
+1. 〔要旨〕Sado J et al. (2019), Full Moon and Out-of-Hospital Cardiac Arrest in Japan - Population-Based, Double-Controlled Case Series Analysis. [Europe PMC](https://europepmc.org/article/MED/33693140)。収載要旨を確認。
+2. 〔要旨〕Onozuka D et al. (2018), Full moon and traffic accident-related emergency ambulance transport: A nationwide case-crossover study. [Europe PMC](https://europepmc.org/article/MED/29990928)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

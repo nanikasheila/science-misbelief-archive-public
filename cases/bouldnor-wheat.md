@@ -5,6 +5,12 @@
 - 検索語: ボールドナー・クリフ, ワイト島, 小麦, 海底遺跡, 中石器時代, 交易, Bouldnor Cliff
 - カテゴリ: 実験汚染
 - 事例区分: 真正性への異論（古い土と新しい混入の識別）
+- 類型: 未決着
+- 比較軸: 混入と由来
+- 比較の焦点: 堆積物に含まれる分子も地層と同じ年代か
+- 関連地域: GB[1]
+- 年表: 2015 交易の可能性を報告[1] | 2015 配列の古さを再検討[2]
+- 年差: 1→2 報告から再検討
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +48,8 @@
 
 ## 出典（Sources）
 
-1. Smith O et al. (2015), Archaeology. Sedimentary DNA from a submerged site reveals wheat in the British Isles 8000 years ago. [Europe PMC](https://europepmc.org/article/MED/25722413)。収載要旨を確認。
-2. C. L. Weiß ほか（2015年）、[Contesting the presence of wheat in the British Isles 8,000 years ago by assessing ancient DNA authenticity from low-coverage data](https://pmc.ncbi.nlm.nih.gov/articles/PMC4629168/)。PMC公開版の要旨とコムギの年代の再評価、花粉と交易説についての記述を確認。
+1. 〔要旨〕Smith O et al. (2015), Archaeology. Sedimentary DNA from a submerged site reveals wheat in the British Isles 8000 years ago. [Europe PMC](https://europepmc.org/article/MED/25722413)。収載要旨を確認。
+2. 〔原著本文〕C. L. Weiß ほか（2015年）、[Contesting the presence of wheat in the British Isles 8,000 years ago by assessing ancient DNA authenticity from low-coverage data](https://pmc.ncbi.nlm.nih.gov/articles/PMC4629168/)。PMC公開版の要旨とコムギの年代の再評価、花粉と交易説についての記述を確認。
 
 ## 留保・未確認事項（Limitations）
 

@@ -5,6 +5,11 @@
 - 検索語: ゼンメルワイス, センメルワイス, ゼンメルヴァイス, 手洗い, 産じょく熱
 - カテゴリ: 理論バイアス
 - 事例区分: 対照例・後に支持された介入
+- 類型: 後に支持
+- 比較軸: 独立した証拠
+- 比較の焦点: 病因の説明と介入後の変化を別々に確かめられるか
+- 関連地域: AT[1]
+- 年表: 1847 手指洗浄を導入[1][3] | 1861 病棟別の記録を著書に掲載[1] | 2013 月ごとの死亡率を再解析[2] | 2025 当時の出産数を再検討[4]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -49,10 +54,10 @@ Loudonの医学史研究は、当時の普及が限られたこと、後の産�
 
 ## 出典（Sources）
 
-1. I. Semmelweis (1861), *Die Aetiologie, der Begriff und die Prophylaxis des Kindbettfiebers*. [James Lind Libraryの原資料紹介・英訳抜粋](https://www.jameslindlibrary.org/semmelweis-i-1861/)。入院割当と病棟差の抜粋を確認。原著全巻を通読したものではない。
-2. P. La Rochelle, A.-S. Julien (2013), *How dramatic were the effects of handwashing on maternal mortality observed by Ignaz Semmelweis?* [著者による再解析全文](https://www.jameslindlibrary.org/articles/how-dramatic-were-the-effects-of-handwashing-on-maternal-mortality-observed-by-ignaz-semmelweis/)。図の説明、前後比較と時系列モデル、留保を確認。
-3. I. Loudon (2013), *Ignaz Phillip Semmelweis’ studies of death in childbirth*. [医学史研究全文](https://www.jameslindlibrary.org/articles/ignaz-phillip-semmelweis-studies-of-death-in-childbirth/)。病棟の診療過程、介入、受容史を確認。本文の人物評や死因については本稿で採用しない。
-4. Lynøe N et al.（2025年）[The disservice of publishing preliminary results based on a premature hypothesis](https://pmc.ncbi.nlm.nih.gov/articles/PMC12103370/)。本文の「An unfortunate miscalculation of data」節と受容をめぐる考察を確認。
+1. 〔原資料〕I. Semmelweis (1861), *Die Aetiologie, der Begriff und die Prophylaxis des Kindbettfiebers*. [James Lind Libraryの原資料紹介・英訳抜粋](https://www.jameslindlibrary.org/semmelweis-i-1861/)。入院割当と病棟差の抜粋を確認。原著全巻を通読したものではない。
+2. 〔原著本文〕P. La Rochelle, A.-S. Julien (2013), *How dramatic were the effects of handwashing on maternal mortality observed by Ignaz Semmelweis?* [著者による再解析全文](https://www.jameslindlibrary.org/articles/how-dramatic-were-the-effects-of-handwashing-on-maternal-mortality-observed-by-ignaz-semmelweis/)。図の説明、前後比較と時系列モデル、留保を確認。
+3. 〔総説・論評本文〕I. Loudon (2013), *Ignaz Phillip Semmelweis’ studies of death in childbirth*. [医学史研究全文](https://www.jameslindlibrary.org/articles/ignaz-phillip-semmelweis-studies-of-death-in-childbirth/)。病棟の診療過程、介入、受容史を確認。本文の人物評や死因については本稿で採用しない。
+4. 〔原著本文〕Lynøe N et al.（2025年）[The disservice of publishing preliminary results based on a premature hypothesis](https://pmc.ncbi.nlm.nih.gov/articles/PMC12103370/)。本文の「An unfortunate miscalculation of data」節と受容をめぐる考察を確認。
 
 ## 留保・未確認事項（Limitations）
 

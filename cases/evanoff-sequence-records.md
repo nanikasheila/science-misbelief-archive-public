@@ -5,6 +5,11 @@
 - 検索語: Ryan Evanoff, 配列データ, 研究ノート, ワシントン州立大学
 - カテゴリ: 意図的な捏造・不正
 - 事例区分: 研究記録に対する行政認定
+- 類型: 研究不正の認定
+- 比較軸: 記録と原データ
+- 比較の焦点: 研究記録で実測とされたデータの出所を確かめられるか
+- 関連地域: US[1]
+- 年表: 2025 ORIが研究記録に関する認定を公示[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,7 +47,7 @@
 
 ## 出典（Sources）
 
-1. 米研究公正局（ORI、2025年公示）、[Case Summary: Evanoff, Ryan](https://ori.hhs.gov/content/case-summary-evanoff-ryan)。研究記録6件の認定と行政措置を確認。
+1. 〔公的調査概要〕米研究公正局（ORI、2025年公示）、[Case Summary: Evanoff, Ryan](https://ori.hhs.gov/content/case-summary-evanoff-ryan)。研究記録6件の認定と行政措置を確認。
 
 ## 留保・未確認事項（Limitations）
 

@@ -5,6 +5,11 @@
 - 検索語: 顕微鏡毛髪比較, FBI hair analysis, イノセンスプロジェクト, 法科学, 冤罪, 毛髪証拠
 - カテゴリ: 技術的誤伝・概念誤解, 解析ミス・統計錯誤
 - 事例区分: 鑑定結果の説明の点検
+- 類型: 範囲・解釈の修正
+- 比較軸: 情報の伝わり方
+- 比較の焦点: 証言に誤りがあった割合と検査で誤判定した割合を区別したか
+- 関連地域: US[1]
+- 年表: 2015 証言の点検について中間公表[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +47,8 @@
 
 ## 出典（Sources）
 
-1. FBIほか（2015年4月20日）、[FBI Testimony on Microscopic Hair Analysis Contained Errors in at Least 90 Percent of Cases in Ongoing Review](https://www.fbi.gov/news/press-releases/fbi-testimony-on-microscopic-hair-analysis-contained-errors-in-at-least-90-percent-of-cases-in-ongoing-review)。点検のきっかけ、2015年3月までの対象数と誤りの集計、調査方針を確認。
-2. FBI・米司法省、[Microscopic Hair Comparison Analysis Review](https://www.fbi.gov/services/laboratory/scientific-analysis/fbidoj-microscopic-hair-comparison-analysis-review)。証拠に関わる類似と点検対象の基準、点検の目的と検察・弁護側への通知を確認。
+1. 〔公的調査概要〕FBIほか（2015年4月20日）、[FBI Testimony on Microscopic Hair Analysis Contained Errors in at Least 90 Percent of Cases in Ongoing Review](https://www.fbi.gov/news/press-releases/fbi-testimony-on-microscopic-hair-analysis-contained-errors-in-at-least-90-percent-of-cases-in-ongoing-review)。点検のきっかけ、2015年3月までの対象数と誤りの集計、調査方針を確認。
+2. 〔原資料〕FBI・米司法省、[Microscopic Hair Comparison Analysis Review](https://www.fbi.gov/services/laboratory/scientific-analysis/fbidoj-microscopic-hair-comparison-analysis-review)。証拠に関わる類似と点検対象の基準、点検の目的と検察・弁護側への通知を確認。
 
 ## 留保・未確認事項（Limitations）
 

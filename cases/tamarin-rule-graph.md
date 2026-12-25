@@ -5,6 +5,12 @@
 - 検索語: ワタボウシタマリン, タマリン, マーク・ハウザー, Marc Hauser, ハーバード, 規則学習, 音の並び, 棒グラフ
 - カテゴリ: 意図的な捏造・不正
 - 事例区分: 実験していない条件のデータを図に入れたと認定された事例
+- 類型: 研究不正の認定
+- 比較軸: 記録と原データ
+- 比較の焦点: 比較に使った条件の全てに実験の記録があるか
+- 関連地域: US[3]
+- 年表: 2002 比較実験の発表[1] | 2010 原論文の撤回[2] | 2012 認定を官報に掲載[3]
+- 年差: 1→2 公表から撤回
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,9 +48,9 @@
 
 ## 出典（Sources）
 
-1. Hauser M et al. (2002), Rule learning by cotton-top tamarins. [Europe PMC](https://europepmc.org/article/MED/12208654)。収載要旨を確認。
-2. Cognition（2010年）、[Retraction notice. Rule learning by cotton-top tamarins](https://europepmc.org/article/MED/20839386)。Europe PMCの書誌で掲載年、表題、原報との対応を確認。
-3. 米国保健福祉省（2012年9月6日）、[Findings of Research Misconduct（77 FR 54917–54919）](https://www.govinfo.gov/content/pkg/FR-2012-09-06/html/2012-21992.htm)。連邦官報2012-21992で公表論文の図2への認定、未公表研究との区別、撤回年と合意の記述を確認。
+1. 〔要旨〕Hauser M et al. (2002), Rule learning by cotton-top tamarins. [Europe PMC](https://europepmc.org/article/MED/12208654)。収載要旨を確認。
+2. 〔書誌のみ〕Cognition（2010年）、[Retraction notice. Rule learning by cotton-top tamarins](https://europepmc.org/article/MED/20839386)。Europe PMCの書誌で掲載年、表題、原報との対応を確認。
+3. 〔公的調査概要〕米国保健福祉省（2012年9月6日）、[Findings of Research Misconduct（77 FR 54917–54919）](https://www.govinfo.gov/content/pkg/FR-2012-09-06/html/2012-21992.htm)。連邦官報2012-21992で公表論文の図2への認定、未公表研究との区別、撤回年と合意の記述を確認。
 
 ## 留保・未確認事項（Limitations）
 

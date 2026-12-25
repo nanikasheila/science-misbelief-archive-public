@@ -5,6 +5,10 @@
 - 検索語: ビタミンB7, サイログロブリン, トロポニン, 検査干渉
 - カテゴリ: 解析ミス・統計錯誤
 - 事例区分: 測定法に依存する誤差
+- 類型: 範囲・解釈の修正
+- 比較軸: 測定と定義
+- 比較の焦点: 測定値の変化は身体の変化か検査への干渉か
+- 年表: 2019 トロポニン測定への干渉を検討[2] | 2021 甲状腺関連の測定法を比較[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +46,8 @@ Ylliらは、甲状腺に関係するホルモンなどの測定で、ビオチ�
 
 ## 出典（Sources）
 
-1. Ylli D et al. (2021), Biotin Interference in Assays for Thyroid Hormones, Thyrotropin and Thyroglobulin. [Europe PMC](https://europepmc.org/article/MED/34042535)。収載要旨の該当記述を確認。
-2. Frame IJ et al. (2019), Susceptibility of Cardiac Troponin Assays to Biotin Interference. [Europe PMC](https://europepmc.org/article/MED/30715102)。収載要旨の該当記述を確認。
+1. 〔要旨〕Ylli D et al. (2021), Biotin Interference in Assays for Thyroid Hormones, Thyrotropin and Thyroglobulin. [Europe PMC](https://europepmc.org/article/MED/34042535)。収載要旨の該当記述を確認。
+2. 〔要旨〕Frame IJ et al. (2019), Susceptibility of Cardiac Troponin Assays to Biotin Interference. [Europe PMC](https://europepmc.org/article/MED/30715102)。収載要旨の該当記述を確認。
 
 ## 留保・未確認事項（Limitations）
 

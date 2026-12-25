@@ -5,6 +5,11 @@
 - 検索語: 宇宙最初の星, 21cm線, 電波天文学
 - カテゴリ: 原因帰属・モデルの不完全さ
 - 事例区分: 観測解釈の再検討
+- 類型: 追試で未再現
+- 比較軸: 再現の条件
+- 比較の焦点: 同じ深さと形の吸収を別の装置でも検出できるか
+- 年表: 2018 吸収の候補を報告[1] | 2018 データ処理に疑問[2] | 2021 別の観測による検討を公開[3]
+- 年差: 1→3 報告から追試
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,9 +47,9 @@ Singhらは55–85 MHzを独立に測定した。EDGESが報告した最適形�
 
 ## 出典（Sources）
 
-1. Bowman JD et al. (2018), An absorption profile centred at 78 megahertz in the sky-averaged spectrum. [Europe PMC](https://europepmc.org/article/MED/29493587)。収載要旨の該当記述を確認。
-2. Richard Hills et al. (2018), Concerns about Modelling of the EDGES Data. [arXiv 1805.01421](https://arxiv.org/abs/1805.01421)。公開版の要旨を確認。
-3. Saurabh Singh et al. (2021), On the detection of a cosmic dawn signal in the radio background. [arXiv 2112.06778](https://arxiv.org/abs/2112.06778)。公開版の要旨を確認。
+1. 〔要旨〕Bowman JD et al. (2018), An absorption profile centred at 78 megahertz in the sky-averaged spectrum. [Europe PMC](https://europepmc.org/article/MED/29493587)。収載要旨の該当記述を確認。
+2. 〔要旨〕Richard Hills et al. (2018), Concerns about Modelling of the EDGES Data. [arXiv 1805.01421](https://arxiv.org/abs/1805.01421)。公開版の要旨を確認。
+3. 〔要旨〕Saurabh Singh et al. (2021), On the detection of a cosmic dawn signal in the radio background. [arXiv 2112.06778](https://arxiv.org/abs/2112.06778)。公開版の要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

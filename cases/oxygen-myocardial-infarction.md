@@ -5,6 +5,11 @@
 - 検索語: 心筋梗塞, 酸素療法, 心臓発作
 - カテゴリ: 原因帰属・モデルの不完全さ
 - 事例区分: 慣行の再検証
+- 類型: 裏付け不足
+- 比較軸: 利益と害
+- 比較の焦点: 酸素が不足していない患者にも追加の利益があるか
+- 関連地域: SE[2]
+- 年表: 2015 心筋損傷への影響を報告[1] | 2017 死亡への影響を報告[2]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +47,8 @@ StubらはST上昇型心筋梗塞で酸素が一般に投与されていたと�
 
 ## 出典（Sources）
 
-1. Stub D et al. (2015), Air Versus Oxygen in ST-Segment-Elevation Myocardial Infarction. [Europe PMC](https://europepmc.org/article/MED/26002889)。収載要旨の該当記述を確認。
-2. Hofmann R et al. (2017), Oxygen Therapy in Suspected Acute Myocardial Infarction. [Europe PMC](https://europepmc.org/article/MED/28844200)。収載要旨の該当記述を確認。
+1. 〔要旨〕Stub D et al. (2015), Air Versus Oxygen in ST-Segment-Elevation Myocardial Infarction. [Europe PMC](https://europepmc.org/article/MED/26002889)。収載要旨の該当記述を確認。
+2. 〔要旨〕Hofmann R et al. (2017), Oxygen Therapy in Suspected Acute Myocardial Infarction. [Europe PMC](https://europepmc.org/article/MED/28844200)。収載要旨の該当記述を確認。
 
 ## 留保・未確認事項（Limitations）
 

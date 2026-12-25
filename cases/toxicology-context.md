@@ -5,6 +5,12 @@
 - 検索語: 法医中毒学, 文脈効果, 鑑定バイアス, 捜査情報, 中国, 認知バイアス, contextual bias
 - カテゴリ: 理論バイアス
 - 事例区分: 背景情報が鑑定方針に及ぼす影響の比較
+- 類型: 範囲・解釈の修正
+- 比較軸: 期待と暗示
+- 比較の焦点: 鑑定前に聞いた説明が測定項目を選ぶ段階から影響したか
+- 関連地域: CN[1]
+- 年表: 2022 鑑定実務者への調査[1] | 2024 背景の異なる群を比べた追試を発表[2]
+- 年差: 1→2 報告から再検討
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +48,8 @@
 
 ## 出典（Sources）
 
-1. He N et al. (2022), Contextual bias on decision-making in forensic toxicology: First survey from China. [Europe PMC](https://europepmc.org/article/MED/35176676)。収載要旨を確認。
-2. He N, Hao H. (2024), Contextual bias in forensic toxicology decisions: A follow-up empirical study from China. [Europe PMC](https://europepmc.org/article/MED/38567838)。収載要旨を確認。
+1. 〔要旨〕He N et al. (2022), Contextual bias on decision-making in forensic toxicology: First survey from China. [Europe PMC](https://europepmc.org/article/MED/35176676)。収載要旨を確認。
+2. 〔要旨〕He N, Hao H. (2024), Contextual bias in forensic toxicology decisions: A follow-up empirical study from China. [Europe PMC](https://europepmc.org/article/MED/38567838)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

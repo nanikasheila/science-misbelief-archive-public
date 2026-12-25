@@ -5,6 +5,11 @@
 - 検索語: 食品包装, 可塑剤, DEHP, フタル酸ジエチルヘキシル, コリアンダー, BPA, 食事置き換え
 - カテゴリ: 実験汚染
 - 事例区分: 介入のために用意した食品の汚染
+- 類型: 範囲・解釈の修正
+- 比較軸: 代替策の副作用
+- 比較の焦点: 曝露を減らすために用意した食品自体が曝露源になるか
+- 年表: 2011 食事変更で尿中指標が下がった研究[1] | 2013 別の無作為化試験で予想外の上昇を報告[2]
+- 年差: 1→2 報告から再検討
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +47,8 @@
 
 ## 出典（Sources）
 
-1. Rudel RA et al. (2011), Food packaging and bisphenol A and bis(2-ethyhexyl) phthalate exposure: findings from a dietary intervention. [Europe PMC](https://europepmc.org/article/MED/21450549)。収載要旨を確認。
-2. Sathyanarayana S et al. (2013), Unexpected results in a randomized dietary trial to reduce phthalate and bisphenol A exposures. [Europe PMC](https://europepmc.org/article/MED/23443238)。収載要旨を確認。
+1. 〔要旨〕Rudel RA et al. (2011), Food packaging and bisphenol A and bis(2-ethyhexyl) phthalate exposure: findings from a dietary intervention. [Europe PMC](https://europepmc.org/article/MED/21450549)。収載要旨を確認。
+2. 〔要旨〕Sathyanarayana S et al. (2013), Unexpected results in a randomized dietary trial to reduce phthalate and bisphenol A exposures. [Europe PMC](https://europepmc.org/article/MED/23443238)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

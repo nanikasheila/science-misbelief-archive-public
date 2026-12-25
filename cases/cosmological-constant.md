@@ -5,6 +5,10 @@
 - 検索語: アインシュタイン, 宇宙定数, ダークエネルギー, 暗黒エネルギー, 静止宇宙
 - カテゴリ: 理論バイアス
 - 事例区分: 学説史（違う目的での再評価）
+- 類型: 後に支持, 範囲・解釈の修正
+- 比較軸: 競合する説明
+- 比較の焦点: かつて導入した項が別の観測を説明するとき元の理論も復活するか
+- 年表: 1917 静的モデルを提案[1] | 1998 加速膨張を報告[2][3] | 2025 時間変化を許すモデルも比較[4]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,10 +46,10 @@
 
 ## 出典（Sources）
 
-1. Stanford Encyclopedia of Philosophy、[Philosophy of Cosmology](https://plato.stanford.edu/entries/cosmology/)。導入と第1.1・2.4節、1917年の静的モデルとその不安定性、超新星の観測を確認。
-2. スウェーデン王立科学アカデミー（2011年）、[The Nobel Prize in Physics 2011, Popular information](https://www.nobelprize.org/prizes/physics/2011/popular-information/)。静的モデル、1920年代の赤方偏移、二つの超新星観測と宇宙定数を確認。
-3. A. G. Riess ほか（1998年）、[Observational Evidence from Supernovae for an Accelerating Universe and a Cosmological Constant](https://arxiv.org/abs/astro-ph/9805201)。arXiv公開版の要旨を確認。
-4. DESI Collaboration（2025年）、[DESI DR2 Results II: Measurements of Baryon Acoustic Oscillations and Cosmological Constraints](https://arxiv.org/abs/2503.14738)。arXiv第3版要旨で超新星標本への依存を確認。
+1. 〔二次資料〕Stanford Encyclopedia of Philosophy、[Philosophy of Cosmology](https://plato.stanford.edu/entries/cosmology/)。導入と第1.1・2.4節、1917年の静的モデルとその不安定性、超新星の観測を確認。
+2. 〔機関解説〕スウェーデン王立科学アカデミー（2011年）、[The Nobel Prize in Physics 2011, Popular information](https://www.nobelprize.org/prizes/physics/2011/popular-information/)。静的モデル、1920年代の赤方偏移、二つの超新星観測と宇宙定数を確認。
+3. 〔要旨〕A. G. Riess ほか（1998年）、[Observational Evidence from Supernovae for an Accelerating Universe and a Cosmological Constant](https://arxiv.org/abs/astro-ph/9805201)。arXiv公開版の要旨を確認。
+4. 〔要旨〕DESI Collaboration（2025年）、[DESI DR2 Results II: Measurements of Baryon Acoustic Oscillations and Cosmological Constraints](https://arxiv.org/abs/2503.14738)。arXiv第3版要旨で超新星標本への依存を確認。
 
 ## 留保・未確認事項（Limitations）
 

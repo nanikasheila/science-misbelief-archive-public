@@ -5,6 +5,11 @@
 - 検索語: バイオレゾナンス, 波動療法, アトピー性皮膚炎, BIT, 生体共鳴
 - カテゴリ: 疑似科学への接近
 - 事例区分: 代替療法の比較（追加効果）
+- 類型: 裏付け不足
+- 比較軸: 比較対照
+- 比較の焦点: 入院中の他の治療と装置の効果を区別できたか
+- 関連地域: CH[2]
+- 年表: 1997 二重盲検試験を報告[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +47,8 @@ Quackwatchは、この比較で大きな効果を確認できなかった点を�
 
 ## 出典（Sources）
 
-1. Schöni MH et al. (1997), Efficacy trial of bioresonance in children with atopic dermatitis. [Europe PMC](https://europepmc.org/article/MED/9066509)。収載要旨を確認。
-2. S. Barrett、Quackwatch（2018年）、[Quack “Electrodiagnostic” Devices](https://quackwatch.org/related/electro/)。1997年のスイスの試験と治癒の主張への批判を確認。
+1. 〔要旨〕Schöni MH et al. (1997), Efficacy trial of bioresonance in children with atopic dermatitis. [Europe PMC](https://europepmc.org/article/MED/9066509)。収載要旨を確認。
+2. 〔二次資料〕S. Barrett、Quackwatch（2018年）、[Quack “Electrodiagnostic” Devices](https://quackwatch.org/related/electro/)。1997年のスイスの試験と治癒の主張への批判を確認。
 
 ## 留保・未確認事項（Limitations）
 

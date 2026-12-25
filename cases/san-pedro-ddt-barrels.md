@@ -5,6 +5,12 @@
 - 検索語: サンペドロ海盆, ドラム缶, カタリナ島, bbls, DDE
 - カテゴリ: 技術的誤伝・概念誤解, 長期残留物質に対する誤評価
 - 事例区分: 記録の再解釈と汚染範囲の見直し
+- 類型: 範囲・解釈の修正
+- 比較軸: 史料の読み方
+- 比較の焦点: 記録のバレルは容器の個数か廃棄物の容量か
+- 関連地域: US[1]
+- 年表: 2020 海底の容器に報道が集中[1] | 2024 廃棄記録の単位の解釈を検討[2] | 2025 海盆全体の分布を報告[4]
+- 年差: 1→2 報告から修正
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,10 +48,10 @@ EPAは記録と関係者の証言などを照合し、対象企業のDDTを含�
 
 ## 出典（Sources）
 
-1. 米環境保護庁（EPA）、[Southern California Ocean Disposal Site #2 Investigation](https://www.epa.gov/ocean-dumping/southern-california-ocean-disposal-site-2-investigation)。Task 1の記録・証言の照合、単位bblsの解釈を確認。
-2. Schmidt JT et al. (2024), Disentangling the History of Deep Ocean Disposal for DDT and Other Industrial Waste Off Southern California. [Europe PMC](https://europepmc.org/article/MED/38380834)。収載要旨を確認。
-3. J. T. Schmidt ほか（2024年）、[Correction to “Disentangling the History of Deep Ocean Disposal for DDT and Other Industrial Waste Off Southern California”](https://pmc.ncbi.nlm.nih.gov/articles/PMC11080049/)。PMC所収の訂正文冒頭で謝辞の変更と結果・結論への影響を確認。
-4. M. S. C. Wu ほか（2025年）、[Geospatial and Temporal Inventory for Industrial DDT Waste Disposal to a Deep Coastal Ocean Environment](https://pmc.ncbi.nlm.nih.gov/articles/PMC12490018/)。PMC公開版の要旨と第3.4節、廃棄海域の決め方、深さと過去の分布の関係を確認。
+1. 〔機関解説〕米環境保護庁（EPA）、[Southern California Ocean Disposal Site #2 Investigation](https://www.epa.gov/ocean-dumping/southern-california-ocean-disposal-site-2-investigation)。Task 1の記録・証言の照合、単位bblsの解釈を確認。
+2. 〔要旨〕Schmidt JT et al. (2024), Disentangling the History of Deep Ocean Disposal for DDT and Other Industrial Waste Off Southern California. [Europe PMC](https://europepmc.org/article/MED/38380834)。収載要旨を確認。
+3. 〔原資料〕J. T. Schmidt ほか（2024年）、[Correction to “Disentangling the History of Deep Ocean Disposal for DDT and Other Industrial Waste Off Southern California”](https://pmc.ncbi.nlm.nih.gov/articles/PMC11080049/)。PMC所収の訂正文冒頭で謝辞の変更と結果・結論への影響を確認。
+4. 〔原著本文〕M. S. C. Wu ほか（2025年）、[Geospatial and Temporal Inventory for Industrial DDT Waste Disposal to a Deep Coastal Ocean Environment](https://pmc.ncbi.nlm.nih.gov/articles/PMC12490018/)。PMC公開版の要旨と第3.4節、廃棄海域の決め方、深さと過去の分布の関係を確認。
 
 ## 留保・未確認事項（Limitations）
 

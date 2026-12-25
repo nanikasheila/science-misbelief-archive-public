@@ -2,6 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import finder from '../site/finder.js';
+import {comparisonFields, parseComparison, historyTitle, validDate, citations} from './comparison.mjs';
 
 export const requiredSections = [
   '概要（Overview）', '当時信じられていた主張（Claims）',
@@ -59,9 +60,11 @@ export function loadArchive(root) {
     const firstSection = text.search(/^## /m);
     const header = text.slice(0, firstSection<0 ? text.length : firstSection);
     const meta = {};
-    for (const key of ['年代','分野','カテゴリ','検証状態','最終確認日','事例区分','検索語']) {
+    const optional=['事例区分','検索語',...comparisonFields];
+    const fields=['年代','分野','カテゴリ','検証状態','最終確認日',...optional];
+    for (const key of fields) {
       const values = [...header.matchAll(new RegExp(`^- ${key}:(.*)$`,'gm'))];
-      if (values.length>1 || values.length===1&&!values[0][1].trim() || !values.length&&!['事例区分','検索語'].includes(key)) fail(relative,'invalid metadata: '+key);
+      if (values.length>1 || values.length===1&&!values[0][1].trim() || !values.length&&!optional.includes(key)) fail(relative,'invalid metadata: '+key);
       if (values.length) meta[key]=values[0][1].trim();
     }
     const aliases = meta['検索語']?.split(/[,、，]/).map(t=>t.trim()) ?? [];
@@ -73,7 +76,7 @@ export function loadArchive(root) {
     for (const tag of caseTags) if (!tags.has(tag)) fail(relative,'undefined category: '+tag);
     if (!['出典確認済み','未検証候補'].includes(meta['検証状態'])) fail(relative,'unknown status: '+meta['検証状態']);
     const date=meta['最終確認日'];
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(date??'') || Number.isNaN(Date.parse(date)) || new Date(date).toISOString().slice(0,10)!==date) fail(relative,'invalid review date');
+    if (!validDate(date)) fail(relative,'invalid review date');
     const headings=[...text.matchAll(/^## (.+)$/gm)];
     const sections={};
     for (let i=0;i<headings.length;i++) {
@@ -101,17 +104,33 @@ export function loadArchive(root) {
     const entries=[...sources.matchAll(/^(\d+)\. /gm)];
     const ids=entries.map(m=>m[1]);
     if (ids.length!==new Set(ids).size) fail(relative,'duplicate source number');
-    for (let i=0;i<entries.length;i++) {
-      const entry=sources.slice(entries[i].index,entries[i+1]?.index??sources.length);
-      if (!links(entry).some(link=>/^https?:\/\//.test(link))) fail(relative,'source needs an external link: '+ids[i]);
-    }
-    const citations=[...text.replace(sources,'').matchAll(/\[(\d+)(?::[^\]\n]+)?\](?!\()/g)].map(m=>m[1]);
-    for (const id of citations) if (!ids.includes(id)) fail(relative,'missing source ['+id+']');
-    if (meta['検証状態']==='出典確認済み'&&(!ids.length||!citations.length)) fail(relative,'confirmed case requires numbered sources and inline citation');
+    const references=entries.map((entry,i)=>{
+      const raw=sources.slice(entry.index+entry[0].length,entries[i+1]?.index??sources.length).trim();
+      const urls=links(raw).filter(link=>/^https?:\/\//.test(link));
+      if (!urls.length) fail(relative,'source needs an external link: '+ids[i]);
+      if (!/^[1-9]\d*$/.test(ids[i]) || !Number.isSafeInteger(+ids[i])) fail(relative,'invalid source number');
+      const prefix=raw.match(/^〔([^〕]+)〕/);
+      if (raw.startsWith('〔')&&!prefix) fail(relative,'invalid source scope');
+      return {number:+ids[i],scope:prefix?.[1]??null,description:raw.slice(prefix?.[0].length??0).trim(),urls};
+    });
+    const {comparison,history}=parseComparison(meta,references,sections[historyTitle],message=>fail(relative,message));
+    const content=Object.entries(sections).filter(([title])=>title!=='出典（Sources）'&&title!==historyTitle);
+    const citedIds=citations(content.map(([,text])=>text).join('\n'));
+    for (const id of citedIds) if (!ids.includes(String(id))) fail(relative,'missing source ['+id+']');
+    if (meta['検証状態']==='出典確認済み'&&(!ids.length||!citedIds.length)) fail(relative,'confirmed case requires numbered sources and inline citation');
     if (meta['検証状態']==='未検証候補'&&!/^> .*候補/m.test(text)) fail(relative,'candidate warning required');
-    const body=text.split('\n').filter(l=>!/^# /.test(l)&&!(/^- (年代|分野|カテゴリ|事例区分|検索語|検証状態|最終確認日):/.test(l))).join('\n').trim();
-    return {slug:file.slice(0,-3),file:relative,title:titles[0]?.[1]??'',meta,aliases,tags:caseTags,sections,body,text};
+    const lead=header.split('\n').filter(l=>!l.startsWith('# ')&&!fields.some(key=>l.startsWith('- '+key+':'))).join('\n').trim();
+    const body=[lead,firstSection<0?'':text.slice(firstSection).trim()].filter(Boolean).join('\n\n');
+    return {slug:file.slice(0,-3),file:relative,title:titles[0]?.[1]??'',meta,aliases,tags:caseTags,sections,body,text,
+      comparison,references,history,citedIds:[...new Set(citedIds)]};
   });
+  // A legacy-only archive can still be read. A migrated one must stay complete.
+  if (cases.some(c=>c.comparison)) {
+    for (const c of cases) {
+      if (c.meta['検証状態']==='出典確認済み'&&!c.comparison) fail(c.file,'missing comparison metadata');
+      if (c.references.some(r=>!r.scope)) fail(c.file,'missing source scope');
+    }
+  }
   if (errors.length) throw new Error(errors.join('\n'));
   return {cases,categories};
 }

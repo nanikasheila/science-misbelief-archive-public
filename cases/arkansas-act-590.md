@@ -5,6 +5,11 @@
 - 検索語: 創造論, 進化論裁判, マクリーン裁判
 - カテゴリ: 検証困難・反証不能性, 文化的・宗教的誤認との交錯, 社会的・政治的圧力
 - 事例区分: 科学教育と司法判断
+- 類型: 範囲・解釈の修正
+- 比較軸: 検証可能な予測
+- 比較の焦点: 州法が科学とした説明には反証の条件があるか
+- 関連地域: US[1]
+- 年表: 1981 州法で均衡した扱いを要求[1] | 1982 州法の実施を差し止め[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +47,8 @@
 
 ## 出典（Sources）
 
-1. 米国アーカンソー東部地区連邦地裁（1982年1月5日）、[McLean v. Arkansas Board of Education](https://www.talkorigins.org/faqs/mclean-v-arkansas.html)。TalkOrigins転載の判決文、州法の定義と科学の要件、差止命令を確認。
-2. Stanford Encyclopedia of Philosophy、[Creationism](https://plato.stanford.edu/entries/creationism/)。第4節 Arkansasを確認。
+1. 〔原資料〕米国アーカンソー東部地区連邦地裁（1982年1月5日）、[McLean v. Arkansas Board of Education](https://www.talkorigins.org/faqs/mclean-v-arkansas.html)。TalkOrigins転載の判決文、州法の定義と科学の要件、差止命令を確認。
+2. 〔二次資料〕Stanford Encyclopedia of Philosophy、[Creationism](https://plato.stanford.edu/entries/creationism/)。第4節 Arkansasを確認。
 
 ## 留保・未確認事項（Limitations）
 

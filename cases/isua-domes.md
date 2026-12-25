@@ -5,6 +5,12 @@
 - 検索語: イスア, イスア表成岩帯, 生命の起源, 縞状構造, 微生物マット, ストロマトライト
 - カテゴリ: 観測誤認, 原因帰属・モデルの不完全さ
 - 事例区分: 起源解釈の再検討（堆積時と変形後の形）
+- 類型: 未決着
+- 比較軸: 競合する説明
+- 比較の焦点: 平面で見た形は岩の変形でも生じるか
+- 関連地域: GL[1]
+- 年表: 2016 微生物による堆積構造を報告[1] | 2018 変形による説明を報告[2]
+- 年差: 1→2 報告から再検討
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,9 +48,9 @@
 
 ## 出典（Sources）
 
-1. Nutman AP et al. (2016), Rapid emergence of life shown by discovery of 3,700-million-year-old microbial structures. [Europe PMC](https://europepmc.org/article/MED/27580034)。収載要旨を確認。
-2. Allwood AC et al. (2018), Reassessing evidence of life in 3,700-million-year-old rocks of Greenland. [Europe PMC](https://europepmc.org/article/MED/30333621)。収載要旨を確認。
-3. Allwood AC et al. (2019), Author Correction: Reassessing evidence of life in 3,700-million-year-old rocks of Greenland. [Europe PMC](https://europepmc.org/article/MED/30498252)。収載要旨を確認。
+1. 〔要旨〕Nutman AP et al. (2016), Rapid emergence of life shown by discovery of 3,700-million-year-old microbial structures. [Europe PMC](https://europepmc.org/article/MED/27580034)。収載要旨を確認。
+2. 〔要旨〕Allwood AC et al. (2018), Reassessing evidence of life in 3,700-million-year-old rocks of Greenland. [Europe PMC](https://europepmc.org/article/MED/30333621)。収載要旨を確認。
+3. 〔要旨〕Allwood AC et al. (2019), Author Correction: Reassessing evidence of life in 3,700-million-year-old rocks of Greenland. [Europe PMC](https://europepmc.org/article/MED/30498252)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

@@ -5,6 +5,11 @@
 - 検索語: 人間原理, 重力定数, ディッケ, 大きな数の一致, 選択バイアス
 - カテゴリ: 解析ミス・統計錯誤
 - 事例区分: 学説史（観測の選択効果）
+- 類型: 範囲・解釈の修正
+- 比較軸: 集団の選び方
+- 比較の焦点: 観測者が存在できる時期は物理量の一致に影響するか
+- 年表: 1937 大数仮説を提案[1] | 1961 観測時期への制約を指摘[1]
+- 年差: 1→2 報告から再検討
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +47,8 @@
 
 ## 出典（Sources）
 
-1. Stanford Encyclopedia of Philosophy、[Philosophy of Cosmology](https://plato.stanford.edu/entries/cosmology/)。第4.1節のディラックの大数仮説とディッケによる批判を確認。
-2. J.-P. Uzan（2010年）、[Varying constants, Gravitation and Cosmology](https://arxiv.org/abs/1009.5514)。arXiv版の総説要旨で検証の対象と手法を確認。
+1. 〔二次資料〕Stanford Encyclopedia of Philosophy、[Philosophy of Cosmology](https://plato.stanford.edu/entries/cosmology/)。第4.1節のディラックの大数仮説とディッケによる批判を確認。
+2. 〔要旨〕J.-P. Uzan（2010年）、[Varying constants, Gravitation and Cosmology](https://arxiv.org/abs/1009.5514)。arXiv版の総説要旨で検証の対象と手法を確認。
 
 ## 留保・未確認事項（Limitations）
 

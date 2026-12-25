@@ -5,6 +5,12 @@
 - 検索語: タコマ橋, タコマナローズ橋, タコマ橋崩落, 揺れる橋, 吊り橋, 橋の事故, 落橋
 - カテゴリ: 安全設計・検証の不足
 - 事例区分: 科学・技術事故（構造設計と空力弾性）
+- 類型: 安全対策の再検討
+- 比較軸: モデルの仮定
+- 比較の焦点: 風で揺れが成長する作用を設計に含めたか
+- 関連地域: US[1]
+- 年表: 1940 タコマナローズ橋が崩落[1] | 1941 調査が設計上の前提を検討[2] | 1950 新橋が開通[1]
+- 年差: 1→2 発生から調査・対策
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-10-01
 
@@ -47,8 +53,8 @@
 
 ## 出典（Sources）
 
-1. Washington State Department of Transportation. *Tacoma Narrows Bridge history*. [州交通局の歴史サイト](https://wsdot.wa.gov/TNBhistory/default.htm)。1940年橋の開通・崩落、1950年の新橋、犠牲についての本文を確認。サイト自身が、一部情報は2007年橋の完成以前のものと注意している。
-2. 同局. *Lessons from the failure of a great machine*. [調査史と設計上の教訓](https://wsdot.wa.gov/TNBhistory/bridges-failure.htm)。1941年調査、当時の設計観、ねじれフラッターの説明を確認。公的機関による後年の解説で、原委員会報告を全文確認したものではない。
+1. 〔機関解説〕Washington State Department of Transportation. *Tacoma Narrows Bridge history*. [州交通局の歴史サイト](https://wsdot.wa.gov/TNBhistory/default.htm)。1940年橋の開通・崩落、1950年の新橋、犠牲についての本文を確認。サイト自身が、一部情報は2007年橋の完成以前のものと注意している。
+2. 〔機関解説〕同局. *Lessons from the failure of a great machine*. [調査史と設計上の教訓](https://wsdot.wa.gov/TNBhistory/bridges-failure.htm)。1941年調査、当時の設計観、ねじれフラッターの説明を確認。公的機関による後年の解説で、原委員会報告を全文確認したものではない。
 
 ## 留保・未確認事項（Limitations）
 

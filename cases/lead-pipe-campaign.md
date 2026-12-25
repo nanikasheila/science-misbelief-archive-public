@@ -5,6 +5,11 @@
 - 検索語: 鉛製給水管, 鉛中毒, Lead Industries Association, 鉛の水道管
 - カテゴリ: 社会的・政治的圧力
 - 事例区分: 業界による普及活動の検証
+- 類型: 対応の遅れ
+- 比較軸: 利害関係と制度
+- 比較の焦点: 害が知られた後もなぜ採用が働きかけられたか
+- 関連地域: US[1]
+- 年表: 2008 米国での普及活動を検討[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,7 +47,7 @@ Rabinは、鉛産業の団体が配管業者の組織、水道当局、建築家
 
 ## 出典（Sources）
 
-1. Rabin R. (2008), The lead industry and lead water pipes "A Modest Campaign". [Europe PMC](https://europepmc.org/article/MED/18633098)。収載要旨の該当記述を確認。
+1. 〔要旨〕Rabin R. (2008), The lead industry and lead water pipes "A Modest Campaign". [Europe PMC](https://europepmc.org/article/MED/18633098)。収載要旨の該当記述を確認。
 
 ## 留保・未確認事項（Limitations）
 

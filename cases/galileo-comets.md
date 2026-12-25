@@ -5,6 +5,11 @@
 - 検索語: すい星, 偽金鑑識官, ガリレイ, 大気光学
 - カテゴリ: 理論バイアス
 - 事例区分: 学説史（地球近くの光学現象という説明）
+- 類型: 主張の否定
+- 比較軸: 独立した証拠
+- 比較の焦点: 彗星までの距離の測定を光の効果だけで説明できるか
+- 関連地域: IT[3]
+- 年表: 1623 『試金者』を出版[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,10 +47,10 @@
 
 ## 出典（Sources）
 
-1. Stanford Encyclopedia of Philosophy、[Galileo Galilei](https://plato.stanford.edu/entries/galileo/)。伝記と第3.2節の『試金者』の議論を確認。
-2. セント・アンドルーズ大学 MacTutor、[Tycho Brahe](https://mathshistory.st-andrews.ac.uk/Biographies/Brahe/)。1577年の彗星の観測と1588年の公刊に関する記述を確認。
-3. セント・アンドルーズ大学 MacTutor、[Galileo Galilei](https://mathshistory.st-andrews.ac.uk/Biographies/Galileo/)。1618年の彗星をめぐる論争とイエズス会との関係を確認。
-4. 米航空宇宙局（NASA）、[Comet Facts](https://science.nasa.gov/solar-system/comets/facts/)。彗星の核、太陽を回る軌道と太陽に近づいた際の変化を確認。
+1. 〔二次資料〕Stanford Encyclopedia of Philosophy、[Galileo Galilei](https://plato.stanford.edu/entries/galileo/)。伝記と第3.2節の『試金者』の議論を確認。
+2. 〔機関解説〕セント・アンドルーズ大学 MacTutor、[Tycho Brahe](https://mathshistory.st-andrews.ac.uk/Biographies/Brahe/)。1577年の彗星の観測と1588年の公刊に関する記述を確認。
+3. 〔機関解説〕セント・アンドルーズ大学 MacTutor、[Galileo Galilei](https://mathshistory.st-andrews.ac.uk/Biographies/Galileo/)。1618年の彗星をめぐる論争とイエズス会との関係を確認。
+4. 〔機関解説〕米航空宇宙局（NASA）、[Comet Facts](https://science.nasa.gov/solar-system/comets/facts/)。彗星の核、太陽を回る軌道と太陽に近づいた際の変化を確認。
 
 ## 留保・未確認事項（Limitations）
 

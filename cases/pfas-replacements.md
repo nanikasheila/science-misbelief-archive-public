@@ -5,6 +5,10 @@
 - 検索語: 短鎖PFAS, 有機フッ素化合物, 生物蓄積, PFOS代替
 - カテゴリ: 長期残留物質に対する誤評価
 - 事例区分: 代替物質の比較評価
+- 類型: 範囲・解釈の修正
+- 比較軸: 代替策の副作用
+- 比較の焦点: 蓄積しにくい物質に置き換えたときに別のリスクが残るか
+- 年表: 2026 従来物質と代替物質を比較[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,7 +46,7 @@ Zhangらによると、多くの代替物質は生物蓄積や人体内での長
 
 ## 出典（Sources）
 
-1. Zhang K et al. (2026), Do alternative PFAS reduce risk or shift it? A critical comparative review of persistence, mobility, bioaccumulation, toxicity, exposure, and safer substitution criteria. [Europe PMC](https://europepmc.org/article/MED/42854482)。収載要旨の該当記述を確認。
+1. 〔要旨〕Zhang K et al. (2026), Do alternative PFAS reduce risk or shift it? A critical comparative review of persistence, mobility, bioaccumulation, toxicity, exposure, and safer substitution criteria. [Europe PMC](https://europepmc.org/article/MED/42854482)。収載要旨の該当記述を確認。
 
 ## 留保・未確認事項（Limitations）
 

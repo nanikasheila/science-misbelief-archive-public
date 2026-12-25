@@ -5,6 +5,10 @@
 - 検索語: デトックスダイエット, 毒出し, 解毒, クレンズ, ジュース断食, 老廃物, 毒素を排出
 - カテゴリ: 疑似科学への接近, 検証困難・反証不能性, 技術的誤伝・概念誤解
 - 事例区分: 対象物質が定まらない効能表示と臨床的根拠の評価
+- 類型: 期待・宣伝の先行
+- 比較軸: 代理指標
+- 比較の焦点: 除去したい物質の量を体重の変化で代用できるか
+- 年表: 2015 食事法の臨床研究レビュー[1] | 2025 用語の使い方の分析[2]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,9 +46,9 @@
 
 ## 出典（Sources）
 
-1. Klein AV, Kiat H. (2015), Detox diets for toxin elimination and weight management: a critical review of the evidence. [Europe PMC](https://europepmc.org/article/MED/25522674)。収載要旨を確認。
-2. Lazzeretti C. (2025), Beyond the detox myth: A corpus-assisted discourse study of science and pseudoscience online. [Europe PMC](https://europepmc.org/article/MED/40193564)。収載要旨を確認。
-3. 米国国立補完統合衛生センター（2025年3月更新）、[“Detoxes” and “Cleanses”: What You Need To Know](https://www.nccih.nih.gov/health/detoxes-and-cleanses-what-you-need-to-know)。研究のまとめで体重への影響、長期の研究の不足と表示等に関する当局の対応を確認。
+1. 〔要旨〕Klein AV, Kiat H. (2015), Detox diets for toxin elimination and weight management: a critical review of the evidence. [Europe PMC](https://europepmc.org/article/MED/25522674)。収載要旨を確認。
+2. 〔要旨〕Lazzeretti C. (2025), Beyond the detox myth: A corpus-assisted discourse study of science and pseudoscience online. [Europe PMC](https://europepmc.org/article/MED/40193564)。収載要旨を確認。
+3. 〔機関解説〕米国国立補完統合衛生センター（2025年3月更新）、[“Detoxes” and “Cleanses”: What You Need To Know](https://www.nccih.nih.gov/health/detoxes-and-cleanses-what-you-need-to-know)。研究のまとめで体重への影響、長期の研究の不足と表示等に関する当局の対応を確認。
 
 ## 留保・未確認事項（Limitations）
 

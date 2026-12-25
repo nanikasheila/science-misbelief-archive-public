@@ -5,6 +5,12 @@
 - 検索語: ラ・シャペル・オ・サン, ブール, Boule, La Chapelle-aux-Saints, 猫背, 腰椎, 直立歩行
 - カテゴリ: 観測誤認, 理論バイアス
 - 事例区分: 復元像と誤りの由来の再評価
+- 類型: 範囲・解釈の修正
+- 比較軸: 競合する説明
+- 比較の焦点: 復元の誤りは病変によるものか骨の解釈によるものか
+- 関連地域: FR[1]
+- 年表: 1911 ブールの復元研究の刊行開始[1] | 1985 誤りの原因を再検討[1] | 2019 骨格から姿勢を再検討[3]
+- 年差: 1→2 報告から再検討
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,9 +48,9 @@
 
 ## 出典（Sources）
 
-1. Trinkaus E. (1985), Pathology and the posture of the La Chapelle-aux-Saints Neandertal. [Europe PMC](https://europepmc.org/article/MED/3904471)。収載要旨を確認。
-2. Gómez-Olivencia A et al. (2017), The Neandertal vertebral column 2: The lumbar spine. [Europe PMC](https://europepmc.org/article/MED/28434542)。収載要旨を確認。
-3. Haeusler M et al. (2019), Morphology, pathology, and the vertebral posture of the La Chapelle-aux-Saints Neandertal. [Europe PMC](https://europepmc.org/article/MED/30804177)。収載要旨を確認。
+1. 〔要旨〕Trinkaus E. (1985), Pathology and the posture of the La Chapelle-aux-Saints Neandertal. [Europe PMC](https://europepmc.org/article/MED/3904471)。収載要旨を確認。
+2. 〔要旨〕Gómez-Olivencia A et al. (2017), The Neandertal vertebral column 2: The lumbar spine. [Europe PMC](https://europepmc.org/article/MED/28434542)。収載要旨を確認。
+3. 〔要旨〕Haeusler M et al. (2019), Morphology, pathology, and the vertebral posture of the La Chapelle-aux-Saints Neandertal. [Europe PMC](https://europepmc.org/article/MED/30804177)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

@@ -5,6 +5,11 @@
 - 検索語: セントラルガバナー, 中枢統御説, 中枢性疲労, 精神疲労, 自己制御, central governor model
 - カテゴリ: 検証困難・反証不能性, 理論バイアス
 - 事例区分: 疲労モデルを別分野へ広げる際の批判
+- 類型: 未決着
+- 比較軸: 検証可能な予測
+- 比較の焦点: 運動の中止を調節する仕組みが働かなかったと判定できるか
+- 年表: 2012 身体保護のための疲労モデルを解説[1] | 2016 精神疲労への応用をめぐる提案と批判[2][3]
+- 年差: 1→2 報告から再検討
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,9 +47,9 @@
 
 ## 出典（Sources）
 
-1. Noakes TD. (2012), Fatigue is a Brain-Derived Emotion that Regulates the Exercise Behavior to Ensure the Protection of Whole Body Homeostasis. [Europe PMC](https://europepmc.org/article/MED/22514538)。収載要旨を確認。
-2. Evans DR et al. (2016), The Nature of Self-Regulatory Fatigue and "Ego Depletion": Lessons From Physical Fatigue. [Europe PMC](https://europepmc.org/article/MED/26228914)。収載要旨を確認。
-3. Inzlicht M, Marcora SM. (2016), The Central Governor Model of Exercise Regulation Teaches Us Precious Little about the Nature of Mental Fatigue and Self-Control Failure. [Europe PMC](https://europepmc.org/article/MED/27199874)。収載要旨を確認。
+1. 〔要旨〕Noakes TD. (2012), Fatigue is a Brain-Derived Emotion that Regulates the Exercise Behavior to Ensure the Protection of Whole Body Homeostasis. [Europe PMC](https://europepmc.org/article/MED/22514538)。収載要旨を確認。
+2. 〔要旨〕Evans DR et al. (2016), The Nature of Self-Regulatory Fatigue and "Ego Depletion": Lessons From Physical Fatigue. [Europe PMC](https://europepmc.org/article/MED/26228914)。収載要旨を確認。
+3. 〔要旨〕Inzlicht M, Marcora SM. (2016), The Central Governor Model of Exercise Regulation Teaches Us Precious Little about the Nature of Mental Fatigue and Self-Control Failure. [Europe PMC](https://europepmc.org/article/MED/27199874)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

@@ -5,6 +5,12 @@
 - 検索語: 参加基準, 除外基準, 高齢者のうつ
 - カテゴリ: 意図的な捏造・不正
 - 事例区分: 研究不正の公的認定
+- 類型: 研究不正の認定
+- 比較軸: 集団の選び方
+- 比較の焦点: 選択基準に合う人だけが分析されたか
+- 関連地域: US[1]
+- 年表: 2019 服薬状況が問題になった論文[1] | 2024 ORIが認定を公示[1]
+- 年差: 1→2 公表から不正認定
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,7 +48,7 @@
 
 ## 出典（Sources）
 
-1. 米研究公正局（ORI、2024年公示）、[Case Summary: Rutherford, Bret](https://ori.hhs.gov/content/case-summary-rutherford-bret)。適格性についての認定、文献の訂正・撤回情報、合意内容を確認。
+1. 〔公的調査概要〕米研究公正局（ORI、2024年公示）、[Case Summary: Rutherford, Bret](https://ori.hhs.gov/content/case-summary-rutherford-bret)。適格性についての認定、文献の訂正・撤回情報、合意内容を確認。
 
 ## 留保・未確認事項（Limitations）
 

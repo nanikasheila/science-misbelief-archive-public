@@ -5,6 +5,11 @@
 - 検索語: 熱素説, カロリック, ランフォード, 摩擦熱
 - カテゴリ: 理論バイアス
 - 事例区分: 理論の更新
+- 類型: 範囲・解釈の修正
+- 比較軸: 検証可能な予測
+- 比較の焦点: 熱が物質なら摩擦を続けたときに尽きるか
+- 関連地域: DE[1]
+- 年表: 1798 摩擦熱の実験を公表[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-09-30
 
@@ -43,7 +48,7 @@
 
 ## 出典（Sources）
 
-1. Rumford, B.（1798）[An Inquiry concerning the Source of the Heat Which is Excited by Friction](https://archive.org/details/philtrans03748212), Philosophical Transactions 88, 80–102. DOI: 10.1098/rstl.1798.0006。公開原論文のデジタル化資料を確認。Internet Archiveの配信ファイル `03748212_djvu.txt` を取得し、装置・水中実験・末尾の議論を読んだ。OCRには誤読があるため細かな数表は転記していない。
+1. 〔原著本文〕Rumford, B.（1798）[An Inquiry concerning the Source of the Heat Which is Excited by Friction](https://archive.org/details/philtrans03748212), Philosophical Transactions 88, 80–102. DOI: 10.1098/rstl.1798.0006。公開原論文のデジタル化資料を確認。Internet Archiveの配信ファイル `03748212_djvu.txt` を取得し、装置・水中実験・末尾の議論を読んだ。OCRには誤読があるため細かな数表は転記していない。
 
 ## 留保・未確認事項（Limitations）
 

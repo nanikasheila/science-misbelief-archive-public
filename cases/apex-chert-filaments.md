@@ -5,6 +5,12 @@
 - 検索語: エイペックスチャート, オーストラリア, 最古の生命, 微化石, シアノバクテリア, Apex chert
 - カテゴリ: 観測誤認, 原因帰属・モデルの不完全さ
 - 事例区分: 解釈が分かれる観察（形・鉱物・炭素の同位体）
+- 類型: 未決着
+- 比較軸: 競合する説明
+- 比較の焦点: 糸状の形を作る鉱物と生物の痕跡をどう区別したか
+- 関連地域: AU[1]
+- 年表: 1993 微化石群として記載[1] | 2018 炭素同位体分析による支持を報告[5]
+- 年差: 1→2 報告から再検討
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,11 +48,11 @@
 
 ## 出典（Sources）
 
-1. Schopf JW. (1993), Microfossils of the Early Archean Apex chert: new evidence of the antiquity of life. [Europe PMC](https://europepmc.org/article/MED/11539831)。収載要旨を確認。
-2. Marshall AO et al. (2012), Multiple generations of carbon in the apex chert and implications for preservation of microfossils. [Europe PMC](https://europepmc.org/article/MED/22313376)。収載要旨を確認。
-3. Brasier MD et al. (2015), Changing the picture of Earth's earliest fossils (3.5-1.9 Ga) with new approaches and new discoveries. [Europe PMC](https://europepmc.org/article/MED/25901305)。収載要旨を確認。
-4. Bower DM et al. (2016), Raman Imaging Spectroscopy of a Putative Microfossil from the ∼3.46 Ga Apex Chert: Insights from Quartz Grain Orientation. [Europe PMC](https://europepmc.org/article/MED/26848838)。収載要旨を確認。
-5. Schopf JW et al. (2018), SIMS analyses of the oldest known assemblage of microfossils document their taxon-correlated carbon isotope compositions. [Europe PMC](https://europepmc.org/article/MED/29255053)。収載要旨を確認。
+1. 〔要旨〕Schopf JW. (1993), Microfossils of the Early Archean Apex chert: new evidence of the antiquity of life. [Europe PMC](https://europepmc.org/article/MED/11539831)。収載要旨を確認。
+2. 〔要旨〕Marshall AO et al. (2012), Multiple generations of carbon in the apex chert and implications for preservation of microfossils. [Europe PMC](https://europepmc.org/article/MED/22313376)。収載要旨を確認。
+3. 〔要旨〕Brasier MD et al. (2015), Changing the picture of Earth's earliest fossils (3.5-1.9 Ga) with new approaches and new discoveries. [Europe PMC](https://europepmc.org/article/MED/25901305)。収載要旨を確認。
+4. 〔要旨〕Bower DM et al. (2016), Raman Imaging Spectroscopy of a Putative Microfossil from the ∼3.46 Ga Apex Chert: Insights from Quartz Grain Orientation. [Europe PMC](https://europepmc.org/article/MED/26848838)。収載要旨を確認。
+5. 〔要旨〕Schopf JW et al. (2018), SIMS analyses of the oldest known assemblage of microfossils document their taxon-correlated carbon isotope compositions. [Europe PMC](https://europepmc.org/article/MED/29255053)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

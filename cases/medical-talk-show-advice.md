@@ -5,6 +5,10 @@
 - 検索語: ドクター・オズ・ショー, The Doctors, 医療バラエティー, 健康番組, 奇跡の食品, Dr Oz
 - カテゴリ: メディアによる熱狂
 - 事例区分: 番組の推奨内容と根拠の調査
+- 類型: 範囲・解釈の修正
+- 比較軸: 引用と根拠
+- 比較の焦点: 根拠の文献が見つからない助言と反証のある助言を区別したか
+- 年表: 2013 放送回を抽出[1] | 2014 助言の根拠を分析し公表[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +46,8 @@
 
 ## 出典（Sources）
 
-1. C. Korownyk ほか（2014年）、[Televised medical talk shows—what they recommend and the evidence to support their recommendations](https://pmc.ncbi.nlm.nih.gov/articles/PMC4269523/)。BMJ論文のPMC公開版で要旨、番組の抽出方法、表1に関する説明と限界を確認。
-2. Inoue-Choi M et al. (2013), Reality check: there is no such thing as a miracle food. [Europe PMC](https://europepmc.org/article/MED/23441603)。収載要旨を確認。
+1. 〔原著本文〕C. Korownyk ほか（2014年）、[Televised medical talk shows—what they recommend and the evidence to support their recommendations](https://pmc.ncbi.nlm.nih.gov/articles/PMC4269523/)。BMJ論文のPMC公開版で要旨、番組の抽出方法、表1に関する説明と限界を確認。
+2. 〔要旨〕Inoue-Choi M et al. (2013), Reality check: there is no such thing as a miracle food. [Europe PMC](https://europepmc.org/article/MED/23441603)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

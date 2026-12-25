@@ -5,6 +5,10 @@
 - 検索語: 虹彩診断, 目の診断, 聴力検査, 難聴
 - カテゴリ: 技術的誤伝・概念誤解, 解析ミス・統計錯誤
 - 事例区分: 診断精度の検証
+- 類型: 裏付け不足
+- 比較軸: 測定と定義
+- 比較の焦点: 正解率が高くても病気を見逃すことはあるか
+- 年表: 1999 盲検研究のレビュー[1] | 2006 虹彩による聴力の判定を比較[2] | 2026 眼科領域の見解を公表[3]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,9 +46,9 @@
 
 ## 出典（Sources）
 
-1. Ernst E. (1999), Iridology: A systematic review. [Europe PMC](https://europepmc.org/article/MED/10213874)。収載要旨の該当記述を確認。
-2. Stearn N et al. (2006), Identifying hearing loss by means of iridology. [Europe PMC](https://europepmc.org/article/MED/20162093)。収載要旨の該当記述を確認。
-3. Iuliano L et al. (2026), Iridology: Biological plausibility, clinical evidence, and implications for ophthalmic practice : A position paper of the Associazione Pazienti Malattie Oculari (APMO). [Europe PMC](https://europepmc.org/article/MED/42347992)。収載要旨の該当記述を確認。
+1. 〔要旨〕Ernst E. (1999), Iridology: A systematic review. [Europe PMC](https://europepmc.org/article/MED/10213874)。収載要旨の該当記述を確認。
+2. 〔要旨〕Stearn N et al. (2006), Identifying hearing loss by means of iridology. [Europe PMC](https://europepmc.org/article/MED/20162093)。収載要旨の該当記述を確認。
+3. 〔要旨〕Iuliano L et al. (2026), Iridology: Biological plausibility, clinical evidence, and implications for ophthalmic practice : A position paper of the Associazione Pazienti Malattie Oculari (APMO). [Europe PMC](https://europepmc.org/article/MED/42347992)。収載要旨の該当記述を確認。
 
 ## 留保・未確認事項（Limitations）
 

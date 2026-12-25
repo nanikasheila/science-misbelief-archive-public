@@ -5,6 +5,12 @@
 - 検索語: コハク, コーパル, 半化石樹脂, シロアリ, ハリナシバチ, amber DNA
 - カテゴリ: 実験汚染
 - 事例区分: 試料の由来と再現性の争点
+- 類型: 未決着
+- 比較軸: 資料の真正性
+- 比較の焦点: 形が保たれた昆虫では分子の由来も確かか
+- 関連地域: CO[3]
+- 年表: 1992 琥珀中のシロアリの配列を報告[1] | 1997 別の昆虫で古い配列を検出できず[2] | 2013 より新しい樹脂中のハチを検討[3]
+- 年差: 1→2 報告から再検討
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,9 +48,9 @@
 
 ## 出典（Sources）
 
-1. DeSalle R et al. (1992), DNA sequences from a fossil termite in Oligo-Miocene amber and their phylogenetic implications. [Europe PMC](https://europepmc.org/article/MED/1411508)。収載要旨を確認。
-2. Austin JJ et al. (1997), Problems of reproducibility--does geologically ancient DNA survive in amber-preserved insects? [Europe PMC](https://europepmc.org/article/MED/9149422)。収載要旨を確認。
-3. Penney D et al. (2013), Absence of ancient DNA in sub-fossil insect inclusions preserved in 'Anthropocene' Colombian copal. [Europe PMC](https://europepmc.org/article/MED/24039876)。収載要旨を確認。
+1. 〔要旨〕DeSalle R et al. (1992), DNA sequences from a fossil termite in Oligo-Miocene amber and their phylogenetic implications. [Europe PMC](https://europepmc.org/article/MED/1411508)。収載要旨を確認。
+2. 〔要旨〕Austin JJ et al. (1997), Problems of reproducibility--does geologically ancient DNA survive in amber-preserved insects? [Europe PMC](https://europepmc.org/article/MED/9149422)。収載要旨を確認。
+3. 〔要旨〕Penney D et al. (2013), Absence of ancient DNA in sub-fossil insect inclusions preserved in 'Anthropocene' Colombian copal. [Europe PMC](https://europepmc.org/article/MED/24039876)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

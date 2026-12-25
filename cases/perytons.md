@@ -5,6 +5,11 @@
 - 検索語: 電子レンジ, 謎の電波, 高速電波バースト, パークス天文台
 - カテゴリ: 原因帰属・モデルの不完全さ
 - 事例区分: 信号起源の同定（地上電波干渉）
+- 類型: 範囲・解釈の修正
+- 比較軸: 信号と背景
+- 比較の焦点: 遠方からの電波と観測所内からの電波を見分けられるか
+- 関連地域: AU[1]
+- 年表: 1998 まとまった信号の記録[1] | 2015 別の観測事例で地上の発生源を特定[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-10-01
 
@@ -47,7 +52,7 @@
 
 ## 出典（Sources）
 
-1. E. Petroff et al. (2015), *Identifying the source of perytons at the Parkes radio telescope*, MNRAS 451, 3933–3940, doi:10.1093/mnras/stv1242. [公開本文](https://arxiv.org/html/1504.02165v1)・[書誌](https://arxiv.org/abs/1504.02165)。導入、監視装置、再現、1998年の留保、FRB比較、結論を確認。HTML変換時の日付と論文発表年を区別する。
+1. 〔原著本文〕E. Petroff et al. (2015), *Identifying the source of perytons at the Parkes radio telescope*, MNRAS 451, 3933–3940, doi:10.1093/mnras/stv1242. [公開本文](https://arxiv.org/html/1504.02165v1)・[書誌](https://arxiv.org/abs/1504.02165)。導入、監視装置、再現、1998年の留保、FRB比較、結論を確認。HTML変換時の日付と論文発表年を区別する。
 
 ## 留保・未確認事項（Limitations）
 

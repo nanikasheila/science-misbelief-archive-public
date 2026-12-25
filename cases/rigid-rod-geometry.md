@@ -5,6 +5,12 @@
 - 検索語: ポアンカレの規約主義, 合同の定義, 剛体, ライヘンバッハ
 - カテゴリ: 検証困難・反証不能性
 - 事例区分: 論争（幾何学と測定器の仮定）
+- 類型: 未決着
+- 比較軸: 測定と定義
+- 比較の焦点: 空間の幾何学と物差しの性質は別々に検証できるか
+- 関連地域: DE[1]
+- 年表: 1921 ベルリンで幾何学を講演[1] | 1949 ライヘンバッハへの応答[2]
+- 年差: 1→2 報告から再検討
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,9 +48,9 @@
 
 ## 出典（Sources）
 
-1. アルベルト・アインシュタイン（1921年の講演、英訳）、[Geometry and Experience, Sidelights on Relativity](https://www.gutenberg.org/files/7333/7333-h/7333-h.htm)。Project Gutenberg所収版、物差しの変形と幾何学・物理法則の関係を確認。
-2. Stanford Encyclopedia of Philosophy、[Einstein’s Philosophy of Science](https://plato.stanford.edu/entries/einstein-philscience/)。1949年のライヘンバッハとアインシュタインの応酬の引用・解説を確認。
-3. Stanford Encyclopedia of Philosophy、[Henri Poincaré](https://plato.stanford.edu/entries/poincare/)。幾何学の規約と経験が果たす役割を論じた箇所を確認。
+1. 〔原資料〕アルベルト・アインシュタイン（1921年の講演、英訳）、[Geometry and Experience, Sidelights on Relativity](https://www.gutenberg.org/files/7333/7333-h/7333-h.htm)。Project Gutenberg所収版、物差しの変形と幾何学・物理法則の関係を確認。
+2. 〔二次資料〕Stanford Encyclopedia of Philosophy、[Einstein’s Philosophy of Science](https://plato.stanford.edu/entries/einstein-philscience/)。1949年のライヘンバッハとアインシュタインの応酬の引用・解説を確認。
+3. 〔二次資料〕Stanford Encyclopedia of Philosophy、[Henri Poincaré](https://plato.stanford.edu/entries/poincare/)。幾何学の規約と経験が果たす役割を論じた箇所を確認。
 
 ## 留保・未確認事項（Limitations）
 

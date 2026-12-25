@@ -5,6 +5,12 @@
 - 検索語: スターペル, ディーデリク・スタペル, Diederik Stapel, ステレオタイプ, 偏見, 散らかった駅, Coping with chaos
 - カテゴリ: 意図的な捏造・不正
 - 事例区分: 社会心理学のデータ不正と共著者の検証可能性
+- 類型: 研究不正の認定
+- 比較軸: 独立した証拠
+- 比較の焦点: 共著者がデータを集めた経緯に独立してアクセスできたか
+- 関連地域: NL[3]
+- 年表: 2011 論文を発表[1] | 2012 三委員会の最終報告[3]
+- 年差: 1→2 公表から不正認定
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,9 +48,9 @@
 
 ## 出典（Sources）
 
-1. Stapel DA, Lindenberg S. (2011), RETRACTED: Coping with chaos: how disordered contexts promote stereotyping and discrimination. [Europe PMC](https://europepmc.org/article/MED/21474762)。収載要旨を確認。
-2. Stapel DA・Lindenberg S（2011年）、[Retraction](https://europepmc.org/article/MED/22144595)。Europe PMCで撤回の書誌と原著への対応を確認。
-3. Levelt・Noort・Drenth各委員会（2012年）、[Flawed science: The fraudulent research practices of social psychologist Diederik Stapel（英訳、PDF）](https://www.tilburguniversity.edu/sites/default/files/download/Final%20report%20Flawed%20Science_2.pdf)。不正の判定単位、第3.1節の論文リスト、第3.4節の共著者評価、駅の研究を挙げたデータ収集に関する記述を確認。
+1. 〔要旨〕Stapel DA, Lindenberg S. (2011), RETRACTED: Coping with chaos: how disordered contexts promote stereotyping and discrimination. [Europe PMC](https://europepmc.org/article/MED/21474762)。収載要旨を確認。
+2. 〔書誌のみ〕Stapel DA・Lindenberg S（2011年）、[Retraction](https://europepmc.org/article/MED/22144595)。Europe PMCで撤回の書誌と原著への対応を確認。
+3. 〔調査委員会報告〕Levelt・Noort・Drenth各委員会（2012年）、[Flawed science: The fraudulent research practices of social psychologist Diederik Stapel（英訳、PDF）](https://www.tilburguniversity.edu/sites/default/files/download/Final%20report%20Flawed%20Science_2.pdf)。不正の判定単位、第3.1節の論文リスト、第3.4節の共著者評価、駅の研究を挙げたデータ収集に関する記述を確認。
 
 ## 留保・未確認事項（Limitations）
 

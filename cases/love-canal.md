@@ -5,6 +5,11 @@
 - 検索語: ラブカナル, 有害廃棄物, 土壌汚染
 - カテゴリ: 危険認識・安全管理の不備
 - 事例区分: 環境汚染と健康影響評価
+- 類型: 安全対策の再検討
+- 比較軸: 長期の影響
+- 比較の焦点: 対策リストから外れた後に何を監視する必要があるか
+- 関連地域: US[1]
+- 年表: 1942 廃棄物の埋め立て開始[1] | 1978 緊急宣言[1] | 2004 優先対策リストから除外[1] | 2009 元住民の罹患研究を公表[2]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +47,8 @@ Gensburgらは元住民5052人を対象に1979–1996年のがん罹患を調べ
 
 ## 出典（Sources）
 
-1. 米国EPA (2018)、緊急宣言と浄化後の監視について[Love Canal Revealed a National Problem / Superfund Provided a Solution（機関解説）](https://www.epa.gov/archive/epa/newsreleases/love-canal-revealed-national-problem-superfund-provided-solution.html)の本文を確認。
-2. Gensburg LJ et al. (2009), Cancer incidence among former Love Canal residents. [Europe PMC](https://europepmc.org/article/MED/19672407)。収載要旨の該当記述を確認。
+1. 〔機関解説〕米国EPA (2018)、緊急宣言と浄化後の監視について[Love Canal Revealed a National Problem / Superfund Provided a Solution（機関解説）](https://www.epa.gov/archive/epa/newsreleases/love-canal-revealed-national-problem-superfund-provided-solution.html)の本文を確認。
+2. 〔要旨〕Gensburg LJ et al. (2009), Cancer incidence among former Love Canal residents. [Europe PMC](https://europepmc.org/article/MED/19672407)。収載要旨の該当記述を確認。
 
 ## 留保・未確認事項（Limitations）
 

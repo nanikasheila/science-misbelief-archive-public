@@ -5,6 +5,11 @@
 - 検索語: テトラクロロエチレン, パークロロエチレン, ケープコッド, 水道水, 配水管
 - カテゴリ: 長期残留物質に対する誤評価, 安全設計・検証の不足
 - 事例区分: 残留の見落とし（製造時の想定と給水後の測定）
+- 類型: 範囲・解釈の修正
+- 比較軸: 代替策の副作用
+- 比較の焦点: 水質改善に用いた内張りの溶剤が給水後も残る可能性を調べたか
+- 関連地域: US[1]
+- 年表: 1976 資料に記された溶出の発見[2] | 1980 採水で残留と溶出を確認[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,9 +47,9 @@
 
 ## 出典（Sources）
 
-1. A. Aschengrau ほか（2020年）、[Reproductive and developmental health effects of prenatal exposure to tetrachloroethylene-contaminated drinking water](https://pmc.ncbi.nlm.nih.gov/articles/PMC7937243/)。PMC掲載総説の導入部、内張りの目的、乾燥時の想定、1980年の水試料と曝露推定方法を確認。
-2. D. Ozonoff、欧州環境庁（2013年）、[Late lessons from early warnings, Too much to swallow](https://www.eea.europa.eu/publications/late-lessons-2)。要約版PDF第4章14頁、導入時にあった警告と1976年の発見についての記述を確認。
-3. Webler T, Brown HS. (1993), Exposure to tetrachloroethylene via contaminated drinking water pipes in Massachusetts: a predictive model. [Europe PMC](https://europepmc.org/article/MED/8215592)。収載要旨を確認。
+1. 〔総説・論評本文〕A. Aschengrau ほか（2020年）、[Reproductive and developmental health effects of prenatal exposure to tetrachloroethylene-contaminated drinking water](https://pmc.ncbi.nlm.nih.gov/articles/PMC7937243/)。PMC掲載総説の導入部、内張りの目的、乾燥時の想定、1980年の水試料と曝露推定方法を確認。
+2. 〔公的総括資料〕D. Ozonoff、欧州環境庁（2013年）、[Late lessons from early warnings, Too much to swallow](https://www.eea.europa.eu/publications/late-lessons-2)。要約版PDF第4章14頁、導入時にあった警告と1976年の発見についての記述を確認。
+3. 〔要旨〕Webler T, Brown HS. (1993), Exposure to tetrachloroethylene via contaminated drinking water pipes in Massachusetts: a predictive model. [Europe PMC](https://europepmc.org/article/MED/8215592)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

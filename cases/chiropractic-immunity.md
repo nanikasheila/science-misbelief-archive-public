@@ -5,6 +5,11 @@
 - 検索語: カイロプラクティック, 免疫力アップ, ICA, 免疫強化, 脊椎マニピュレーション, COVID-19
 - カテゴリ: 疑似科学への接近
 - 事例区分: 専門団体の主張と同じ分野の研究者の批判
+- 類型: 期待・宣伝の先行
+- 比較軸: 代理指標
+- 比較の焦点: 一時的な検査値の変化を感染の予防効果に結び付けられるか
+- 年表: 2020 国際団体の報告と反対声明[1] | 2021 13研究の検討を公表[2]
+- 年差: 1→2 報告から再検討
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +47,8 @@
 
 ## 出典（Sources）
 
-1. P. Côté ほか（2020年）、[A united statement of the global chiropractic research community against the pseudoscientific claim that chiropractic care boosts immunity](https://pmc.ncbi.nlm.nih.gov/articles/PMC7197358/)。PMC公開版で要旨、国際団体の報告に対する逸話・過去の流行時の数字についての批判、結論を確認。
-2. Chow N et al. (2021), Assessment of Studies Evaluating Spinal Manipulative Therapy and Infectious Disease and Immune System Outcomes: A Systematic Review. [Europe PMC](https://europepmc.org/article/MED/33847753)。収載要旨を確認。
+1. 〔総説・論評本文〕P. Côté ほか（2020年）、[A united statement of the global chiropractic research community against the pseudoscientific claim that chiropractic care boosts immunity](https://pmc.ncbi.nlm.nih.gov/articles/PMC7197358/)。PMC公開版で要旨、国際団体の報告に対する逸話・過去の流行時の数字についての批判、結論を確認。
+2. 〔要旨〕Chow N et al. (2021), Assessment of Studies Evaluating Spinal Manipulative Therapy and Infectious Disease and Immune System Outcomes: A Systematic Review. [Europe PMC](https://europepmc.org/article/MED/33847753)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

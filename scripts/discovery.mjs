@@ -1,10 +1,16 @@
+import {classify} from './presentation.mjs';
 import {links, markdownLink} from './archive.mjs';
 
 export const plain = s => s.replace(markdownLink,'$1').replace(/[#*`>]/g,'');
 export function searchData(cases) {
   return Object.fromEntries(cases.map(c=>[c.slug,{
     title:c.title, aliases:c.aliases, tags:c.tags, status:c.meta['検証状態'],
-    meta:[c.meta['分野'],c.meta['年代'],c.meta['事例区分'],...c.tags].join(' '),
+    subjects:classify(c.meta['分野']).subjects,
+    types:c.comparison?.types??[],topic:c.comparison?.topic??'',
+    places:c.comparison?.places.map(p=>p.code)??[],
+    scopes:[...new Set(c.references.map(r=>r.scope).filter(Boolean))],
+    meta:[c.meta['分野'],c.meta['年代'],c.meta['事例区分'],...c.tags,...(c.comparison?.types??[]),
+      c.comparison?.topic,...(c.comparison?.places.map(p=>p.name)??[])].join(' '),
     text:plain(c.title+'\n'+Object.values(c.meta).join(' ')+'\n'+c.body)
   }]));
 }
@@ -15,7 +21,7 @@ const common=(a,b)=>a.filter(x=>b.includes(x));
 // Direct links are editorial. Only their reverse edges and topic suggestions are inferred.
 export function graph(cases) {
   const nodes=new Map(cases.map(c=>[c.slug,{
-    article:c, outgoing:[], incoming:[], suggestions:[],
+    article:c, outgoing:[], incoming:[], suggestions:[], subject:classify(c.meta['分野']).subject,
     fields:c.meta['分野'].split(/[,、]/).map(x=>x.trim()),
     sources:links(c.sections['出典（Sources）']).filter(url=>url.startsWith('http'))
   }]));
@@ -39,24 +45,40 @@ export function graph(cases) {
       const fields=common(a.fields,b.fields);
       const aliases=common(x.aliases,y.aliases);
       const source=common(a.sources,b.sources).length>0;
-      const via=common(a.outgoing,b.outgoing);
+      const via=common(a.outgoing,b.outgoing).filter(id=>nodes.get(id).article.meta['検証状態']==='出典確認済み');
+      const topic=x.comparison?.topic===y.comparison?.topic && x.comparison?.topic;
+      if (!topic && !aliases.length && !fields.length && !source && !via.length && tags.length<2) continue;
       const reasons=[];
+      if (topic) reasons.push('比較軸「'+topic+'」');
       if (aliases.length) reasons.push('検索語「'+aliases[0]+'」');
       if (fields.length) reasons.push('分野「'+fields[0]+'」');
       if (source) reasons.push('同じ出典URL');
       if (tags.length) reasons.push('分類「'+tags[0]+'」');
       if (via.length) reasons.push('共通の参照先「'+nodes.get(via[0]).article.title+'」');
       if (!reasons.length) continue;
-      const score=aliases.length*6 + fields.length*4 + Number(source)*3 + tags.length*2 + Math.min(via.length,2);
-      edges.push({a,b,score,reasons:reasons.slice(0,2)});
+      const score=(topic?5:0) + aliases.length*6 + fields.length*4 + Number(source)*3 + tags.length*2 + Math.min(via.length,2);
+      edges.push({a,b,score,cross:Boolean(topic)&&a.subject!==b.subject,reasons:reasons.slice(0,2)});
     }
   }
   // Select pairs together so every displayed suggestion has a way back.
   edges.sort((x,y)=>y.score-x.score || compare(x.a.article.slug,y.a.article.slug) || compare(x.b.article.slug,y.b.article.slug));
-  for (const {a,b,reasons} of edges) {
-    if (a.suggestions.length>=3 || b.suggestions.length>=3) continue;
+  // Reserve one comparison across fields first. Use spare slots to reach
+  // nodes still missing such a link. Fill the rest by relevance.
+  function add(edge) {
+    const {a,b,reasons}=edge;
     a.suggestions.push({slug:b.article.slug,reasons});
     b.suggestions.push({slug:a.article.slug,reasons});
+    edge.used=true;
+  }
+  for (const limit of [1,2,3]) {
+    for (const edge of edges) {
+      const {a,b,cross}=edge;
+      const x=a.suggestions.length,y=b.suggestions.length;
+      if (cross && Math.max(x,y)<limit && Math.min(x,y)===0) add(edge);
+    }
+  }
+  for (const edge of edges) {
+    if (!edge.used && edge.a.suggestions.length<3 && edge.b.suggestions.length<3) add(edge);
   }
   return nodes;
 }

@@ -5,6 +5,11 @@
 - 検索語: たばこ規制, プレーンパッケージ, 密輸たばこ, 空箱調査
 - カテゴリ: 社会的・政治的圧力, メディアによる熱狂
 - 事例区分: 政策論争で引用された統計の検証
+- 類型: 期待・宣伝の先行
+- 比較軸: 利害関係と制度
+- 比較の焦点: 不正取引が増えたという報道を独立資料で裏付けられるか
+- 関連地域: GB[1]
+- 年表: 2008 分析した報道期間の始まり[1] | 2013 分析した報道期間の終わり[1] | 2014 業界調査と独立資料を比較[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,7 +47,7 @@ Rowellらは業界データに基づく新聞報道を分析した。多くは�
 
 ## 出典（Sources）
 
-1. Rowell A et al. (2014), Tobacco industry manipulation of data on and press coverage of the illicit tobacco trade in the UK. [Europe PMC](https://europepmc.org/article/MED/24614041)。収載要旨の該当記述を確認。
+1. 〔要旨〕Rowell A et al. (2014), Tobacco industry manipulation of data on and press coverage of the illicit tobacco trade in the UK. [Europe PMC](https://europepmc.org/article/MED/24614041)。収載要旨の該当記述を確認。
 
 ## 留保・未確認事項（Limitations）
 

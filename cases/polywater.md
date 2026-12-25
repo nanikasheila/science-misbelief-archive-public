@@ -4,6 +4,12 @@
 - 分野: 物理化学
 - 検索語: ポリウォーター, 異常水, 重合水
 - カテゴリ: 実験汚染, 社会的・政治的圧力, メディアによる熱狂
+- 類型: 主張の否定
+- 比較軸: 混入と由来
+- 比較の焦点: 異常な物性は新構造の証拠か混入物の性質か
+- 関連地域: RU[2], US[2], GB[2]
+- 年表: 1966 英国の会議で異常な性質を報告[2] | 1969 特異なスペクトルを報告[2] | 1971 汚染との整合を指摘[1]
+- 年差: 2→3 報告から再検討
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -38,8 +44,8 @@ Rousseauは、汗との赤外スペクトルの類似と試料の化学分析と
 
 ## 出典（Sources）
 
-1. Rousseau, D. L. (1971). *“Polywater” and Sweat: Similarities between the Infrared Spectra*. Science 171, 170–172. [DOI](https://doi.org/10.1126/science.171.3967.170) / [PubMed](https://pubmed.ncbi.nlm.nih.gov/5538826/)。一次資料。書誌と公開要旨を確認。汗・乳酸ナトリウムとの比較と汚染説を支持する。
-2. Science History Institute (2020). [The Rise and Fall of Polywater](https://www.sciencehistory.org/stories/magazine/the-rise-and-fall-of-polywater/)。研究機関による歴史解説。物性主張、研究競争、汚染説への移行を確認。
+1. 〔要旨〕Rousseau, D. L. (1971). *“Polywater” and Sweat: Similarities between the Infrared Spectra*. Science 171, 170–172. [DOI](https://doi.org/10.1126/science.171.3967.170) / [PubMed](https://pubmed.ncbi.nlm.nih.gov/5538826/)。一次資料。書誌と公開要旨を確認。汗・乳酸ナトリウムとの比較と汚染説を支持する。
+2. 〔機関解説〕Science History Institute (2020). [The Rise and Fall of Polywater](https://www.sciencehistory.org/stories/magazine/the-rise-and-fall-of-polywater/)。研究機関による歴史解説。物性主張、研究競争、汚染説への移行を確認。
 
 ## 留保・未確認事項（Limitations）
 

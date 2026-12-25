@@ -5,6 +5,10 @@
 - 検索語: フロイト, アドラー, ポパー, 反証可能性
 - カテゴリ: 検証困難・反証不能性
 - 事例区分: 科学哲学上の論争
+- 類型: 未決着
+- 比較軸: 検証可能な予測
+- 比較の焦点: 理論全体への批判と個別の予測の検証を分けられるか
+- 年表: 1963 ポパーの反証可能性をめぐる論考[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +46,8 @@
 
 ## 出典（Sources）
 
-1. Stanford Encyclopedia of Philosophy、[Karl Popper](https://plato.stanford.edu/entries/popper/)。精神分析・マルクス主義との比較と批判への応答を確認。
-2. Stanford Encyclopedia of Philosophy、[Science and Pseudo-Science](https://plato.stanford.edu/entries/pseudo-science/)。第4.3・4.4節を確認。
+1. 〔二次資料〕Stanford Encyclopedia of Philosophy、[Karl Popper](https://plato.stanford.edu/entries/popper/)。精神分析・マルクス主義との比較と批判への応答を確認。
+2. 〔二次資料〕Stanford Encyclopedia of Philosophy、[Science and Pseudo-Science](https://plato.stanford.edu/entries/pseudo-science/)。第4.3・4.4節を確認。
 
 ## 留保・未確認事項（Limitations）
 

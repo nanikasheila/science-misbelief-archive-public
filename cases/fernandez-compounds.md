@@ -5,6 +5,11 @@
 - 検索語: Ariel Fernandez, ライス大学, 研究不正審理, 論文訂正
 - カテゴリ: 意図的な捏造・不正
 - 事例区分: 研究不正の行政認定と審理
+- 類型: 研究不正の認定
+- 比較軸: 記録と原データ
+- 比較の焦点: 論文をまたぐ画像や測定結果の重複は何を示すか
+- 関連地域: US[1]
+- 年表: 2025 異議申立て後の行政判断[1] | 2026 ORIが認定と措置を公示[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,7 +47,7 @@
 
 ## 出典（Sources）
 
-1. 米研究公正局（ORI、2026年公示）、[Case Summary: Fernandez, Ariel](https://ori.hhs.gov/content/case-summary-fernandez-ariel)。認定対象、異議申立てと判断、雑誌への通知方針を確認。
+1. 〔公的調査概要〕米研究公正局（ORI、2026年公示）、[Case Summary: Fernandez, Ariel](https://ori.hhs.gov/content/case-summary-fernandez-ariel)。認定対象、異議申立てと判断、雑誌への通知方針を確認。
 
 ## 留保・未確認事項（Limitations）
 

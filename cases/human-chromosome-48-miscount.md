@@ -4,6 +4,10 @@
 - 分野: 細胞生物学、遺伝学
 - 検索語: 人間の染色体, 染色体数, 46本, 48本
 - カテゴリ: 観測誤認, 理論バイアス
+- 類型: 主張の否定
+- 比較軸: 信号と背景
+- 比較の焦点: 数えにくい像をどう見直して従来の本数を訂正したか
+- 年表: 1956 46本を報告[1] | 1956 独立した確認[2]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-09-30
 
@@ -36,8 +40,8 @@
 
 ## 出典（Sources）
 
-1. Tjio, J. H. & Levan, A. (1956). *The chromosome number of man*. Hereditas 42, 1–6. [DOI](https://doi.org/10.1111/j.1601-5223.1956.tb03010.x) / [出版社PDF](https://onlinelibrary.wiley.com/doi/pdf/10.1111/j.1601-5223.1956.tb03010.x)。一次資料。方法、染色体数、結論の本文を確認。
-2. Ford, C. E. & Hamerton, J. L. (1956). *The chromosomes of man*. Nature 178, 1020–1023. [DOI](https://doi.org/10.1038/1781020a0)。追補文献。今回は[出版社の教育解説](https://www.nature.com/scitable/topicpage/human-chromosome-number-294/)による書誌・追試概要まで確認し、原著本文は未確認。
+1. 〔原著本文〕Tjio, J. H. & Levan, A. (1956). *The chromosome number of man*. Hereditas 42, 1–6. [DOI](https://doi.org/10.1111/j.1601-5223.1956.tb03010.x) / [出版社PDF](https://onlinelibrary.wiley.com/doi/pdf/10.1111/j.1601-5223.1956.tb03010.x)。一次資料。方法、染色体数、結論の本文を確認。
+2. 〔機関解説〕Ford, C. E. & Hamerton, J. L. (1956). *The chromosomes of man*. Nature 178, 1020–1023. [DOI](https://doi.org/10.1038/1781020a0)。追補文献。今回は[出版社の教育解説](https://www.nature.com/scitable/topicpage/human-chromosome-number-294/)による書誌・追試概要まで確認し、原著本文は未確認。
 
 ## 留保・未確認事項（Limitations）
 

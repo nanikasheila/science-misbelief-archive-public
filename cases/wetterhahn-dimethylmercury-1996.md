@@ -5,6 +5,12 @@
 - 検索語: ウェッターハーン, ジメチル水銀, 実験室事故, 水銀中毒
 - カテゴリ: 危険認識・安全管理の不備
 - 事例区分: 科学・技術事故（研究室の化学防護）
+- 類型: 安全対策の再検討
+- 比較軸: 防護の前提
+- 比較の焦点: 防護具の有効性を対象物質との組合せで確かめたか
+- 関連地域: US[1]
+- 年表: 1996 研究室で曝露[2] | 1997 研究者が死亡[2] | 1998 OSHAが安全情報を公表[1]
+- 年差: 1→3 発生から調査・対策
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-10-01
 
@@ -57,9 +63,9 @@ OSHAの注意喚起は、経験豊富な研究者にも十分な安全情報が�
 
 ## 出典（Sources）
 
-1. Occupational Safety and Health Administration (1998-03-09). *Hazard Information Bulletin — Dimethylmercury*. [公式本文](https://www.osha.gov/publications/hib19980309)。死亡事故の調査を受けた行政機関の安全情報。Case Report、Recommendations、脚注を含む本文を確認。手袋、症状の遅れ、回想と毛髪分析、事後透過試験、対策の見直しを参照。本文は新たな法的基準や個人の過失を認定する判決ではない。
-2. Dartmouth Toxic Metals Superfund Research Program. *A Tribute to Karen Wetterhahn*. [大学による追悼文](https://sites.dartmouth.edu/toxmetal/about-us/a-tribute-to-karen-wetterhahn/)。本人の所属・研究教育上の貢献・事故・追悼事業についての機関資料。本文を確認。ページの説明では2022年4月以降更新されておらず、詳細な事故調査・症例報告そのものではない。
-3. Nierenberg, D. W. et al. (1998). *Delayed Cerebellar Disease and Death after Accidental Exposure to Dimethylmercury*. New England Journal of Medicine 338, 1672–1676. [DOI](https://doi.org/10.1056/NEJM199806043382305) / [PubMed書誌](https://pubmed.ncbi.nlm.nih.gov/9614258/)。一次資料（症例報告）だが、本稿の確認範囲は書誌。出版社全文・PDFは未取得で、論文全体を独立に検証したとは扱わない。
+1. 〔原資料〕Occupational Safety and Health Administration (1998-03-09). *Hazard Information Bulletin — Dimethylmercury*. [公式本文](https://www.osha.gov/publications/hib19980309)。死亡事故の調査を受けた行政機関の安全情報。Case Report、Recommendations、脚注を含む本文を確認。手袋、症状の遅れ、回想と毛髪分析、事後透過試験、対策の見直しを参照。本文は新たな法的基準や個人の過失を認定する判決ではない。
+2. 〔機関解説〕Dartmouth Toxic Metals Superfund Research Program. *A Tribute to Karen Wetterhahn*. [大学による追悼文](https://sites.dartmouth.edu/toxmetal/about-us/a-tribute-to-karen-wetterhahn/)。本人の所属・研究教育上の貢献・事故・追悼事業についての機関資料。本文を確認。ページの説明では2022年4月以降更新されておらず、詳細な事故調査・症例報告そのものではない。
+3. 〔書誌のみ〕Nierenberg, D. W. et al. (1998). *Delayed Cerebellar Disease and Death after Accidental Exposure to Dimethylmercury*. New England Journal of Medicine 338, 1672–1676. [DOI](https://doi.org/10.1056/NEJM199806043382305) / [PubMed書誌](https://pubmed.ncbi.nlm.nih.gov/9614258/)。一次資料（症例報告）だが、本稿の確認範囲は書誌。出版社全文・PDFは未取得で、論文全体を独立に検証したとは扱わない。
 
 ## 留保・未確認事項（Limitations）
 

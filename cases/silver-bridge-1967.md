@@ -5,6 +5,12 @@
 - 検索語: シルバーブリッジ, 吊り橋, 橋の事故, 落橋
 - カテゴリ: 安全設計・検証の不足
 - 事例区分: 科学・技術事故（材料損傷と検査可能性）
+- 類型: 安全対策の再検討
+- 比較軸: 防護の前提
+- 比較の焦点: 当時の点検手段で破壊のきっかけを検出できたか
+- 関連地域: US[1]
+- 年表: 1967 シルバー橋が崩落[1] | 1968 中間報告[1] | 1970 最終報告を採択[1]
+- 年差: 1→3 発生から調査・対策
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-10-01
 
@@ -45,7 +51,7 @@ NTSBは材料の損傷成長、重大欠陥を検出する機器、重点点検�
 
 ## 出典（Sources）
 
-1. NTSB, *Collapse of U.S. 35 Highway Bridge, Point Pleasant, West Virginia, December 15, 1967*, HAR-71/01（1970年12月16日採択）。[最終報告PDF](https://www.ntsb.gov/investigations/AccidentReports/Reports/HAR7101.pdf)。スキャン画像の本文p.1、p.9、pp.126–127を目視確認。原因の共同作用、検査の限界、勧告を原文で確認した。
+1. 〔公的調査報告〕NTSB, *Collapse of U.S. 35 Highway Bridge, Point Pleasant, West Virginia, December 15, 1967*, HAR-71/01（1970年12月16日採択）。[最終報告PDF](https://www.ntsb.gov/investigations/AccidentReports/Reports/HAR7101.pdf)。スキャン画像の本文p.1、p.9、pp.126–127を目視確認。原因の共同作用、検査の限界、勧告を原文で確認した。
 
 ## 留保・未確認事項（Limitations）
 

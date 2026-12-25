@@ -5,6 +5,10 @@
 - 検索語: ペルフルオロオクタン酸, PFAS, 有機フッ素化合物, ガス態, 粒子態, 分配, 空気採取
 - カテゴリ: 実験汚染, 技術的誤伝・概念誤解
 - 事例区分: 測定器への吸着による気体と粒子の取り違え
+- 類型: 範囲・解釈の修正
+- 比較軸: 混入と由来
+- 比較の焦点: 捕集器に付いた成分が空気中でも粒子だったと言えるか
+- 年表: 2017 粒子のない空気を使った検証を公表[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +46,8 @@
 
 ## 出典（Sources）
 
-1. Johansson JH et al. (2017), Can the use of deactivated glass fibre filters eliminate sorption artefacts associated with active air sampling of perfluorooctanoic acid? [Europe PMC](https://europepmc.org/article/MED/28279582)。収載要旨を確認。
-2. Wu J et al. (2023), Occurrence, partitioning and transport of perfluoroalkyl acids in gas and particles from the southeast coastal and mountainous areas of China. [Europe PMC](https://europepmc.org/article/MED/36464742)。収載要旨を確認。
+1. 〔要旨〕Johansson JH et al. (2017), Can the use of deactivated glass fibre filters eliminate sorption artefacts associated with active air sampling of perfluorooctanoic acid? [Europe PMC](https://europepmc.org/article/MED/28279582)。収載要旨を確認。
+2. 〔要旨〕Wu J et al. (2023), Occurrence, partitioning and transport of perfluoroalkyl acids in gas and particles from the southeast coastal and mountainous areas of China. [Europe PMC](https://europepmc.org/article/MED/36464742)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

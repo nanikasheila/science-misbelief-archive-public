@@ -5,6 +5,10 @@
 - 検索語: 血糖コントロール, 糖尿病, アコード試験
 - カテゴリ: 原因帰属・モデルの不完全さ
 - 事例区分: 治療目標の再評価
+- 類型: 範囲・解釈の修正
+- 比較軸: 代理指標
+- 比較の焦点: 血糖指標の改善から死亡の減少を予測できるか
+- 年表: 2008 ACCORD試験を報告[1] | 2008 ADVANCE試験を報告[2]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +46,8 @@
 
 ## 出典（Sources）
 
-1. Action to Control Cardiovascular Risk in Diabetes Study Group (2008), Effects of intensive glucose lowering in type 2 diabetes. [Europe PMC](https://europepmc.org/article/MED/18539917)。収載要旨の該当記述を確認。
-2. ADVANCE Collaborative Group (2008), Intensive blood glucose control and vascular outcomes in patients with type 2 diabetes. [Europe PMC](https://europepmc.org/article/MED/18539916)。収載要旨の該当記述を確認。
+1. 〔要旨〕Action to Control Cardiovascular Risk in Diabetes Study Group (2008), Effects of intensive glucose lowering in type 2 diabetes. [Europe PMC](https://europepmc.org/article/MED/18539917)。収載要旨の該当記述を確認。
+2. 〔要旨〕ADVANCE Collaborative Group (2008), Intensive blood glucose control and vascular outcomes in patients with type 2 diabetes. [Europe PMC](https://europepmc.org/article/MED/18539916)。収載要旨の該当記述を確認。
 
 ## 留保・未確認事項（Limitations）
 

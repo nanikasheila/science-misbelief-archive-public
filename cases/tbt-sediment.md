@@ -5,6 +5,11 @@
 - 検索語: 有機スズ, 有機錫, 防汚塗料, 残留性
 - カテゴリ: 長期残留物質に対する誤評価
 - 事例区分: 環境リスク評価の見直し
+- 類型: 範囲・解釈の修正
+- 比較軸: 長期の影響
+- 比較の焦点: 水面での分解速度から海底での残留を予測できるか
+- 関連地域: FR[1], GB[1]
+- 年表: 1976 アルカション湾でカキの付着不良が続く時期の始まり[1] | 1982 フランスが小型船での使用を禁止[1] | 1985 英国が塗料中の濃度を制限[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -44,7 +49,7 @@
 
 ## 出典（Sources）
 
-1. 欧州環境庁（EEA、2002年公開）、[Late lessons from early warnings: the precautionary principle 1896–2000](https://www.eea.europa.eu/publications/environmental_issue_report_2001_22)。掲載PDFの第13章、底質と水の残留の比較、表13.1を確認。
+1. 〔公的総括資料〕欧州環境庁（EEA、2002年公開）、[Late lessons from early warnings: the precautionary principle 1896–2000](https://www.eea.europa.eu/publications/environmental_issue_report_2001_22)。掲載PDFの第13章、底質と水の残留の比較、表13.1を確認。
 
 ## 留保・未確認事項（Limitations）
 

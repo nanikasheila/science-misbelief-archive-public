@@ -4,6 +4,11 @@
 - 分野: 医学史、放射線防護、科学広告
 - 検索語: ラディソール, ラジウム水, 放射能健康法
 - カテゴリ: 疑似科学への接近
+- 類型: 期待・宣伝の先行
+- 比較軸: 利益と害
+- 比較の焦点: 効果の表示と安全性にはそれぞれどんな根拠があったか
+- 関連地域: US[1]
+- 年表: 1931 FTCが表示停止命令[1] | 1933 中毒の症例報告[2] | 1990 製品試料を再分析[3]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-09-30
 
@@ -41,10 +46,10 @@ FTC年報は、Bailey Radium LaboratoriesとWilliam J. A. Baileyによる健康�
 
 ## 出典（Sources）
 
-1. Federal Trade Commission (1932). *Annual Report for the Fiscal Year Ended June 30, 1932*. [公式PDF](https://www.ftc.gov/sites/default/files/documents/reports_annual/annual-report-1932/ar1932_0.pdf)。一次資料（行政機関自身の年報）。印刷頁82–83・171（PDFの89–90・178ページ）の本文を確認。表示内容、同意・事実認定なしという手続、命令日、事件番号を確認した。命令原本・審理記録全体ではない。
-2. Gettler, A. O. & Norris, C. (1933). *Poisoning from Drinking Radium Water*. JAMA 100(6), 400–402. [DOI](https://doi.org/10.1001/jama.1933.02740060016005) / [出版社ページ](https://jamanetwork.com/journals/jama/article-abstract/241531)。一次資料（症例報告）。公開冒頭の診断の説明とHistoryの冒頭、書誌のみ確認。全文未読。
-3. Macklis, R. M., Bellerive, M. R. & Humm, J. L. (1990). *The Radiotoxicology of Radithor: Analysis of an Early Case of Iatrogenic Poisoning by a Radioactive Patent Medicine*. JAMA 264(5), 619–621. [DOI](https://doi.org/10.1001/jama.1990.03450050077032) / [出版社ページ](https://jamanetwork.com/journals/jama/article-abstract/382767)。一次資料（製品試料を用いた遡及分析）。公開抄録と書誌のみ確認。全文の測定法・モデル条件は未確認。
-4. Oak Ridge Associated Universities (ORAU). *Radithor (ca. 1928)*. [所蔵品解説](https://www.orau.org/health-physics-museum/collection/radioactive-quack-cures/pills-potions-and-other-miscellany/radithor.html)。歴史記述は二次資料。分類表現と参考文献欄を確認。事件番号の不一致は下記に記録する。
+1. 〔原資料〕Federal Trade Commission (1932). *Annual Report for the Fiscal Year Ended June 30, 1932*. [公式PDF](https://www.ftc.gov/sites/default/files/documents/reports_annual/annual-report-1932/ar1932_0.pdf)。一次資料（行政機関自身の年報）。印刷頁82–83・171（PDFの89–90・178ページ）の本文を確認。表示内容、同意・事実認定なしという手続、命令日、事件番号を確認した。命令原本・審理記録全体ではない。
+2. 〔原著本文〕Gettler, A. O. & Norris, C. (1933). *Poisoning from Drinking Radium Water*. JAMA 100(6), 400–402. [DOI](https://doi.org/10.1001/jama.1933.02740060016005) / [出版社ページ](https://jamanetwork.com/journals/jama/article-abstract/241531)。一次資料（症例報告）。公開冒頭の診断の説明とHistoryの冒頭、書誌のみ確認。全文未読。
+3. 〔要旨〕Macklis, R. M., Bellerive, M. R. & Humm, J. L. (1990). *The Radiotoxicology of Radithor: Analysis of an Early Case of Iatrogenic Poisoning by a Radioactive Patent Medicine*. JAMA 264(5), 619–621. [DOI](https://doi.org/10.1001/jama.1990.03450050077032) / [出版社ページ](https://jamanetwork.com/journals/jama/article-abstract/382767)。一次資料（製品試料を用いた遡及分析）。公開抄録と書誌のみ確認。全文の測定法・モデル条件は未確認。
+4. 〔二次資料〕Oak Ridge Associated Universities (ORAU). *Radithor (ca. 1928)*. [所蔵品解説](https://www.orau.org/health-physics-museum/collection/radioactive-quack-cures/pills-potions-and-other-miscellany/radithor.html)。歴史記述は二次資料。分類表現と参考文献欄を確認。事件番号の不一致は下記に記録する。
 
 ## 留保・未確認事項（Limitations）
 

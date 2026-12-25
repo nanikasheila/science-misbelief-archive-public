@@ -5,6 +5,11 @@
 - 検索語: ウイルソン症候群, ウィルソン体温症候群, 低い平熱, 甲状腺ホルモン, T3, T4, 低体温, Wilson’s syndrome
 - カテゴリ: 疑似科学への接近, 技術的誤伝・概念誤解
 - 事例区分: 体温の目安を診断の境界とした提案への批判
+- 類型: 裏付け不足
+- 比較軸: 測定と定義
+- 比較の焦点: 慣用的な平熱の値を病気を区別する境界に使えるか
+- 年表: 1990 甲状腺に関する症候群の提唱[1] | 2005 学会声明の更新[2]
+- 年差: 1→2 報告から再検討
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +47,8 @@
 
 ## 出典（Sources）
 
-1. McDermott MT（2024年オンライン公表）、[Pseudo-endocrine Disorders: Recognition, Management, and Action](https://pmc.ncbi.nlm.nih.gov/articles/PMC11694709/)。PMC公開版のWilson’s Syndromeの節で提唱年、提唱者とホルモン変換についての仮説を確認。
-2. 米国甲状腺学会（2005年5月24日更新）、[American Thyroid Association Statement on “Wilson’s Syndrome”](https://www.thyroid.org/american-thyroid-association-statement-on-wilsons-syndrome/)。学会声明で提唱者の主張、診断基準、治療の証言・危険性、ウィルソン病との区別を確認。
+1. 〔総説・論評本文〕McDermott MT（2024年オンライン公表）、[Pseudo-endocrine Disorders: Recognition, Management, and Action](https://pmc.ncbi.nlm.nih.gov/articles/PMC11694709/)。PMC公開版のWilson’s Syndromeの節で提唱年、提唱者とホルモン変換についての仮説を確認。
+2. 〔原資料〕米国甲状腺学会（2005年5月24日更新）、[American Thyroid Association Statement on “Wilson’s Syndrome”](https://www.thyroid.org/american-thyroid-association-statement-on-wilsons-syndrome/)。学会声明で提唱者の主張、診断基準、治療の証言・危険性、ウィルソン病との区別を確認。
 
 ## 留保・未確認事項（Limitations）
 

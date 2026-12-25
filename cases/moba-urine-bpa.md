@@ -5,6 +5,12 @@
 - 検索語: ノルウェー母子コホート, MoBa, ビスフェノールA, 遊離型, 抱合型, 尿検査, 保存剤, 環境ホルモン
 - カテゴリ: 実験汚染
 - 事例区分: 保存試料の汚染と曝露推定の信頼性
+- 類型: 範囲・解釈の修正
+- 比較軸: 混入と由来
+- 比較の焦点: 保存中に加わった成分で曝露を大きく見積もっていないか
+- 関連地域: NO[1]
+- 年表: 2013 採取・保存時の混入を報告[1] | 2015 保存試料の値の信頼性を再検討[2]
+- 年差: 1→2 報告から再検討
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +48,8 @@
 
 ## 出典（Sources）
 
-1. Longnecker MP ほか（2013年）、[The concentration of bisphenol A in urine is affected by specimen collection, a preservative, and handling](https://pmc.ncbi.nlm.nih.gov/articles/PMC3805685/)。採取地を含む背景、結果と考察のうち水を使った比較、保存剤と測定上の留保を確認。
-2. Guidry VT ほか（2015年）、[Measurement of Total and Free Urinary Phenol and Paraben Concentrations over the Course of Pregnancy](https://pmc.ncbi.nlm.nih.gov/articles/PMC4492266/)。MoBaの対象者選定、高値の人を含む理由、要旨の再現性と汚染についての結論を確認。
+1. 〔原著本文〕Longnecker MP ほか（2013年）、[The concentration of bisphenol A in urine is affected by specimen collection, a preservative, and handling](https://pmc.ncbi.nlm.nih.gov/articles/PMC3805685/)。採取地を含む背景、結果と考察のうち水を使った比較、保存剤と測定上の留保を確認。
+2. 〔原著本文〕Guidry VT ほか（2015年）、[Measurement of Total and Free Urinary Phenol and Paraben Concentrations over the Course of Pregnancy](https://pmc.ncbi.nlm.nih.gov/articles/PMC4492266/)。MoBaの対象者選定、高値の人を含む理由、要旨の再現性と汚染についての結論を確認。
 
 ## 留保・未確認事項（Limitations）
 

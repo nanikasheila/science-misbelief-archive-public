@@ -8,6 +8,14 @@ Science Misbelief & Pseudoscience Boundary Archive
 
 **[Webサイトで読む](https://nanikasheila.github.io/science-misbelief-archive-public/)** · [Markdownの入口](index.md) · [分類体系](taxonomy.md) · [追加・更新手順](CONTRIBUTING.md)
 
+## 事例を比べる
+
+2026年12月25日に出典確認済みの事例が**500件**に達しました。未検証候補はこの数に含めません。最新の数は[事例一覧](https://nanikasheila.github.io/science-misbelief-archive-public/)に表示します。
+
+- [後に支持された説](https://nanikasheila.github.io/science-misbelief-archive-public/index.html?type=後に支持#browse)や[未決着の論点](https://nanikasheila.github.io/science-misbelief-archive-public/index.html?type=未決着#browse)を含め、評価の変化を12の類型から探せます。
+- [大陸移動説](cases/continental-drift.md)と[ピロリ菌](cases/helicobacter-pylori.md)のように、当初の説明のどこまでが支持されたかを、出典付きの出来事と比較の問いから読めます。
+- [公開データと読み方](https://nanikasheila.github.io/science-misbelief-archive-public/data.html)に、JSONと6種類のCSV、判定の範囲と限界をまとめています。[編集者向けの記入方法](docs/comparison.md)も参照してください。
+
 ## 収録方針とこれまでの整備
 
 2026-09-30の拡充時点では、初版12件に22件を加え、**全34件（出典確認済み31件／未検証候補3件）**となりました。最新の記事数・内訳は自動生成するWeb一覧・Markdown索引に表示します。[リセンコ農法](cases/lysenko-agriculture.md)、[武器軟膏](cases/weapon-salve.md)、[四体液説](cases/four-humours.md)から、現代の観測・生命科学の事例までを追加しました。出典確認済みは「この記事が示す範囲の根拠を読んだ」という編集状態です。原著全文まで確認できたか、機関解説・要旨までかは各記事の出典節を参照してください。歴史上の全論点が解決済みという意味ではありません。

@@ -5,6 +5,11 @@
 - 検索語: 滑石, ベビーパウダー, 化粧品, アスベスト, タルカムパウダー, 検出限界, FDA, アスベストフリー
 - カテゴリ: 社会的・政治的圧力, 技術的誤伝・概念誤解
 - 事例区分: 検出方法と製品の無含有表示をめぐる論争
+- 類型: 範囲・解釈の修正
+- 比較軸: 集団の選び方
+- 比較の焦点: 一部の原料での不検出から市場全体の安全性を言えるか
+- 関連地域: US[2]
+- 年表: 2009 FDA委託の試料調査が開始[2] | 2019 別の検査で陽性の製品について注意喚起[2]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +47,8 @@ FDAは検査方法を標準化する規則案を2024年に公表し、意見を�
 
 ## 出典（Sources）
 
-1. Rosner D et al. (2019), "Nondetected": The Politics of Measurement of Asbestos in Talc, 1971-1976. [Europe PMC](https://europepmc.org/article/MED/31095409)。収載要旨を確認。
-2. 米食品医薬品局（FDA）、[Talc](https://www.fda.gov/cosmetics/cosmetic-ingredients/talc)。タルクと石綿の関係、2009〜2010年の調査の限界、2019年の注意喚起、2025年の規則案取り下げを確認。
+1. 〔要旨〕Rosner D et al. (2019), "Nondetected": The Politics of Measurement of Asbestos in Talc, 1971-1976. [Europe PMC](https://europepmc.org/article/MED/31095409)。収載要旨を確認。
+2. 〔機関解説〕米食品医薬品局（FDA）、[Talc](https://www.fda.gov/cosmetics/cosmetic-ingredients/talc)。タルクと石綿の関係、2009〜2010年の調査の限界、2019年の注意喚起、2025年の規則案取り下げを確認。
 
 ## 留保・未確認事項（Limitations）
 

@@ -5,6 +5,12 @@
 - 検索語: ゴンザレス療法, 膵がん, 酵素治療, 自己選択, 膵酵素
 - カテゴリ: 解析ミス・統計錯誤
 - 事例区分: 治療評価（対照の選び方と選択バイアス）
+- 類型: 期待・宣伝の先行
+- 比較軸: 集団の選び方
+- 比較の焦点: 治療を自ら選んだ患者と別の集団をそのまま比べられるか
+- 関連地域: US[1]
+- 年表: 1999 11人の経過を報告[1] | 2010 同時期の治療群との比較を報告[2]
+- 年差: 1→2 報告から再検討
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,9 +48,9 @@
 
 ## 出典（Sources）
 
-1. Gonzalez NJ, Isaacs LL. (1999), Evaluation of pancreatic proteolytic enzyme treatment of adenocarcinoma of the pancreas, with nutrition and detoxification support. [Europe PMC](https://europepmc.org/article/MED/10368805)。収載要旨を確認。
-2. Chabot JA et al. (2010), Pancreatic proteolytic enzyme therapy compared with gemcitabine-based chemotherapy for the treatment of pancreatic cancer. [Europe PMC](https://europepmc.org/article/MED/19687327)。収載要旨を確認。
-3. 米国立がん研究所（NCI）掲載、PDQ編集委員会、[Gonzalez Regimen, Health Professional Version](https://www.cancer.gov/about-cancer/treatment/cam/hp/gonzalez-pdq)。臨床研究の比較方法、対象数と選択の限界（更新終了資料）を確認。
+1. 〔要旨〕Gonzalez NJ, Isaacs LL. (1999), Evaluation of pancreatic proteolytic enzyme treatment of adenocarcinoma of the pancreas, with nutrition and detoxification support. [Europe PMC](https://europepmc.org/article/MED/10368805)。収載要旨を確認。
+2. 〔要旨〕Chabot JA et al. (2010), Pancreatic proteolytic enzyme therapy compared with gemcitabine-based chemotherapy for the treatment of pancreatic cancer. [Europe PMC](https://europepmc.org/article/MED/19687327)。収載要旨を確認。
+3. 〔機関解説〕米国立がん研究所（NCI）掲載、PDQ編集委員会、[Gonzalez Regimen, Health Professional Version](https://www.cancer.gov/about-cancer/treatment/cam/hp/gonzalez-pdq)。臨床研究の比較方法、対象数と選択の限界（更新終了資料）を確認。
 
 ## 留保・未確認事項（Limitations）
 

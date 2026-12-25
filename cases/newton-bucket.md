@@ -5,6 +5,11 @@
 - 検索語: ニュートンの水桶, 回転する水, 絶対空間, マッハ原理
 - カテゴリ: 検証困難・反証不能性
 - 事例区分: 論争（実験で排除できる運動の定義）
+- 類型: 範囲・解釈の修正
+- 比較軸: 一般化の範囲
+- 比較の焦点: 水面の形からどの運動を識別できるか
+- 年表: 1687 バケツの議論を公刊[1] | 1883 マッハの批判[3]
+- 年差: 1→2 報告から再検討
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,9 +47,9 @@
 
 ## 出典（Sources）
 
-1. アイザック・ニュートン（1687年、1846年英語版）、[The Mathematical Principles of Natural Philosophy, Definitions](https://en.wikisource.org/wiki/The_Mathematical_Principles_of_Natural_Philosophy_(1846)/Definitions)。Wikisource所収の定義に続く注釈、回転する容器と水の記述を確認。
-2. Stanford Encyclopedia of Philosophy、[Absolute and Relational Space and Motion: Classical Theories](https://plato.stanford.edu/entries/spacetime-theories-classical/)。第4.1・4.2節、デカルトの運動概念への批判を確認。
-3. Stanford Encyclopedia of Philosophy、[Absolute and Relational Space and Motion: Post-Newtonian Theories](https://plato.stanford.edu/entries/spacetime-theories/)。第1節、1883年のマッハの批判とニュートンの狙いをめぐる解釈を確認。
+1. 〔原資料〕アイザック・ニュートン（1687年、1846年英語版）、[The Mathematical Principles of Natural Philosophy, Definitions](https://en.wikisource.org/wiki/The_Mathematical_Principles_of_Natural_Philosophy_(1846)/Definitions)。Wikisource所収の定義に続く注釈、回転する容器と水の記述を確認。
+2. 〔二次資料〕Stanford Encyclopedia of Philosophy、[Absolute and Relational Space and Motion: Classical Theories](https://plato.stanford.edu/entries/spacetime-theories-classical/)。第4.1・4.2節、デカルトの運動概念への批判を確認。
+3. 〔二次資料〕Stanford Encyclopedia of Philosophy、[Absolute and Relational Space and Motion: Post-Newtonian Theories](https://plato.stanford.edu/entries/spacetime-theories/)。第1節、1883年のマッハの批判とニュートンの狙いをめぐる解釈を確認。
 
 ## 留保・未確認事項（Limitations）
 

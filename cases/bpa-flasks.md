@@ -5,6 +5,10 @@
 - 検索語: ビスフェノールA, 環境ホルモン, ポリカーボネート, エストロゲン
 - カテゴリ: 実験汚染
 - 事例区分: 実験中に判明した混入源
+- 類型: 範囲・解釈の修正
+- 比較軸: 混入と由来
+- 比較の焦点: 反応を起こした物質は酵母と容器のどちらに由来するか
+- 年表: 1993 容器由来のビスフェノールAを特定[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,7 +46,7 @@
 
 ## 出典（Sources）
 
-1. Krishnan AV et al. (1993), Bisphenol-A: an estrogenic substance is released from polycarbonate flasks during autoclaving. [Europe PMC](https://europepmc.org/article/MED/8504731)。収載要旨の該当記述を確認。
+1. 〔要旨〕Krishnan AV et al. (1993), Bisphenol-A: an estrogenic substance is released from polycarbonate flasks during autoclaving. [Europe PMC](https://europepmc.org/article/MED/8504731)。収載要旨の該当記述を確認。
 
 ## 留保・未確認事項（Limitations）
 

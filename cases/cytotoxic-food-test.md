@@ -5,6 +5,10 @@
 - 検索語: ブライアンテスト, 白血球反応検査, cytotoxic testing, 食物過敏症
 - カテゴリ: 疑似科学への接近
 - 事例区分: 診断法の評価（再現性と症状の一致）
+- 類型: 裏付け不足
+- 比較軸: 測定と定義
+- 比較の焦点: 繰り返し同じ結果なら診断も正しいと言えるか
+- 年表: 1976 反復検査の比較[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,9 +46,9 @@ Quackwatchが紹介する1980年代初頭の宣伝では、ぜんそくや消化
 
 ## 出典（Sources）
 
-1. Benson TE, Arkins JA. (1976), Cytotoxic testing for food allergy: evaluation of reproducibility and correlation. [Europe PMC](https://europepmc.org/article/MED/787048)。収載要旨を確認。
-2. S. Barrett、Quackwatch（2023年）、[Allergies: Dubious Diagnosis and Treatment](https://quackwatch.org/related/tests/allergytests/)。Cytotoxic Testingの販売時期、対象と評価を確認。
-3. Wüthrich B. (2005), Unproven techniques in allergy diagnosis. [Europe PMC](https://europepmc.org/article/MED/16047707)。収載要旨を確認。
+1. 〔要旨〕Benson TE, Arkins JA. (1976), Cytotoxic testing for food allergy: evaluation of reproducibility and correlation. [Europe PMC](https://europepmc.org/article/MED/787048)。収載要旨を確認。
+2. 〔二次資料〕S. Barrett、Quackwatch（2023年）、[Allergies: Dubious Diagnosis and Treatment](https://quackwatch.org/related/tests/allergytests/)。Cytotoxic Testingの販売時期、対象と評価を確認。
+3. 〔要旨〕Wüthrich B. (2005), Unproven techniques in allergy diagnosis. [Europe PMC](https://europepmc.org/article/MED/16047707)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

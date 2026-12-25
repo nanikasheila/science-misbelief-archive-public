@@ -5,6 +5,12 @@
 - 検索語: ストレッチダック7, ダックボート, 水陸両用バス, DUKW, テーブルロック湖, 予備浮力, 固定屋根
 - カテゴリ: 安全設計・検証の不足, 危険認識・安全管理の不備
 - 事例区分: 先行勧告と、浸水後の予備浮力・脱出経路の検証
+- 類型: 対応の遅れ, 安全対策の再検討
+- 比較軸: 警告と初動
+- 比較の焦点: 浸水への備えと沈み始めた後の脱出を別々に確かめたか
+- 関連地域: US[1]
+- 年表: 2002 同種船の浸水対策を勧告[2] | 2018 観光船が沈没[1] | 2019 予備浮力と脱出対策を勧告[2]
+- 年差: 2→3 発生から調査・対策
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +48,8 @@
 
 ## 出典（Sources）
 
-1. 米国家運輸安全委員会（NTSB）、[Sinking of Amphibious Passenger Vessel Stretch Duck](https://www.ntsb.gov/investigations/Pages/DCA18MM028.aspx)。公式概要で警報とツアーの経緯、被害、浸水と脱出への寄与要因を確認。
-2. NTSB（2019年）、[MSR-19-01 Improving Vessel Survivability and Passenger Emergency Egress of DUKW Amphibious Passenger Vessels（PDF）](https://www.ntsb.gov/investigations/AccidentReports/Reports/MSR1901.pdf)。2002年の勧告と応答の経緯、調査途中での浮力と脱出の分析、勧告 M-19-15・16を確認。
+1. 〔公的調査概要〕米国家運輸安全委員会（NTSB）、[Sinking of Amphibious Passenger Vessel Stretch Duck](https://www.ntsb.gov/investigations/Pages/DCA18MM028.aspx)。公式概要で警報とツアーの経緯、被害、浸水と脱出への寄与要因を確認。
+2. 〔公的調査報告〕NTSB（2019年）、[MSR-19-01 Improving Vessel Survivability and Passenger Emergency Egress of DUKW Amphibious Passenger Vessels（PDF）](https://www.ntsb.gov/investigations/AccidentReports/Reports/MSR1901.pdf)。2002年の勧告と応答の経緯、調査途中での浮力と脱出の分析、勧告 M-19-15・16を確認。
 
 ## 留保・未確認事項（Limitations）
 

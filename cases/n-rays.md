@@ -4,6 +4,12 @@
 - 分野: 物理学
 - 検索語: N線, エヌせん, エヌ線, エヌレイ, ブロンロ
 - カテゴリ: 観測誤認
+- 類型: 追試で未再現
+- 比較軸: 期待と暗示
+- 比較の焦点: 観察者が気づかぬよう装置を変えると判断も変わるか
+- 関連地域: FR[2]
+- 年表: 1903 新たな放射線を報告[2] | 1904 ウッドが訪問調査を報告[1][2]
+- 年差: 1→2 報告から追試
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-09-30
 
@@ -36,8 +42,8 @@ Woodの訪問報告は1904年9月29日のNatureに掲載された。[1] APSの�
 
 ## 出典（Sources）
 
-1. Wood, R. W. (1904). *The n-Rays*. Nature 70, 530–531. [DOI](https://doi.org/10.1038/070530a0) / [出版社ページ](https://www.nature.com/articles/070530a0?error=cookies_not_supported)。一次資料。書誌と公開冒頭を確認。追試失敗と訪問の動機を記す。
-2. American Physical Society (2007). [1904: Robert Wood Debunks N-rays](https://www.aps.org/apsnews/2007/08/robert-wood-debunks-nrays)。学会の歴史解説。発表年、観察法、プリズム除去の検証を確認。
+1. 〔原著本文〕Wood, R. W. (1904). *The n-Rays*. Nature 70, 530–531. [DOI](https://doi.org/10.1038/070530a0) / [出版社ページ](https://www.nature.com/articles/070530a0?error=cookies_not_supported)。一次資料。書誌と公開冒頭を確認。追試失敗と訪問の動機を記す。
+2. 〔機関解説〕American Physical Society (2007). [1904: Robert Wood Debunks N-rays](https://www.aps.org/apsnews/2007/08/robert-wood-debunks-nrays)。学会の歴史解説。発表年、観察法、プリズム除去の検証を確認。
 
 ## 留保・未確認事項（Limitations）
 

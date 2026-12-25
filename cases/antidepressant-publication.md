@@ -5,6 +5,12 @@
 - 検索語: 選択的出版, ファイルドロワー問題, 抗うつ剤, 未公表試験
 - カテゴリ: 解析ミス・統計錯誤
 - 事例区分: 出版バイアスの検証
+- 類型: 範囲・解釈の修正
+- 比較軸: 選択的な報告
+- 比較の焦点: 公表された試験だけで薬の有効性を判断できるか
+- 関連地域: US[1]
+- 年表: 2008 FDAの評価と発表論文を比較[1] | 2022 新しい薬を含む比較を報告[2]
+- 年差: 1→2 報告から再検討
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +48,8 @@
 
 ## 出典（Sources）
 
-1. Turner EH et al. (2008), Selective publication of antidepressant trials and its influence on apparent efficacy. [Europe PMC](https://europepmc.org/article/MED/18199864)。収載要旨の該当記述を確認。
-2. Turner EH et al. (2022), Selective publication of antidepressant trials and its influence on apparent efficacy: Updated comparisons and meta-analyses of newer versus older trials. [Europe PMC](https://europepmc.org/article/MED/35045113)。収載要旨の該当記述を確認。
+1. 〔要旨〕Turner EH et al. (2008), Selective publication of antidepressant trials and its influence on apparent efficacy. [Europe PMC](https://europepmc.org/article/MED/18199864)。収載要旨の該当記述を確認。
+2. 〔要旨〕Turner EH et al. (2022), Selective publication of antidepressant trials and its influence on apparent efficacy: Updated comparisons and meta-analyses of newer versus older trials. [Europe PMC](https://europepmc.org/article/MED/35045113)。収載要旨の該当記述を確認。
 
 ## 留保・未確認事項（Limitations）
 

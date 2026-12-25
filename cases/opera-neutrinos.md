@@ -5,6 +5,12 @@
 - 検索語: 超光速ニュートリノ, 光速を超えたニュートリノ, オペラ実験, 光より速い, 超光速
 - カテゴリ: 解析ミス・統計錯誤
 - 事例区分: 測定系の修正
+- 類型: 範囲・解釈の修正
+- 比較軸: 測定と定義
+- 比較の焦点: 時間を測る仕組みのずれを独立に検出できるか
+- 関連地域: CH[1], IT[1]
+- 年表: 2011 飛行時間の異常を発表[1] | 2012 追測で光速と整合[1]
+- 年差: 1→2 報告から修正
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-09-30
 
@@ -43,8 +49,8 @@ OPERAは2011年、CERNから約730 km離れたGran Sassoへ届くニュートリ
 
 ## 出典（Sources）
 
-1. CERN（2011-09-23、2012年の更新を含む）[OPERA experiment reports anomaly in flight time of neutrinos from CERN to Gran Sasso](https://home.cern/opera-experiment-reports-anomaly-in-flight-time-of-neutrinos-from-cern-to-gran-sasso/)。当事機関の一次発表。原発表、2012-02-23、03-16、06-08の更新本文を確認。
-2. OPERA Collaboration（2012/2013）[Measurement of the neutrino velocity … using the 2012 dedicated data](https://arxiv.org/abs/1212.1276), JHEP 01 (2013) 153. DOI: 10.1007/JHEP01(2013)153。原研究、arXiv v2の要旨と書誌を確認。独立時刻系、更新値、誤差の範囲を参照。
+1. 〔原資料〕CERN（2011-09-23、2012年の更新を含む）[OPERA experiment reports anomaly in flight time of neutrinos from CERN to Gran Sasso](https://home.cern/opera-experiment-reports-anomaly-in-flight-time-of-neutrinos-from-cern-to-gran-sasso/)。当事機関の一次発表。原発表、2012-02-23、03-16、06-08の更新本文を確認。
+2. 〔要旨〕OPERA Collaboration（2012/2013）[Measurement of the neutrino velocity … using the 2012 dedicated data](https://arxiv.org/abs/1212.1276), JHEP 01 (2013) 153. DOI: 10.1007/JHEP01(2013)153。原研究、arXiv v2の要旨と書誌を確認。独立時刻系、更新値、誤差の範囲を参照。
 
 ## 留保・未確認事項（Limitations）
 

@@ -5,6 +5,12 @@
 - 検索語: 酸性雨, 二酸化硫黄, 高煙突, 長距離越境大気汚染条約, 北欧
 - カテゴリ: 原因帰属・モデルの不完全さ, 安全設計・検証の不足
 - 事例区分: 公害対策の評価（越境移動）
+- 類型: 範囲・解釈の修正
+- 比較軸: 代替策の副作用
+- 比較の焦点: 煙が薄まった地域の外に運ばれたものを考慮したか
+- 関連地域: GB[1], SE[1]
+- 年表: 1968 スウェーデンで国外排出との関係を指摘[1] | 1977 OECDが輸送の研究結果を公表[1]
+- 年差: 1→2 報告から再検討
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +48,8 @@
 
 ## 出典（Sources）
 
-1. A. Semb、欧州環境庁（2002年公開）、[Late lessons from early warnings, Sulphur dioxide: from protection of human lungs to remote lake restoration](https://www.eea.europa.eu/publications/environmental_issue_report_2001_22)。PDF第10章101〜103頁、長距離輸送の検証、表10.1を確認。
-2. Rosseland BO. (2021), The legacy from the 50 years of acid rain research, forming present and future research and monitoring of ecosystem impact : This article belongs to Ambio's 50th Anniversary Collection. Theme: Acidification. [Europe PMC](https://europepmc.org/article/MED/33294955)。収載要旨を確認。
+1. 〔公的総括資料〕A. Semb、欧州環境庁（2002年公開）、[Late lessons from early warnings, Sulphur dioxide: from protection of human lungs to remote lake restoration](https://www.eea.europa.eu/publications/environmental_issue_report_2001_22)。PDF第10章101〜103頁、長距離輸送の検証、表10.1を確認。
+2. 〔要旨〕Rosseland BO. (2021), The legacy from the 50 years of acid rain research, forming present and future research and monitoring of ecosystem impact : This article belongs to Ambio's 50th Anniversary Collection. Theme: Acidification. [Europe PMC](https://europepmc.org/article/MED/33294955)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

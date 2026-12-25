@@ -5,6 +5,12 @@
 - 検索語: Uber, ウーバー, テンピ, 自動運転車, 物体検出, 歩行者認識, 自転車, 軌跡予測
 - カテゴリ: 安全設計・検証の不足, 危険認識・安全管理の不備, 観測誤認
 - 事例区分: 対象の分類変更と軌跡の扱い、安全監視の問題
+- 類型: 安全対策の再検討
+- 比較軸: 複数の要因の連鎖
+- 比較の焦点: 対象の検出後に分類や進路の予測までつながったか
+- 関連地域: US[1]
+- 年表: 2018 試験車の衝突事故[1] | 2019 調査報告採択[2]
+- 年差: 1→2 発生から調査・対策
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +48,8 @@
 
 ## 出典（Sources）
 
-1. 米国家運輸安全委員会（NTSB）、[Collision Between Vehicle Controlled by Developmental Automated Driving System and Pedestrian](https://www.ntsb.gov/investigations/Pages/HWY18MH010.aspx)。公式概要で対象の検出時刻、監視・介入、推定原因と複数の寄与要因を確認。
-2. NTSB（2019年）、[HAR-19/03 Tempe 自動運転試験車事故調査報告書（PDF）](https://www.ntsb.gov/investigations/AccidentReports/Reports/HAR1903.pdf)。対象分類の変化、位置履歴の扱い、緊急制動と自動化への過信に関する分析を確認。
+1. 〔公的調査概要〕米国家運輸安全委員会（NTSB）、[Collision Between Vehicle Controlled by Developmental Automated Driving System and Pedestrian](https://www.ntsb.gov/investigations/Pages/HWY18MH010.aspx)。公式概要で対象の検出時刻、監視・介入、推定原因と複数の寄与要因を確認。
+2. 〔公的調査報告〕NTSB（2019年）、[HAR-19/03 Tempe 自動運転試験車事故調査報告書（PDF）](https://www.ntsb.gov/investigations/AccidentReports/Reports/HAR1903.pdf)。対象分類の変化、位置履歴の扱い、緊急制動と自動化への過信に関する分析を確認。
 
 ## 留保・未確認事項（Limitations）
 

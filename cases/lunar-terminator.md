@@ -5,6 +5,11 @@
 - 検索語: 月の山, 月面の凹凸, 明暗境界線, 星界の報告
 - カテゴリ: 理論バイアス
 - 事例区分: 学説史（天上と地上の区別の見直し）
+- 類型: 主張の否定
+- 比較軸: 検証可能な予測
+- 比較の焦点: 光の向きが変わるときの影の形を滑らかな月で説明できるか
+- 関連地域: IT[1]
+- 年表: 1610 『星界の報告』刊行[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +47,8 @@
 
 ## 出典（Sources）
 
-1. ガリレオ（1610年、E. S. Carlos英訳、1880年）、[The Sidereal Messenger](https://www.gutenberg.org/files/46036/46036-h/46036-h.htm)。Project Gutenberg所収版の月面記述と図の説明、15〜16頁付近を確認。
-2. Stanford Encyclopedia of Philosophy、[Galileo Galilei](https://plato.stanford.edu/entries/galileo/)。第3.2節の月の地形、木星の衛星、地上と天上の区別を確認。
+1. 〔原資料〕ガリレオ（1610年、E. S. Carlos英訳、1880年）、[The Sidereal Messenger](https://www.gutenberg.org/files/46036/46036-h/46036-h.htm)。Project Gutenberg所収版の月面記述と図の説明、15〜16頁付近を確認。
+2. 〔二次資料〕Stanford Encyclopedia of Philosophy、[Galileo Galilei](https://plato.stanford.edu/entries/galileo/)。第3.2節の月の地形、木星の衛星、地上と天上の区別を確認。
 
 ## 留保・未確認事項（Limitations）
 

@@ -5,6 +5,11 @@
 - 検索語: 宵の明星, 明けの明星, ティコ体系, ガリレオの証明
 - カテゴリ: 検証困難・反証不能性
 - 事例区分: 対照例（同じ観測と両立する二つの説）
+- 類型: 範囲・解釈の修正
+- 比較軸: 競合する説明
+- 比較の焦点: 金星の満ち欠けと両立する別の体系はなかったか
+- 関連地域: IT[3]
+- 年表: 1610 金星の位相を観測[1][2]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,9 +47,9 @@
 
 ## 出典（Sources）
 
-1. ガリレオの報告、ケプラー『屈折光学』序文所収（1611年、E. S. Carlos英訳、1880年）、[The Sidereal Messenger 附録](https://www.gutenberg.org/files/46036/46036-h/46036-h.htm)。金星の形と公転を述べる英訳100〜102頁付近を確認。
-2. Stanford Encyclopedia of Philosophy、[Galileo Galilei](https://plato.stanford.edu/entries/galileo/)。第3.2節の金星観測と『天文対話』第3日の解説を確認。
-3. セント・アンドルーズ大学 MacTutor、[Galileo Galilei](https://mathshistory.st-andrews.ac.uk/Biographies/Galileo/)。金星の満ち欠けとティコの体系の関係を確認。
+1. 〔原資料〕ガリレオの報告、ケプラー『屈折光学』序文所収（1611年、E. S. Carlos英訳、1880年）、[The Sidereal Messenger 附録](https://www.gutenberg.org/files/46036/46036-h/46036-h.htm)。金星の形と公転を述べる英訳100〜102頁付近を確認。
+2. 〔二次資料〕Stanford Encyclopedia of Philosophy、[Galileo Galilei](https://plato.stanford.edu/entries/galileo/)。第3.2節の金星観測と『天文対話』第3日の解説を確認。
+3. 〔機関解説〕セント・アンドルーズ大学 MacTutor、[Galileo Galilei](https://mathshistory.st-andrews.ac.uk/Biographies/Galileo/)。金星の満ち欠けとティコの体系の関係を確認。
 
 ## 留保・未確認事項（Limitations）
 

@@ -5,6 +5,10 @@
 - 検索語: スピン, 医学ニュース, 誇張表現, 薬の効き目
 - カテゴリ: メディアによる熱狂
 - 事例区分: 報道表現の無作為化比較試験
+- 類型: 範囲・解釈の修正
+- 比較軸: 情報の伝わり方
+- 比較の焦点: 同じ研究を伝える言い回しだけで期待が変わるか
+- 年表: 2019 報道表現の影響を比較[1] | 2019 図の表示を訂正[2]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +46,8 @@
 
 ## 出典（Sources）
 
-1. Boutron I et al. (2019), Three randomized controlled trials evaluating the impact of "spin" in health news stories reporting studies of pharmacologic treatments on patients'/caregivers' interpretation of treatment benefit. [Europe PMC](https://europepmc.org/article/MED/31159786)。収載要旨の該当記述を確認。
-2. Boutron I et al. (2019), Correction to: Three randomized controlled trials evaluating the impact of "spin" in health news stories reporting studies of pharmacologic treatments on patients'/caregivers' interpretation of treatment benefit. [Europe PMC](https://europepmc.org/article/MED/31349847)。収載要旨の該当記述を確認。
+1. 〔要旨〕Boutron I et al. (2019), Three randomized controlled trials evaluating the impact of "spin" in health news stories reporting studies of pharmacologic treatments on patients'/caregivers' interpretation of treatment benefit. [Europe PMC](https://europepmc.org/article/MED/31159786)。収載要旨の該当記述を確認。
+2. 〔要旨〕Boutron I et al. (2019), Correction to: Three randomized controlled trials evaluating the impact of "spin" in health news stories reporting studies of pharmacologic treatments on patients'/caregivers' interpretation of treatment benefit. [Europe PMC](https://europepmc.org/article/MED/31349847)。収載要旨の該当記述を確認。
 
 ## 留保・未確認事項（Limitations）
 

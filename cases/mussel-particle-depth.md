@@ -5,6 +5,10 @@
 - 検索語: ムラサキイガイ, 二枚貝, マイクロプラスチック, ポリスチレン, ラマン画像, 組織移行, 二次元, 三次元
 - カテゴリ: 観測誤認, 実験汚染
 - 事例区分: 切片の作製で動いた粒子と位置の誤読
+- 類型: 範囲・解釈の修正
+- 比較軸: 混入と由来
+- 比較の焦点: 体の内部に見える粒子は標本を作る前からそこにあったか
+- 年表: 2023 同じ粒子の深さ方向の検証を報告[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,7 +46,7 @@ Benito-Kaesbachらは、ムラサキイガイの消化管を調べた。直径1�
 
 ## 出典（Sources）
 
-1. Benito-Kaesbach A et al. (2023), Misinterpretation in microplastic detection in biological tissues: When 2D imaging is not enough. [Europe PMC](https://europepmc.org/article/MED/36921855)。収載要旨を確認。
+1. 〔要旨〕Benito-Kaesbach A et al. (2023), Misinterpretation in microplastic detection in biological tissues: When 2D imaging is not enough. [Europe PMC](https://europepmc.org/article/MED/36921855)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

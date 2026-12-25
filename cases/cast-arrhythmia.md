@@ -5,6 +5,11 @@
 - 検索語: キャスト試験, 不整脈, 抗不整脈薬
 - カテゴリ: 原因帰属・モデルの不完全さ
 - 事例区分: 治療仮説の反証
+- 類型: 主張の否定
+- 比較軸: 代理指標
+- 比較の焦点: 不整脈を抑えると生存率も上がるか
+- 年表: 1989 死亡の増加を速報[1] | 1991 死因別の結果を公表[2]
+- 年差: 1→2 報告から再検討
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +47,8 @@
 
 ## 出典（Sources）
 
-1. Cardiac Arrhythmia Suppression Trial (CAST) Investigators. (1989), Preliminary report: effect of encainide and flecainide on mortality in a randomized trial of arrhythmia suppression after myocardial infarction. [Europe PMC](https://europepmc.org/article/MED/2473403)。収載要旨の該当記述を確認。
-2. Echt DS et al. (1991), Mortality and morbidity in patients receiving encainide, flecainide, or placebo. The Cardiac Arrhythmia Suppression Trial. [Europe PMC](https://europepmc.org/article/MED/1900101)。収載要旨の該当記述を確認。
+1. 〔要旨〕Cardiac Arrhythmia Suppression Trial (CAST) Investigators. (1989), Preliminary report: effect of encainide and flecainide on mortality in a randomized trial of arrhythmia suppression after myocardial infarction. [Europe PMC](https://europepmc.org/article/MED/2473403)。収載要旨の該当記述を確認。
+2. 〔要旨〕Echt DS et al. (1991), Mortality and morbidity in patients receiving encainide, flecainide, or placebo. The Cardiac Arrhythmia Suppression Trial. [Europe PMC](https://europepmc.org/article/MED/1900101)。収載要旨の該当記述を確認。
 
 ## 留保・未確認事項（Limitations）
 

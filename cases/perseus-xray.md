@@ -5,6 +5,11 @@
 - 検索語: 暗黒物質, X線, ひとみ衛星
 - カテゴリ: 原因帰属・モデルの不完全さ
 - 事例区分: 観測上限による仮説の限定
+- 類型: 未決着
+- 比較軸: 信号と背景
+- 比較の焦点: 非検出で退けられるのはどの強さの信号か
+- 年表: 2014 未同定のX線を報告[1] | 2016 ひとみが線の強さを検証[2]
+- 年差: 1→2 報告から再検討
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +47,8 @@ X線天文衛星「ひとみ」の初期観測は、当初報告された高い�
 
 ## 出典（Sources）
 
-1. Esra Bulbul et al. (2014), Detection of An Unidentified Emission Line in the Stacked X-ray spectrum of Galaxy Clusters. [arXiv 1402.2301](https://arxiv.org/abs/1402.2301)。公開版の要旨を確認。
-2. Hitomi Collaboration (2016), Hitomi constraints on the 3.5 keV line in the Perseus galaxy cluster. [arXiv 1607.07420](https://arxiv.org/abs/1607.07420)。公開版の要旨を確認。
+1. 〔要旨〕Esra Bulbul et al. (2014), Detection of An Unidentified Emission Line in the Stacked X-ray spectrum of Galaxy Clusters. [arXiv 1402.2301](https://arxiv.org/abs/1402.2301)。公開版の要旨を確認。
+2. 〔要旨〕Hitomi Collaboration (2016), Hitomi constraints on the 3.5 keV line in the Perseus galaxy cluster. [arXiv 1607.07420](https://arxiv.org/abs/1607.07420)。公開版の要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

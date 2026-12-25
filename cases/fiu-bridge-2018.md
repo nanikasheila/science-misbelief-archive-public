@@ -5,6 +5,12 @@
 - 検索語: 歩道橋崩落, FIU橋, 橋の事故
 - カテゴリ: 安全設計・検証の不足, 危険認識・安全管理の不備
 - 事例区分: 科学・技術事故
+- 類型: 安全対策の再検討, 対応の遅れ
+- 比較軸: 警告と初動
+- 比較の焦点: 構造の計算と亀裂への対応を別々に検証したか
+- 関連地域: US[1]
+- 年表: 2018 建設中の歩道橋が崩落[1] | 2019 NTSBが調査報告[1]
+- 年差: 1→2 発生から調査・対策
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,7 +48,7 @@ NTSBは、設計計算の誤りを照査が拾えず、亀裂が現れた段階�
 
 ## 出典（Sources）
 
-1. 米国国家運輸安全委員会（NTSB）、[Pedestrian Bridge Collapse Over SW 8th Street, Miami, Florida](https://www.ntsb.gov/investigations/Pages/HWY18MH009.aspx)（HWY18MH009、HAR-19-02、2019年）。調査ページのWhat HappenedとWhat We Foundを確認。報告書全文は未照合。
+1. 〔公的調査概要〕米国国家運輸安全委員会（NTSB）、[Pedestrian Bridge Collapse Over SW 8th Street, Miami, Florida](https://www.ntsb.gov/investigations/Pages/HWY18MH009.aspx)（HWY18MH009、HAR-19-02、2019年）。調査ページのWhat HappenedとWhat We Foundを確認。報告書全文は未照合。
 
 ## 留保・未確認事項（Limitations）
 

@@ -5,6 +5,11 @@
 - 検索語: バッチフラワーレメディ, 花のエッセンス, フラワーエッセンス, 試験不安
 - カテゴリ: 疑似科学への接近, 文化的・宗教的誤認との交錯
 - 事例区分: 補完療法の検証（体験と群間差）
+- 類型: 裏付け不足
+- 比較軸: 比較対照
+- 比較の焦点: 経過とともに良くなることと固有の作用を分けられるか
+- 年表: 2005 子どもを対象に比較[2] | 2010 無作為化試験7件を総括[3] | 2026 試験と患者の見方の違いを論評[4]
+- 年差: 1→2 報告から再検討
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,10 +47,10 @@
 
 ## 出典（Sources）
 
-1. Thaler K et al. (2009), Bach Flower Remedies for psychological problems and pain: a systematic review. [Europe PMC](https://europepmc.org/article/MED/19470153)。収載要旨を確認。
-2. Pintov S et al. (2005), Bach flower remedies used for attention deficit hyperactivity disorder in children--a prospective double blind controlled study. [Europe PMC](https://europepmc.org/article/MED/16257245)。収載要旨を確認。
-3. Ernst E. (2010), Bach flower remedies: a systematic review of randomised clinical trials. [Europe PMC](https://europepmc.org/article/MED/20734279)。収載要旨を確認。
-4. Kokalj Ladan M. (2026), Bach flower remedies and the discrepancy between randomized controlled trials and patient-perspectives: A critical review. [Europe PMC](https://europepmc.org/article/MED/43051381)。収載要旨を確認。
+1. 〔要旨〕Thaler K et al. (2009), Bach Flower Remedies for psychological problems and pain: a systematic review. [Europe PMC](https://europepmc.org/article/MED/19470153)。収載要旨を確認。
+2. 〔要旨〕Pintov S et al. (2005), Bach flower remedies used for attention deficit hyperactivity disorder in children--a prospective double blind controlled study. [Europe PMC](https://europepmc.org/article/MED/16257245)。収載要旨を確認。
+3. 〔要旨〕Ernst E. (2010), Bach flower remedies: a systematic review of randomised clinical trials. [Europe PMC](https://europepmc.org/article/MED/20734279)。収載要旨を確認。
+4. 〔要旨〕Kokalj Ladan M. (2026), Bach flower remedies and the discrepancy between randomized controlled trials and patient-perspectives: A critical review. [Europe PMC](https://europepmc.org/article/MED/43051381)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

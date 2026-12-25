@@ -5,6 +5,12 @@
 - 検索語: アポロ計画, 月の石, 月の砂, ルナサンプル, アミノ酸, レゴリス, 地球の汚染
 - カテゴリ: 実験汚染, 原因帰属・モデルの不完全さ
 - 事例区分: 持ち帰り試料で微量成分の起源を切り分けた対照例
+- 類型: 対照例, 範囲・解釈の修正
+- 比較軸: 混入と由来
+- 比較の焦点: 月で採取した試料の微量成分はどこで加わったか
+- 関連地域: US[4]
+- 年表: 1970 月試料の初期の有機物分析[1][2] | 1996 アポロ17号の試料を再評価[3] | 2016 アポロ16・17号の7試料を分析[4]
+- 年差: 1→2 報告から再検討
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,10 +48,10 @@
 
 ## 出典（Sources）
 
-1. Nagy B et al. (1970), Organic compounds in lunar samples: pyrolysis products, hydrocarbons, amino acids. [Europe PMC](https://europepmc.org/article/MED/5410553)。収載要旨を確認。
-2. Johnson RD, Davis CC. (1970), Pyrolysis-hydrogen flame ionization detection of organic carbon in a lunar sample. [Europe PMC](https://europepmc.org/article/MED/17781582)。収載要旨を確認。
-3. Brinton KL, Bada JL. (1996), A reexamination of amino acids in lunar soils: implications for the survival of exogenous organic material during impact delivery. [Europe PMC](https://europepmc.org/article/MED/11541128)。収載要旨を確認。
-4. NASA Technical Reports Server（2016年）、[The Origin of Amino Acids in Lunar Regolith Samples](https://ntrs.nasa.gov/citations/20160000364)。NASA収載要旨でアポロ16・17号試料の数とアミノ酸の立体構造別の分布を確認。
+1. 〔要旨〕Nagy B et al. (1970), Organic compounds in lunar samples: pyrolysis products, hydrocarbons, amino acids. [Europe PMC](https://europepmc.org/article/MED/5410553)。収載要旨を確認。
+2. 〔要旨〕Johnson RD, Davis CC. (1970), Pyrolysis-hydrogen flame ionization detection of organic carbon in a lunar sample. [Europe PMC](https://europepmc.org/article/MED/17781582)。収載要旨を確認。
+3. 〔要旨〕Brinton KL, Bada JL. (1996), A reexamination of amino acids in lunar soils: implications for the survival of exogenous organic material during impact delivery. [Europe PMC](https://europepmc.org/article/MED/11541128)。収載要旨を確認。
+4. 〔要旨〕NASA Technical Reports Server（2016年）、[The Origin of Amino Acids in Lunar Regolith Samples](https://ntrs.nasa.gov/citations/20160000364)。NASA収載要旨でアポロ16・17号試料の数とアミノ酸の立体構造別の分布を確認。
 
 ## 留保・未確認事項（Limitations）
 

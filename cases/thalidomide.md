@@ -5,6 +5,12 @@
 - 検索語: 薬害, サリドマイド事件, 妊娠中の薬
 - カテゴリ: 安全設計・検証の不足, 危険認識・安全管理の不備
 - 事例区分: 薬害（妊娠中の曝露と安全性審査）
+- 類型: 対応の遅れ, 安全対策の再検討
+- 比較軸: 警告と初動
+- 比較の焦点: 海外での警告はいつ販売停止と回収につながったか
+- 関連地域: DE[1], JP[1], US[2]
+- 年表: 1957 西ドイツで販売開始[1] | 1958 日本で販売開始[1] | 1961 出生異常について警告[1] | 1962 日本で販売停止の通知と回収[1] | 1965 日本で試験法を改訂[1]
+- 年差: 3→4 警告から対応
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-10-01
 
@@ -45,9 +51,9 @@
 
 ## 出典（Sources）
 
-1. 国立医薬品食品衛生研究所 毒性部「沿革」。[研究機関の歴史](https://www.nihs.go.jp/tox/history.html)。第1項の販売・回収年、ウサギの試験、1965年改訂を確認。
-2. FDA, *Frances Oldham Kelsey: Medical reviewer famous for averting a public health tragedy*. [審査史](https://www.fda.gov/about-fda/fda-history-exhibits/frances-oldham-kelsey-medical-reviewer-famous-averting-public-health-tragedy)。資料不足と審査対応の本文を確認。
-3. FDA, *A Brief History of the Center for Drug Evaluation and Research*. [制度史](https://www.fda.gov/about-fda/fda-history-exhibits/brief-history-center-drug-evaluation-and-research)。§5.3–5.5の治験用供給、回収、1962年改正を確認。
+1. 〔機関解説〕国立医薬品食品衛生研究所 毒性部「沿革」。[研究機関の歴史](https://www.nihs.go.jp/tox/history.html)。第1項の販売・回収年、ウサギの試験、1965年改訂を確認。
+2. 〔機関解説〕FDA, *Frances Oldham Kelsey: Medical reviewer famous for averting a public health tragedy*. [審査史](https://www.fda.gov/about-fda/fda-history-exhibits/frances-oldham-kelsey-medical-reviewer-famous-averting-public-health-tragedy)。資料不足と審査対応の本文を確認。
+3. 〔機関解説〕FDA, *A Brief History of the Center for Drug Evaluation and Research*. [制度史](https://www.fda.gov/about-fda/fda-history-exhibits/brief-history-center-drug-evaluation-and-research)。§5.3–5.5の治験用供給、回収、1962年改正を確認。
 
 ## 留保・未確認事項（Limitations）
 

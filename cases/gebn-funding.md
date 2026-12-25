@@ -5,6 +5,11 @@
 - 検索語: GEBN, Global Energy Balance Network, 清涼飲料, コカコーラ
 - カテゴリ: 社会的・政治的圧力
 - 事例区分: 公開文書による企業関与の検証
+- 類型: 範囲・解釈の修正
+- 比較軸: 利害関係と制度
+- 比較の焦点: 公表された独立性を支援者とのやり取りから検証できるか
+- 関連地域: US[1]
+- 年表: 2020 資金提供者と大学の通信を分析[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,7 +47,7 @@ Global Energy Balance Networkに関して独立性をうたう公表物があっ
 
 ## 出典（Sources）
 
-1. Serodio P et al. (2020), Evaluating Coca-Cola's attempts to influence public health 'in their own words': analysis of Coca-Cola emails with public health academics leading the Global Energy Balance Network. [Europe PMC](https://europepmc.org/article/MED/32744984)。収載要旨の該当記述を確認。
+1. 〔要旨〕Serodio P et al. (2020), Evaluating Coca-Cola's attempts to influence public health 'in their own words': analysis of Coca-Cola emails with public health academics leading the Global Energy Balance Network. [Europe PMC](https://europepmc.org/article/MED/32744984)。収載要旨の該当記述を確認。
 
 ## 留保・未確認事項（Limitations）
 

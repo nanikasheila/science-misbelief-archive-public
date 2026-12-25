@@ -37,10 +37,7 @@ export function audit({cases,categories},nodes) {
     const node=nodes.get(c.slug);
     backlinks+=node.incoming.filter(s=>!node.outgoing.includes(s)).length;
     suggested+=node.suggestions.length;
-    const sources=c.sections['出典（Sources）'];
-    const body=c.body.replace(sources,'');
-    const used=new Set([...body.matchAll(/\[(\d+)(?::[^\]\n]+)?\](?!\()/g)].map(m=>m[1]));
-    const unused=[...sources.matchAll(/^(\d+)\. /gm)].map(m=>m[1]).filter(id=>!used.has(id));
+    const unused=c.references.filter(r=>!c.citedIds.includes(r.number)).map(r=>String(r.number));
     if (unused.length) unreferenced.push({file:c.file,unused});
   }
   const counts=categories.map(({number,name})=>{
@@ -70,7 +67,7 @@ export function manage(directory,command,args) {
     requireValue(fs.lstatSync(folder).isDirectory(),'下書き先が通常のディレクトリではありません');
     const file='.drafts/'+slug+'.md';
     fs.writeFileSync(path.join(directory,file),draft,{flag:'wx'});
-    return {file, next:'検索語・各節・確認日と根拠を記入し、公開可能な原稿だけを cases/ に移してください'};
+    return {file, next:'各節と確認日、出典ごとの確認範囲を記入し、docs/comparison.md に沿って比較情報を設定します。公開できる原稿のみ cases/ に移してください'};
   }
   const archive=loadArchive(directory);
   const nodes=graph(archive.cases);
@@ -87,7 +84,7 @@ export function manage(directory,command,args) {
   if (command==='info' && args.length===1) {
     const {article:c,outgoing,incoming,suggestions,sources}=get(args[0]);
     const describe=slug=>summary(get(slug).article);
-    return {...summary(c),metadata:c.meta,sources,outgoing:outgoing.map(describe),incoming:incoming.map(describe),
+    return {...summary(c),metadata:c.meta,sources,comparison:c.comparison,references:c.references,history:c.history,outgoing:outgoing.map(describe),incoming:incoming.map(describe),
       suggestions:suggestions.map(({slug,reasons})=>({...describe(slug),reasons}))};
   }
   if (command==='link') {
@@ -118,7 +115,9 @@ if (process.argv[1] && path.resolve(process.argv[1])===fileURLToPath(import.meta
   try {
     if (!command || command==='--help') console.log(help);
     else if (command==='check') {
-      for (const argv of [['--test','tests/archive.test.mjs'],['scripts/build.mjs']]) {
+      const tests=fs.readdirSync(path.join(root,'tests')).filter(f=>f.endsWith('.test.mjs')).sort();
+      requireValue(tests.length,'テストが見つかりません');
+      for (const argv of [['--test',...tests.map(f=>'tests/'+f)],['scripts/build.mjs']]) {
         const run=spawnSync(process.execPath,argv,{cwd:root,stdio:'inherit'});
         if (run.status!==0) process.exit(run.status??1);
       }

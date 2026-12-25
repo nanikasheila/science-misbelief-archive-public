@@ -5,6 +5,11 @@
 - 検索語: 処方薬CM, 市販薬の広告, DTC広告, 医薬品広告
 - カテゴリ: メディアによる熱狂
 - 事例区分: テレビ広告の内容分析
+- 類型: 期待・宣伝の先行
+- 比較軸: 情報の伝わり方
+- 比較の焦点: 個々の事実が正しければ広告全体の印象も正しいか
+- 関連地域: US[1]
+- 年表: 2014 米国のテレビ広告を分類[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,7 +47,7 @@
 
 ## 出典（Sources）
 
-1. Faerber AE, Kreling DH (2014), Content analysis of false and misleading claims in television advertising for prescription and nonprescription drugs. [Europe PMC](https://europepmc.org/article/MED/24030427)。収載要旨の該当記述を確認。
+1. 〔要旨〕Faerber AE, Kreling DH (2014), Content analysis of false and misleading claims in television advertising for prescription and nonprescription drugs. [Europe PMC](https://europepmc.org/article/MED/24030427)。収載要旨の該当記述を確認。
 
 ## 留保・未確認事項（Limitations）
 

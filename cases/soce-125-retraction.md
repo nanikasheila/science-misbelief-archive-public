@@ -5,6 +5,11 @@
 - 検索語: SOCE, 性的指向変更の試み, 転向療法, F1000Research, 撤回論文, 便宜標本
 - カテゴリ: 解析ミス・統計錯誤
 - 事例区分: 研究設計と分析への疑問による編集部の撤回
+- 類型: 裏付け不足
+- 比較軸: 集団の選び方
+- 比較の焦点: 参加者の募り方と後からの申告は評価にどう影響したか
+- 年表: 2021 125人の回顧調査の論文[1] | 2025 編集部が2版を撤回[2]
+- 年差: 1→2 公表から撤回
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,9 +47,9 @@
 
 ## 出典（Sources）
 
-1. Sullins DP et al. (2021), Efficacy and risk of sexual orientation change efforts: a retrospective analysis of 125 exposed men. [Europe PMC](https://europepmc.org/article/MED/33968367)。収載要旨を確認。
-2. F1000 Editorial Office（2025年2月4日）、[Retraction Notice: Efficacy and risk of sexual orientation change efforts](https://pmc.ncbi.nlm.nih.gov/articles/PMC11795249/)。PMC公開版の両版の撤回告知、外部評価による判断と著者の不同意の記載を確認。
-3. Independent Forensic Expert Group. (2020), Statement on conversion therapy. [Europe PMC](https://europepmc.org/article/MED/32452446)。収載要旨を確認。
+1. 〔要旨〕Sullins DP et al. (2021), Efficacy and risk of sexual orientation change efforts: a retrospective analysis of 125 exposed men. [Europe PMC](https://europepmc.org/article/MED/33968367)。収載要旨を確認。
+2. 〔原資料〕F1000 Editorial Office（2025年2月4日）、[Retraction Notice: Efficacy and risk of sexual orientation change efforts](https://pmc.ncbi.nlm.nih.gov/articles/PMC11795249/)。PMC公開版の両版の撤回告知、外部評価による判断と著者の不同意の記載を確認。
+3. 〔要旨〕Independent Forensic Expert Group. (2020), Statement on conversion therapy. [Europe PMC](https://europepmc.org/article/MED/32452446)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

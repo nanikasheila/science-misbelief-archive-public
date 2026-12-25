@@ -5,6 +5,11 @@
 - 検索語: ブラックホール, 連星
 - カテゴリ: 原因帰属・モデルの不完全さ
 - 事例区分: 質量推定の再検討
+- 類型: 範囲・解釈の修正
+- 比較軸: 信号と背景
+- 比較の焦点: 重なった吸収線が輝線の動きに見えなかったか
+- 年表: 2019 大質量の伴星を提案[1] | 2019 スペクトルを分けて質量推定を見直し[2]
+- 年差: 1→2 報告から修正
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,9 +47,9 @@ El-BadryらはKeckのスペクトルからB型星の成分を差し引いた。�
 
 ## 出典（Sources）
 
-1. Jifeng Liu et al. (2019), A wide star-black-hole binary system from radial-velocity measurements. [arXiv 1911.11989](https://arxiv.org/abs/1911.11989)。公開版の要旨を確認。
-2. Kareem El-Badry et al. (2019), Not so fast: LB-1 is unlikely to contain a 70 M☉ black hole. [arXiv 1912.04185](https://arxiv.org/abs/1912.04185)。公開版の要旨を確認。
-3. J.J. Eldridge et al. (2019), Weighing in on black hole binaries with BPASS: LB-1 does not contain a 70M☉ black hole. [arXiv 1912.03599](https://arxiv.org/abs/1912.03599)。公開版の要旨を確認。
+1. 〔要旨〕Jifeng Liu et al. (2019), A wide star-black-hole binary system from radial-velocity measurements. [arXiv 1911.11989](https://arxiv.org/abs/1911.11989)。公開版の要旨を確認。
+2. 〔要旨〕Kareem El-Badry et al. (2019), Not so fast: LB-1 is unlikely to contain a 70 M☉ black hole. [arXiv 1912.04185](https://arxiv.org/abs/1912.04185)。公開版の要旨を確認。
+3. 〔要旨〕J.J. Eldridge et al. (2019), Weighing in on black hole binaries with BPASS: LB-1 does not contain a 70M☉ black hole. [arXiv 1912.03599](https://arxiv.org/abs/1912.03599)。公開版の要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

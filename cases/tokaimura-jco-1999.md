@@ -5,6 +5,12 @@
 - 検索語: とうかいむら, 東海村臨界事故, 核燃料, 放射線事故, 被ばく
 - カテゴリ: 危険認識・安全管理の不備
 - 事例区分: 科学・技術事故（工程管理と臨界安全）
+- 類型: 安全対策の再検討
+- 比較軸: 防護の前提
+- 比較の焦点: 認可工程と現場の実態のずれを組織が検知できたか
+- 関連地域: JP[1]
+- 年表: 1999 東海村で臨界事故[1] | 1999 IAEAが初期調査を報告[1] | 2012 医療転帰を含む総括資料[3]
+- 年差: 1→2 発生から調査・対策
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-10-01
 
@@ -47,9 +53,9 @@
 
 ## 出典（Sources）
 
-1. IAEA (1999). *Report on the Preliminary Fact Finding Mission Following the Accident at the Nuclear Fuel Processing Facility in Tokaimura, Japan*. IAEA-TOAC. [公式PDF](https://www-pub.iaea.org/MTCD/publications/PDF/TOAC_web.pdf)。施設・規制の説明と、認可工程／社内手順／実作業の相違、初期対応を確認。暫定調査である。
-2. IAEA. *Lessons Learned from the JCO Nuclear Criticality Accident in Japan in 1999*. [IAEA掲載PDF](https://www-ns.iaea.org/downloads/iec/tokaimura-report.pdf)。§11.1の教育、組織の逸脱、承認・管理責任を確認。初期報告[1]とは別の、後年の教訓整理資料。掲載PDFから出版年を確定していない。
-3. IAEA (2012). *Lessons Learned from the Response to Radiation Emergencies (1945–2010)*. [公式PDF](https://pub.iaea.org/MTCD/Publications/PDF/EPR-Lessons%20learned%202012_web.pdf)。Tokaimura事例の医療転帰、印刷頁64（PDF 76ページ）を確認。全事故・全頁の確認ではない。
+1. 〔公的調査報告〕IAEA (1999). *Report on the Preliminary Fact Finding Mission Following the Accident at the Nuclear Fuel Processing Facility in Tokaimura, Japan*. IAEA-TOAC. [公式PDF](https://www-pub.iaea.org/MTCD/publications/PDF/TOAC_web.pdf)。施設・規制の説明と、認可工程／社内手順／実作業の相違、初期対応を確認。暫定調査である。
+2. 〔公的総括資料〕IAEA. *Lessons Learned from the JCO Nuclear Criticality Accident in Japan in 1999*. [IAEA掲載PDF](https://www-ns.iaea.org/downloads/iec/tokaimura-report.pdf)。§11.1の教育、組織の逸脱、承認・管理責任を確認。初期報告[1]とは別の、後年の教訓整理資料。掲載PDFから出版年を確定していない。
+3. 〔公的総括資料〕IAEA (2012). *Lessons Learned from the Response to Radiation Emergencies (1945–2010)*. [公式PDF](https://pub.iaea.org/MTCD/Publications/PDF/EPR-Lessons%20learned%202012_web.pdf)。Tokaimura事例の医療転帰、印刷頁64（PDF 76ページ）を確認。全事故・全頁の確認ではない。
 
 ## 留保・未確認事項（Limitations）
 

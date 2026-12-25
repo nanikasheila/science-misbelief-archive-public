@@ -5,6 +5,12 @@
 - 検索語: SpaceShipTwo, スペースシップ2, バージン・ギャラクティック, スケールド・コンポジッツ, フェザー機構, ヒューマンエラー
 - カテゴリ: 安全設計・検証の不足
 - 事例区分: 高負荷下の操作ミスを織り込まなかった安全評価
+- 類型: 安全対策の再検討
+- 比較軸: 防護の前提
+- 比較の焦点: 一度の操作ミスだけで重大事故に至る経路を検討したか
+- 関連地域: US[1]
+- 年表: 2014 試験飛行で空中分解[1] | 2015 調査報告採択[2]
+- 年差: 1→2 発生から調査・対策
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +48,8 @@
 
 ## 出典（Sources）
 
-1. 米国家運輸安全委員会（NTSB）、[In-Flight Breakup During Test Flight, Scaled Composites SpaceShipTwo](https://www.ntsb.gov/investigations/Pages/DCA15MA019.aspx)。公式概要で機体の機能、映像と飛行記録による経過、原因の判断と勧告先を確認。
-2. NTSB（2015年）、[AAR-15/02 SpaceShipTwo 調査報告書（PDF）](https://www.ntsb.gov/investigations/AccidentReports/Reports/AAR1502.pdf)。結論の項目6〜8で安全評価と人間の誤りへの備え、報告採択日を確認。
+1. 〔公的調査概要〕米国家運輸安全委員会（NTSB）、[In-Flight Breakup During Test Flight, Scaled Composites SpaceShipTwo](https://www.ntsb.gov/investigations/Pages/DCA15MA019.aspx)。公式概要で機体の機能、映像と飛行記録による経過、原因の判断と勧告先を確認。
+2. 〔公的調査報告〕NTSB（2015年）、[AAR-15/02 SpaceShipTwo 調査報告書（PDF）](https://www.ntsb.gov/investigations/AccidentReports/Reports/AAR1502.pdf)。結論の項目6〜8で安全評価と人間の誤りへの備え、報告採択日を確認。
 
 ## 留保・未確認事項（Limitations）
 

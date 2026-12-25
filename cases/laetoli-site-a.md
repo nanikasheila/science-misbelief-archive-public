@@ -5,6 +5,12 @@
 - 検索語: ラエトリ遺跡, タンザニア, アメリカクロクマ, 歩き方, 交差歩行, Laetoli
 - カテゴリ: 観測誤認
 - 事例区分: 対照例（疑われた人類の足跡の再評価）
+- 類型: 後に支持, 対照例
+- 比較軸: 独立した証拠
+- 比較の焦点: 足形のほかに歩いた軌跡からも動物を識別できるか
+- 関連地域: TZ[1]
+- 年表: 1976 A地点を発見[1] | 2019 同じ足跡列を再発掘[1] | 2021 歩隔と足形に基づく再評価を公表[1]
+- 年差: 1→3 提案から支持
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +48,8 @@
 
 ## 出典（Sources）
 
-1. McNutt EJ et al. (2021), Footprint evidence of early hominin locomotor diversity at Laetoli, Tanzania. [Europe PMC](https://europepmc.org/article/MED/34853470)。収載要旨を確認。
-2. Raichlen DA et al. (2008), The Laetoli footprints and early hominin locomotor kinematics. [Europe PMC](https://europepmc.org/article/MED/17804036)。収載要旨を確認。
+1. 〔要旨〕McNutt EJ et al. (2021), Footprint evidence of early hominin locomotor diversity at Laetoli, Tanzania. [Europe PMC](https://europepmc.org/article/MED/34853470)。収載要旨を確認。
+2. 〔要旨〕Raichlen DA et al. (2008), The Laetoli footprints and early hominin locomotor kinematics. [Europe PMC](https://europepmc.org/article/MED/17804036)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

@@ -5,6 +5,11 @@
 - 検索語: ホルモン補充療法, 更年期, 女性ホルモン
 - カテゴリ: 原因帰属・モデルの不完全さ
 - 事例区分: 予防目的の再評価
+- 類型: 範囲・解釈の修正
+- 比較軸: 相関と因果
+- 比較の焦点: 治療を選んだ人の比較と無作為割付で予防効果は一致したか
+- 年表: 1985 観察研究を報告[1] | 1998 HERSの結果を公表[2] | 2002 WHIの併用療法でリスクを評価[3] | 2017 長期追跡の全死亡を報告[4]
+- 年差: 1→3 報告から再検討
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -44,10 +49,10 @@ WHIは1万人年あたり冠疾患が7件、脳卒中が8件多く、股関節�
 
 ## 出典（Sources）
 
-1. Stampfer MJ et al. (1985), A prospective study of postmenopausal estrogen therapy and coronary heart disease. [Europe PMC](https://europepmc.org/article/MED/4047106)。収載要旨の該当記述を確認。
-2. Hulley S et al. (1998), Randomized trial of estrogen plus progestin for secondary prevention of coronary heart disease in postmenopausal women. Heart and Estrogen/progestin Replacement Study (HERS) Research Group. [Europe PMC](https://europepmc.org/article/MED/9718051)。収載要旨の該当記述を確認。
-3. Rossouw JE et al. (2002), Risks and benefits of estrogen plus progestin in healthy postmenopausal women: principal results From the Women's Health Initiative randomized controlled trial. [Europe PMC](https://europepmc.org/article/MED/12117397)。収載要旨の該当記述を確認。
-4. Manson JE et al. (2017), Menopausal Hormone Therapy and Long-term All-Cause and Cause-Specific Mortality: The Women's Health Initiative Randomized Trials. [Europe PMC](https://europepmc.org/article/MED/28898378)。収載要旨で試験ごとの投与期間と追跡中の全死亡を確認。
+1. 〔要旨〕Stampfer MJ et al. (1985), A prospective study of postmenopausal estrogen therapy and coronary heart disease. [Europe PMC](https://europepmc.org/article/MED/4047106)。収載要旨の該当記述を確認。
+2. 〔要旨〕Hulley S et al. (1998), Randomized trial of estrogen plus progestin for secondary prevention of coronary heart disease in postmenopausal women. Heart and Estrogen/progestin Replacement Study (HERS) Research Group. [Europe PMC](https://europepmc.org/article/MED/9718051)。収載要旨の該当記述を確認。
+3. 〔要旨〕Rossouw JE et al. (2002), Risks and benefits of estrogen plus progestin in healthy postmenopausal women: principal results From the Women's Health Initiative randomized controlled trial. [Europe PMC](https://europepmc.org/article/MED/12117397)。収載要旨の該当記述を確認。
+4. 〔要旨〕Manson JE et al. (2017), Menopausal Hormone Therapy and Long-term All-Cause and Cause-Specific Mortality: The Women's Health Initiative Randomized Trials. [Europe PMC](https://europepmc.org/article/MED/28898378)。収載要旨で試験ごとの投与期間と追跡中の全死亡を確認。
 
 ## 留保・未確認事項（Limitations）
 

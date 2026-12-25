@@ -5,6 +5,10 @@
 - 検索語: タラ, ニシン, マイクロファイバー, マイクロプラスチック, 漁船, 混入, 船員の衣服, 塗料粉
 - カテゴリ: 実験汚染
 - 事例区分: 採取現場と分析時の異物を除いた魚の調査
+- 類型: 範囲・解釈の修正
+- 比較軸: 混入と由来
+- 比較の焦点: 採取作業で加わった繊維と魚が飲み込んだ繊維を区別したか
+- 年表: 2022 バルト海南部の魚の調査を公表[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +46,8 @@
 
 ## 出典（Sources）
 
-1. Białowąs M et al. (2022), Plastic in digestive tracts and gills of cod and herring from the Baltic Sea. [Europe PMC](https://europepmc.org/article/MED/35074362)。収載要旨を確認。
-2. Gwinnett C, Miller RZ. (2021), Are we contaminating our samples? A preliminary study to investigate procedural contamination during field sampling and processing for microplastic and anthropogenic microparticles. [Europe PMC](https://europepmc.org/article/MED/34768195)。収載要旨を確認。
+1. 〔要旨〕Białowąs M et al. (2022), Plastic in digestive tracts and gills of cod and herring from the Baltic Sea. [Europe PMC](https://europepmc.org/article/MED/35074362)。収載要旨を確認。
+2. 〔要旨〕Gwinnett C, Miller RZ. (2021), Are we contaminating our samples? A preliminary study to investigate procedural contamination during field sampling and processing for microplastic and anthropogenic microparticles. [Europe PMC](https://europepmc.org/article/MED/34768195)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

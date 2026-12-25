@@ -5,6 +5,11 @@
 - 検索語: 膝の手術, ひざの痛み, 偽手術
 - カテゴリ: 原因帰属・モデルの不完全さ
 - 事例区分: 手術の効果の再評価
+- 類型: 裏付け不足
+- 比較軸: 比較対照
+- 比較の焦点: 手術そのものによる上乗せ効果をどう測るか
+- 年表: 2002 模擬手術と比較[1] | 2008 保存療法に加える効果を比較[2]
+- 年差: 1→2 報告から再検討
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +47,8 @@ Moseleyらは変形性膝関節症の患者180人を、関節鏡で組織を取�
 
 ## 出典（Sources）
 
-1. Moseley JB et al. (2002), A controlled trial of arthroscopic surgery for osteoarthritis of the knee. [Europe PMC](https://europepmc.org/article/MED/12110735)。収載要旨の該当記述を確認。
-2. Kirkley A et al. (2008), A randomized trial of arthroscopic surgery for osteoarthritis of the knee. [Europe PMC](https://europepmc.org/article/MED/18784099)。収載要旨の該当記述を確認。
+1. 〔要旨〕Moseley JB et al. (2002), A controlled trial of arthroscopic surgery for osteoarthritis of the knee. [Europe PMC](https://europepmc.org/article/MED/12110735)。収載要旨の該当記述を確認。
+2. 〔要旨〕Kirkley A et al. (2008), A randomized trial of arthroscopic surgery for osteoarthritis of the knee. [Europe PMC](https://europepmc.org/article/MED/18784099)。収載要旨の該当記述を確認。
 
 ## 留保・未確認事項（Limitations）
 

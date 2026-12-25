@@ -5,6 +5,11 @@
 - 検索語: 副腎疲労症候群, アドレナルファティーグ, コルチゾール, 慢性ストレス, 疲れがとれない, 唾液検査, 副腎が疲れる
 - カテゴリ: 疑似科学への接近, 検証困難・反証不能性
 - 事例区分: 実在する疲労と検証されていない診断名の区別
+- 類型: 裏付け不足
+- 比較軸: 測定と定義
+- 比較の焦点: 診断のために作った点数そのものを病気の裏付けにしていないか
+- 年表: 2001 副腎疲労を提唱した書籍[1] | 2016 系統的レビュー[2]
+- 年差: 1→2 報告から再検討
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,10 +47,10 @@ McDermottは症状の自己採点や未検証の検査を用いるこの説を�
 
 ## 出典（Sources）
 
-1. McDermott MT（2024年オンライン公表）、[Pseudo-endocrine Disorders: Recognition, Management, and Action](https://pmc.ncbi.nlm.nih.gov/articles/PMC11694709/)。PMC公開版で副腎疲労説を提案した書物、症状の採点法、検査の評価を確認。
-2. Cadegiani FA・Kater CE（2016年）、[Adrenal fatigue does not exist: a systematic review](https://pmc.ncbi.nlm.nih.gov/articles/PMC4997656/)。PMC公開版で検討対象、58研究で見られた不一致とレビューの限界を確認。
-3. Cadegiani FA・Kater CE（2016年11月）、[Erratum to: Adrenal fatigue does not exist: a systematic review](https://pmc.ncbi.nlm.nih.gov/articles/PMC5112686/)。訂正文の冒頭で表1の12行目の注釈欄に関する訂正内容を確認。
-4. 米国内分泌学会（2022年1月25日）、[Adrenal Fatigue](https://www.endocrine.org/patient-engagement/endocrine-library/adrenal-fatigue)。学会の一般向け解説で検査の裏付けと他の原因を見逃す懸念を確認。
+1. 〔総説・論評本文〕McDermott MT（2024年オンライン公表）、[Pseudo-endocrine Disorders: Recognition, Management, and Action](https://pmc.ncbi.nlm.nih.gov/articles/PMC11694709/)。PMC公開版で副腎疲労説を提案した書物、症状の採点法、検査の評価を確認。
+2. 〔総説・論評本文〕Cadegiani FA・Kater CE（2016年）、[Adrenal fatigue does not exist: a systematic review](https://pmc.ncbi.nlm.nih.gov/articles/PMC4997656/)。PMC公開版で検討対象、58研究で見られた不一致とレビューの限界を確認。
+3. 〔原資料〕Cadegiani FA・Kater CE（2016年11月）、[Erratum to: Adrenal fatigue does not exist: a systematic review](https://pmc.ncbi.nlm.nih.gov/articles/PMC5112686/)。訂正文の冒頭で表1の12行目の注釈欄に関する訂正内容を確認。
+4. 〔機関解説〕米国内分泌学会（2022年1月25日）、[Adrenal Fatigue](https://www.endocrine.org/patient-engagement/endocrine-library/adrenal-fatigue)。学会の一般向け解説で検査の裏付けと他の原因を見逃す懸念を確認。
 
 ## 留保・未確認事項（Limitations）
 

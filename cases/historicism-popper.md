@@ -5,6 +5,10 @@
 - 検索語: ポパー, マルクス主義, 歴史主義
 - カテゴリ: 検証困難・反証不能性
 - 事例区分: 科学哲学上の論争
+- 類型: 未決着
+- 比較軸: 検証可能な予測
+- 比較の焦点: 条件を足した後にも外れる可能性が残るか
+- 年表: 1963 ポパーが予測の修正を批判[1] | 1968 閉じた教義という描写に異論[1] | 1980 批判された命題の帰属を再検討[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +46,8 @@
 
 ## 出典（Sources）
 
-1. Stanford Encyclopedia of Philosophy、[Karl Popper](https://plato.stanford.edu/entries/popper/)。精神分析・マルクス主義との比較と批判への応答を確認。
-2. Stanford Encyclopedia of Philosophy、[Science and Pseudo-Science](https://plato.stanford.edu/entries/pseudo-science/)。第4.3・4.4節を確認。
+1. 〔二次資料〕Stanford Encyclopedia of Philosophy、[Karl Popper](https://plato.stanford.edu/entries/popper/)。精神分析・マルクス主義との比較と批判への応答を確認。
+2. 〔二次資料〕Stanford Encyclopedia of Philosophy、[Science and Pseudo-Science](https://plato.stanford.edu/entries/pseudo-science/)。第4.3・4.4節を確認。
 
 ## 留保・未確認事項（Limitations）
 

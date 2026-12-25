@@ -5,6 +5,12 @@
 - 検索語: アミグダリン, レトリル, Laetrile, ビタミンB-17, あんずの種
 - カテゴリ: 技術的誤伝・概念誤解, 疑似科学への接近
 - 事例区分: 名称と治療効果の検証
+- 類型: 期待・宣伝の先行, 裏付け不足
+- 比較軸: 集団の選び方
+- 比較の焦点: 自発的に寄せられた好転例に治療を受けた全員が含まれるか
+- 関連地域: US[1]
+- 年表: 1978 好転例の情報を募集[1] | 1982 臨床試験を報告[1][2]
+- 年差: 1→2 報告から再検討
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,9 +48,9 @@
 
 ## 出典（Sources）
 
-1. 米国立がん研究所（NCI）掲載、PDQ編集委員会、[Laetrile/Amygdalin, Health Professional Version](https://www.cancer.gov/about-cancer/treatment/cam/hp/laetrile-pdq)。ビタミン名の経緯、1978年の症例募集、1982年の臨床研究（更新終了資料）を確認。
-2. Moertel CG et al. (1982), A clinical trial of amygdalin (Laetrile) in the treatment of human cancer. [Europe PMC](https://europepmc.org/article/MED/7033783)。収載要旨を確認。
-3. Milazzo S, Horneber M. (2015), Laetrile treatment for cancer. [Europe PMC](https://europepmc.org/article/MED/25918920)。収載要旨を確認。
+1. 〔機関解説〕米国立がん研究所（NCI）掲載、PDQ編集委員会、[Laetrile/Amygdalin, Health Professional Version](https://www.cancer.gov/about-cancer/treatment/cam/hp/laetrile-pdq)。ビタミン名の経緯、1978年の症例募集、1982年の臨床研究（更新終了資料）を確認。
+2. 〔要旨〕Moertel CG et al. (1982), A clinical trial of amygdalin (Laetrile) in the treatment of human cancer. [Europe PMC](https://europepmc.org/article/MED/7033783)。収載要旨を確認。
+3. 〔要旨〕Milazzo S, Horneber M. (2015), Laetrile treatment for cancer. [Europe PMC](https://europepmc.org/article/MED/25918920)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

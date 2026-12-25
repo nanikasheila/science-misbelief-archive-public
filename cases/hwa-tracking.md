@@ -5,6 +5,12 @@
 - 検索語: Lara Hwa, 行動追跡, ヒートマップ, 飲酒研究
 - カテゴリ: 意図的な捏造・不正
 - 事例区分: 研究不正の行政認定と撤回
+- 類型: 研究不正の認定
+- 比較軸: 記録と原データ
+- 比較の焦点: 実験群と位置データの対応を復元できるか
+- 関連地域: US[1]
+- 年表: 2020 行動記録に関わる論文を公表[1] | 2021 同論文を撤回[2] | 2023 ORIが認定を公示[1] | 2024 別の論文の撤回告知[3]
+- 年差: 1→2 公表から撤回
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,9 +48,9 @@ eLife論文は2021年に撤回された。[2] 2023年の合意で訂正か撤回
 
 ## 出典（Sources）
 
-1. 米研究公正局（ORI、2023年公示）、[Case Summary: Hwa, Lara S.](https://ori.hhs.gov/content/case-summary-hwa-lara-s)。行動記録と血中濃度に関する認定、撤回と合意を確認。
-2. eLife（2021年11月）、[飲酒と捕食者のにおいへの反応を扱った論文の撤回告知](https://europepmc.org/article/MED/34726599)。Europe PMC掲載の告知書誌と撤回対象の対応を確認。
-3. Neuropsychopharmacology（2024年）、[捕食者のにおいと回避行動を扱った論文の撤回告知](https://europepmc.org/article/MED/38253846)。Europe PMC掲載の告知書誌と撤回対象の対応を確認。
+1. 〔公的調査概要〕米研究公正局（ORI、2023年公示）、[Case Summary: Hwa, Lara S.](https://ori.hhs.gov/content/case-summary-hwa-lara-s)。行動記録と血中濃度に関する認定、撤回と合意を確認。
+2. 〔書誌のみ〕eLife（2021年11月）、[飲酒と捕食者のにおいへの反応を扱った論文の撤回告知](https://europepmc.org/article/MED/34726599)。Europe PMC掲載の告知書誌と撤回対象の対応を確認。
+3. 〔書誌のみ〕Neuropsychopharmacology（2024年）、[捕食者のにおいと回避行動を扱った論文の撤回告知](https://europepmc.org/article/MED/38253846)。Europe PMC掲載の告知書誌と撤回対象の対応を確認。
 
 ## 留保・未確認事項（Limitations）
 

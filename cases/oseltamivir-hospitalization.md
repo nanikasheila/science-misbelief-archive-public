@@ -5,6 +5,11 @@
 - 検索語: タミフル, オセルタミビル, インフルエンザ, 備蓄, 入院予防, 罹病期間, 臨床試験報告書
 - カテゴリ: 解析ミス・統計錯誤, 社会的・政治的圧力
 - 事例区分: 備蓄の根拠と外来患者の入院をめぐる検証
+- 類型: 範囲・解釈の修正
+- 比較軸: 代理指標
+- 比較の焦点: 症状の続く時間が短くなれば入院も防げるか
+- 年表: 2013 試験報告書へのアクセス[1] | 2014 症状と入院を別々に評価[1] | 2023 外来患者の入院について再検討[2]
+- 年差: 2→3 報告から再検討
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,9 +47,9 @@
 
 ## 出典（Sources）
 
-1. Jefferson T ほか（2014年）、[Oseltamivir for influenza in adults and children: systematic review of clinical study reports and summary of regulatory comments](https://pmc.ncbi.nlm.nih.gov/articles/PMC3981975/)。PMC公開版の冒頭で備蓄をめぐる期待、試験報告書の取得経緯、成人での症状と入院に関する結果を確認。
-2. Hanula R ほか（2023年オンライン、2024年掲載）、[Evaluation of Oseltamivir Used to Prevent Hospitalization in Outpatients With Influenza](https://pmc.ncbi.nlm.nih.gov/articles/PMC10262060/)。PMC訂正後の公開版で対象、組入れ、入院リスクと推定の幅、訂正に関する注を確認。
-3. JAMA Internal Medicine（2023年11月オンライン）、[Error in Size of Total Population](https://pmc.ncbi.nlm.nih.gov/articles/PMC10660238/)。訂正文で対象人数の修正と解析値への影響を確認。
+1. 〔総説・論評本文〕Jefferson T ほか（2014年）、[Oseltamivir for influenza in adults and children: systematic review of clinical study reports and summary of regulatory comments](https://pmc.ncbi.nlm.nih.gov/articles/PMC3981975/)。PMC公開版の冒頭で備蓄をめぐる期待、試験報告書の取得経緯、成人での症状と入院に関する結果を確認。
+2. 〔総説・論評本文〕Hanula R ほか（2023年オンライン、2024年掲載）、[Evaluation of Oseltamivir Used to Prevent Hospitalization in Outpatients With Influenza](https://pmc.ncbi.nlm.nih.gov/articles/PMC10262060/)。PMC訂正後の公開版で対象、組入れ、入院リスクと推定の幅、訂正に関する注を確認。
+3. 〔原資料〕JAMA Internal Medicine（2023年11月オンライン）、[Error in Size of Total Population](https://pmc.ncbi.nlm.nih.gov/articles/PMC10660238/)。訂正文で対象人数の修正と解析値への影響を確認。
 
 ## 留保・未確認事項（Limitations）
 

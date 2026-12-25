@@ -5,6 +5,11 @@
 - 検索語: 信頼区間, 統計の誤解, 区間推定
 - カテゴリ: 技術的誤伝・概念誤解
 - 事例区分: 統計概念の理解度調査
+- 類型: 範囲・解釈の修正, 未決着
+- 比較軸: 測定と定義
+- 比較の焦点: 選ばれた回答から設問の読み方まで推定できるか
+- 年表: 2014 信頼区間の理解を調査[1] | 2016 回答の意味をめぐる批判と応答[2][3]
+- 年差: 1→2 報告から再検討
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,9 +47,9 @@ Hoekstraらは心理学研究者120人と学生442人に、著者らがすべて
 
 ## 出典（Sources）
 
-1. Hoekstra R et al. (2014), Robust misinterpretation of confidence intervals. [Europe PMC](https://europepmc.org/article/MED/24420726)。収載要旨の該当記述を確認。
-2. Morey RD et al. (2016), Continued misinterpretation of confidence intervals: response to Miller and Ulrich. [Europe PMC](https://europepmc.org/article/MED/26620955)。収載要旨の該当記述を確認。
-3. Miller J et al. (2016), Interpreting confidence intervals: A comment on Hoekstra, Morey, Rouder, and Wagenmakers (2014). [Europe PMC](https://europepmc.org/article/MED/26558758)。収載要旨の該当記述を確認。
+1. 〔要旨〕Hoekstra R et al. (2014), Robust misinterpretation of confidence intervals. [Europe PMC](https://europepmc.org/article/MED/24420726)。収載要旨の該当記述を確認。
+2. 〔要旨〕Morey RD et al. (2016), Continued misinterpretation of confidence intervals: response to Miller and Ulrich. [Europe PMC](https://europepmc.org/article/MED/26620955)。収載要旨の該当記述を確認。
+3. 〔要旨〕Miller J et al. (2016), Interpreting confidence intervals: A comment on Hoekstra, Morey, Rouder, and Wagenmakers (2014). [Europe PMC](https://europepmc.org/article/MED/26558758)。収載要旨の該当記述を確認。
 
 ## 留保・未確認事項（Limitations）
 

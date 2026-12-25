@@ -5,6 +5,11 @@
 - 検索語: バーバラ・マクリントック, トランスポゾン, 跳ぶ遺伝子, 動く遺伝子, 転移因子, トウモロコシの色, とうもろこし
 - カテゴリ: 理論バイアス, 原因帰属・モデルの不完全さ
 - 事例区分: 後に広く支持された発見と受容史の区別
+- 類型: 後に支持
+- 比較軸: 史料の読み方
+- 比較の焦点: 受賞までの年数を研究が無視されていた期間と読んでよいか
+- 関連地域: US[3]
+- 年表: 1950 トウモロコシの研究論文[1][3] | 1983 動く遺伝因子の発見で受賞[2]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,10 +47,10 @@
 
 ## 出典（Sources）
 
-1. McClintock B（1950年）、[The origin and behavior of mutable loci in maize](https://europepmc.org/article/MED/15430309)。Europe PMCの書誌で原報の著者・表題と出版年を確認。
-2. カロリンスカ研究所ノーベル賞委員会総会（1983年）、[The Nobel Prize in Physiology or Medicine 1983 – Press release](https://www.nobelprize.org/prizes/medicine/1983/press-release/)。受賞理由の説明で粒の色、染色体の変化、移動する因子と他の生物での確認を確認。
-3. Turriziani Colonna F（アリゾナ州立大学、2014年）、[Barbara McClintock (1902-1992)](https://embryo.asu.edu/pages/barbara-mcclintock-1902-1992)。Embryo Project Encyclopediaで発表時期、研究場所、1980年代の支持と受容史をめぐる異なる解釈を確認。
-4. Barahona A. (1997), Barbara McClintock and the transposition concept. [Europe PMC](https://europepmc.org/article/MED/11619571)。収載要旨を確認。
+1. 〔書誌のみ〕McClintock B（1950年）、[The origin and behavior of mutable loci in maize](https://europepmc.org/article/MED/15430309)。Europe PMCの書誌で原報の著者・表題と出版年を確認。
+2. 〔機関解説〕カロリンスカ研究所ノーベル賞委員会総会（1983年）、[The Nobel Prize in Physiology or Medicine 1983 – Press release](https://www.nobelprize.org/prizes/medicine/1983/press-release/)。受賞理由の説明で粒の色、染色体の変化、移動する因子と他の生物での確認を確認。
+3. 〔二次資料〕Turriziani Colonna F（アリゾナ州立大学、2014年）、[Barbara McClintock (1902-1992)](https://embryo.asu.edu/pages/barbara-mcclintock-1902-1992)。Embryo Project Encyclopediaで発表時期、研究場所、1980年代の支持と受容史をめぐる異なる解釈を確認。
+4. 〔要旨〕Barahona A. (1997), Barbara McClintock and the transposition concept. [Europe PMC](https://europepmc.org/article/MED/11619571)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

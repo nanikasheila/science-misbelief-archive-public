@@ -5,6 +5,10 @@
 - 検索語: 気胸, 胸腔ドレーン, レントゲン, CXR-14, 隠れた層別化, 見逃し, 交絡
 - カテゴリ: 観測誤認, 解析ミス・統計錯誤
 - 事例区分: 同じ診断名の内側で治療の痕跡と見落としが結び付いた例
+- 類型: 範囲・解釈の修正
+- 比較軸: 評価データの独立性
+- 比較の焦点: 治療の跡がない画像だけでも病気を識別できるか
+- 年表: 2020 誤判定の内訳を報告[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,7 +46,7 @@
 
 ## 出典（Sources）
 
-1. Oakden-Rayner L ほか（2020年）、[Hidden Stratification Causes Clinically Meaningful Failures in Machine Learning for Medical Imaging](https://pmc.ncbi.nlm.nih.gov/articles/PMC7665161/)。PMC公開版で胸部画像の評価対象、誤判定例の点検、図2cを説明する結果の記述を確認。
+1. 〔原著本文〕Oakden-Rayner L ほか（2020年）、[Hidden Stratification Causes Clinically Meaningful Failures in Machine Learning for Medical Imaging](https://pmc.ncbi.nlm.nih.gov/articles/PMC7665161/)。PMC公開版で胸部画像の評価対象、誤判定例の点検、図2cを説明する結果の記述を確認。
 
 ## 留保・未確認事項（Limitations）
 

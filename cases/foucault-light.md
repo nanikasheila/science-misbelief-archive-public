@@ -5,6 +5,10 @@
 - 検索語: 水中の光速, 光の粒子説, 波動説, デュエムのテーゼ
 - カテゴリ: 検証困難・反証不能性
 - 事例区分: 科学史上の論争（決定実験の射程）
+- 類型: 範囲・解釈の修正
+- 比較軸: モデルの仮定
+- 比較の焦点: 光速の比較で退けられるのは理論のどの仮定か
+- 年表: 1850 フーコーが空気中と水中の光速を比較[2]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +46,8 @@
 
 ## 出典（Sources）
 
-1. Stanford Encyclopedia of Philosophy、[Underdetermination of Scientific Theory](https://plato.stanford.edu/entries/scientific-underdetermination/)。フーコーの実験とデュエムによる決定実験の批判を確認。
-2. J. J. O’Connor & E. F. Robertson (2006). [Léon Foucault](https://mathshistory.st-andrews.ac.uk/Biographies/Foucault/). University of St Andrews, MacTutor History of Mathematics. 1850年4月の測定についての記述を確認。
+1. 〔二次資料〕Stanford Encyclopedia of Philosophy、[Underdetermination of Scientific Theory](https://plato.stanford.edu/entries/scientific-underdetermination/)。フーコーの実験とデュエムによる決定実験の批判を確認。
+2. 〔機関解説〕J. J. O’Connor & E. F. Robertson (2006). [Léon Foucault](https://mathshistory.st-andrews.ac.uk/Biographies/Foucault/). University of St Andrews, MacTutor History of Mathematics. 1850年4月の測定についての記述を確認。
 
 ## 留保・未確認事項（Limitations）
 

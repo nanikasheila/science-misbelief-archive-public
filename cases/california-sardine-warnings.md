@@ -5,6 +5,11 @@
 - 検索語: カリフォルニア海流, マイワシ類, 漁獲制限, 乱獲, 魚粉, 海水温
 - カテゴリ: 社会的・政治的圧力, 理論バイアス
 - 事例区分: 政策判断と解釈の変化（漁獲の影響と自然変動）
+- 類型: 対応の遅れ, 範囲・解釈の修正
+- 比較軸: 警告と初動
+- 比較の焦点: 自然の変動が大きければ漁獲の影響を除外できるか
+- 関連地域: US[1]
+- 年表: 1938 州が漁獲削減の必要性を強調[1] | 1942 懸念を退ける報告[1] | 2013 気候と漁獲の作用を再検討[2]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +47,8 @@
 
 ## 出典（Sources）
 
-1. M. MacGarvin、欧州環境庁（2002年公開）、[Late lessons from early warnings, Fisheries: taking stock](https://www.eea.europa.eu/publications/environmental_issue_report_2001_22)。PDF第2章19〜20頁、州と連邦の評価、漁業者の意見の相違と報告の変化を確認。
-2. Lindegren M et al. (2013), Climate, fishing, and fluctuations of sardine and anchovy in the California Current. [Europe PMC](https://europepmc.org/article/MED/23836661)。収載要旨を確認。
+1. 〔公的総括資料〕M. MacGarvin、欧州環境庁（2002年公開）、[Late lessons from early warnings, Fisheries: taking stock](https://www.eea.europa.eu/publications/environmental_issue_report_2001_22)。PDF第2章19〜20頁、州と連邦の評価、漁業者の意見の相違と報告の変化を確認。
+2. 〔要旨〕Lindegren M et al. (2013), Climate, fishing, and fluctuations of sardine and anchovy in the California Current. [Europe PMC](https://europepmc.org/article/MED/23836661)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

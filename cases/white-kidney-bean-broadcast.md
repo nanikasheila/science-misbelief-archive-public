@@ -5,6 +5,11 @@
 - 検索語: 白いんげん豆, 白隠元, レクチン, 腹痛, ダイエット番組, 食中毒
 - カテゴリ: メディアによる熱狂, 危険認識・安全管理の不備
 - 事例区分: 食品事故の検証（期待された働きと安全性）
+- 類型: 安全対策の再検討, 期待・宣伝の先行
+- 比較軸: 利益と害
+- 比較の焦点: 減量に役立つとされた成分以外の作用も検討したか
+- 関連地域: JP[1]
+- 年表: 2006 放送後に集団で症状[1] | 2014 調査担当者の報告を掲載[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,7 +47,7 @@
 
 ## 出典（Sources）
 
-1. Ogawa H, Date K. (2014), The "white kidney bean incident" in Japan. [Europe PMC](https://europepmc.org/article/MED/25117222)。収載要旨を確認。
+1. 〔要旨〕Ogawa H, Date K. (2014), The "white kidney bean incident" in Japan. [Europe PMC](https://europepmc.org/article/MED/25117222)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

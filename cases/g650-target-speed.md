@@ -5,6 +5,12 @@
 - 検索語: ガルフストリーム, G650, ロズウェル, V2, 離陸安全速度, 地面効果, 試験日程
 - カテゴリ: 安全設計・検証の不足, 理論バイアス, 社会的・政治的圧力
 - 事例区分: 繰り返す目標超過を目標の再検証に結び付けられなかった試験
+- 類型: 安全対策の再検討
+- 比較軸: モデルの仮定
+- 比較の焦点: 試験で達成できないとき目標の値自体を問い直したか
+- 関連地域: US[1]
+- 年表: 2011 試験飛行事故[1] | 2012 調査報告採択[2]
+- 年差: 1→2 発生から調査・対策
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +48,8 @@
 
 ## 出典（Sources）
 
-1. 米国家運輸安全委員会（NTSB）、[Crash During Experimental Test Flight, Gulfstream Aerospace Corporation GVI (G650)](https://www.ntsb.gov/investigations/Pages/DCA11MA076.aspx)。事故概要、目標速度と失速に関する推定原因、計画・管理上の寄与要因を確認。
-2. NTSB（2012年）、[AAR-12/02 G650 調査報告書（PDF）](https://www.ntsb.gov/investigations/AccidentReports/Reports/AAR1202.pdf)。V2超過の原因に関する検討の有無、目標値の誤りを修正する機会についての分析と採択日を確認。
+1. 〔公的調査概要〕米国家運輸安全委員会（NTSB）、[Crash During Experimental Test Flight, Gulfstream Aerospace Corporation GVI (G650)](https://www.ntsb.gov/investigations/Pages/DCA11MA076.aspx)。事故概要、目標速度と失速に関する推定原因、計画・管理上の寄与要因を確認。
+2. 〔公的調査報告〕NTSB（2012年）、[AAR-12/02 G650 調査報告書（PDF）](https://www.ntsb.gov/investigations/AccidentReports/Reports/AAR1202.pdf)。V2超過の原因に関する検討の有無、目標値の誤りを修正する機会についての分析と採択日を確認。
 
 ## 留保・未確認事項（Limitations）
 

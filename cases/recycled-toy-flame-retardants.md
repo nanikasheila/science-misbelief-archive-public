@@ -5,6 +5,11 @@
 - 検索語: 再生プラスチック, おもちゃ, 電子ごみ, HBCDD, PBDE, 臭素
 - カテゴリ: 長期残留物質に対する誤評価
 - 事例区分: 廃製品から別用途への移行の検討
+- 類型: 範囲・解釈の修正
+- 比較軸: 代替策の副作用
+- 比較の焦点: 再生材料に元の製品の添加物が残っていないか
+- 関連地域: GB[1]
+- 年表: 2020 英国で玩具を分析[1] | 2022 電子廃棄物の再利用に関する総説[2]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +47,8 @@
 
 ## 出典（Sources）
 
-1. Fatunsin OT et al. (2020), Children's exposure to hazardous brominated flame retardants in plastic toys. [Europe PMC](https://europepmc.org/article/MED/32325590)。収載要旨を確認。
-2. C. Chaine ほか（2022年）、[Recycling Plastics from WEEE: A Review of the Environmental and Human Health Challenges Associated with Brominated Flame Retardants](https://pmc.ncbi.nlm.nih.gov/articles/PMC8775953/)。PMC掲載総説の残留性、規制対象、消費財と玩具への混入経路の検討を確認。
+1. 〔要旨〕Fatunsin OT et al. (2020), Children's exposure to hazardous brominated flame retardants in plastic toys. [Europe PMC](https://europepmc.org/article/MED/32325590)。収載要旨を確認。
+2. 〔総説・論評本文〕C. Chaine ほか（2022年）、[Recycling Plastics from WEEE: A Review of the Environmental and Human Health Challenges Associated with Brominated Flame Retardants](https://pmc.ncbi.nlm.nih.gov/articles/PMC8775953/)。PMC掲載総説の残留性、規制対象、消費財と玩具への混入経路の検討を確認。
 
 ## 留保・未確認事項（Limitations）
 

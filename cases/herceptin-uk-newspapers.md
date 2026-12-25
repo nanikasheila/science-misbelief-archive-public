@@ -5,6 +5,11 @@
 - 検索語: トラスツズマブ, ハーセプチン, 乳がん, HER2, 早期乳癌, NICE, 英国の医療制度, 新薬報道
 - カテゴリ: メディアによる熱狂, 技術的誤伝・概念誤解
 - 事例区分: 薬の有効性、適応拡大と費用負担をめぐる報道の分析
+- 類型: 期待・宣伝の先行
+- 比較軸: 情報の伝わり方
+- 比較の焦点: 費用をめぐる報道は薬の適応や評価手続きも伝えたか
+- 関連地域: GB[1]
+- 年表: 1998 分析対象の報道期間の始まり[1] | 2005 国際試験の中間報告[2] | 2006 調査期間の終わり[1] | 2008 報道分析を公表[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,9 +47,9 @@
 
 ## 出典（Sources）
 
-1. Wilson PM ほか（2008年）、[Deconstructing media coverage of trastuzumab (Herceptin): an analysis of national newspaper coverage](https://pmc.ncbi.nlm.nih.gov/articles/PMC2270248/)。PMC公開版で調査範囲と掲載記事数、乳がんの段階別の報道、研究への言及、副作用と承認に関する記述を確認。
-2. Piccart-Gebhart MJ et al. (2005), Trastuzumab after adjuvant chemotherapy in HER2-positive breast cancer. [Europe PMC](https://europepmc.org/article/MED/16236737)。収載要旨を確認。
-3. 英国国立医療技術評価機構（NICE）、[Trastuzumab for the adjuvant treatment of early-stage HER2-positive breast cancer（TA107）](https://www.nice.org.uk/guidance/ta107)。早期乳がんに対する評価資料の対象、公開日と後継指針への移行を確認。
+1. 〔原著本文〕Wilson PM ほか（2008年）、[Deconstructing media coverage of trastuzumab (Herceptin): an analysis of national newspaper coverage](https://pmc.ncbi.nlm.nih.gov/articles/PMC2270248/)。PMC公開版で調査範囲と掲載記事数、乳がんの段階別の報道、研究への言及、副作用と承認に関する記述を確認。
+2. 〔要旨〕Piccart-Gebhart MJ et al. (2005), Trastuzumab after adjuvant chemotherapy in HER2-positive breast cancer. [Europe PMC](https://europepmc.org/article/MED/16236737)。収載要旨を確認。
+3. 〔原資料〕英国国立医療技術評価機構（NICE）、[Trastuzumab for the adjuvant treatment of early-stage HER2-positive breast cancer（TA107）](https://www.nice.org.uk/guidance/ta107)。早期乳がんに対する評価資料の対象、公開日と後継指針への移行を確認。
 
 ## 留保・未確認事項（Limitations）
 

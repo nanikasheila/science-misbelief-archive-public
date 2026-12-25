@@ -5,6 +5,10 @@
 - 検索語: タッチセラピー, 手かざし, エネルギー療法
 - カテゴリ: 文化的・宗教的誤認との交錯
 - 事例区分: 境界領域の盲検試験
+- 類型: 裏付け不足
+- 比較軸: 比較対照
+- 比較の焦点: 視覚の手がかりなしで手の位置を偶然以上に当てられるか
+- 年表: 1998 位置を見えなくして判別成績を検証[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,7 +46,7 @@
 
 ## 出典（Sources）
 
-1. Rosa L et al. (1998), A close look at therapeutic touch. [Europe PMC](https://europepmc.org/article/MED/9533499)。収載要旨の該当記述を確認。
+1. 〔要旨〕Rosa L et al. (1998), A close look at therapeutic touch. [Europe PMC](https://europepmc.org/article/MED/9533499)。収載要旨の該当記述を確認。
 
 ## 留保・未確認事項（Limitations）
 

@@ -5,6 +5,10 @@
 - 検索語: DNA汚染, 試薬汚染, コンタミネーション
 - カテゴリ: 実験汚染
 - 事例区分: 測定背景の検証
+- 類型: 範囲・解釈の修正
+- 比較軸: 混入と由来
+- 比較の焦点: 比べる集団の違いと試薬の違いが重なっていないか
+- 年表: 2014 試薬に由来する背景の違いを報告[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,7 +46,7 @@
 
 ## 出典（Sources）
 
-1. Salter SJ et al. (2014), Reagent and laboratory contamination can critically impact sequence-based microbiome analyses. [Europe PMC](https://europepmc.org/article/MED/25387460)。収載要旨の該当記述を確認。
+1. 〔要旨〕Salter SJ et al. (2014), Reagent and laboratory contamination can critically impact sequence-based microbiome analyses. [Europe PMC](https://europepmc.org/article/MED/25387460)。収載要旨の該当記述を確認。
 
 ## 留保・未確認事項（Limitations）
 

@@ -5,6 +5,10 @@
 - 検索語: バイオロジカル歯科, ホリスティック歯科, 歯の詰め物, アマルガム, 顎骨空洞, Instagram, biological dentistry
 - カテゴリ: 疑似科学への接近, メディアによる熱狂
 - 事例区分: SNS上の主張と反応の比較
+- 類型: 期待・宣伝の先行
+- 比較軸: 権威と慣習
+- 比較の焦点: 発信者の専門資格を個々の主張の根拠としていないか
+- 年表: 2017 分析対象の投稿期間の始まり[1] | 2022 投稿期間の終わり[1] | 2024 500件の集計を公表[1] | 2025 顎骨の疾患に関する説を論評[2]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +46,8 @@
 
 ## 出典（Sources）
 
-1. A. M. Jucá ほか（2024年）、[Uncovering a pseudoscience: an analysis of ‘biological dentistry’ Instagram posts](https://pmc.ncbi.nlm.nih.gov/articles/PMC11302399/)。PMC公開版で要旨、序論、分類方法とBox 1の投稿例、著者の意図についての留保を確認。
-2. Keith DA. (2025), Neuralgia Inducing Cavitational Osteonecrosis of the Jaw: Scientific Controversy or pseudoscience? [Europe PMC](https://europepmc.org/article/MED/40893123)。収載要旨を確認。
+1. 〔原著本文〕A. M. Jucá ほか（2024年）、[Uncovering a pseudoscience: an analysis of ‘biological dentistry’ Instagram posts](https://pmc.ncbi.nlm.nih.gov/articles/PMC11302399/)。PMC公開版で要旨、序論、分類方法とBox 1の投稿例、著者の意図についての留保を確認。
+2. 〔要旨〕Keith DA. (2025), Neuralgia Inducing Cavitational Osteonecrosis of the Jaw: Scientific Controversy or pseudoscience? [Europe PMC](https://europepmc.org/article/MED/40893123)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

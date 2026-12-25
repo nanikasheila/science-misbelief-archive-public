@@ -5,6 +5,11 @@
 - 検索語: ロープワーム, ロープ状寄生虫, 腸内洗浄, 粘液, rope parasite
 - カテゴリ: 観測誤認, 疑似科学への接近
 - 事例区分: 外見による生物の同定と別の由来
+- 類型: 裏付け不足
+- 比較軸: 競合する説明
+- 比較の焦点: 形が似ていることのほかに寄生虫と同定する根拠があるか
+- 年表: 2013 ひも状の寄生虫を主張した原稿[1] | 2023 根拠と危険性を検討[1]
+- 年差: 1→2 報告から再検討
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,7 +47,7 @@
 
 ## 出典（Sources）
 
-1. C. Paul、D. M. Brady（2023年）、[Pseudoscientific and Unhealthy Approaches to Gastrointestinal Health and Detoxification in Natural Medicine](https://pmc.ncbi.nlm.nih.gov/articles/PMC10124235/)。PMC公開版の要旨、自称「ロープワーム」の形態と由来をめぐる検討、元の未査読文献2報の書誌を確認。
+1. 〔総説・論評本文〕C. Paul、D. M. Brady（2023年）、[Pseudoscientific and Unhealthy Approaches to Gastrointestinal Health and Detoxification in Natural Medicine](https://pmc.ncbi.nlm.nih.gov/articles/PMC10124235/)。PMC公開版の要旨、自称「ロープワーム」の形態と由来をめぐる検討、元の未査読文献2報の書誌を確認。
 
 ## 留保・未確認事項（Limitations）
 

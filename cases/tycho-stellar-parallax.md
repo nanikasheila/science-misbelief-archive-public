@@ -5,6 +5,11 @@
 - 検索語: 地動説, はくちょう座61番星, ベッセル, ティコ・ブラーエ
 - カテゴリ: 理論バイアス, 文化的・宗教的誤認との交錯
 - 事例区分: 対照例（後に観測された予測）
+- 類型: 後に支持
+- 比較軸: 信号と背景
+- 比較の焦点: 公転の証拠が見えなかった時代の観測精度は十分だったか
+- 関連地域: RU[3]
+- 年表: 1838 はくちょう座61番星の視差を測定[1][3]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,9 +47,9 @@
 
 ## 出典（Sources）
 
-1. セント・アンドルーズ大学 MacTutor、[Tycho Brahe](https://mathshistory.st-andrews.ac.uk/Biographies/Brahe/)。地球を固定する体系の説明と1838年のベッセルの測定との比較を確認。
-2. Stanford Encyclopedia of Philosophy、[Nicolaus Copernicus](https://plato.stanford.edu/entries/copernicus/)。ティコの立場、ヴィッテンベルクの天文学者とクラヴィウスによる計算手法の受容を確認。
-3. セント・アンドルーズ大学 MacTutor、[Wilhelm Bessel](https://mathshistory.st-andrews.ac.uk/Biographies/Bessel/)。ケーニヒスベルクでの観測、対象の選択と1838年の発表を確認。
+1. 〔機関解説〕セント・アンドルーズ大学 MacTutor、[Tycho Brahe](https://mathshistory.st-andrews.ac.uk/Biographies/Brahe/)。地球を固定する体系の説明と1838年のベッセルの測定との比較を確認。
+2. 〔二次資料〕Stanford Encyclopedia of Philosophy、[Nicolaus Copernicus](https://plato.stanford.edu/entries/copernicus/)。ティコの立場、ヴィッテンベルクの天文学者とクラヴィウスによる計算手法の受容を確認。
+3. 〔機関解説〕セント・アンドルーズ大学 MacTutor、[Wilhelm Bessel](https://mathshistory.st-andrews.ac.uk/Biographies/Bessel/)。ケーニヒスベルクでの観測、対象の選択と1838年の発表を確認。
 
 ## 留保・未確認事項（Limitations）
 

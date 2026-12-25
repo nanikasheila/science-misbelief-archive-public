@@ -5,6 +5,12 @@
 - 検索語: ポケモンショック, ポケットモンスター, 光感受性発作, 光過敏, アニメーション, フラッシュ
 - カテゴリ: 安全設計・検証の不足
 - 事例区分: 安全設計の見直し（映像の刺激と個人差）
+- 類型: 安全対策の再検討
+- 比較軸: 防護の前提
+- 比較の焦点: 映像に特に反応しやすい視聴者を想定したか
+- 関連地域: JP[3]
+- 年表: 1997 放送中に健康被害[3] | 1998 映像手法のガイドラインを策定[3]
+- 年差: 1→2 発生から調査・対策
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,10 +48,10 @@ NHKと民放連は翌年4月に映像手法のガイドラインを策定した�
 
 ## 出典（Sources）
 
-1. 田中慶司（1998-04-09）、[衆議院逓信委員会第7号、国会会議録](https://kokkai.ndl.go.jp/txt/114204816X00719980409/5)。厚生省研究班による映像と視聴者の両面の検討を確認。
-2. Ishida S et al. (1998), Photosensitive seizures provoked while viewing "pocket monsters," a made-for-television animation program in Japan. [Europe PMC](https://europepmc.org/article/MED/9860071)。収載要旨を確認。
-3. 田畑和宏（1998-04-09）、[衆議院逓信委員会第7号、国会会議録](https://kokkai.ndl.go.jp/txt/114204816X00719980409/8)。放送後の検討会、ガイドライン策定と番組の計測についての説明を確認。
-4. Ishiguro Y et al. (2004), A follow-up survey on seizures induced by animated cartoon TV program "Pocket Monster". [Europe PMC](https://europepmc.org/article/MED/15030500)。収載要旨を確認。
+1. 〔原資料〕田中慶司（1998-04-09）、[衆議院逓信委員会第7号、国会会議録](https://kokkai.ndl.go.jp/txt/114204816X00719980409/5)。厚生省研究班による映像と視聴者の両面の検討を確認。
+2. 〔要旨〕Ishida S et al. (1998), Photosensitive seizures provoked while viewing "pocket monsters," a made-for-television animation program in Japan. [Europe PMC](https://europepmc.org/article/MED/9860071)。収載要旨を確認。
+3. 〔原資料〕田畑和宏（1998-04-09）、[衆議院逓信委員会第7号、国会会議録](https://kokkai.ndl.go.jp/txt/114204816X00719980409/8)。放送後の検討会、ガイドライン策定と番組の計測についての説明を確認。
+4. 〔要旨〕Ishiguro Y et al. (2004), A follow-up survey on seizures induced by animated cartoon TV program "Pocket Monster". [Europe PMC](https://europepmc.org/article/MED/15030500)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

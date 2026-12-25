@@ -5,6 +5,11 @@
 - 検索語: 新生児模倣, 舌出し, 表情模倣, メルツォフ, neonatal imitation
 - カテゴリ: 観測誤認, 解析ミス・統計錯誤
 - 事例区分: 対照動作の選択と同じ記録の再解析
+- 類型: 追試で未再現, 未決着
+- 比較軸: 比較対照
+- 比較の焦点: 見せた動作に対応する反応は他の動作を見せたときより増えるか
+- 年表: 1977 新生児の模倣を報告[1] | 2016 複数の動作を使う縦断研究を公表[2] | 2021 26論文を統合して検討[4]
+- 年差: 1→2 報告から追試
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,10 +47,10 @@
 
 ## 出典（Sources）
 
-1. Meltzoff AN, Moore MK. (1977), Imitation of facial and manual gestures by human neonates. [Europe PMC](https://europepmc.org/article/MED/897687)。収載要旨を確認。
-2. Oostenbroek J et al. (2016), Comprehensive Longitudinal Study Challenges the Existence of Neonatal Imitation in Humans. [Europe PMC](https://europepmc.org/article/MED/27161497)。収載要旨を確認。
-3. Meltzoff AN et al. (2018), Re-examination of Oostenbroek et al. (2016): evidence for neonatal imitation of tongue protrusion. [Europe PMC](https://europepmc.org/article/MED/28952202)。収載要旨を確認。
-4. Davis J et al. (2021), Does Neonatal Imitation Exist? Insights From a Meta-Analysis of 336 Effect Sizes. [Europe PMC](https://europepmc.org/article/MED/33577426)。収載要旨を確認。
+1. 〔要旨〕Meltzoff AN, Moore MK. (1977), Imitation of facial and manual gestures by human neonates. [Europe PMC](https://europepmc.org/article/MED/897687)。収載要旨を確認。
+2. 〔要旨〕Oostenbroek J et al. (2016), Comprehensive Longitudinal Study Challenges the Existence of Neonatal Imitation in Humans. [Europe PMC](https://europepmc.org/article/MED/27161497)。収載要旨を確認。
+3. 〔要旨〕Meltzoff AN et al. (2018), Re-examination of Oostenbroek et al. (2016): evidence for neonatal imitation of tongue protrusion. [Europe PMC](https://europepmc.org/article/MED/28952202)。収載要旨を確認。
+4. 〔要旨〕Davis J et al. (2021), Does Neonatal Imitation Exist? Insights From a Meta-Analysis of 336 Effect Sizes. [Europe PMC](https://europepmc.org/article/MED/33577426)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

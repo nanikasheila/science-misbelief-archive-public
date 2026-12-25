@@ -5,6 +5,11 @@
 - 検索語: 生活史戦略, 外因死亡率, 環境の厳しさ, 生活史仮説, 思春期, life history theory
 - カテゴリ: 検証困難・反証不能性, 理論バイアス
 - 事例区分: 逆方向の予測と測り方の再検討
+- 類型: 未決着
+- 比較軸: モデルの仮定
+- 比較の焦点: 同じ環境指標から逆の予測が出るのは何を仮定したときか
+- 年表: 2024 二層に分けるモデルを発表[1] | 2025 測定と予測について論評と応答[2][3][4]
+- 年差: 1→2 報告から再検討
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,10 +47,10 @@
 
 ## 出典（Sources）
 
-1. Ellis BJ et al. (2024), Two tiers, not one: Different sources of extrinsic mortality have opposing effects on life history traits. [Europe PMC](https://europepmc.org/article/MED/39465530)。収載要旨を確認。
-2. Maranges HM, Timbs CL. (2025), Operational and conceptual confusion in life history research necessitates the two-tiered model. [Europe PMC](https://europepmc.org/article/MED/41217159)。収載要旨を確認。
-3. Boyd-Frenkel KA et al. (2025), Nuanced in theory, tricky in practice: falsifiability, timing, and curvilinearity of Tier 1 and 2 effects. [Europe PMC](https://europepmc.org/article/MED/41217134)。収載要旨を確認。
-4. Ellis BJ, Kramer KL. (2025), The two-tiered life history model: from interrogating assumptions to refining concepts and hypotheses. [Europe PMC](https://europepmc.org/article/MED/41217146)。収載要旨を確認。
+1. 〔要旨〕Ellis BJ et al. (2024), Two tiers, not one: Different sources of extrinsic mortality have opposing effects on life history traits. [Europe PMC](https://europepmc.org/article/MED/39465530)。収載要旨を確認。
+2. 〔要旨〕Maranges HM, Timbs CL. (2025), Operational and conceptual confusion in life history research necessitates the two-tiered model. [Europe PMC](https://europepmc.org/article/MED/41217159)。収載要旨を確認。
+3. 〔要旨〕Boyd-Frenkel KA et al. (2025), Nuanced in theory, tricky in practice: falsifiability, timing, and curvilinearity of Tier 1 and 2 effects. [Europe PMC](https://europepmc.org/article/MED/41217134)。収載要旨を確認。
+4. 〔要旨〕Ellis BJ, Kramer KL. (2025), The two-tiered life history model: from interrogating assumptions to refining concepts and hypotheses. [Europe PMC](https://europepmc.org/article/MED/41217146)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

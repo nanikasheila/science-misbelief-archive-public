@@ -5,6 +5,11 @@
 - 検索語: 金属ベリリウム, 慢性ベリリウム肺, 感作, ばく露限界, OSHA
 - カテゴリ: 社会的・政治的圧力, 危険認識・安全管理の不備
 - 事例区分: 許容基準の見直し（発症の把握と業界の対応）
+- 類型: 対応の遅れ, 安全対策の再検討
+- 比較軸: 警告と初動
+- 比較の焦点: 自覚症状が現れる前の影響を安全基準にどう反映したか
+- 関連地域: US[3]
+- 年表: 2007 作業歴と健康調査の解析[1] | 2017 OSHAが新しい規則を公表[3]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,9 +47,9 @@
 
 ## 出典（Sources）
 
-1. Madl AK et al. (2007), Exposure-response analysis for beryllium sensitization and chronic beryllium disease among workers in a beryllium metal machining plant. [Europe PMC](https://europepmc.org/article/MED/17474035)。収載要旨を確認。
-2. D. Michaels、C. Monforton、欧州環境庁（2013年）、[Late lessons from early warnings, Beryllium’s “public relations problem”](https://www.eea.europa.eu/publications/late-lessons-2)。要約版PDF第6章16頁、許容水準未満での発症と業界の対応を確認。
-3. 米労働安全衛生局（OSHA、2017年1月9日）、[Occupational Exposure to Beryllium, Final Rule](https://www.osha.gov/laws-regs/federalregister/2017-01-09)。連邦官報掲載文の冒頭要約、第I節と旧基準下のリスクについての評価を確認。
+1. 〔要旨〕Madl AK et al. (2007), Exposure-response analysis for beryllium sensitization and chronic beryllium disease among workers in a beryllium metal machining plant. [Europe PMC](https://europepmc.org/article/MED/17474035)。収載要旨を確認。
+2. 〔公的総括資料〕D. Michaels、C. Monforton、欧州環境庁（2013年）、[Late lessons from early warnings, Beryllium’s “public relations problem”](https://www.eea.europa.eu/publications/late-lessons-2)。要約版PDF第6章16頁、許容水準未満での発症と業界の対応を確認。
+3. 〔原資料〕米労働安全衛生局（OSHA、2017年1月9日）、[Occupational Exposure to Beryllium, Final Rule](https://www.osha.gov/laws-regs/federalregister/2017-01-09)。連邦官報掲載文の冒頭要約、第I節と旧基準下のリスクについての評価を確認。
 
 ## 留保・未確認事項（Limitations）
 

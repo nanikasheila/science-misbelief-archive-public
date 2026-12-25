@@ -5,6 +5,11 @@
 - 検索語: コメット機, コメット号, 金属疲労, 飛行機事故
 - カテゴリ: 安全設計・検証の不足
 - 事例区分: 科学・技術事故（加圧胴体の疲労）
+- 類型: 安全対策の再検討
+- 比較軸: 一般化の範囲
+- 比較の焦点: 試験体が受けた荷重の履歴は運航中の機体を代表するか
+- 関連地域: IT[1]
+- 年表: 1954 エルバ島沖とナポリ付近で機体を喪失[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-10-01
 
@@ -45,8 +50,8 @@
 
 ## 出典（Sources）
 
-1. FAA, *De Havilland DH-106 Comet 1*. [事故教訓資料](https://www.faa.gov/lessons_learned/transport_airplane/accidents/G-ALYV)。試験履歴、材料状態、各事故の調査結論の引用を確認。URLはCalcutta機の登録記号だが、Elba・Naplesの調査も扱う。
-2. Royal Air Force Museum, *Comet Failure*. [所蔵資料の解説](https://www.rafmuseum.org.uk/research/archive-exhibitions/comet-the-worlds-first-jet-airliner/comet-failure/)。G-ALYUの試験破損位置とG-ALYPの残骸再構成の本文を確認。
+1. 〔機関解説〕FAA, *De Havilland DH-106 Comet 1*. [事故教訓資料](https://www.faa.gov/lessons_learned/transport_airplane/accidents/G-ALYV)。試験履歴、材料状態、各事故の調査結論の引用を確認。URLはCalcutta機の登録記号だが、Elba・Naplesの調査も扱う。
+2. 〔機関解説〕Royal Air Force Museum, *Comet Failure*. [所蔵資料の解説](https://www.rafmuseum.org.uk/research/archive-exhibitions/comet-the-worlds-first-jet-airliner/comet-failure/)。G-ALYUの試験破損位置とG-ALYPの残骸再構成の本文を確認。
 
 ## 留保・未確認事項（Limitations）
 

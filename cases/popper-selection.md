@@ -5,6 +5,10 @@
 - 検索語: 自然淘汰, 進化論, ダーウィン, ポパー, 反証可能性
 - カテゴリ: 検証困難・反証不能性, 技術的誤伝・概念誤解
 - 事例区分: 対照例（反証可能性の再評価）
+- 類型: 範囲・解釈の修正
+- 比較軸: 検証可能な予測
+- 比較の焦点: 検証が難しいことと反証例が考えられないことは同じか
+- 年表: 1977 自然選択に対する評価を講演で修正[1] | 1978 講演を公刊[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +46,8 @@
 
 ## 出典（Sources）
 
-1. Stanford Encyclopedia of Philosophy、[Science and Pseudo-Science](https://plato.stanford.edu/entries/pseudo-science/)。第4.3・4.4節を確認。
-2. Stanford Encyclopedia of Philosophy、[Creationism](https://plato.stanford.edu/entries/creationism/)。第4節 Arkansasを確認。
+1. 〔二次資料〕Stanford Encyclopedia of Philosophy、[Science and Pseudo-Science](https://plato.stanford.edu/entries/pseudo-science/)。第4.3・4.4節を確認。
+2. 〔二次資料〕Stanford Encyclopedia of Philosophy、[Creationism](https://plato.stanford.edu/entries/creationism/)。第4節 Arkansasを確認。
 
 ## 留保・未確認事項（Limitations）
 

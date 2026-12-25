@@ -5,6 +5,11 @@
 - 検索語: リン・マーギュリス, リン・セーガン, マルグリス, 共生進化, 真核生物, 葉緑体, 色素体, べん毛, ミトコンドリアの起源
 - カテゴリ: 理論バイアス, 原因帰属・モデルの不完全さ
 - 事例区分: 一つの学説に含まれる別々の起源仮説で評価が分かれた例
+- 類型: 後に支持, 範囲・解釈の修正
+- 比較軸: 独立した証拠
+- 比較の焦点: 細胞の各構造についてそれぞれ独立の証拠があるか
+- 年表: 1967 複数の細胞構造について起源を提案[1] | 2017 提案から50年の再評価[2][3] | 2021 鞭毛についての説明を批判的に検討[4]
+- 年差: 1→2 報告から再検討
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,10 +47,10 @@
 
 ## 出典（Sources）
 
-1. Sagan L. (1967), On the origin of mitosing cells. [Europe PMC](https://europepmc.org/article/MED/11541392)。収載要旨を確認。
-2. Lazcano A, Peretó J. (2017), On the origin of mitosing cells: A historical appraisal of Lynn Margulis endosymbiotic theory. [Europe PMC](https://europepmc.org/article/MED/28684295)。収載要旨を確認。
-3. Martin WF. (2017), Physiology, anaerobes, and the origin of mitosing cells 50 years on. [Europe PMC](https://europepmc.org/article/MED/28087421)。収載要旨を確認。
-4. Lazcano A, Peretó J. (2021), Prokaryotic symbiotic consortia and the origin of nucleated cells: A critical review of Lynn Margulis hypothesis. [Europe PMC](https://europepmc.org/article/MED/33744400)。収載要旨を確認。
+1. 〔要旨〕Sagan L. (1967), On the origin of mitosing cells. [Europe PMC](https://europepmc.org/article/MED/11541392)。収載要旨を確認。
+2. 〔要旨〕Lazcano A, Peretó J. (2017), On the origin of mitosing cells: A historical appraisal of Lynn Margulis endosymbiotic theory. [Europe PMC](https://europepmc.org/article/MED/28684295)。収載要旨を確認。
+3. 〔要旨〕Martin WF. (2017), Physiology, anaerobes, and the origin of mitosing cells 50 years on. [Europe PMC](https://europepmc.org/article/MED/28087421)。収載要旨を確認。
+4. 〔要旨〕Lazcano A, Peretó J. (2021), Prokaryotic symbiotic consortia and the origin of nucleated cells: A critical review of Lynn Margulis hypothesis. [Europe PMC](https://europepmc.org/article/MED/33744400)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

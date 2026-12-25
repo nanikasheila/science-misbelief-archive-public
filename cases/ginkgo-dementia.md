@@ -5,6 +5,11 @@
 - 検索語: 銀杏, イチョウ葉, 認知症予防, サプリメント
 - カテゴリ: 原因帰属・モデルの不完全さ
 - 事例区分: 健康商品の長期効果の検証
+- 類型: 裏付け不足
+- 比較軸: 利益と害
+- 比較の焦点: 認知症の発症を遅らせる効果が確かめられたか
+- 関連地域: US[1], FR[2]
+- 年表: 2008 米国で予防効果を検証[1] | 2012 フランスの試験を報告[2]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -44,9 +49,9 @@ DeKoskyらは米国の5施設で、認知機能が正常か軽度認知障害の
 
 ## 出典（Sources）
 
-1. DeKosky ST et al. (2008), Ginkgo biloba for prevention of dementia: a randomized controlled trial. [PMC](https://pmc.ncbi.nlm.nih.gov/articles/PMC2823569/)。収載本文の表2で発症数とハザード比、考察で長期効果の限界を確認。
-2. Vellas B et al. (2012), Long-term use of standardised Ginkgo biloba extract for the prevention of Alzheimer's disease (GuidAge): a randomised placebo-controlled trial. [Europe PMC](https://europepmc.org/article/MED/22959217)。収載要旨の該当記述を確認。
-3. JAMA（2008年）[Incorrect Statement in: Ginkgo biloba for Prevention of Dementia](https://doi.org/10.1001/jama.300.23.2730)。Crossrefで対象と訂正の書誌を確認。
+1. 〔原著本文〕DeKosky ST et al. (2008), Ginkgo biloba for prevention of dementia: a randomized controlled trial. [PMC](https://pmc.ncbi.nlm.nih.gov/articles/PMC2823569/)。収載本文の表2で発症数とハザード比、考察で長期効果の限界を確認。
+2. 〔要旨〕Vellas B et al. (2012), Long-term use of standardised Ginkgo biloba extract for the prevention of Alzheimer's disease (GuidAge): a randomised placebo-controlled trial. [Europe PMC](https://europepmc.org/article/MED/22959217)。収載要旨の該当記述を確認。
+3. 〔書誌のみ〕JAMA（2008年）[Incorrect Statement in: Ginkgo biloba for Prevention of Dementia](https://doi.org/10.1001/jama.300.23.2730)。Crossrefで対象と訂正の書誌を確認。
 
 ## 留保・未確認事項（Limitations）
 

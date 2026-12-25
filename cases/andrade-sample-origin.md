@@ -5,6 +5,11 @@
 - 検索語: Daniel Andrade, 研究費申請, 図の改ざん
 - カテゴリ: 意図的な捏造・不正
 - 事例区分: 研究不正の公的認定
+- 類型: 研究不正の認定
+- 比較軸: 記録と原データ
+- 比較の焦点: 図に記された試料と実測した試料が一致するか
+- 関連地域: US[1]
+- 年表: 2025 ORIが行政措置を提案[1][3] | 2026 認定を官報に掲載[2] | 2026 提案年の表記を訂正[3]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -44,9 +49,9 @@
 
 ## 出典（Sources）
 
-1. 米研究公正局（ORI、2026年公示）、[Case Summary: Andrade, Daniel](https://ori.hhs.gov/content/case-summary-andrade-daniel)。認定した図の由来と監督措置を確認。
-2. U.S. Department of Health and Human Services（2026年2月9日）[Findings of Research Misconduct](https://www.govinfo.gov/content/pkg/FR-2026-02-09/pdf/2026-02505.pdf)。Federal Register 91巻5775頁、措置の提案日の原記載を確認。
-3. 同省（2026年2月24日）[Findings of Research Misconduct, Correction](https://www.govinfo.gov/content/pkg/FR-2026-02-24/pdf/2026-03593.pdf)。同巻8894頁、訂正箇所、訂正後の日付、対象文書番号を確認。
+1. 〔公的調査概要〕米研究公正局（ORI、2026年公示）、[Case Summary: Andrade, Daniel](https://ori.hhs.gov/content/case-summary-andrade-daniel)。認定した図の由来と監督措置を確認。
+2. 〔原資料〕U.S. Department of Health and Human Services（2026年2月9日）[Findings of Research Misconduct](https://www.govinfo.gov/content/pkg/FR-2026-02-09/pdf/2026-02505.pdf)。Federal Register 91巻5775頁、措置の提案日の原記載を確認。
+3. 〔原資料〕同省（2026年2月24日）[Findings of Research Misconduct, Correction](https://www.govinfo.gov/content/pkg/FR-2026-02-24/pdf/2026-03593.pdf)。同巻8894頁、訂正箇所、訂正後の日付、対象文書番号を確認。
 
 ## 留保・未確認事項（Limitations）
 

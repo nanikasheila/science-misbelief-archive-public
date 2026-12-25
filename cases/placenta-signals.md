@@ -5,6 +5,10 @@
 - 検索語: 胎盤マイクロバイオーム, 細菌叢, 試薬汚染
 - カテゴリ: 実験汚染
 - 事例区分: 試料の由来をめぐる検証
+- 類型: 裏付け不足
+- 比較軸: 混入と由来
+- 比較の焦点: 信号が見つかったことから常在性を推定できるか
+- 年表: 2014 微量試料での混入の問題を報告[2] | 2019 胎盤の信号の由来を検討[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +46,8 @@
 
 ## 出典（Sources）
 
-1. de Goffau MC et al. (2019), Human placenta has no microbiome but can contain potential pathogens. [Europe PMC](https://europepmc.org/article/MED/31367035)。収載要旨の該当記述を確認。
-2. Salter SJ et al. (2014), Reagent and laboratory contamination can critically impact sequence-based microbiome analyses. [Europe PMC](https://europepmc.org/article/MED/25387460)。収載要旨の該当記述を確認。
+1. 〔要旨〕de Goffau MC et al. (2019), Human placenta has no microbiome but can contain potential pathogens. [Europe PMC](https://europepmc.org/article/MED/31367035)。収載要旨の該当記述を確認。
+2. 〔要旨〕Salter SJ et al. (2014), Reagent and laboratory contamination can critically impact sequence-based microbiome analyses. [Europe PMC](https://europepmc.org/article/MED/25387460)。収載要旨の該当記述を確認。
 
 ## 留保・未確認事項（Limitations）
 

@@ -5,6 +5,12 @@
 - 検索語: 心霊スポット, 幽霊屋敷, 怪奇現象, ハンプトンコート宮殿, エディンバラ, Haunt Project, 低周波音
 - カテゴリ: 観測誤認, 文化的・宗教的誤認との交錯
 - 事例区分: 心霊体験の現地調査と環境要因の実験
+- 類型: 範囲・解釈の修正
+- 比較軸: 相関と因果
+- 比較の焦点: 体験の集中した場所にある特徴を実験室で再現すると何が起きるか
+- 関連地域: GB[1]
+- 年表: 2003 現地で体験の位置を調査[1] | 2009 実験室で環境条件を比較[2]
+- 年差: 1→2 報告から再検討
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +48,8 @@
 
 ## 出典（Sources）
 
-1. Wiseman R et al. (2003), An investigation into alleged 'hauntings'. [Europe PMC](https://europepmc.org/article/MED/12803815)。収載要旨を確認。
-2. French CC et al. (2009), The "Haunt" project: an attempt to build a "haunted" room by manipulating complex electromagnetic fields and infrasound. [Europe PMC](https://europepmc.org/article/MED/18635163)。収載要旨を確認。
+1. 〔要旨〕Wiseman R et al. (2003), An investigation into alleged 'hauntings'. [Europe PMC](https://europepmc.org/article/MED/12803815)。収載要旨を確認。
+2. 〔要旨〕French CC et al. (2009), The "Haunt" project: an attempt to build a "haunted" room by manipulating complex electromagnetic fields and infrasound. [Europe PMC](https://europepmc.org/article/MED/18635163)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

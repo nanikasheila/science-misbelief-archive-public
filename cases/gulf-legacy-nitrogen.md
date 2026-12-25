@@ -5,6 +5,12 @@
 - 検索語: ミシシッピ川, デッドゾーン, 富栄養化, 窒素肥料, 低酸素水塊, 硝酸塩, メキシコ湾北部
 - カテゴリ: 長期残留物質に対する誤評価
 - 事例区分: 水質目標と流域に残る窒素の時間差
+- 類型: 範囲・解釈の修正
+- 比較軸: モデルの仮定
+- 比較の焦点: 上流での対策が下流の水質に表れるまでの時間を考慮したか
+- 関連地域: US[1]
+- 年表: 2001 貧酸素域の縮小目標を設定[1] | 2015 目標年を2035年に変更[2]
+- 年差: 1→2 報告から修正
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,10 +48,10 @@
 
 ## 出典（Sources）
 
-1. ミシシッピ川・メキシコ湾流域の栄養塩対策作業部会（2001年）、[Action Plan for Reducing, Mitigating, and Controlling Hypoxia in the Northern Gulf of Mexico（PDF）](https://www.epa.gov/sites/default/files/2015-03/documents/2001_04_04_msbasin_actionplan2001.pdf)。Coastal Goalの目標年・条件と対象面積を確認。
-2. 同作業部会（2015年）、[Goal Framework（PDF）](https://www.epa.gov/sites/default/files/2015-07/documents/htf-goals-framework-2015.pdf)。旧目標の引用と改訂後の年限・中間目標を確認。
-3. Scavia D ほか（2017年）、[Ensemble modeling informs hypoxia management in the northern Gulf of Mexico](https://pmc.ncbi.nlm.nih.gov/articles/PMC5565443/)。要旨、冒頭の目標・実績、モデルによる削減幅の推定と年ごとの変動を確認。
-4. Van Meter KJ et al. (2018), Legacy nitrogen may prevent achievement of water quality goals in the Gulf of Mexico. [Europe PMC](https://europepmc.org/article/MED/29567808)。収載要旨を確認。
+1. 〔原資料〕ミシシッピ川・メキシコ湾流域の栄養塩対策作業部会（2001年）、[Action Plan for Reducing, Mitigating, and Controlling Hypoxia in the Northern Gulf of Mexico（PDF）](https://www.epa.gov/sites/default/files/2015-03/documents/2001_04_04_msbasin_actionplan2001.pdf)。Coastal Goalの目標年・条件と対象面積を確認。
+2. 〔原資料〕同作業部会（2015年）、[Goal Framework（PDF）](https://www.epa.gov/sites/default/files/2015-07/documents/htf-goals-framework-2015.pdf)。旧目標の引用と改訂後の年限・中間目標を確認。
+3. 〔原著本文〕Scavia D ほか（2017年）、[Ensemble modeling informs hypoxia management in the northern Gulf of Mexico](https://pmc.ncbi.nlm.nih.gov/articles/PMC5565443/)。要旨、冒頭の目標・実績、モデルによる削減幅の推定と年ごとの変動を確認。
+4. 〔要旨〕Van Meter KJ et al. (2018), Legacy nitrogen may prevent achievement of water quality goals in the Gulf of Mexico. [Europe PMC](https://europepmc.org/article/MED/29567808)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

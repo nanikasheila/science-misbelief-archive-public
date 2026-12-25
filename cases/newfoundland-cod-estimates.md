@@ -5,6 +5,12 @@
 - 検索語: タイセイヨウダラ, ニューファンドランド島, グランドバンク, 禁漁, 乱獲, 漁獲死亡率
 - カテゴリ: 解析ミス・統計錯誤, 社会的・政治的圧力, 理論バイアス
 - 事例区分: 資源評価の修正（直近年の推定と漁獲圧）
+- 類型: 後に支持, 範囲・解釈の修正
+- 比較軸: モデルの仮定
+- 比較の焦点: 資源量の直近の推定が死亡率の仮定にどこまで左右されたか
+- 関連地域: CA[1]
+- 年表: 1986 沿岸漁業者側が資源評価に異論[1] | 1988 当局は資源が増加したと説明[1] | 1989 死亡率を改めて増加の見方を撤回[1] | 1992 対象とする漁業を停止[1]
+- 年差: 1→3 報告から修正
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +48,8 @@
 
 ## 出典（Sources）
 
-1. M. MacGarvin、欧州環境庁（2002年公開）、[Late lessons from early warnings, Fisheries: taking stock](https://www.eea.europa.eu/publications/environmental_issue_report_2001_22)。PDF第2章20〜22頁、ニューファンドランドの資源評価の変更と報告書間の相違を確認。
-2. Olsen EM et al. (2004), Maturation trends indicative of rapid evolution preceded the collapse of northern cod. [Europe PMC](https://europepmc.org/article/MED/15118724)。収載要旨を確認。
+1. 〔公的総括資料〕M. MacGarvin、欧州環境庁（2002年公開）、[Late lessons from early warnings, Fisheries: taking stock](https://www.eea.europa.eu/publications/environmental_issue_report_2001_22)。PDF第2章20〜22頁、ニューファンドランドの資源評価の変更と報告書間の相違を確認。
+2. 〔要旨〕Olsen EM et al. (2004), Maturation trends indicative of rapid evolution preceded the collapse of northern cod. [Europe PMC](https://europepmc.org/article/MED/15118724)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

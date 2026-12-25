@@ -5,6 +5,12 @@
 - 検索語: ゴダード, カリカク家, 遺伝決定論, デボラ, Kallikak, 優生思想, 知的障害
 - カテゴリ: 社会的・政治的圧力, 疑似科学への接近, 理論バイアス
 - 事例区分: 施設への収容を正当化した家系研究の再評価
+- 類型: 主張の否定
+- 比較軸: 集団の選び方
+- 比較の焦点: 一つの家系の記述で環境と遺伝を分けられるか
+- 関連地域: US[1]
+- 年表: 1912 家系に関する書籍を刊行[1] | 2005 収録写真の使い方を検討[2] | 2012 中心人物の記録を再検討[1]
+- 年差: 1→3 報告から再検討
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,9 +48,9 @@
 
 ## 出典（Sources）
 
-1. Smith JD, Wehmeyer ML. (2012), Who was Deborah Kallikak? [Europe PMC](https://europepmc.org/article/MED/22642970)。収載要旨を確認。
-2. Elks MA. (2005), Visual indictment: a contextual analysis of the Kallikak Family photographs. [Europe PMC](https://europepmc.org/article/MED/16000027)。収載要旨を確認。
-3. Axelsson T, Qvarsebo J. (2024), Telling a scientific story and governing the population: The Kallikak story and the historical mutations of the eugenic discourse. [Europe PMC](https://europepmc.org/article/MED/38602795)。収載要旨を確認。
+1. 〔要旨〕Smith JD, Wehmeyer ML. (2012), Who was Deborah Kallikak? [Europe PMC](https://europepmc.org/article/MED/22642970)。収載要旨を確認。
+2. 〔要旨〕Elks MA. (2005), Visual indictment: a contextual analysis of the Kallikak Family photographs. [Europe PMC](https://europepmc.org/article/MED/16000027)。収載要旨を確認。
+3. 〔要旨〕Axelsson T, Qvarsebo J. (2024), Telling a scientific story and governing the population: The Kallikak story and the historical mutations of the eugenic discourse. [Europe PMC](https://europepmc.org/article/MED/38602795)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

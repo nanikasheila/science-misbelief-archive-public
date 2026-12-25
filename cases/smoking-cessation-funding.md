@@ -5,6 +5,11 @@
 - 検索語: 禁煙補助薬, PMJ, フィリップモリスジャパン, シミック, CMIC, 利益相反, 京都大学, IQOS
 - カテゴリ: 社会的・政治的圧力
 - 事例区分: 研究費の経路と開示に関する文書分析
+- 類型: 範囲・解釈の修正
+- 比較軸: 利害関係と制度
+- 比較の焦点: 調査会社を介した契約で最終的な出資者が見えるか
+- 関連地域: JP[1]
+- 年表: 2017 文書分析による研究支援期間の始まり[1] | 2024 資金経路の分析を公開[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,7 +47,7 @@
 
 ## 出典（Sources）
 
-1. Braznell S ほか（2025年）、[“Keep it a secret”: Leaked Documents Suggest Philip Morris International, and Its Japanese Affiliate, Continue to Exploit Science for Profit](https://pmc.ncbi.nlm.nih.gov/articles/PMC12012232/)。調査方法、禁煙研究に関する図2とメールの検討、結果の公表状況と資料上の限界を確認。
+1. 〔原著本文〕Braznell S ほか（2025年）、[“Keep it a secret”: Leaked Documents Suggest Philip Morris International, and Its Japanese Affiliate, Continue to Exploit Science for Profit](https://pmc.ncbi.nlm.nih.gov/articles/PMC12012232/)。調査方法、禁煙研究に関する図2とメールの検討、結果の公表状況と資料上の限界を確認。
 
 ## 留保・未確認事項（Limitations）
 

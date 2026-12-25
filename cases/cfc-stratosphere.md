@@ -5,6 +5,12 @@
 - 検索語: フロンガス, オゾンホール, オゾン層破壊, 特定フロン
 - カテゴリ: 長期残留物質に対する誤評価
 - 事例区分: 環境リスクの予測と観測
+- 類型: 範囲・解釈の修正
+- 比較軸: 長期の影響
+- 比較の焦点: 地上での安定性が上空のリスクにどうつながるか
+- 関連地域: AQ[1]
+- 年表: 1973 世界規模の分布を報告[1] | 1974 オゾン層へのリスクを指摘[1] | 1985 南極のオゾンホールを報告[1] | 1987 モントリオール議定書に署名[1]
+- 年差: 2→4 警告から対応
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,7 +48,7 @@
 
 ## 出典（Sources）
 
-1. 欧州環境庁（EEA、2002年公開）、[Late lessons from early warnings: the precautionary principle 1896–2000](https://www.eea.europa.eu/publications/environmental_issue_report_2001_22)。掲載PDFの第7章、冷媒の選択と大気中の挙動、表7.1を確認。
+1. 〔公的総括資料〕欧州環境庁（EEA、2002年公開）、[Late lessons from early warnings: the precautionary principle 1896–2000](https://www.eea.europa.eu/publications/environmental_issue_report_2001_22)。掲載PDFの第7章、冷媒の選択と大気中の挙動、表7.1を確認。
 
 ## 留保・未確認事項（Limitations）
 

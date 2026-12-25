@@ -5,6 +5,11 @@
 - 検索語: ブルークセラ, Brooksella, ガラス海綿, 星形の石, 生痕化石, 団塊
 - カテゴリ: 観測誤認, 理論バイアス
 - 事例区分: 再分類の提案（生物を前提とした候補の再検討）
+- 類型: 範囲・解釈の修正
+- 比較軸: 競合する説明
+- 比較の焦点: 生物由来の候補しか比べていない可能性はないか
+- 関連地域: US[1]
+- 年表: 2023 断面と内部構造の再評価を発表[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,7 +47,7 @@
 
 ## 出典（Sources）
 
-1. Nolan MR et al. (2023), Is the middle Cambrian Brooksella a hexactinellid sponge, trace fossil or pseudofossil? [Europe PMC](https://europepmc.org/article/MED/36860767)。収載要旨を確認。
+1. 〔要旨〕Nolan MR et al. (2023), Is the middle Cambrian Brooksella a hexactinellid sponge, trace fossil or pseudofossil? [Europe PMC](https://europepmc.org/article/MED/36860767)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

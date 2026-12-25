@@ -5,6 +5,11 @@
 - 検索語: クラスター推論, 脳画像解析, 偽陽性
 - カテゴリ: 解析ミス・統計錯誤
 - 事例区分: 統計モデルの較正
+- 類型: 範囲・解釈の修正
+- 比較軸: 分析の選択
+- 比較の焦点: 仮定する空間相関と実測の相関はどこでずれるか
+- 年表: 2016 脳画像の偽陽性率を点検[1] | 2016 既存研究への影響の記述を訂正[2]
+- 年差: 1→2 報告から修正
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -44,8 +49,8 @@ SPM、FSL、AFNIという複数の解析環境が点検の対象となり、置�
 
 ## 出典（Sources）
 
-1. Eklund A et al. (2016), Cluster failure: Why fMRI inferences for spatial extent have inflated false-positive rates. [PMC](https://pmc.ncbi.nlm.nih.gov/articles/PMC4948312/)。原著本文の解析条件、結果と「Permutation Test for One-Sample t Test」節を確認。
-2. PNAS（2016年）[Correction for Eklund et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC4995979/)。7900頁と7904頁の変更点および結論に関する訂正告知の全文を確認。
+1. 〔原著本文〕Eklund A et al. (2016), Cluster failure: Why fMRI inferences for spatial extent have inflated false-positive rates. [PMC](https://pmc.ncbi.nlm.nih.gov/articles/PMC4948312/)。原著本文の解析条件、結果と「Permutation Test for One-Sample t Test」節を確認。
+2. 〔原資料〕PNAS（2016年）[Correction for Eklund et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC4995979/)。7900頁と7904頁の変更点および結論に関する訂正告知の全文を確認。
 
 ## 留保・未確認事項（Limitations）
 

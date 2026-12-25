@@ -4,13 +4,22 @@ import assert from 'node:assert/strict';
 import {fileURLToPath} from 'node:url';
 import {loadArchive, catalogMarkdown, nonPublic, links} from './archive.mjs';
 import {searchData, graph} from './discovery.mjs';
+import {exportNames,exportData,publicRecords} from './public-data.mjs';
 const root=path.resolve(process.argv[2]??fileURLToPath(new URL('..',import.meta.url)));
 const out=path.join(root,'_site');
 const archive=loadArchive(root);
 const slugs=archive.cases.map(c=>c.slug);
-const expected=['.nojekyll','index.html','catalog.md','about.html','style.css','observatory.webp','plates.webp','finder.js','search.js','search-data.js',...slugs.map(s=>'cases/'+s+'.html')].sort();
+const expected=['.nojekyll','data.html',...exportNames,'index.html','catalog.md','about.html','style.css','observatory.webp','plates.webp','finder.js','search.js','search-data.js',...slugs.map(s=>'cases/'+s+'.html')].sort();
 function walk(dir){return fs.readdirSync(path.join(out,dir),{withFileTypes:true}).flatMap(e=>{assert(!e.isSymbolicLink(),'No output symlinks');const p=path.posix.join(dir,e.name);return e.isDirectory()?walk(p):[p];});}
 assert.deepEqual(walk('').sort(),expected,'Only allowlisted output files may be published');
+const anchors=new Map();
+function anchorIds(target) {
+  if (!anchors.has(target)) {
+    const html=fs.readFileSync(target,'utf8');
+    anchors.set(target,new Set(Array.from(html.matchAll(/\bid="([^"]+)"/g),m=>m[1])));
+  }
+  return anchors.get(target);
+}
 let checkedLinks=0;
 for(const file of expected){
  if(file.endsWith('.webp')){
@@ -29,10 +38,11 @@ for(const file of expected){
    const url=m[1].replaceAll('&amp;','&');
    if(/^https?:\/\//.test(url))continue;
    assert(!/^(?:[a-z]+:|\/\/)/i.test(url),'Unexpected URL scheme');
-   const [relative,fragment]=url.split('#');
+   const [page,fragment]=url.split('#');
+   const [relative]=page.split('?');
    const target=relative?path.resolve(out,path.dirname(file),relative):path.resolve(out,file);
    assert(target.startsWith(out+path.sep)&&fs.existsSync(target),file+' broken link '+url);
-   if(fragment)assert(fs.readFileSync(target,'utf8').includes(`id="${fragment}"`),file+' missing anchor '+url);
+   if(fragment)assert(anchorIds(target).has(fragment),file+' missing anchor '+url);
    checkedLinks++;
  }
 }
@@ -42,8 +52,17 @@ const data=JSON.parse(fs.readFileSync(path.join(out,'search-data.js'),'utf8').re
 assert.deepEqual(Object.keys(data).sort(),[...slugs].sort());
 assert.deepEqual(data,searchData(archive.cases),'Index matches the current articles');
 const network=graph(archive.cases);
+const records=publicRecords(archive,network);
+for (const [name,content] of exportData(records)) {
+  assert(fs.readFileSync(path.join(out,name),'utf8')===content,name+' export is out of date');
+}
+assert.deepEqual(JSON.parse(fs.readFileSync(path.join(out,'data/archive.json'),'utf8')),records,'Complete machine-readable data');
 for(const c of archive.cases){
  const article=fs.readFileSync(path.join(out,'cases',c.slug+'.html'),'utf8');
+ assert.equal(article.includes('id="comparison"'),Boolean(c.comparison),c.slug+' comparison');
+ assert.equal(article.includes('id="review-history"'),Boolean(c.history.length),c.slug+' history');
+ assert.equal((article.match(/class="scope-label"/g)??[]).length,c.references.filter(r=>r.scope).length,c.slug+' source labels');
+ assert.equal((article.match(/id="event-/g)??[]).length,c.comparison?.events.length??0,c.slug+' events');
  const {outgoing,incoming,suggestions}=network.get(c.slug);
  const actual=[...article.matchAll(/href="([a-z0-9-]+)\.html"/g)].map(m=>m[1]);
  const external=[...article.matchAll(/href="(https?:\/\/[^"]+)"/g)].map(m=>m[1]);

@@ -4,6 +4,12 @@
 - 分野: 物理化学、エネルギー工学
 - 検索語: 常温核融合, 低温核融合, じょうおんかくゆうごう, コールドフュージョン
 - カテゴリ: 解析ミス・統計錯誤, メディアによる熱狂
+- 類型: 追試で未再現, 期待・宣伝の先行
+- 比較軸: 再現の条件
+- 比較の焦点: 最初の兆候が別の測定でも現れるか
+- 関連地域: US[1]
+- 年表: 1989 記者会見で発表[1] | 1989 独立の追試で裏付け得られず[2] | 2019 再検討を公表[1]
+- 年差: 1→2 報告から追試
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-09-30
 
@@ -37,8 +43,8 @@ Williamsらの1989年の追試は、3種の熱量計と中性子・ガンマ線�
 
 ## 出典（Sources）
 
-1. Berlinguette, C. P. et al. (2019). *Revisiting the cold case of cold fusion*. Nature 570, 45–51. [DOI](https://doi.org/10.1038/s41586-019-1256-6) / [出版社ページ](https://www.nature.com/articles/s41586-019-1256-6)。一次資料（再検討チームの報告）。公開要旨と注釈付き参考文献1で、再検討の結果、発表日、原報の実験概要を確認。
-2. Williams, D. E. et al. (1989). *Upper bounds on ‘cold fusion’ in electrolytic cells*. Nature 342, 375–384. [DOI](https://doi.org/10.1038/342375a0) / [出版社ページ](https://www.nature.com/articles/342375a0?error=cookies_not_supported)。一次資料。公開要旨の追試結果・疑似信号の説明を確認。
+1. 〔要旨〕Berlinguette, C. P. et al. (2019). *Revisiting the cold case of cold fusion*. Nature 570, 45–51. [DOI](https://doi.org/10.1038/s41586-019-1256-6) / [出版社ページ](https://www.nature.com/articles/s41586-019-1256-6)。一次資料（再検討チームの報告）。公開要旨と注釈付き参考文献1で、再検討の結果、発表日、原報の実験概要を確認。
+2. 〔要旨〕Williams, D. E. et al. (1989). *Upper bounds on ‘cold fusion’ in electrolytic cells*. Nature 342, 375–384. [DOI](https://doi.org/10.1038/342375a0) / [出版社ページ](https://www.nature.com/articles/342375a0?error=cookies_not_supported)。一次資料。公開要旨の追試結果・疑似信号の説明を確認。
 
 ## 留保・未確認事項（Limitations）
 

@@ -5,6 +5,12 @@
 - 検索語: 試験329, パロキセチン, パキシル, イミプラミン, 思春期うつ病, RIAT, 評価項目の変更, ゴーストライティング
 - カテゴリ: 社会的・政治的圧力, 解析ミス・統計錯誤
 - 事例区分: 試験の事前計画と公表時の評価指標の違い
+- 類型: 範囲・解釈の修正
+- 比較軸: 選択的な報告
+- 比較の焦点: 当初の計画にあった項目でも有効性の結論が成り立つか
+- 関連地域: US[3], CA[3]
+- 年表: 2001 原論文の掲載[1] | 2008 原稿作成の経緯を検討[2] | 2015 試験記録を再解析[3] | 2026 掲載誌に懸念表明の記録[4][5]
+- 年差: 1→3 報告から再検討
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,11 +48,11 @@
 
 ## 出典（Sources）
 
-1. Keller MB et al. (2001), Efficacy of paroxetine in the treatment of adolescent major depression: a randomized, controlled trial. [Europe PMC](https://europepmc.org/article/MED/11437014)。収載要旨を確認。
-2. McHenry LB, Jureidini JN. (2008), Industry-sponsored ghostwriting in clinical trial reporting: a case study. [Europe PMC](https://europepmc.org/article/MED/18792536)。収載要旨を確認。
-3. Le Noury J ほか（2015年）、[Restoring Study 329: efficacy and harms of paroxetine and imipramine in treatment of major depression in adolescence](https://pmc.ncbi.nlm.nih.gov/articles/PMC4572084/)。PMC公開版の要旨と方法で米加の対象施設、当初の計画にない指標、効果と害の再評価を確認。
-4. Journal of the American Academy of Child & Adolescent Psychiatry（2026年6月号）、[Expression of Concern（10.1016/j.jaac.2025.09.032）](https://doi.org/10.1016/j.jaac.2025.09.032)。CrossrefとEurope PMCの書誌で対象論文、掲載号と告知の種類を確認。
-5. Journal of the American Academy of Child & Adolescent Psychiatry（2026年11月オンライン）、[Expression of Concern（10.1016/j.jaac.2026.10.022）](https://doi.org/10.1016/j.jaac.2026.10.022)。CrossrefとEurope PMCの書誌で対象論文、公開月と告知の種類を確認。
+1. 〔要旨〕Keller MB et al. (2001), Efficacy of paroxetine in the treatment of adolescent major depression: a randomized, controlled trial. [Europe PMC](https://europepmc.org/article/MED/11437014)。収載要旨を確認。
+2. 〔要旨〕McHenry LB, Jureidini JN. (2008), Industry-sponsored ghostwriting in clinical trial reporting: a case study. [Europe PMC](https://europepmc.org/article/MED/18792536)。収載要旨を確認。
+3. 〔原著本文〕Le Noury J ほか（2015年）、[Restoring Study 329: efficacy and harms of paroxetine and imipramine in treatment of major depression in adolescence](https://pmc.ncbi.nlm.nih.gov/articles/PMC4572084/)。PMC公開版の要旨と方法で米加の対象施設、当初の計画にない指標、効果と害の再評価を確認。
+4. 〔書誌のみ〕Journal of the American Academy of Child & Adolescent Psychiatry（2026年6月号）、[Expression of Concern（10.1016/j.jaac.2025.09.032）](https://doi.org/10.1016/j.jaac.2025.09.032)。CrossrefとEurope PMCの書誌で対象論文、掲載号と告知の種類を確認。
+5. 〔書誌のみ〕Journal of the American Academy of Child & Adolescent Psychiatry（2026年11月オンライン）、[Expression of Concern（10.1016/j.jaac.2026.10.022）](https://doi.org/10.1016/j.jaac.2026.10.022)。CrossrefとEurope PMCの書誌で対象論文、公開月と告知の種類を確認。
 
 ## 留保・未確認事項（Limitations）
 

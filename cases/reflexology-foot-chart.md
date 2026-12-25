@@ -5,6 +5,11 @@
 - 検索語: 足つぼ, 足裏反射区, リフレクソロジー, ゾーンセラピー
 - カテゴリ: 疑似科学への接近
 - 事例区分: 診断法の検証（判定単位による違い）
+- 類型: 裏付け不足
+- 比較軸: 測定と定義
+- 比較の焦点: 大まかな身体の分類と個々の病名では一致率が変わるか
+- 関連地域: IL[2]
+- 年表: 2000 病名を伏せた試験[1] | 2003 判定の細かさ別に検討[2]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,9 +47,9 @@ Quackwatchは足裏と臓器の対応に基づく診断を盲検比較などか�
 
 ## 出典（Sources）
 
-1. White AR et al. (2000), A blinded investigation into the accuracy of reflexology charts. [Europe PMC](https://europepmc.org/article/MED/11068346)。収載要旨を確認。
-2. Raz I et al. (2003), [Correlation study between conventional medical diagnosis and the diagnosis by reflexology (non conventional)]. [Europe PMC](https://europepmc.org/article/MED/14518162)。収載要旨を確認。
-3. S. Barrett、Quackwatch（2015年）、[Reflexology: A Close Look](https://quackwatch.org/related/reflex/)。部位対応の主張、診断目的を否定する団体の説明、盲検研究への言及を確認。
+1. 〔要旨〕White AR et al. (2000), A blinded investigation into the accuracy of reflexology charts. [Europe PMC](https://europepmc.org/article/MED/11068346)。収載要旨を確認。
+2. 〔要旨〕Raz I et al. (2003), [Correlation study between conventional medical diagnosis and the diagnosis by reflexology (non conventional)]. [Europe PMC](https://europepmc.org/article/MED/14518162)。収載要旨を確認。
+3. 〔二次資料〕S. Barrett、Quackwatch（2015年）、[Reflexology: A Close Look](https://quackwatch.org/related/reflex/)。部位対応の主張、診断目的を否定する団体の説明、盲検研究への言及を確認。
 
 ## 留保・未確認事項（Limitations）
 

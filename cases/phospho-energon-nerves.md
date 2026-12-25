@@ -5,6 +5,11 @@
 - 検索語: フォスフォ・エネルゴン, 神経衰弱, 春の倦怠感, スウェーデン, Phospho-Energon
 - カテゴリ: 疑似科学への接近, メディアによる熱狂
 - 事例区分: 新聞広告での科学用語の分析
+- 類型: 期待・宣伝の先行
+- 比較軸: 情報の伝わり方
+- 比較の焦点: 医学で使う診断名の変化を広告がどう取り込んだか
+- 関連地域: SE[1]
+- 年表: 2026 新聞広告の分析を報告[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,7 +47,7 @@
 
 ## 出典（Sources）
 
-1. O'Hagan LA, Runefelt L. (2026), "Nerves Need Nourishment": Advertising Phospho-Energon Pills in Early Twentieth-Century Sweden. [Europe PMC](https://europepmc.org/article/MED/39358314)。収載要旨を確認。
+1. 〔要旨〕O'Hagan LA, Runefelt L. (2026), "Nerves Need Nourishment": Advertising Phospho-Energon Pills in Early Twentieth-Century Sweden. [Europe PMC](https://europepmc.org/article/MED/39358314)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

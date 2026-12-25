@@ -1,10 +1,14 @@
 # 「医師以上」の画像診断AI——実際の診療で比較した研究は何件か
 
 - 年代: 2020年の系統的レビュー
-- 分野: 医療画像、研究報道
+- 分野: 医療画像、AI、研究報道
 - 検索語: 医者より正確, AI対医師, 医師超え, 診断支援, 画像診断, 深層学習, 前向き試験, 宣伝
 - カテゴリ: メディアによる熱狂, 解析ミス・統計錯誤
 - 事例区分: 見出しと論文要旨での比較表現に対する研究設計の点検
+- 類型: 期待・宣伝の先行, 範囲・解釈の修正
+- 比較軸: 一般化の範囲
+- 比較の焦点: 限定した読影の比較をどこまで診療全体に広げたか
+- 年表: 2020 比較研究の点検を公表[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,7 +46,7 @@
 
 ## 出典（Sources）
 
-1. Nagendran M ほか（2020年）、[Artificial intelligence versus clinicians: systematic review of design, reporting standards, and claims of deep learning studies](https://pmc.ncbi.nlm.nih.gov/articles/PMC7190037/)。PMC版で序論の見出し例、非ランダム化研究の内訳と要旨の主張、著者の考察を確認。
+1. 〔原著本文〕Nagendran M ほか（2020年）、[Artificial intelligence versus clinicians: systematic review of design, reporting standards, and claims of deep learning studies](https://pmc.ncbi.nlm.nih.gov/articles/PMC7190037/)。PMC版で序論の見出し例、非ランダム化研究の内訳と要旨の主張、著者の考察を確認。
 
 ## 留保・未確認事項（Limitations）
 

@@ -5,6 +5,11 @@
 - 検索語: 誘発中和法, 中和療法, 臨床環境医学, 食物過敏症, provocation neutralization
 - カテゴリ: 疑似科学への接近
 - 事例区分: 代替診療の試験（診断とその後の処置）
+- 類型: 裏付け不足
+- 比較軸: 比較対照
+- 比較の焦点: 体の反応を呼び起こすとされた刺激を偽薬と見分けられたか
+- 関連地域: US[2]
+- 年表: 1971 対照を置いた試験を報告[2] | 1990 二重盲検比較を発表[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,9 +47,9 @@ Quackwatchは1971年の先行試験を含め、対照との類似を根拠に、
 
 ## 出典（Sources）
 
-1. Jewett DL et al. (1990), A double-blind study of symptom provocation to determine food sensitivity. [Europe PMC](https://europepmc.org/article/MED/2374564)。収載要旨を確認。
-2. S. Barrett、Quackwatch（1997年）、[Be Wary of Provocation-Neutralization Testing](https://quackwatch.org/related/tests/provneut/)。診断の前提と1971年、1990年の対照比較の解説を確認。
-3. Patterson MF, Dorris SL. (2020), Food Allergy: Unproven diagnostics and therapeutics. [Europe PMC](https://europepmc.org/article/MED/39022151)。収載要旨を確認。
+1. 〔要旨〕Jewett DL et al. (1990), A double-blind study of symptom provocation to determine food sensitivity. [Europe PMC](https://europepmc.org/article/MED/2374564)。収載要旨を確認。
+2. 〔二次資料〕S. Barrett、Quackwatch（1997年）、[Be Wary of Provocation-Neutralization Testing](https://quackwatch.org/related/tests/provneut/)。診断の前提と1971年、1990年の対照比較の解説を確認。
+3. 〔要旨〕Patterson MF, Dorris SL. (2020), Food Allergy: Unproven diagnostics and therapeutics. [Europe PMC](https://europepmc.org/article/MED/39022151)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

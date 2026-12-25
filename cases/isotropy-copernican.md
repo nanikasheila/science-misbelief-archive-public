@@ -5,6 +5,10 @@
 - 検索語: 宇宙原理, 一様等方, コペルニクス原理, 宇宙背景放射, FLRW
 - カテゴリ: 検証困難・反証不能性, 技術的誤伝・概念誤解
 - 事例区分: 対照例（直接見えない前提の間接検証）
+- 類型: 対照例
+- 比較軸: 一般化の範囲
+- 比較の焦点: 一地点から見た等方性を宇宙全体に広げる条件は何か
+- 年表: 1968 背景放射の等方性を使う定理[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +46,8 @@
 
 ## 出典（Sources）
 
-1. Stanford Encyclopedia of Philosophy、[Philosophy of Cosmology](https://plato.stanford.edu/entries/cosmology/)。第2節のEhlers・Geren・Sachsの定理、コペルニクス原理と間接検証の記述を確認。
-2. C. Clarkson、R. Maartens（2010年）、[Inhomogeneity and the foundations of concordance cosmology](https://arxiv.org/abs/1005.2165)。arXiv第2版の要旨を確認。
+1. 〔二次資料〕Stanford Encyclopedia of Philosophy、[Philosophy of Cosmology](https://plato.stanford.edu/entries/cosmology/)。第2節のEhlers・Geren・Sachsの定理、コペルニクス原理と間接検証の記述を確認。
+2. 〔要旨〕C. Clarkson、R. Maartens（2010年）、[Inhomogeneity and the foundations of concordance cosmology](https://arxiv.org/abs/1005.2165)。arXiv第2版の要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

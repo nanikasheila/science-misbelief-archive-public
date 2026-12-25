@@ -5,6 +5,11 @@
 - 検索語: ベンゾaピレン, ベンゾピレン, 多環芳香族炭化水素, PAH, エアロゾル, 大気汚染測定, BaP
 - カテゴリ: 実験汚染
 - 事例区分: 試料の捕集中に起きた化学変化
+- 類型: 範囲・解釈の修正
+- 比較軸: 混入と由来
+- 比較の焦点: 測定中の反応で本来ある物質が減っていないか
+- 年表: 2006 空気の採取条件を比較した研究[1] | 2009 16研究の検討を公表[2]
+- 年差: 1→2 報告から再検討
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +47,8 @@
 
 ## 出典（Sources）
 
-1. Liu Y et al. (2006), Oxidant denuder sampling for analysis of polycyclic aromatic hydrocarbons and their oxygenated derivates in ambient aerosol: evaluation of sampling artefact. [Europe PMC](https://europepmc.org/article/MED/16153684)。収載要旨を確認。
-2. Menichini E. (2009), On-filter degradation of particle-bound benzo[a]pyrene by ozone during air sampling: a review of the experimental evidence of an artefact. [Europe PMC](https://europepmc.org/article/MED/19819520)。収載要旨を確認。
+1. 〔要旨〕Liu Y et al. (2006), Oxidant denuder sampling for analysis of polycyclic aromatic hydrocarbons and their oxygenated derivates in ambient aerosol: evaluation of sampling artefact. [Europe PMC](https://europepmc.org/article/MED/16153684)。収載要旨を確認。
+2. 〔要旨〕Menichini E. (2009), On-filter degradation of particle-bound benzo[a]pyrene by ozone during air sampling: a review of the experimental evidence of an artefact. [Europe PMC](https://europepmc.org/article/MED/19819520)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

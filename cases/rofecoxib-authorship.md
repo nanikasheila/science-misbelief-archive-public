@@ -5,6 +5,10 @@
 - 検索語: バイオックス, ゴーストライター, 論文代筆
 - カテゴリ: 社会的・政治的圧力
 - 事例区分: 企業と学術出版
+- 類型: 範囲・解釈の修正
+- 比較軸: 利害関係と制度
+- 比較の焦点: 原稿を準備した人と論文上の著者は一致しているか
+- 年表: 2008 訴訟資料と著者表示を照合[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,7 +46,7 @@ Rossらは、企業側の従業員が試験原稿を執筆し大学の研究者�
 
 ## 出典（Sources）
 
-1. Ross JS et al. (2008), Guest authorship and ghostwriting in publications related to rofecoxib: a case study of industry documents from rofecoxib litigation. [Europe PMC](https://europepmc.org/article/MED/18413874)。収載要旨の該当記述を確認。
+1. 〔要旨〕Ross JS et al. (2008), Guest authorship and ghostwriting in publications related to rofecoxib: a case study of industry documents from rofecoxib litigation. [Europe PMC](https://europepmc.org/article/MED/18413874)。収載要旨の該当記述を確認。
 
 ## 留保・未確認事項（Limitations）
 

@@ -5,6 +5,12 @@
 - 検索語: 毛髪ミネラル検査, 毛髪分析, 栄養不足, サプリ診断
 - カテゴリ: 解析ミス・統計錯誤
 - 事例区分: 商業検査の施設間比較
+- 類型: 裏付け不足
+- 比較軸: 再現の条件
+- 比較の焦点: 同一の試料を送った検査会社の結果は一致するか
+- 関連地域: US[1]
+- 年表: 1985 毛髪検査の信頼性に疑問[1] | 2001 同じ人の毛髪を複数社で比較[1]
+- 年差: 1→2 報告から再検討
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,7 +48,7 @@
 
 ## 出典（Sources）
 
-1. Seidel S et al. (2001), Assessment of commercial laboratories performing hair mineral analysis. [Europe PMC](https://europepmc.org/article/MED/11150111)。収載要旨の該当記述を確認。
+1. 〔要旨〕Seidel S et al. (2001), Assessment of commercial laboratories performing hair mineral analysis. [Europe PMC](https://europepmc.org/article/MED/11150111)。収載要旨の該当記述を確認。
 
 ## 留保・未確認事項（Limitations）
 

@@ -5,6 +5,11 @@
 - 検索語: ダリル・ベム, 予知能力, 超心理学, Feeling the Future, 逆向きの因果, Transparent Psi Project
 - カテゴリ: 解析ミス・統計錯誤, 文化的・宗教的誤認との交錯
 - 事例区分: 探索と確認を区別した追試
+- 類型: 追試で未再現
+- 比較軸: 分析の選択
+- 比較の焦点: 探索で見つかった逆方向の差は再度の検証に耐えるか
+- 年表: 2011 未来の刺激と反応の関連を報告[1] | 2011 解析への疑問[2] | 2025 第1実験を対象とした3研究を報告[3]
+- 年差: 1→3 報告から追試
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,9 +47,9 @@
 
 ## 出典（Sources）
 
-1. Bem DJ. (2011), Feeling the future: experimental evidence for anomalous retroactive influences on cognition and affect. [Europe PMC](https://europepmc.org/article/MED/21280961)。収載要旨を確認。
-2. Wagenmakers EJ et al. (2011), Why psychologists must change the way they analyze their data: the case of psi: comment on Bem (2011). [Europe PMC](https://europepmc.org/article/MED/21280965)。収載要旨を確認。
-3. Walleczek J et al. (2025), Metascientific replication project with the advanced meta-experimental protocol of the transparent psi project procedures for testing the precognitive effect claimed by Bem. [Europe PMC](https://europepmc.org/article/MED/41191630)。収載要旨を確認。
+1. 〔要旨〕Bem DJ. (2011), Feeling the future: experimental evidence for anomalous retroactive influences on cognition and affect. [Europe PMC](https://europepmc.org/article/MED/21280961)。収載要旨を確認。
+2. 〔要旨〕Wagenmakers EJ et al. (2011), Why psychologists must change the way they analyze their data: the case of psi: comment on Bem (2011). [Europe PMC](https://europepmc.org/article/MED/21280965)。収載要旨を確認。
+3. 〔要旨〕Walleczek J et al. (2025), Metascientific replication project with the advanced meta-experimental protocol of the transparent psi project procedures for testing the precognitive effect claimed by Bem. [Europe PMC](https://europepmc.org/article/MED/41191630)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

@@ -5,6 +5,12 @@
 - 検索語: ビタミンD, サプリメント, 高齢者の転倒
 - カテゴリ: 原因帰属・モデルの不完全さ
 - 事例区分: 予防介入と投与間隔の検証
+- 類型: 範囲・解釈の修正
+- 比較軸: 利益と害
+- 比較の焦点: 血中濃度を上げることは転倒の予防になったか
+- 関連地域: US[3]
+- 年表: 2010 年1回の試験で転倒が増加[1] | 2016 間欠投与の試験を報告[2] | 2020 VITALの転倒について報告[3] | 2021 4用量の比較を報告[4]
+- 年差: 1→4 報告から再検討
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -44,10 +50,10 @@ Sandersらは毎日の服用を続けにくいという課題から、年1回ま
 
 ## 出典（Sources）
 
-1. Sanders KM et al. (2010), Annual high-dose oral vitamin D and falls and fractures in older women: a randomized controlled trial. [Europe PMC](https://europepmc.org/article/MED/20460620)。収載要旨の該当記述を確認。
-2. Bischoff-Ferrari HA et al. (2016), Monthly High-Dose Vitamin D Treatment for the Prevention of Functional Decline: A Randomized Clinical Trial. [Europe PMC](https://europepmc.org/article/MED/26747333)。収載要旨の該当記述を確認。
-3. LeBoff MS et al. (2020), VITamin D and OmegA-3 TriaL (VITAL): Effects of Vitamin D Supplements on Risk of Falls in the US Population. [Europe PMC](https://europepmc.org/article/MED/32492153)。VITAL試験の収載要旨で対象と転倒リスクの比較を確認。
-4. Appel LJ et al. (2021), The Effects of Four Doses of Vitamin D Supplements on Falls in Older Adults : A Response-Adaptive, Randomized Clinical Trial. [Europe PMC](https://europepmc.org/article/MED/33284677)。収載要旨で対象、対照の種類、主要評価項目と結論を確認。
+1. 〔要旨〕Sanders KM et al. (2010), Annual high-dose oral vitamin D and falls and fractures in older women: a randomized controlled trial. [Europe PMC](https://europepmc.org/article/MED/20460620)。収載要旨の該当記述を確認。
+2. 〔要旨〕Bischoff-Ferrari HA et al. (2016), Monthly High-Dose Vitamin D Treatment for the Prevention of Functional Decline: A Randomized Clinical Trial. [Europe PMC](https://europepmc.org/article/MED/26747333)。収載要旨の該当記述を確認。
+3. 〔要旨〕LeBoff MS et al. (2020), VITamin D and OmegA-3 TriaL (VITAL): Effects of Vitamin D Supplements on Risk of Falls in the US Population. [Europe PMC](https://europepmc.org/article/MED/32492153)。VITAL試験の収載要旨で対象と転倒リスクの比較を確認。
+4. 〔要旨〕Appel LJ et al. (2021), The Effects of Four Doses of Vitamin D Supplements on Falls in Older Adults : A Response-Adaptive, Randomized Clinical Trial. [Europe PMC](https://europepmc.org/article/MED/33284677)。収載要旨で対象、対照の種類、主要評価項目と結論を確認。
 
 ## 留保・未確認事項（Limitations）
 

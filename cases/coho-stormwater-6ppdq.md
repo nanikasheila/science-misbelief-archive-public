@@ -5,6 +5,12 @@
 - 検索語: サケ, タイヤ摩耗粉, 6PPDキノン, 都市流出水, オゾン, 産卵前死亡
 - カテゴリ: 原因帰属・モデルの不完全さ
 - 事例区分: 原因の絞り込み（道路から流れた水と変化生成物）
+- 類型: 範囲・解釈の修正
+- 比較軸: 競合する説明
+- 比較の焦点: 元の材料から環境中で変化した物質まで検討したか
+- 関連地域: US[5]
+- 年表: 2016 既知の汚染物質の組合せを検討[1] | 2021 変化生成物の同定論文を誌面に掲載[3] | 2022 掲載誌に訂正[4] | 2024 米環境保護庁が行動計画を公表[5]
+- 年差: 1→2 観察から原因の特定
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,12 +48,12 @@
 
 ## 出典（Sources）
 
-1. Spromberg JA et al. (2016), Coho salmon spawner mortality in western US urban watersheds: bioinfiltration prevents lethal storm water impacts. [Europe PMC](https://europepmc.org/article/MED/27667853)。収載要旨を確認。
-2. Peter KT et al. (2018), Using High-Resolution Mass Spectrometry to Identify Organic Contaminants Linked to Urban Stormwater Mortality Syndrome in Coho Salmon. [Europe PMC](https://europepmc.org/article/MED/30192129)。収載要旨を確認。
-3. Tian Z et al. (2021), A ubiquitous tire rubber-derived chemical induces acute mortality in coho salmon. [Europe PMC](https://europepmc.org/article/MED/33273063)。収載要旨を確認。
-4. H. H. Thorp（2022年）、[Erratum for the Report “A ubiquitous tire rubber-derived chemical induces acute mortality in coho salmon”](https://europepmc.org/article/MED/35175825)。Europe PMCの訂正文の書誌情報のみを確認。
-5. 米環境保護庁（EPA）、[6PPD-quinone](https://www.epa.gov/chemical-research/6ppd-quinone)。概要と2024年の行動計画についての記述を確認。
-6. McIntyre JK et al. (2021), Treading Water: Tire Wear Particle Leachate Recreates an Urban Runoff Mortality Syndrome in Coho but Not Chum Salmon. [Europe PMC](https://europepmc.org/article/MED/34410108)。収載要旨を確認。
+1. 〔要旨〕Spromberg JA et al. (2016), Coho salmon spawner mortality in western US urban watersheds: bioinfiltration prevents lethal storm water impacts. [Europe PMC](https://europepmc.org/article/MED/27667853)。収載要旨を確認。
+2. 〔要旨〕Peter KT et al. (2018), Using High-Resolution Mass Spectrometry to Identify Organic Contaminants Linked to Urban Stormwater Mortality Syndrome in Coho Salmon. [Europe PMC](https://europepmc.org/article/MED/30192129)。収載要旨を確認。
+3. 〔要旨〕Tian Z et al. (2021), A ubiquitous tire rubber-derived chemical induces acute mortality in coho salmon. [Europe PMC](https://europepmc.org/article/MED/33273063)。収載要旨を確認。
+4. 〔書誌のみ〕H. H. Thorp（2022年）、[Erratum for the Report “A ubiquitous tire rubber-derived chemical induces acute mortality in coho salmon”](https://europepmc.org/article/MED/35175825)。Europe PMCの訂正文の書誌情報のみを確認。
+5. 〔原資料〕米環境保護庁（EPA）、[6PPD-quinone](https://www.epa.gov/chemical-research/6ppd-quinone)。概要と2024年の行動計画についての記述を確認。
+6. 〔要旨〕McIntyre JK et al. (2021), Treading Water: Tire Wear Particle Leachate Recreates an Urban Runoff Mortality Syndrome in Coho but Not Chum Salmon. [Europe PMC](https://europepmc.org/article/MED/34410108)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

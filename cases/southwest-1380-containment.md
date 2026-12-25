@@ -5,6 +5,12 @@
 - 検索語: サウスウエスト航空1380便, SWA1380, 737-700, ファンブレード, ファンカウル, エンジン認証, 急減圧
 - カテゴリ: 安全設計・検証の不足
 - 事例区分: 破損時の部品間の相互作用と認証試験の範囲
+- 類型: 安全対策の再検討
+- 比較軸: 一般化の範囲
+- 比較の焦点: 部品単体の試験は破損が機体全体に及ぼす影響も捉えたか
+- 関連地域: US[1]
+- 年表: 2018 飛行中にエンジンが故障[1] | 2019 報告採択[2]
+- 年差: 1→2 発生から調査・対策
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +48,8 @@
 
 ## 出典（Sources）
 
-1. 米国家運輸安全委員会（NTSB）、[Left Engine Failure and Subsequent Depressurization, Southwest Airlines Flight 1380](https://www.ntsb.gov/investigations/Pages/DCA18MA142.aspx)。公式概要でエンジンの故障、緊急着陸先、部材の衝突と急減圧に関する原因判断を確認。
-2. NTSB（2019年）、[AAR-19/03 Southwest Airlines Flight 1380（PDF）](https://www.ntsb.gov/investigations/AccidentReports/Reports/AAR1903.pdf)。本文80〜81頁と結論で認証試験の目的と限界、構造解析、衝突位置に関する勧告を確認。
+1. 〔公的調査概要〕米国家運輸安全委員会（NTSB）、[Left Engine Failure and Subsequent Depressurization, Southwest Airlines Flight 1380](https://www.ntsb.gov/investigations/Pages/DCA18MA142.aspx)。公式概要でエンジンの故障、緊急着陸先、部材の衝突と急減圧に関する原因判断を確認。
+2. 〔公的調査報告〕NTSB（2019年）、[AAR-19/03 Southwest Airlines Flight 1380（PDF）](https://www.ntsb.gov/investigations/AccidentReports/Reports/AAR1903.pdf)。本文80〜81頁と結論で認証試験の目的と限界、構造解析、衝突位置に関する勧告を確認。
 
 ## 留保・未確認事項（Limitations）
 

@@ -5,6 +5,12 @@
 - 検索語: Darrion Nguyen, プルキンエ細胞, データ複製, 動物の個体数
 - カテゴリ: 意図的な捏造・不正
 - 事例区分: 研究不正の行政認定
+- 類型: 研究不正の認定
+- 比較軸: 記録と原データ
+- 比較の焦点: 異なる個体の値として扱った記録は互いに独立か
+- 関連地域: US[1]
+- 年表: 2020 研究を発表[1] | 2024 ORIが記録の複製などを認定[1]
+- 年差: 1→2 公表から不正認定
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,7 +48,7 @@ ORIは大学の調査と追加分析に基づき、Nguyenが1匹の脳切片か�
 
 ## 出典（Sources）
 
-1. 米研究公正局（ORI、2024年公示）、[Case Summary: Nguyen, Darrion](https://ori.hhs.gov/content/case-summary-nguyen-darrion)。研究記録の複製、発表資料、合意の条件を確認。
+1. 〔公的調査概要〕米研究公正局（ORI、2024年公示）、[Case Summary: Nguyen, Darrion](https://ori.hhs.gov/content/case-summary-nguyen-darrion)。研究記録の複製、発表資料、合意の条件を確認。
 
 ## 留保・未確認事項（Limitations）
 

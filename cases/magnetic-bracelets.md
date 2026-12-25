@@ -5,6 +5,11 @@
 - 検索語: 磁気腕輪, 磁石, 磁気治療
 - カテゴリ: 原因帰属・モデルの不完全さ
 - 事例区分: 健康商品の効果検証
+- 類型: 裏付け不足
+- 比較軸: 比較対照
+- 比較の焦点: 模擬品と区別しにくい条件でも痛みを軽くするか
+- 年表: 2004 磁気ブレスレットの試験[1] | 2007 静磁石と痛みの試験を統合[2]
+- 年差: 1→2 報告から再検討
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +47,8 @@ Pittlerらは痛みを100 mmの線上で評価した9試験をまとめた。痛
 
 ## 出典（Sources）
 
-1. Harlow T et al. (2004), Randomised controlled trial of magnetic bracelets for relieving pain in osteoarthritis of the hip and knee. [Europe PMC](https://europepmc.org/article/MED/15604181)。収載要旨の該当記述を確認。
-2. Pittler MH et al. (2007), Static magnets for reducing pain: systematic review and meta-analysis of randomized trials. [Europe PMC](https://europepmc.org/article/MED/17893349)。収載要旨の該当記述を確認。
+1. 〔要旨〕Harlow T et al. (2004), Randomised controlled trial of magnetic bracelets for relieving pain in osteoarthritis of the hip and knee. [Europe PMC](https://europepmc.org/article/MED/15604181)。収載要旨の該当記述を確認。
+2. 〔要旨〕Pittler MH et al. (2007), Static magnets for reducing pain: systematic review and meta-analysis of randomized trials. [Europe PMC](https://europepmc.org/article/MED/17893349)。収載要旨の該当記述を確認。
 
 ## 留保・未確認事項（Limitations）
 

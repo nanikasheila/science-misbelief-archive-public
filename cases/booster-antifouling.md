@@ -5,6 +5,10 @@
 - 検索語: 防汚剤, ブースター殺生物剤, 船底防汚塗料, 海草藻場
 - カテゴリ: 長期残留物質に対する誤評価
 - 事例区分: 代替物質の環境リスク再評価
+- 類型: 範囲・解釈の修正
+- 比較軸: 代替策の副作用
+- 比較の焦点: 代わりの防汚剤が別の生物に及ぼす影響まで調べたか
+- 年表: 1989 欧州で従来の防汚剤を制限[1] | 2013 代替剤のリスクを回顧[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,7 +46,7 @@ PriceとReadmanは欧州環境庁の報告で、一部は残留性を持ち、�
 
 ## 出典（Sources）
 
-1. Andrew R. G. Price、James W. Readman（欧州環境庁、2013年）、[Late lessons from early warnings: science, precaution, innovation](https://www.eea.europa.eu/publications/late-lessons-2)。要約版PDFの第12章、22頁を確認。
+1. 〔公的総括資料〕Andrew R. G. Price、James W. Readman（欧州環境庁、2013年）、[Late lessons from early warnings: science, precaution, innovation](https://www.eea.europa.eu/publications/late-lessons-2)。要約版PDFの第12章、22頁を確認。
 
 ## 留保・未確認事項（Limitations）
 

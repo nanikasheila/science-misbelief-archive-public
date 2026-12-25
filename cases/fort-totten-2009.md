@@ -5,6 +5,12 @@
 - 検索語: ワシントン地下鉄, 列車事故, 信号障害
 - カテゴリ: 危険認識・安全管理の不備, 安全設計・検証の不足
 - 事例区分: 科学・技術事故
+- 類型: 安全対策の再検討, 対応の遅れ
+- 比較軸: 対策の実効性
+- 比較の焦点: 再発防止策が必要な設備全体に行き渡ったか
+- 関連地域: US[1]
+- 年表: 2005 異常接近を受けて試験の強化を検討[1] | 2009 地下鉄で衝突[1] | 2010 NTSBが調査報告[1]
+- 年差: 2→3 発生から調査・対策
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,7 +48,7 @@
 
 ## 出典（Sources）
 
-1. 米国国家運輸安全委員会（NTSB）、[Collision of Two Washington Metropolitan Area Transit Authority Metrorail Trains Near Fort Totten Station](https://www.ntsb.gov/investigations/Pages/DCA09MR007.aspx)（DCA09MR007、RAR-10-02、2010年）。調査ページのWhat HappenedとWhat We Foundを確認。報告書全文は未照合。
+1. 〔公的調査概要〕米国国家運輸安全委員会（NTSB）、[Collision of Two Washington Metropolitan Area Transit Authority Metrorail Trains Near Fort Totten Station](https://www.ntsb.gov/investigations/Pages/DCA09MR007.aspx)（DCA09MR007、RAR-10-02、2010年）。調査ページのWhat HappenedとWhat We Foundを確認。報告書全文は未照合。
 
 ## 留保・未確認事項（Limitations）
 

@@ -5,6 +5,12 @@
 - 検索語: サミュエル・ジョージ・モートン, 人間の測りまちがい, 頭蓋骨, 科学的人種主義, Gould, Morton
 - カテゴリ: 理論バイアス, 社会的・政治的圧力
 - 事例区分: 計測の偏りと人種主義的な解釈の区別
+- 類型: 範囲・解釈の修正
+- 比較軸: 史料の読み方
+- 比較の焦点: 測定自体の偏りと解釈の偏りを別々に確かめたか
+- 関連地域: US[1]
+- 年表: 1978 グールドが計測の偏りを批判[1] | 2011 頭蓋を再計測[2] | 2018 再発見された記録を検討[1]
+- 年差: 1→3 報告から再検討
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,10 +48,10 @@
 
 ## 出典（Sources）
 
-1. P. W. Mitchell（2018年）、[The fault in his seeds: Lost notes to the case of bias in Samuel George Morton’s cranial race science](https://pmc.ncbi.nlm.nih.gov/articles/PMC6171794/)。PMC公開版の要旨とグールドによる批判の時期、測定記録と同時代の解釈の比較を確認。
-2. J. E. Lewis ほか（2011年）、[The Mismeasure of Science: Stephen Jay Gould versus Samuel George Morton on Skulls and Bias](https://pmc.ncbi.nlm.nih.gov/articles/PMC3110184/)。PMC公開版で頭蓋の再測定の目的、予想した測定の偏りと著者らの評価を確認。
-3. PLOS Biology（2011年）、[Correction: The Mismeasure of Science: Stephen Jay Gould versus Samuel George Morton on Skulls and Bias](https://pmc.ncbi.nlm.nih.gov/articles/PMC3131253/)。PMC公開版の担当編集者の記載漏れに関する訂正を確認。
-4. Weisberg M. (2014), Remeasuring man. [Europe PMC](https://europepmc.org/article/MED/24761929)。収載要旨を確認。
+1. 〔原著本文〕P. W. Mitchell（2018年）、[The fault in his seeds: Lost notes to the case of bias in Samuel George Morton’s cranial race science](https://pmc.ncbi.nlm.nih.gov/articles/PMC6171794/)。PMC公開版の要旨とグールドによる批判の時期、測定記録と同時代の解釈の比較を確認。
+2. 〔原著本文〕J. E. Lewis ほか（2011年）、[The Mismeasure of Science: Stephen Jay Gould versus Samuel George Morton on Skulls and Bias](https://pmc.ncbi.nlm.nih.gov/articles/PMC3110184/)。PMC公開版で頭蓋の再測定の目的、予想した測定の偏りと著者らの評価を確認。
+3. 〔原資料〕PLOS Biology（2011年）、[Correction: The Mismeasure of Science: Stephen Jay Gould versus Samuel George Morton on Skulls and Bias](https://pmc.ncbi.nlm.nih.gov/articles/PMC3131253/)。PMC公開版の担当編集者の記載漏れに関する訂正を確認。
+4. 〔要旨〕Weisberg M. (2014), Remeasuring man. [Europe PMC](https://europepmc.org/article/MED/24761929)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

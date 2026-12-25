@@ -5,6 +5,11 @@
 - 検索語: 展開論法, 展開論証, unfolding argument, 再帰型ネットワーク, フィードフォワード, 可塑性, 因果構造
 - カテゴリ: 検証困難・反証不能性
 - 事例区分: 入出力の同等性を前提とする批判と応答
+- 類型: 未決着
+- 比較軸: 検証可能な予測
+- 比較の焦点: 同じ反応をする回路を作れるという批判はどの条件で成立するか
+- 年表: 2019 回路の展開に基づく批判[1] | 2026 素早く変化する結合の条件を検討[5]
+- 年差: 1→2 報告から再検討
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,11 +47,11 @@
 
 ## 出典（Sources）
 
-1. Doerig A et al. (2019), The unfolding argument: Why IIT and other causal structure theories cannot explain consciousness. [Europe PMC](https://europepmc.org/article/MED/31078047)。収載要旨を確認。
-2. Kleiner J. (2020), Brain states matter. A reply to the unfolding argument. [Europe PMC](https://europepmc.org/article/MED/32980665)。収載要旨を確認。
-3. Usher M. (2021), Refuting the unfolding-argument on the irrelevance of causal structure to consciousness. [Europe PMC](https://europepmc.org/article/MED/34627098)。収載要旨を確認。
-4. Herzog MH et al. (2022), First-person experience cannot rescue causal structure theories from the unfolding argument. [Europe PMC](https://europepmc.org/article/MED/35032833)。収載要旨を確認。
-5. O'Reilly-Shah VN et al. (2026), A caveat regarding the unfolding argument: implications of plasticity. [Europe PMC](https://europepmc.org/article/MED/42311779)。収載要旨を確認。
+1. 〔要旨〕Doerig A et al. (2019), The unfolding argument: Why IIT and other causal structure theories cannot explain consciousness. [Europe PMC](https://europepmc.org/article/MED/31078047)。収載要旨を確認。
+2. 〔要旨〕Kleiner J. (2020), Brain states matter. A reply to the unfolding argument. [Europe PMC](https://europepmc.org/article/MED/32980665)。収載要旨を確認。
+3. 〔要旨〕Usher M. (2021), Refuting the unfolding-argument on the irrelevance of causal structure to consciousness. [Europe PMC](https://europepmc.org/article/MED/34627098)。収載要旨を確認。
+4. 〔要旨〕Herzog MH et al. (2022), First-person experience cannot rescue causal structure theories from the unfolding argument. [Europe PMC](https://europepmc.org/article/MED/35032833)。収載要旨を確認。
+5. 〔要旨〕O'Reilly-Shah VN et al. (2026), A caveat regarding the unfolding argument: implications of plasticity. [Europe PMC](https://europepmc.org/article/MED/42311779)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

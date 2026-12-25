@@ -5,6 +5,11 @@
 - 検索語: 準結晶, シェヒトマン, シェクトマン, 五回対称, 5回対称, 正二十面体, 双晶, 非周期構造, 回折
 - カテゴリ: 理論バイアス, 社会的・政治的圧力
 - 事例区分: 当初排除された原子配列が支持され結晶の定義が広がった例
+- 類型: 後に支持
+- 比較軸: 測定と定義
+- 比較の焦点: 規則性を認める条件に同じ配列の周期的な反復も必要か
+- 関連地域: US[3]
+- 年表: 1982 特異な回折像を観察[1][3] | 1984 研究を公表[2][3] | 1992 結晶の定義が変化[3]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,10 +47,10 @@
 
 ## 出典（Sources）
 
-1. Shechtman D（2011年）、[The Discovery of Quasi-Periodic Materials（ノーベル賞講演スライド、PDF）](https://www.nobelprize.org/uploads/2018/06/shechtman-lecture_slides.pdf)。本人の回顧資料で双晶の比較図、暗視野像の解釈、論文投稿と批判の経緯を確認。
-2. Shechtman D ほか（1984年）、[Metallic Phase with Long-Range Orientational Order and No Translational Symmetry](https://doi.org/10.1103/physrevlett.53.1951)。Crossrefの書誌と受賞解説の文献表で著者、発表年、論文名を確認。
-3. スウェーデン王立科学アカデミー（2011年）、[Crystals of golden proportions](https://www.nobelprize.org/prizes/chemistry/2011/popular-information/)。化学賞の一般向け解説で初期の観察、反応、1984年の発表と1992年の結晶の定義を確認。
-4. スウェーデン王立科学アカデミー（2011年）、[The Discovery of Quasicrystals（PDF）](https://www.nobelprize.org/uploads/2018/06/advanced-chemistryprize2011-1.pdf)。化学賞の専門解説で図3と4、試料の向きと対称性、別の対称性を持つ準結晶の報告を確認。
+1. 〔原資料〕Shechtman D（2011年）、[The Discovery of Quasi-Periodic Materials（ノーベル賞講演スライド、PDF）](https://www.nobelprize.org/uploads/2018/06/shechtman-lecture_slides.pdf)。本人の回顧資料で双晶の比較図、暗視野像の解釈、論文投稿と批判の経緯を確認。
+2. 〔書誌のみ〕Shechtman D ほか（1984年）、[Metallic Phase with Long-Range Orientational Order and No Translational Symmetry](https://doi.org/10.1103/physrevlett.53.1951)。Crossrefの書誌と受賞解説の文献表で著者、発表年、論文名を確認。
+3. 〔機関解説〕スウェーデン王立科学アカデミー（2011年）、[Crystals of golden proportions](https://www.nobelprize.org/prizes/chemistry/2011/popular-information/)。化学賞の一般向け解説で初期の観察、反応、1984年の発表と1992年の結晶の定義を確認。
+4. 〔機関解説〕スウェーデン王立科学アカデミー（2011年）、[The Discovery of Quasicrystals（PDF）](https://www.nobelprize.org/uploads/2018/06/advanced-chemistryprize2011-1.pdf)。化学賞の専門解説で図3と4、試料の向きと対称性、別の対称性を持つ準結晶の報告を確認。
 
 ## 留保・未確認事項（Limitations）
 

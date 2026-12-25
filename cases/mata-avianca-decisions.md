@@ -5,6 +5,12 @@
 - 検索語: Mata v. Avianca, マタ対アビアンカ, ニューヨーク, ChatGPT, 架空判例, 判決文, 弁護士制裁, AIの幻覚
 - カテゴリ: 技術的誤伝・概念誤解
 - 事例区分: 生成された判例を検索済みの記録とみなした事件と提出後の行動への制裁
+- 類型: 範囲・解釈の修正
+- 比較軸: 引用と根拠
+- 比較の焦点: 生成した判例名や引用を裁判所の原文に照らしたか
+- 関連地域: US[1]
+- 年表: 2023 架空判例を含む書面の提出[1] | 2023 裁判所の制裁命令[1]
+- 年差: 1→2 発生から調査・対策
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,7 +48,7 @@
 
 ## 出典（Sources）
 
-1. 米連邦地裁ニューヨーク南部地区（2023年6月22日）、[Mata v. Avianca, Inc., Opinion and Order on Sanctions, Doc. 54（Justia掲載）](https://law.justia.com/cases/federal/district-courts/new-york/nysdce/1:2022cv01461/575368/54/)。提出経緯、弁護士の証言、警告後の対応と裁判所の判断、制裁額を確認。
+1. 〔原資料〕米連邦地裁ニューヨーク南部地区（2023年6月22日）、[Mata v. Avianca, Inc., Opinion and Order on Sanctions, Doc. 54（Justia掲載）](https://law.justia.com/cases/federal/district-courts/new-york/nysdce/1:2022cv01461/575368/54/)。提出経緯、弁護士の証言、警告後の対応と裁判所の判断、制裁額を確認。
 
 ## 留保・未確認事項（Limitations）
 

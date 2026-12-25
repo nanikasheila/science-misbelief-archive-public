@@ -5,6 +5,12 @@
 - 検索語: プレスリリース, 誇大報道, 科学ニュース, 因果と相関
 - カテゴリ: メディアによる熱狂, 技術的誤伝・概念誤解
 - 事例区分: 科学情報の伝達過程
+- 類型: 範囲・解釈の修正
+- 比較軸: 情報の伝わり方
+- 比較の焦点: 論文からニュースまでのどこで因果の表現が強まるか
+- 関連地域: GB[1], NL[2]
+- 年表: 2014 英国の研究と広報と記事を比較[1] | 2014 図の見出しを訂正[3] | 2018 オランダの結果を公表[2] | 2019 英国の別の標本で追試[4]
+- 年差: 1→4 報告から追試
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -44,10 +50,10 @@
 
 ## 出典（Sources）
 
-1. Sumner P et al. (2014), The association between exaggeration in health related science news and academic press releases: retrospective observational study. [Europe PMC](https://europepmc.org/article/MED/25498121)。収載要旨の該当記述を確認。
-2. Schat J et al. (2018), Exaggerated health news: association between exaggeration in university press releases and exaggeration in news media coverage. [Europe PMC](https://europepmc.org/article/MED/30295017)。収載要旨の該当記述を確認。
-3. BMJ（2014年）[訂正 g7666](https://www.bmj.com/content/349/bmj.g7666)。訂正文と対象論文の対応を確認。
-4. Bratton L et al. (2019), [The association between exaggeration in health-related science news and academic press releases: a replication study](https://pmc.ncbi.nlm.nih.gov/articles/PMC6833989/)。第2版の要旨、序論、結果を確認。
+1. 〔要旨〕Sumner P et al. (2014), The association between exaggeration in health related science news and academic press releases: retrospective observational study. [Europe PMC](https://europepmc.org/article/MED/25498121)。収載要旨の該当記述を確認。
+2. 〔要旨〕Schat J et al. (2018), Exaggerated health news: association between exaggeration in university press releases and exaggeration in news media coverage. [Europe PMC](https://europepmc.org/article/MED/30295017)。収載要旨の該当記述を確認。
+3. 〔原資料〕BMJ（2014年）[訂正 g7666](https://www.bmj.com/content/349/bmj.g7666)。訂正文と対象論文の対応を確認。
+4. 〔原著本文〕Bratton L et al. (2019), [The association between exaggeration in health-related science news and academic press releases: a replication study](https://pmc.ncbi.nlm.nih.gov/articles/PMC6833989/)。第2版の要旨、序論、結果を確認。
 
 ## 留保・未確認事項（Limitations）
 

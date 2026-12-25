@@ -5,6 +5,12 @@
 - 検索語: ビッグバン, 原始重力波, 宇宙背景放射
 - カテゴリ: 解析ミス・統計錯誤
 - 事例区分: 観測の起源解釈の修正
+- 類型: 範囲・解釈の修正
+- 比較軸: 信号と背景
+- 比較の焦点: 偏光のうち銀河の塵に由来する寄与を分離できるか
+- 関連地域: AQ[3]
+- 年表: 2014 Bモード偏光を報告[3] | 2015 銀河の塵を含め再解釈[1] | 2021 多周波の観測で上限を更新[4]
+- 年差: 1→2 報告から修正
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -47,10 +53,10 @@ ESAは、期待された原始重力波検出が頑健ではなくなった経�
 
 ## 出典（Sources）
 
-1. BICEP2/Keck and Planck Collaborations（2015）[A Joint Analysis of BICEP2/Keck Array and Planck Data](https://arxiv.org/abs/1502.00612), Physical Review Letters 114, 101301. DOI: 10.1103/PhysRevLett.114.101301。原研究の公開要旨を確認。塵、テンソル成分の非検出、重力レンズ成分、上限の記述を参照。
-2. ESA（2015-01-30）[Planck: gravitational waves remain elusive](https://www.esa.int/Science_Exploration/Space_Science/Planck/Planck_gravitational_waves_remain_elusive)。当事機関の発表本文を確認。初期モデル、Planckの塵観測、共同解析の位置づけ。
-3. Ade PA et al. (2014), Detection of B-mode polarization at degree angular scales by BICEP2. [Europe PMC](https://europepmc.org/article/MED/24996078)。収載要旨で対象天域の観測、塵モデルの制約と留保を確認。
-4. Ade PAR et al. (2021), Improved Constraints on Primordial Gravitational Waves using Planck, WMAP, and BICEP/Keck Observations through the 2018 Observing Season. [Europe PMC](https://europepmc.org/article/MED/34678017)。収載要旨で観測期間、前景モデルと制約値を確認。
+1. 〔要旨〕BICEP2/Keck and Planck Collaborations（2015）[A Joint Analysis of BICEP2/Keck Array and Planck Data](https://arxiv.org/abs/1502.00612), Physical Review Letters 114, 101301. DOI: 10.1103/PhysRevLett.114.101301。原研究の公開要旨を確認。塵、テンソル成分の非検出、重力レンズ成分、上限の記述を参照。
+2. 〔原資料〕ESA（2015-01-30）[Planck: gravitational waves remain elusive](https://www.esa.int/Science_Exploration/Space_Science/Planck/Planck_gravitational_waves_remain_elusive)。当事機関の発表本文を確認。初期モデル、Planckの塵観測、共同解析の位置づけ。
+3. 〔要旨〕Ade PA et al. (2014), Detection of B-mode polarization at degree angular scales by BICEP2. [Europe PMC](https://europepmc.org/article/MED/24996078)。収載要旨で対象天域の観測、塵モデルの制約と留保を確認。
+4. 〔要旨〕Ade PAR et al. (2021), Improved Constraints on Primordial Gravitational Waves using Planck, WMAP, and BICEP/Keck Observations through the 2018 Observing Season. [Europe PMC](https://europepmc.org/article/MED/34678017)。収載要旨で観測期間、前景モデルと制約値を確認。
 
 ## 留保・未確認事項（Limitations）
 

@@ -5,6 +5,11 @@
 - 検索語: エシアックティー, Essiac, フローエッセンス, ハーブティー
 - カテゴリ: 原因帰属・モデルの不完全さ
 - 事例区分: 症例再検討（既往治療と経過）
+- 類型: 裏付け不足
+- 比較軸: 相関と因果
+- 比較の焦点: 症状が安定した患者の先行治療をどう考慮したか
+- 関連地域: CA[1]
+- 年表: 1938 委員会が体験談を聴取[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +47,8 @@
 
 ## 出典（Sources）
 
-1. 米国立がん研究所（NCI）掲載、PDQ編集委員会、[Essiac/Flor Essence, Health Professional Version](https://www.cancer.gov/about-cancer/treatment/cam/hp/essiac-pdq)。沿革、カナダの症例要約の再点検と人数の異同（更新終了資料）を確認。
-2. Ulbricht C et al. (2009), Essiac: systematic review by the natural standard research collaboration. [Europe PMC](https://europepmc.org/article/MED/19476742)。収載要旨を確認。
+1. 〔機関解説〕米国立がん研究所（NCI）掲載、PDQ編集委員会、[Essiac/Flor Essence, Health Professional Version](https://www.cancer.gov/about-cancer/treatment/cam/hp/essiac-pdq)。沿革、カナダの症例要約の再点検と人数の異同（更新終了資料）を確認。
+2. 〔要旨〕Ulbricht C et al. (2009), Essiac: systematic review by the natural standard research collaboration. [Europe PMC](https://europepmc.org/article/MED/19476742)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

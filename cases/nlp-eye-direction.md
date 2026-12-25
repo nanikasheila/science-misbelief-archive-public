@@ -5,6 +5,10 @@
 - 検索語: 神経言語プログラミング, 嘘の見抜き方, 視線, 右上, 左上, NLP, アイアクセシングキュー
 - カテゴリ: 観測誤認, 技術的誤伝・概念誤解
 - 事例区分: 行動の手掛かりと判定精度の実験
+- 類型: 主張の否定
+- 比較軸: 測定と定義
+- 比較の焦点: 想像した人の視線の動きからうそを識別できるか
+- 年表: 2012 視線の記録と判定者の比較を公表[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,7 +46,7 @@
 
 ## 出典（Sources）
 
-1. R. Wiseman ほか（2012年）、[The Eyes Don’t Have It: Lie Detection and Neuro-Linguistic Programming](https://pmc.ncbi.nlm.nih.gov/articles/PMC3394779/)。PMC公開版の要旨、序論の提唱者と実践者の区別、記者会見で予測した視線の向きを確認。
+1. 〔原著本文〕R. Wiseman ほか（2012年）、[The Eyes Don’t Have It: Lie Detection and Neuro-Linguistic Programming](https://pmc.ncbi.nlm.nih.gov/articles/PMC3394779/)。PMC公開版の要旨、序論の提唱者と実践者の区別、記者会見で予測した視線の向きを確認。
 
 ## 留保・未確認事項（Limitations）
 

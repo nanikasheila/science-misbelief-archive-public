@@ -5,6 +5,11 @@
 - 検索語: 高齢者プライミング, 老人プライミング, バーグ, 歩行速度, Bargh, プライミング効果, 実験者効果
 - カテゴリ: 観測誤認, 理論バイアス
 - 事例区分: 行動プライミングと実験者の期待
+- 類型: 追試で未再現, 範囲・解釈の修正
+- 比較軸: 期待と暗示
+- 比較の焦点: 実験者の予想と計時の方法は歩く速さの結果に影響するか
+- 年表: 1996 退室後の歩き方を報告[1] | 2012 自動計時と実験者の期待を比較[2]
+- 年差: 1→2 報告から追試
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +47,8 @@
 
 ## 出典（Sources）
 
-1. Bargh JA et al. (1996), Automaticity of social behavior: direct effects of trait construct and stereotype-activation on action. [Europe PMC](https://europepmc.org/article/MED/8765481)。収載要旨を確認。
-2. S. Doyen ほか（2012年）、[Behavioral Priming: It's All in the Mind, but Whose Mind?](https://pmc.ncbi.nlm.nih.gov/articles/PMC3261136/)。PMC公開版の要旨、第1・第2実験の時間測定、図2・3と手動計測の誤差の説明を確認。
+1. 〔要旨〕Bargh JA et al. (1996), Automaticity of social behavior: direct effects of trait construct and stereotype-activation on action. [Europe PMC](https://europepmc.org/article/MED/8765481)。収載要旨を確認。
+2. 〔原著本文〕S. Doyen ほか（2012年）、[Behavioral Priming: It's All in the Mind, but Whose Mind?](https://pmc.ncbi.nlm.nih.gov/articles/PMC3261136/)。PMC公開版の要旨、第1・第2実験の時間測定、図2・3と手動計測の誤差の説明を確認。
 
 ## 留保・未確認事項（Limitations）
 

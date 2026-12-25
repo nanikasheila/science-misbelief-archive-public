@@ -5,6 +5,10 @@
 - 検索語: 一発大波, 怪物波, フリーク波, 異常波浪, ローグウェーブ, ドラウプナー波, 北海, ならず者波
 - カテゴリ: 理論バイアス, 原因帰属・モデルの不完全さ
 - 事例区分: 極端な波の実在が計測で支持された対照例
+- 類型: 後に支持, 対照例
+- 比較軸: 独立した証拠
+- 比較の焦点: 平均的な海の統計ではまれな一波を別の方法でも捉えられるか
+- 年表: 1995 北海の一波を観測[2][4] | 2004 衛星調査の結果を公表[2] | 2018 水槽実験の研究を発表[4]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,10 +46,10 @@
 
 ## 出典（Sources）
 
-1. 米国海洋大気庁（NOAA）、[What is a rogue wave?](https://oceanservice.noaa.gov/facts/roguewaves.html)。海上の伝承と科学的受容、周囲の波との高さの比較に関する公式解説を確認。
-2. 欧州宇宙機関（ESA、2004年7月21日）、[Ship-sinking monster waves revealed by ESA satellites](https://www.esa.int/Applications/Observing_the_Earth/Ship-sinking_monster_waves_revealed_by_ESA_satellites)。北海の観測装置と波高、MaxWave計画による衛星調査の公式解説を確認。
-3. Adcock TAA ほか（2011年）、[Did the Draupner wave occur in a crossing sea?](https://doi.org/10.1098/rspa.2011.0049)。Crossref収載要旨で方向の広がりに関する直接測定の不足と交差の仮説を確認。
-4. McAllister ML ほか（2018年オンライン）、[Laboratory recreation of the Draupner wave and the role of breaking in crossing seas](https://doi.org/10.1017/jfm.2018.886)。公開本文の冒頭、図6・表3の比較、水槽で縮尺を合わせて再現した波形と交差条件を確認。
+1. 〔機関解説〕米国海洋大気庁（NOAA）、[What is a rogue wave?](https://oceanservice.noaa.gov/facts/roguewaves.html)。海上の伝承と科学的受容、周囲の波との高さの比較に関する公式解説を確認。
+2. 〔機関解説〕欧州宇宙機関（ESA、2004年7月21日）、[Ship-sinking monster waves revealed by ESA satellites](https://www.esa.int/Applications/Observing_the_Earth/Ship-sinking_monster_waves_revealed_by_ESA_satellites)。北海の観測装置と波高、MaxWave計画による衛星調査の公式解説を確認。
+3. 〔要旨〕Adcock TAA ほか（2011年）、[Did the Draupner wave occur in a crossing sea?](https://doi.org/10.1098/rspa.2011.0049)。Crossref収載要旨で方向の広がりに関する直接測定の不足と交差の仮説を確認。
+4. 〔原著本文〕McAllister ML ほか（2018年オンライン）、[Laboratory recreation of the Draupner wave and the role of breaking in crossing seas](https://doi.org/10.1017/jfm.2018.886)。公開本文の冒頭、図6・表3の比較、水槽で縮尺を合わせて再現した波形と交差条件を確認。
 
 ## 留保・未確認事項（Limitations）
 

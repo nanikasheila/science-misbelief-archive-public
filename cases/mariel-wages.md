@@ -5,6 +5,12 @@
 - 検索語: マリエル, キューバ, 難民, 移民, ボルハス, マイアミ, 労働供給, Mariel boatlift
 - カテゴリ: 解析ミス・統計錯誤, 原因帰属・モデルの不完全さ
 - 事例区分: 標本を絞る利点と不確実性をめぐる論争
+- 類型: 未決着
+- 比較軸: 集団の選び方
+- 比較の焦点: 影響を受けやすい層に絞ると標本の構成がどれほど変わるか
+- 関連地域: CU[1], US[1]
+- 年表: 1980 マリエルからの移住[1] | 1990 都市を比較した分析を発表[1] | 2017 部分集団の推計と批判[2][3] | 2019 標本構成について応答[4] | 2021 経済学賞委員会が解説[5]
+- 年差: 2→3 報告から再検討
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,11 +48,11 @@ Borjasは高校を修了していない層で賃金が10〜30％下がったと�
 
 ## 出典（Sources）
 
-1. Card D（1990年）、[The Impact of the Mariel Boatlift on the Miami Labor Market（PDF）](https://davidcard.berkeley.edu/papers/mariel-impact.pdf)。著者公開版冒頭の移住規模、賃金と失業率に関する結論を確認。
-2. Borjas GJ（2017年）、[The Wage Impact of the Marielitos: A Reappraisal](https://doi.org/10.1177/0019793917692945)。Crossref収載要旨で学歴を絞った理由と賃金の推計を確認。
-3. Clemens M（2017年5月22日）、[What the Mariel Boatlift of Cuban Refugees Can Teach Us about the Economics of Immigration](https://www.cgdev.org/blog/what-mariel-boatlift-cuban-refugees-can-teach-us-about-economics-immigration)。Center for Global Developmentの解説で学歴別に絞った後の標本構成に対する批判を確認。
-4. Borjas GJ（2019年）、[The Wage Impact of the Marielitos: The Role of Race](https://doi.org/10.1177/0019793919825753)。Crossref収載要旨で標本構成に関する批判への反論と調整後の結論を確認。
-5. スウェーデン王立科学アカデミー経済学賞委員会（2021年）、[Answering Causal Questions Using Observational Data（PDF）](https://www.nobelprize.org/uploads/2021/10/advanced-economicsciencesprize2021.pdf)。マリエル移住を使った自然実験と脚注22で標本規模と再分析に関する評価を確認。
+1. 〔原著本文〕Card D（1990年）、[The Impact of the Mariel Boatlift on the Miami Labor Market（PDF）](https://davidcard.berkeley.edu/papers/mariel-impact.pdf)。著者公開版冒頭の移住規模、賃金と失業率に関する結論を確認。
+2. 〔要旨〕Borjas GJ（2017年）、[The Wage Impact of the Marielitos: A Reappraisal](https://doi.org/10.1177/0019793917692945)。Crossref収載要旨で学歴を絞った理由と賃金の推計を確認。
+3. 〔二次資料〕Clemens M（2017年5月22日）、[What the Mariel Boatlift of Cuban Refugees Can Teach Us about the Economics of Immigration](https://www.cgdev.org/blog/what-mariel-boatlift-cuban-refugees-can-teach-us-about-economics-immigration)。Center for Global Developmentの解説で学歴別に絞った後の標本構成に対する批判を確認。
+4. 〔要旨〕Borjas GJ（2019年）、[The Wage Impact of the Marielitos: The Role of Race](https://doi.org/10.1177/0019793919825753)。Crossref収載要旨で標本構成に関する批判への反論と調整後の結論を確認。
+5. 〔機関解説〕スウェーデン王立科学アカデミー経済学賞委員会（2021年）、[Answering Causal Questions Using Observational Data（PDF）](https://www.nobelprize.org/uploads/2021/10/advanced-economicsciencesprize2021.pdf)。マリエル移住を使った自然実験と脚注22で標本規模と再分析に関する評価を確認。
 
 ## 留保・未確認事項（Limitations）
 

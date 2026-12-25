@@ -5,6 +5,11 @@
 - 検索語: スケッチャーズ, 痩せる靴, 誇大広告, スポーツ用品
 - カテゴリ: メディアによる熱狂, 社会的・政治的圧力
 - 事例区分: 広告における研究の独立性
+- 類型: 期待・宣伝の先行
+- 比較軸: 利害関係と制度
+- 比較の焦点: 試験の費用負担や推薦者の利害関係が読者に伝わったか
+- 関連地域: US[1]
+- 年表: 2012 米国で広告の和解案を提出[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,7 +47,7 @@ Shape-upsの広告は、通常の運動靴と比べた独立の臨床研究を�
 
 ## 出典（Sources）
 
-1. 米連邦取引委員会（FTC、2012年5月）、[Skechers Will Pay $40 Million to Settle FTC Charges That It Deceived Consumers with Ads for “Toning Shoes”](https://www.ftc.gov/news-events/news/press-releases/2012/05/skechers-will-pay-40-million-settle-ftc-charges-it-deceived-consumers-ads-toning-shoes)。当局発表中の広告事例、申立てと和解案を確認。
+1. 〔原資料〕米連邦取引委員会（FTC、2012年5月）、[Skechers Will Pay $40 Million to Settle FTC Charges That It Deceived Consumers with Ads for “Toning Shoes”](https://www.ftc.gov/news-events/news/press-releases/2012/05/skechers-will-pay-40-million-settle-ftc-charges-it-deceived-consumers-ads-toning-shoes)。当局発表中の広告事例、申立てと和解案を確認。
 
 ## 留保・未確認事項（Limitations）
 

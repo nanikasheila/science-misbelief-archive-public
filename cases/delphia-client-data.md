@@ -5,6 +5,12 @@
 - 検索語: Delphia, デルフィア, AIウォッシング, AI washing, ロボアドバイザー, 機械学習, 顧客情報, 投資判断
 - カテゴリ: メディアによる熱狂, 技術的誤伝・概念誤解
 - 事例区分: 投資助言の宣伝でのデータ収集と実利用の混同
+- 類型: 期待・宣伝の先行
+- 比較軸: 情報の伝わり方
+- 比較の焦点: データ活用の構想と収集と実際の利用を区別して説明したか
+- 関連地域: CA[1], US[1]
+- 年表: 2019 顧客データ利用の表示を開始[1] | 2021 検査への回答で未使用を認める[1] | 2024 SECが命令[1]
+- 年差: 1→3 報告から修正
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +48,8 @@
 
 ## 出典（Sources）
 
-1. 米証券取引委員会（SEC、2024年3月18日）、[In the Matter of Delphia (USA) Inc., Release No. 6573（PDF）](https://www.sec.gov/files/litigation/admin/2024/ia-6573.pdf)。第3〜14項で顧客情報の収集、投資への利用状況、開示資料と後の宣伝の関係を確認。
-2. SEC（2024年3月18日）、[SEC Charges Two Investment Advisers with Making False and Misleading Statements About Their Use of Artificial Intelligence](https://www.sec.gov/newsroom/press-releases/2024-36)。Delphiaを対象とした認定、同意の範囲、社別の民事制裁金を確認。
+1. 〔原資料〕米証券取引委員会（SEC、2024年3月18日）、[In the Matter of Delphia (USA) Inc., Release No. 6573（PDF）](https://www.sec.gov/files/litigation/admin/2024/ia-6573.pdf)。第3〜14項で顧客情報の収集、投資への利用状況、開示資料と後の宣伝の関係を確認。
+2. 〔原資料〕SEC（2024年3月18日）、[SEC Charges Two Investment Advisers with Making False and Misleading Statements About Their Use of Artificial Intelligence](https://www.sec.gov/newsroom/press-releases/2024-36)。Delphiaを対象とした認定、同意の範囲、社別の民事制裁金を確認。
 
 ## 留保・未確認事項（Limitations）
 

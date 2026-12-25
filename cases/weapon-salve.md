@@ -5,6 +5,11 @@
 - 検索語: 共感の粉, 武器軟膏, 遠隔治療
 - カテゴリ: 疑似科学への接近, 文化的・宗教的誤認との交錯
 - 事例区分: 治療学説史・共感による作用
+- 類型: 裏付け不足
+- 比較軸: 史料の読み方
+- 比較の焦点: 写本の所有・執筆・治療の実施はそれぞれ確認できるか
+- 関連地域: GB[1]
+- 年表: 1591 関連書が全集に収録される[1] | 1656 英訳に武器軟膏の記述[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -45,8 +50,8 @@ Cambridge所蔵写本の処方は、血のついた武器などに複合軟膏�
 
 ## 出典（Sources）
 
-1. Drieshen, C. / Cambridge University Library（2024-10-31）[A Cure from the Crypt: Weapon Salve in the Library of John Dee](https://specialcollections-blog.lib.cam.ac.uk/?p=29262)。所蔵写本MS O.9.39, f.3:22rの転記・現代語訳と図書館解説を確認。処方と共感の説明、論争、著者帰属の留保を参照。写本全体を独立に校訂したものではない。
-2. Lauterjung, I. / Royal Society（2022-01-25）[Powders of sympathy](https://royalsociety.org/blog/2022/01/powders-of-sympathy/)。所蔵記録に基づく学会アーカイブ解説本文。軟膏と粉末の区別、症例報告、懐疑の拡大、代替説明の位置づけを確認。
+1. 〔機関解説〕Drieshen, C. / Cambridge University Library（2024-10-31）[A Cure from the Crypt: Weapon Salve in the Library of John Dee](https://specialcollections-blog.lib.cam.ac.uk/?p=29262)。所蔵写本MS O.9.39, f.3:22rの転記・現代語訳と図書館解説を確認。処方と共感の説明、論争、著者帰属の留保を参照。写本全体を独立に校訂したものではない。
+2. 〔機関解説〕Lauterjung, I. / Royal Society（2022-01-25）[Powders of sympathy](https://royalsociety.org/blog/2022/01/powders-of-sympathy/)。所蔵記録に基づく学会アーカイブ解説本文。軟膏と粉末の区別、症例報告、懐疑の拡大、代替説明の位置づけを確認。
 
 ## 留保・未確認事項（Limitations）
 

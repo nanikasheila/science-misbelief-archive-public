@@ -5,6 +5,11 @@
 - 検索語: フォーゲルヘルト洞窟, フォーゲルヘルド, Vogelherd, オーリニャック文化, シュヴァーベン, ドナウ回廊
 - カテゴリ: 原因帰属・モデルの不完全さ
 - 事例区分: 遺物と人骨の対応関係の修正
+- 類型: 範囲・解釈の修正
+- 比較軸: 一般化の範囲
+- 比較の焦点: 同じ場所の遺物と人骨が同時代だと確かめたか
+- 関連地域: DE[1]
+- 年表: 2004 主要な人骨の直接測定を公表[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,9 +47,9 @@
 
 ## 出典（Sources）
 
-1. Conard NJ et al. (2004), Unexpectedly recent dates for human remains from Vogelherd. [Europe PMC](https://europepmc.org/article/MED/15241412)。収載要旨を確認。
-2. Niven L. (2007), From carcass to cave: large mammal exploitation during the Aurignacian at Vogelherd, Germany. [Europe PMC](https://europepmc.org/article/MED/17663999)。収載要旨を確認。
-3. Schürch B et al. (2025), Reconstructing flexible pathways of Aurignacian blade and bladelet production at Vogelherd. [Europe PMC](https://europepmc.org/article/MED/40956851)。収載要旨を確認。
+1. 〔要旨〕Conard NJ et al. (2004), Unexpectedly recent dates for human remains from Vogelherd. [Europe PMC](https://europepmc.org/article/MED/15241412)。収載要旨を確認。
+2. 〔要旨〕Niven L. (2007), From carcass to cave: large mammal exploitation during the Aurignacian at Vogelherd, Germany. [Europe PMC](https://europepmc.org/article/MED/17663999)。収載要旨を確認。
+3. 〔要旨〕Schürch B et al. (2025), Reconstructing flexible pathways of Aurignacian blade and bladelet production at Vogelherd. [Europe PMC](https://europepmc.org/article/MED/40956851)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

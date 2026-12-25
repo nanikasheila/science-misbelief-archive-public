@@ -5,6 +5,12 @@
 - 検索語: 殺虫剤, 農薬, 生物濃縮, 残留性
 - カテゴリ: 長期残留物質に対する誤評価
 - 事例区分: 環境リスク評価の見直し
+- 類型: 対応の遅れ
+- 比較軸: 長期の影響
+- 比較の焦点: 使用をやめた後も生態系にどれだけ残るか
+- 関連地域: US[2]
+- 年表: 1966 食物連鎖での蓄積を報告[2] | 1972 米国で登録取消命令[1]
+- 年差: 1→2 警告から対応
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +48,8 @@
 
 ## 出典（Sources）
 
-1. 米環境保護庁（EPA）、[DDT – A Brief History and Status](https://www.epa.gov/ingredients-used-pesticide-products/ddt-brief-history-and-status)。初期の用途、登録取消、残留と国際的な例外を確認。
-2. 欧州環境庁（EEA、2002年公開）、[Late lessons from early warnings: the precautionary principle 1896–2000](https://www.eea.europa.eu/publications/environmental_issue_report_2001_22)。掲載PDFの第12章、五大湖の初期警告、規制、結論を確認。
+1. 〔機関解説〕米環境保護庁（EPA）、[DDT – A Brief History and Status](https://www.epa.gov/ingredients-used-pesticide-products/ddt-brief-history-and-status)。初期の用途、登録取消、残留と国際的な例外を確認。
+2. 〔公的総括資料〕欧州環境庁（EEA、2002年公開）、[Late lessons from early warnings: the precautionary principle 1896–2000](https://www.eea.europa.eu/publications/environmental_issue_report_2001_22)。掲載PDFの第12章、五大湖の初期警告、規制、結論を確認。
 
 ## 留保・未確認事項（Limitations）
 

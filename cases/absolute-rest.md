@@ -5,6 +5,10 @@
 - 検索語: 絶対空間, 等速直線運動, ガリレイ変換, van Fraassen
 - カテゴリ: 検証困難・反証不能性
 - 事例区分: 思考実験（経験的に同値な仮説）
+- 類型: 対照例
+- 比較軸: 検証可能な予測
+- 比較の焦点: 宇宙全体に同じ速度を加えた違いを内側から測れるか
+- 年表: 1980 絶対静止をめぐる議論[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,7 +46,7 @@
 
 ## 出典（Sources）
 
-1. Stanford Encyclopedia of Philosophy、[Underdetermination of Scientific Theory](https://plato.stanford.edu/entries/scientific-underdetermination/)。第3.2節の絶対運動と経験的同値性を確認。
+1. 〔二次資料〕Stanford Encyclopedia of Philosophy、[Underdetermination of Scientific Theory](https://plato.stanford.edu/entries/scientific-underdetermination/)。第3.2節の絶対運動と経験的同値性を確認。
 
 ## 留保・未確認事項（Limitations）
 

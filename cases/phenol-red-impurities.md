@@ -5,6 +5,11 @@
 - 検索語: フェノールレッド, フェノール赤, pH指示薬, Phenol Red
 - カテゴリ: 実験汚染
 - 事例区分: 実験結果の原因の再同定
+- 類型: 範囲・解釈の修正
+- 比較軸: 混入と由来
+- 比較の焦点: 反応を起こしたのは製品の主成分か微量成分か
+- 年表: 1986 色素の作用を報告[1] | 1988 不純物との対応を報告[2]
+- 年差: 1→2 報告から修正
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +47,8 @@
 
 ## 出典（Sources）
 
-1. Berthois Y et al. (1986), Phenol red in tissue culture media is a weak estrogen: implications concerning the study of estrogen-responsive cells in culture. [Europe PMC](https://europepmc.org/article/MED/3458212)。収載要旨の該当記述を確認。
-2. Bindal RD et al. (1988), Lipophilic impurities, not phenolsulfonphthalein, account for the estrogenic activity in commercial preparations of phenol red. [Europe PMC](https://europepmc.org/article/MED/3419159)。収載要旨の該当記述を確認。
+1. 〔要旨〕Berthois Y et al. (1986), Phenol red in tissue culture media is a weak estrogen: implications concerning the study of estrogen-responsive cells in culture. [Europe PMC](https://europepmc.org/article/MED/3458212)。収載要旨の該当記述を確認。
+2. 〔要旨〕Bindal RD et al. (1988), Lipophilic impurities, not phenolsulfonphthalein, account for the estrogenic activity in commercial preparations of phenol red. [Europe PMC](https://europepmc.org/article/MED/3419159)。収載要旨の該当記述を確認。
 
 ## 留保・未確認事項（Limitations）
 

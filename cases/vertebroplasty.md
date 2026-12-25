@@ -5,6 +5,11 @@
 - 検索語: 脊椎, 圧迫骨折, 偽手術
 - カテゴリ: 原因帰属・モデルの不完全さ
 - 事例区分: 臨床試験の相違と適用限界
+- 類型: 範囲・解釈の修正
+- 比較軸: 集団の選び方
+- 比較の焦点: 急性という名称が同じでも痛みの強さや評価時点は合っているか
+- 年表: 2009 模擬処置に対する優位を示せず[1] | 2016 強い急性痛を対象に試験[2] | 2018 別の急性期試験を報告[3]
+- 年差: 1→3 報告から再検討
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -44,10 +49,10 @@ VERTOS IVの著者らは、臨床的に意味のある痛みの軽減を「開�
 
 ## 出典（Sources）
 
-1. Buchbinder R et al. (2009), A randomized trial of vertebroplasty for painful osteoporotic vertebral fractures. [Europe PMC](https://europepmc.org/article/MED/19657121)。収載要旨の該当記述を確認。
-2. Clark W et al. (2016), Safety and efficacy of vertebroplasty for acute painful osteoporotic fractures (VAPOUR): a multicentre, randomised, double-blind, placebo-controlled trial. [Europe PMC](https://europepmc.org/article/MED/27544377)。収載要旨の該当記述を確認。
-3. Firanescu CE et al. (2018), Vertebroplasty versus sham procedure for painful acute osteoporotic vertebral compression fractures (VERTOS IV): randomised sham controlled clinical trial. [Europe PMC](https://europepmc.org/article/MED/29743284)。収載要旨の該当記述を確認。
-4. BMJ（2018年7月4日）[VERTOS IVの訂正](https://www.bmj.com/content/362/bmj.k2937)。訂正された著者の姓、要旨・方法・図3の痛みの指標の記述を確認。
+1. 〔要旨〕Buchbinder R et al. (2009), A randomized trial of vertebroplasty for painful osteoporotic vertebral fractures. [Europe PMC](https://europepmc.org/article/MED/19657121)。収載要旨の該当記述を確認。
+2. 〔要旨〕Clark W et al. (2016), Safety and efficacy of vertebroplasty for acute painful osteoporotic fractures (VAPOUR): a multicentre, randomised, double-blind, placebo-controlled trial. [Europe PMC](https://europepmc.org/article/MED/27544377)。収載要旨の該当記述を確認。
+3. 〔要旨〕Firanescu CE et al. (2018), Vertebroplasty versus sham procedure for painful acute osteoporotic vertebral compression fractures (VERTOS IV): randomised sham controlled clinical trial. [Europe PMC](https://europepmc.org/article/MED/29743284)。収載要旨の該当記述を確認。
+4. 〔原資料〕BMJ（2018年7月4日）[VERTOS IVの訂正](https://www.bmj.com/content/362/bmj.k2937)。訂正された著者の姓、要旨・方法・図3の痛みの指標の記述を確認。
 
 ## 留保・未確認事項（Limitations）
 

@@ -5,6 +5,10 @@
 - 検索語: 砂糖と多動, 子供, シュガーハイ
 - カテゴリ: 観測誤認
 - 事例区分: 日常的な通説の検証
+- 類型: 範囲・解釈の修正
+- 比較軸: 期待と暗示
+- 比較の焦点: 評価者の期待が子どもの行動の見え方に影響したか
+- 年表: 1994 親に伝えた説明と行動評価を比較[1] | 1995 盲検試験の結果を統合[2]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +46,8 @@ Wolraichらは別の問いを検討した。子ども・親・研究者が摂取
 
 ## 出典（Sources）
 
-1. Hoover DW et al. (1994), Effects of sugar ingestion expectancies on mother-child interactions. [Europe PMC](https://europepmc.org/article/MED/7963081)。収載要旨の該当記述を確認。
-2. Wolraich ML et al. (1995), The effect of sugar on behavior or cognition in children. A meta-analysis. [Europe PMC](https://europepmc.org/article/MED/7474248)。収載要旨の該当記述を確認。
+1. 〔要旨〕Hoover DW et al. (1994), Effects of sugar ingestion expectancies on mother-child interactions. [Europe PMC](https://europepmc.org/article/MED/7963081)。収載要旨の該当記述を確認。
+2. 〔要旨〕Wolraich ML et al. (1995), The effect of sugar on behavior or cognition in children. A meta-analysis. [Europe PMC](https://europepmc.org/article/MED/7474248)。収載要旨の該当記述を確認。
 
 ## 留保・未確認事項（Limitations）
 

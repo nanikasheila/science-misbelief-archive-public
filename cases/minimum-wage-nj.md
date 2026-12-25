@@ -5,6 +5,12 @@
 - 検索語: 時給, 最低賃金, 最賃, 雇い止め, ファストフード, ニュージャージー, カード, クルーガー, 差の差法
 - カテゴリ: 理論バイアス, 原因帰属・モデルの不完全さ
 - 事例区分: 競争市場を前提とした予想を州境で検討した事例
+- 類型: 範囲・解釈の修正
+- 比較軸: モデルの仮定
+- 比較の焦点: 最低賃金を上げると雇用が減るという予測は何を仮定したか
+- 関連地域: US[1]
+- 年表: 1992 最低賃金を改定[1] | 1994 州間での比較研究を発表[1] | 2000 比較を再検討[3]
+- 年差: 2→3 報告から再検討
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,9 +48,9 @@
 
 ## 出典（Sources）
 
-1. Card D・Krueger AB（1994年）、[Minimum Wages and Employment: A Case Study of the Fast-Food Industry in New Jersey and Pennsylvania（PDF）](https://davidcard.berkeley.edu/papers/njmin-aer.pdf)。著者公開版の冒頭で最低賃金改定と調査範囲、比較方法、雇用減への判断を確認。
-2. スウェーデン王立科学アカデミー（2021年）、[Natural experiments help answer important questions](https://www.nobelprize.org/prizes/economic-sciences/2021/popular-information/)。経済学賞の一般向け解説で従来の見方、州間の比較と後の検討を確認。
-3. スウェーデン王立科学アカデミー経済学賞委員会（2021年）、[Answering Causal Questions Using Observational Data（PDF）](https://www.nobelprize.org/uploads/2021/10/advanced-economicsciencesprize2021.pdf)。図4・5に対応する記述、脚注16で資料への批判と行政記録による再分析への言及を確認。
+1. 〔原著本文〕Card D・Krueger AB（1994年）、[Minimum Wages and Employment: A Case Study of the Fast-Food Industry in New Jersey and Pennsylvania（PDF）](https://davidcard.berkeley.edu/papers/njmin-aer.pdf)。著者公開版の冒頭で最低賃金改定と調査範囲、比較方法、雇用減への判断を確認。
+2. 〔機関解説〕スウェーデン王立科学アカデミー（2021年）、[Natural experiments help answer important questions](https://www.nobelprize.org/prizes/economic-sciences/2021/popular-information/)。経済学賞の一般向け解説で従来の見方、州間の比較と後の検討を確認。
+3. 〔機関解説〕スウェーデン王立科学アカデミー経済学賞委員会（2021年）、[Answering Causal Questions Using Observational Data（PDF）](https://www.nobelprize.org/uploads/2021/10/advanced-economicsciencesprize2021.pdf)。図4・5に対応する記述、脚注16で資料への批判と行政記録による再分析への言及を確認。
 
 ## 留保・未確認事項（Limitations）
 

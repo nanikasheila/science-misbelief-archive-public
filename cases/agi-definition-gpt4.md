@@ -5,6 +5,10 @@
 - 検索語: AGI, 汎用AI, GPT-4, 知能の定義, 人間並み, Sparks of AGI, ベンチマーク
 - カテゴリ: 検証困難・反証不能性
 - 事例区分: 汎用性を測る能力の幅・水準・自律性の区別
+- 類型: 未決着
+- 比較軸: 測定と定義
+- 比較の焦点: 能力の広さと各能力の達成水準をどう区別するか
+- 年表: 2023 初期のGPT-4を評価[1] | 2023 汎用性の段階案を提示[2] | 2025 段階案の改訂版[2]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +46,8 @@ Morrisらは既存の定義を検討し、能力の広さと達成水準を分�
 
 ## 出典（Sources）
 
-1. Sébastien Bubeck ほか（2023年）、[Sparks of Artificial General Intelligence: Early experiments with GPT-4（arXiv、PDF）](https://arxiv.org/pdf/2303.12712)。掲載版の要旨と考察にある初期版GPT-4の評価、知能の定義と測定に関する著者の留保を確認。
-2. Meredith Ringel Morris ほか（2023年初版、2025年改訂）、[Levels of AGI for Operationalizing Progress on the Path to AGI（arXiv、PDF）](https://arxiv.org/pdf/2311.02462)。掲載版の要旨、能力の広さと深さを区別する定義、段階表の例と自律性の位置付けを確認。
+1. 〔原著本文〕Sébastien Bubeck ほか（2023年）、[Sparks of Artificial General Intelligence: Early experiments with GPT-4（arXiv、PDF）](https://arxiv.org/pdf/2303.12712)。掲載版の要旨と考察にある初期版GPT-4の評価、知能の定義と測定に関する著者の留保を確認。
+2. 〔原著本文〕Meredith Ringel Morris ほか（2023年初版、2025年改訂）、[Levels of AGI for Operationalizing Progress on the Path to AGI（arXiv、PDF）](https://arxiv.org/pdf/2311.02462)。掲載版の要旨、能力の広さと深さを区別する定義、段階表の例と自律性の位置付けを確認。
 
 ## 留保・未確認事項（Limitations）
 

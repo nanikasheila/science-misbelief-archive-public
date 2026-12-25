@@ -2,6 +2,9 @@ import {plain, graph, searchData} from './discovery.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {escapeHTML as esc,comparisonPanel,sourceHTML,dataPage} from './annotations.mjs';
+import {publicRecords,exportData} from './public-data.mjs';
+import {outcomes,scopes,topics,historyTitle} from './comparison.mjs';
 import {icon, classify} from './presentation.mjs';
 import {markdownLink, readBytes, loadArchive, readInput, catalogMarkdown, nonPublic} from './archive.mjs';
 
@@ -9,7 +12,6 @@ const root = path.resolve(process.argv[2] ?? fileURLToPath(new URL('..', import.
 const out = path.join(root, '_site');
 const archive = loadArchive(root);
 const allowed = new Set(archive.cases.map(c=>c.slug));
-const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const read = f => readInput(root, f);
 function href(raw) {
   if (/^https?:\/\//.test(raw)) return esc(raw);
@@ -31,13 +33,13 @@ function inline(text) {
   }
   return result + esc(text.slice(end));
 }
-function render(markdown) {
+function render(markdown,record=null) {
   const blocks = markdown.trim().split(/\n\s*\n/);
   const toc = []; let sourceSection = false;
   const html = blocks.map(block => {
     if (/^## /.test(block)) {
       const title = block.slice(3).trim();
-      const id = 'section-'+(toc.length+1);
+      const id = title===historyTitle ? 'review-history' : 'section-'+(toc.length+1);
       sourceSection = title === '出典（Sources）';
       const label = title.replace(/（[A-Za-z ]+）$/, '');
       toc.push({id,label});
@@ -47,15 +49,25 @@ function render(markdown) {
     if (/^- /.test(block)) return '<ul>'+block.split(/\n(?=- )/).map(l=>`<li>${inline(l.replace(/^- /,'').replaceAll('\n',' '))}</li>`).join('')+'</ul>';
     if (/^\d+\. /.test(block)) return '<ol>'+block.split(/\n(?=\d+\. )/).map(l=>{
       const m=l.match(/^(\d+)\. ([\s\S]*)$/);
-      return `<li${sourceSection ? ` id="source-${m[1]}"` : ''} value="${m[1]}">${inline(m[2].replaceAll('\n',' '))}</li>`;
+      const value=m[2].replaceAll('\n',' ');
+      return `<li${sourceSection ? ` id="source-${m[1]}"` : ''} value="${m[1]}">${sourceSection?sourceHTML(value,inline):inline(value)}</li>`;
     }).join('')+'</ol>';
     if (/^(?:#|\||```)/.test(block)) throw new Error('Unsupported public Markdown block: '+block.slice(0,50));
     return '<p>'+inline(block.replaceAll('\n',' '))+'</p>';
   }).join('\n');
+  if (record?.comparison) {
+    // Keep every existing numbered section anchor intact.
+    const second=toc[1];
+    const marker='<h2 id="'+second.id+'">';
+    toc.splice(1,0,{id:'comparison',label:'比較の視点'});
+    return {html:html.replace(marker,()=>comparisonPanel(record)+marker),toc};
+  }
   return {html,toc};
 }
-const cases = archive.cases.map(c => ({...c,...classify(c.meta['分野']),summary:plain(c.sections['概要（Overview）']).replace(/\[\d+(?::[^\]]+)?\]/g,''),...render(c.body)}));
+const cases = archive.cases.map(c => ({...c,...classify(c.meta['分野']),summary:plain(c.sections['概要（Overview）']).replace(/\[\d+(?::[^\]]+)?\]/g,''),...render(c.body,c)}));
 const title = '科学的誤認アーカイブ';
+const network=graph(cases);
+const records=publicRecords(archive,network);
 function page(name,content,prefix='',scripts='') {
   const home = name === '事例を探す';
   return `<!doctype html>
@@ -67,12 +79,13 @@ function page(name,content,prefix='',scripts='') {
   <a class="brand" href="${prefix}index.html">${icon('logo')}${title}</a>
   <nav aria-label="メイン">
     <a href="${home?'#browse':prefix+'index.html#browse'}"${home?' aria-current="page"':''}>事例一覧</a>
-    <a href="${prefix}about.html"${!home&&!prefix?' aria-current="page"':''}><span>この資料集について</span><span class="short">概要</span></a>
+    <a href="${prefix}data.html"${name==='公開データ'?' aria-current="page"':''}>データ</a>
+    <a href="${prefix}about.html"${name==='この資料集について'?' aria-current="page"':''}><span>この資料集について</span><span class="short">概要</span></a>
     ${home?`<button id="shuffle" aria-label="ランダムに読む" title="表示中の事例からランダムに読む" hidden>${icon('shuffle')}<span>ランダムに読む</span></button>`:''}
   </nav>
 </div></header>
 ${content}
-<footer class="site-footer"><div class="wrap"><strong>${title}</strong><a href="${prefix}about.html">読み方と利用について</a>
+<footer class="site-footer"><div class="wrap"><strong>${title}</strong><a href="${prefix}about.html">読み方と利用について</a><a href="${prefix}data.html">公開データと出典の読み方</a>
 <p>本文のライセンスは未決定です。</p></div></footer>${scripts}</body></html>\n`;
 }
 function badge(c) {
@@ -81,7 +94,7 @@ function badge(c) {
 }
 const tags = c => '<div class="tags">'+c.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')+'</div>';
 const allTags = [...new Set(cases.flatMap(c=>c.tags))].sort((a,b)=>a.localeCompare(b,'ja'));
-const subjects = [...new Set(cases.map(c=>c.subject))].sort((a,b)=>a.localeCompare(b,'ja'));
+const subjects = [...new Set(cases.flatMap(c=>c.subjects))].sort((a,b)=>a.localeCompare(b,'ja'));
 // A varied starting selection. The complete collection remains discoverable from Markdown.
 const intro = ['mars-canals','phrenology','tacoma-narrows-1940','semmelweis-handwashing',
   'aloha-243-1988','phlogiston','cast-arrhythmia','bicep2-dust','ginkgo-dementia',
@@ -108,6 +121,7 @@ const index = page('事例を探す',`
   <div><p class="eyebrow">Science Misbelief Archive</p>
     <h1>なぜ信じられ、<br>どう確かめられたのか。</h1>
     <p>科学史に残る誤認や学説の変化、科学・技術事故を、<br>当時の主張と検証の記録からたどる資料集です。</p>
+    <div class="totals"><b>出典確認済み ${records.counts.confirmed}件</b><span>未検証候補 ${records.counts.candidates}件</span></div>
   </div>
   <img src="observatory.webp" width="1450" height="630" alt="" fetchpriority="high">
 </section>
@@ -120,6 +134,15 @@ const index = page('事例を探す',`
   ${select('category','分類',allTags)}
   ${select('status','確認状態',['出典確認済み','未検証候補'])}
   <button type="button" id="clear-filters" title="検索条件をリセット">${icon('reset')}リセット</button>
+  <details id="more-filters"><summary>類型・比較軸・地域・出典で絞り込む <span id="more-count"></span></summary>
+  <div>
+    ${select('type','類型',Object.keys(outcomes).filter(t=>cases.some(c=>c.comparison?.types.includes(t))))}
+    ${select('topic','比較軸',topics.filter(t=>cases.some(c=>c.comparison?.topic===t)))}
+    <label><span class="sr">関連地域</span><select id="place"><option value="">すべての関連地域</option>${[...records.definitions.regions].sort((a,b)=>a.name.localeCompare(b.name,'ja')).map(r=>`<option value="${r.code}">${esc(r.name)}</option>`).join('')}</select>${icon('down')}</label>
+    ${select('scope','確認範囲',Object.keys(scopes).filter(t=>cases.some(c=>c.references.some(r=>r.scope===t))))}
+  </div>
+  <p>類型・比較軸・地域は確認済みの記事が対象です。<a href="data.html#outcomes">類型・確認範囲の意味</a></p>
+  </details>
   <div id="search-help" hidden>空白で複数の語を指定できます。別名・読み・近い語も検索します。</div>
 </form>
 <noscript>全件を表示しています。記事と出典はそのまま読めます。</noscript>
@@ -138,7 +161,8 @@ const index = page('事例を探す',`
 </div></main>`,'','<script src="finder.js" defer></script><script src="search-data.js" defer></script><script src="search.js" defer></script>');
 const outputs = new Map([['index.html',index],['catalog.md',catalogMarkdown(archive)],['style.css',read('site/style.css')],['finder.js',read('site/finder.js')],['search.js',read('site/search.js')],['.nojekyll','']]);
 for(const file of ['observatory.webp','plates.webp']) outputs.set(file,readBytes(root,'site/'+file));
-const network=graph(cases);
+outputs.set('data.html',page('公開データ',dataPage(records)));
+for (const [name,content] of exportData(records)) outputs.set(name,content);
 function connections(c) {
   const {outgoing,incoming,suggestions}=network.get(c.slug);
   const backlinks=incoming.filter(slug=>!outgoing.includes(slug));
@@ -149,11 +173,11 @@ function connections(c) {
       <p>${description}</p><ul>${items.map(({slug,reasons})=>{
         const other=network.get(slug).article;
         return `<li><a href="${slug}.html">${esc(other.title)}</a> ${badge(other)}
-          ${reasons?`<small>${esc(reasons.join(' ・ '))}</small>`:''}</li>`;
+          ${reasons?`<small>${esc(other.subject)} ｜ ${esc(reasons.join(' ・ '))}</small>${other.comparison?`<span>${esc(other.comparison.focus)}？</span>`:''}`:''}</li>`;
       }).join('')}</ul></section>`;
   }
   return section('cited-by','この記事を参照している事例','上で紹介した事例を除き、この記事へのリンクがある原稿を表示しています。',backlinks.map(slug=>({slug})))+
-    section('suggestions','共通点から読む','共通する項目から自動で選んでいます。原因や結論が同じとは限りません。',suggestions);
+    section('suggestions','共通点から読む','共通点から自動で選びました。比較軸が共通する別分野の事例を優先しています。原因や結論が同じとは限りません。',suggestions);
 }
 for(const c of cases) {
   c.html+=connections(c);

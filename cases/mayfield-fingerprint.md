@@ -5,6 +5,12 @@
 - 検索語: ブランドン・メイフィールド, メイフィールド事件, マドリード列車爆破事件, Brandon Mayfield, FBI, 指紋照合, 確証バイアス
 - カテゴリ: 観測誤認
 - 事例区分: 個人識別の誤りと再点検の経緯
+- 類型: 主張の否定
+- 比較軸: 期待と暗示
+- 比較の焦点: 照合する相手を知った後で現場の指紋の読み方が変化したか
+- 関連地域: ES[1], US[1]
+- 年表: 2004 現場指紋の鑑定を撤回[1] | 2006 監察総監室が調査結果を公表[1]
+- 年差: 1→2 発生から調査・対策
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +48,8 @@
 
 ## 出典（Sources）
 
-1. 米司法省監察総監室（2006年1月）、[A Review of the FBI’s Handling of the Brandon Mayfield Case（公開要約、PDF）](https://oig.justice.gov/sites/default/files/archive/special/s0601/exec.pdf)。冒頭の事件経緯、共通点の類似・循環論法・スペイン側の異議への対応を分析した箇所を確認。
-2. Dror IE et al. (2011), Cognitive issues in fingerprint analysis: inter- and intra-expert consistency and the effect of a 'target' comparison. [Europe PMC](https://europepmc.org/article/MED/21129867)。収載要旨を確認。
+1. 〔公的調査報告〕米司法省監察総監室（2006年1月）、[A Review of the FBI’s Handling of the Brandon Mayfield Case（公開要約、PDF）](https://oig.justice.gov/sites/default/files/archive/special/s0601/exec.pdf)。冒頭の事件経緯、共通点の類似・循環論法・スペイン側の異議への対応を分析した箇所を確認。
+2. 〔要旨〕Dror IE et al. (2011), Cognitive issues in fingerprint analysis: inter- and intra-expert consistency and the effect of a 'target' comparison. [Europe PMC](https://europepmc.org/article/MED/21129867)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

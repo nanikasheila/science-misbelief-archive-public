@@ -5,6 +5,11 @@
 - 検索語: フォーマルハウト, 太陽系外惑星
 - カテゴリ: 原因帰属・モデルの不完全さ
 - 事例区分: 天体候補の再解釈
+- 類型: 範囲・解釈の修正
+- 比較軸: 競合する説明
+- 比較の焦点: 暗くなりながら移動する光点が惑星である必要はあるか
+- 年表: 2008 惑星候補を発表[1] | 2014 この年の画像では検出されず[1] | 2020 衝突で生じた塵という説明を公表[1]
+- 年差: 1→3 報告から修正
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,7 +47,7 @@ NASAは2020年、かつて直接撮像の例として紹介された天体につ
 
 ## 出典（Sources）
 
-1. NASA (2020)、過去の画像と衝突モデルについて[Exoplanet Apparently Disappears in Latest Hubble Observations - NASA Science（機関解説）](https://science.nasa.gov/missions/hubble/exoplanet-apparently-disappears-in-latest-hubble-observations/)の本文を確認。
+1. 〔機関解説〕NASA (2020)、過去の画像と衝突モデルについて[Exoplanet Apparently Disappears in Latest Hubble Observations - NASA Science（機関解説）](https://science.nasa.gov/missions/hubble/exoplanet-apparently-disappears-in-latest-hubble-observations/)の本文を確認。
 
 ## 留保・未確認事項（Limitations）
 

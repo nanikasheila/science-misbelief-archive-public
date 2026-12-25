@@ -5,6 +5,11 @@
 - 検索語: インテリジェントデザイン, 知的設計論, 進化論裁判, 創造論
 - カテゴリ: 検証困難・反証不能性, 文化的・宗教的誤認との交錯, 社会的・政治的圧力
 - 事例区分: 科学教育と司法判断
+- 類型: 裏付け不足
+- 比較軸: 検証可能な予測
+- 比較の焦点: 自然過程を退ける具体的な基準があるか
+- 関連地域: US[1]
+- 年表: 2004 学区が決議[1] | 2005 連邦地裁が設計説の裏付けを検討[2]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +47,8 @@
 
 ## 出典（Sources）
 
-1. 米国ペンシルベニア中部地区連邦地裁（2005年12月20日）、[Kitzmiller v. Dover Area School District](https://www.talkorigins.org/faqs/dover/kitzmiller_v_dover_decision.html)。TalkOrigins転載の判決文、学区の決議と声明を確認。
-2. 同判決、[Whether ID Is Science](https://www.talkorigins.org/faqs/dover/kitzmiller_v_dover_decision2.html)。判決文の設計者の属性、複雑さの基準に関する証言と判断を確認。
+1. 〔原資料〕米国ペンシルベニア中部地区連邦地裁（2005年12月20日）、[Kitzmiller v. Dover Area School District](https://www.talkorigins.org/faqs/dover/kitzmiller_v_dover_decision.html)。TalkOrigins転載の判決文、学区の決議と声明を確認。
+2. 〔原資料〕同判決、[Whether ID Is Science](https://www.talkorigins.org/faqs/dover/kitzmiller_v_dover_decision2.html)。判決文の設計者の属性、複雑さの基準に関する証言と判断を確認。
 
 ## 留保・未確認事項（Limitations）
 

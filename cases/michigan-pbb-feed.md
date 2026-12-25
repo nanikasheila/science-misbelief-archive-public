@@ -5,6 +5,12 @@
 - 検索語: ミシガン事件, ポリ臭化ビフェニル, ファイアマスター, 飼料添加物, PBB-153
 - カテゴリ: 社会的・政治的圧力, 危険認識・安全管理の不備
 - 事例区分: 事故後の評価（問題の範囲と長期追跡）
+- 類型: 安全対策の再検討
+- 比較軸: 複数の要因の連鎖
+- 比較の焦点: 一農家で気づいた異変がどの経路を通じて他の農場にも及んだか
+- 関連地域: US[1]
+- 年表: 1973 飼料に難燃剤が混入[1][2] | 1976 登録調査を開始[2] | 2023 体内から減る速さを分析[2]
+- 年差: 1→2 発生から調査・対策
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +48,8 @@
 
 ## 出典（Sources）
 
-1. Reich MR. (1983), Environmental politics and science: the case of PBB contamination in Michigan. [Europe PMC](https://europepmc.org/article/MED/6297323)。収載要旨を確認。
-2. R. B. Hood ほか（2023年）、[Elimination of PBB-153; Findings from a cohort of Michigan adults](https://pmc.ncbi.nlm.nih.gov/articles/PMC9898188/)。PMC掲載版の事故経緯、登録調査の対象、結果の表2・3の説明を確認。
+1. 〔要旨〕Reich MR. (1983), Environmental politics and science: the case of PBB contamination in Michigan. [Europe PMC](https://europepmc.org/article/MED/6297323)。収載要旨を確認。
+2. 〔原著本文〕R. B. Hood ほか（2023年）、[Elimination of PBB-153; Findings from a cohort of Michigan adults](https://pmc.ncbi.nlm.nih.gov/articles/PMC9898188/)。PMC掲載版の事故経緯、登録調査の対象、結果の表2・3の説明を確認。
 
 ## 留保・未確認事項（Limitations）
 

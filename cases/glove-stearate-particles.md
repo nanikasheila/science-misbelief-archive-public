@@ -5,6 +5,11 @@
 - 検索語: マイクロプラスチック, 微小プラスチック, ニトリル, ラテックス, ステアリン酸塩, 偽陽性, 赤外分光, ラマン
 - カテゴリ: 実験汚染, 解析ミス・統計錯誤
 - 事例区分: 手袋の残留物と物質の誤同定
+- 類型: 範囲・解釈の修正
+- 比較軸: 混入と由来
+- 比較の焦点: 汚染を防ぐ手袋自体が分析を妨げていないか
+- 年表: 2020 手袋から出る成分の誤同定を報告[1] | 2026 乾いた手袋の接触と既存データを検証[2]
+- 年差: 1→2 報告から再検討
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +47,8 @@
 
 ## 出典（Sources）
 
-1. Witzig CS et al. (2020), When Good Intentions Go Bad-False Positive Microplastic Detection Caused by Disposable Gloves. [Europe PMC](https://europepmc.org/article/MED/32882126)。収載要旨を確認。
-2. Clough ME et al. (2026), Avoiding and reducing microplastic false positives from dry glove contact. [Europe PMC](https://europepmc.org/article/MED/41885040)。収載要旨を確認。
+1. 〔要旨〕Witzig CS et al. (2020), When Good Intentions Go Bad-False Positive Microplastic Detection Caused by Disposable Gloves. [Europe PMC](https://europepmc.org/article/MED/32882126)。収載要旨を確認。
+2. 〔要旨〕Clough ME et al. (2026), Avoiding and reducing microplastic false positives from dry glove contact. [Europe PMC](https://europepmc.org/article/MED/41885040)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

@@ -5,6 +5,11 @@
 - 検索語: ギッフェンのパラドックス, ギッフェン財, 需要の法則, 主食, 価格補助, 貧困, 湖南省, 甘粛省
 - カテゴリ: 理論バイアス, 原因帰属・モデルの不完全さ
 - 事例区分: 実在が疑問視された需要の例外を条件付きで支持した事例
+- 類型: 後に支持, 対照例
+- 比較軸: 独立した証拠
+- 比較の焦点: 需要の法則の例外が特定条件で実際に生じるか確かめたか
+- 関連地域: CN[1]
+- 年表: 2006 食品の価格補助実験[1] | 2008 論文の公表[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,7 +47,7 @@
 
 ## 出典（Sources）
 
-1. Jensen RT・Miller NH（2008年）、[Giffen Behavior and Subsistence Consumption](https://pmc.ncbi.nlm.nih.gov/articles/PMC2964162/)。PMC公開版で従来の実例への疑義、調査の時期と価格補助、2省の違いと生計上の制約を確認。
+1. 〔原著本文〕Jensen RT・Miller NH（2008年）、[Giffen Behavior and Subsistence Consumption](https://pmc.ncbi.nlm.nih.gov/articles/PMC2964162/)。PMC公開版で従来の実例への疑義、調査の時期と価格補助、2省の違いと生計上の制約を確認。
 
 ## 留保・未確認事項（Limitations）
 

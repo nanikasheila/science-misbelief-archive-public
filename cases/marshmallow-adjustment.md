@@ -5,6 +5,11 @@
 - 検索語: マシュマロ実験, マシュマロテスト, 我慢, 自制心
 - カテゴリ: 技術的誤伝・概念誤解, 原因帰属・モデルの不完全さ
 - 事例区分: 関連と因果の区別
+- 類型: 範囲・解釈の修正
+- 比較軸: 相関と因果
+- 比較の焦点: 待てた時間と後の成績の関連は家庭環境にどれだけ左右されるか
+- 年表: 1990 待ち時間と後の成績の関連を報告[1] | 2018 家庭環境などを考慮した概念的追試[1]
+- 年差: 1→2 報告から追試
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,7 +47,7 @@
 
 ## 出典（Sources）
 
-1. Watts TW et al. (2018), Revisiting the Marshmallow Test: A Conceptual Replication Investigating Links Between Early Delay of Gratification and Later Outcomes. [Europe PMC](https://europepmc.org/article/MED/29799765)。収載要旨の該当記述を確認。
+1. 〔要旨〕Watts TW et al. (2018), Revisiting the Marshmallow Test: A Conceptual Replication Investigating Links Between Early Delay of Gratification and Later Outcomes. [Europe PMC](https://europepmc.org/article/MED/29799765)。収載要旨の該当記述を確認。
 
 ## 留保・未確認事項（Limitations）
 

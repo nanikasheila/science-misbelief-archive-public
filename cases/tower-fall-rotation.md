@@ -5,6 +5,11 @@
 - 検索語: 地球の自転, 落体, 慣性, フーコーの振り子
 - カテゴリ: 検証困難・反証不能性, 技術的誤伝・概念誤解
 - 事例区分: 対照例（検出する運動の違い）
+- 類型: 範囲・解釈の修正
+- 比較軸: モデルの仮定
+- 比較の焦点: 塔から落とす球が初めから持っている速度を考慮したか
+- 関連地域: IT[1], FR[3]
+- 年表: 1632 塔の議論を公刊[2] | 1851 パリで振り子の実験[3]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,9 +47,9 @@
 
 ## 出典（Sources）
 
-1. セント・アンドルーズ大学 MacTutor、[Galileo Galilei](https://mathshistory.st-andrews.ac.uk/Biographies/Galileo/)。地球が動くならば塔から落ちる物体は遅れるという反論を確認。
-2. Stanford Encyclopedia of Philosophy、[Galileo Galilei](https://plato.stanford.edu/entries/galileo/)。第3.2節『天文対話』の塔から落とす球の議論を確認。
-3. Encyclopaedia Britannica、[Foucault pendulum](https://www.britannica.com/science/Foucault-pendulum)。パリでの実験と緯度による振動面の変化を確認。
+1. 〔機関解説〕セント・アンドルーズ大学 MacTutor、[Galileo Galilei](https://mathshistory.st-andrews.ac.uk/Biographies/Galileo/)。地球が動くならば塔から落ちる物体は遅れるという反論を確認。
+2. 〔二次資料〕Stanford Encyclopedia of Philosophy、[Galileo Galilei](https://plato.stanford.edu/entries/galileo/)。第3.2節『天文対話』の塔から落とす球の議論を確認。
+3. 〔二次資料〕Encyclopaedia Britannica、[Foucault pendulum](https://www.britannica.com/science/Foucault-pendulum)。パリでの実験と緯度による振動面の変化を確認。
 
 ## 留保・未確認事項（Limitations）
 

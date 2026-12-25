@@ -5,6 +5,11 @@
 - 検索語: モーツアルト効果, K448, KV448, 音楽療法
 - カテゴリ: メディアによる熱狂, 解析ミス・統計錯誤
 - 事例区分: メタ分析の結論の相違
+- 類型: 範囲・解釈の修正
+- 比較軸: 分析の選択
+- 比較の焦点: 一部の研究や分析の選択が結論を左右していないか
+- 年表: 2020 音楽と発作の研究を統合[1] | 2023 分析方法による違いを検討[2]
+- 年差: 1→2 報告から再検討
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +47,8 @@
 
 ## 出典（Sources）
 
-1. Sesso G, Sicca F (2020), Safe and sound: Meta-analyzing the Mozart effect on epilepsy. [Europe PMC](https://europepmc.org/article/MED/32449680)。収載要旨の該当記述を確認。
-2. Oberleiter S, Pietschnig J (2023), Unfounded authority, underpowered studies, and non-transparent reporting perpetuate the Mozart effect myth: a multiverse meta-analysis. [Europe PMC](https://europepmc.org/article/MED/36878928)。収載要旨の該当記述を確認。
+1. 〔要旨〕Sesso G, Sicca F (2020), Safe and sound: Meta-analyzing the Mozart effect on epilepsy. [Europe PMC](https://europepmc.org/article/MED/32449680)。収載要旨の該当記述を確認。
+2. 〔要旨〕Oberleiter S, Pietschnig J (2023), Unfounded authority, underpowered studies, and non-transparent reporting perpetuate the Mozart effect myth: a multiverse meta-analysis. [Europe PMC](https://europepmc.org/article/MED/36878928)。収載要旨の該当記述を確認。
 
 ## 留保・未確認事項（Limitations）
 

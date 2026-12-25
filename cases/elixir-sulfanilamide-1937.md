@@ -5,6 +5,12 @@
 - 検索語: スルファニルアミド, 薬害, ジエチレングリコール
 - カテゴリ: 安全設計・検証の不足, 危険認識・安全管理の不備
 - 事例区分: 医薬品事故（溶媒の毒性と出荷前評価）
+- 類型: 安全対策の再検討
+- 比較軸: 防護の前提
+- 比較の焦点: 製剤全体の安全性まで確かめたか
+- 関連地域: US[1]
+- 年表: 1937 製剤による中毒と回収[1] | 1938 米国で新薬の安全性規制を強化[2]
+- 年差: 1→2 発生から調査・対策
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-10-01
 
@@ -45,8 +51,8 @@
 
 ## 出典（Sources）
 
-1. Carol Ballentine (1981), *Taste of Raspberries, Taste of Death: The 1937 Elixir Sulfanilamide Incident*, FDA Consumer. [FDA公開PDF](https://www.fda.gov/files/about%20fda/published/The-Sulfanilamide-Disaster.pdf)。製剤開発、毒性試験の欠如、回収、当時の法的手段の本文を確認。1937年調査記録を用いた後世の機関史である。
-2. FDA, *A Brief History of the Center for Drug Evaluation and Research*. [制度史](https://www.fda.gov/about-fda/fda-history-exhibits/brief-history-center-drug-evaluation-and-research)。1938年法と新薬規制の部分を確認。
+1. 〔機関解説〕Carol Ballentine (1981), *Taste of Raspberries, Taste of Death: The 1937 Elixir Sulfanilamide Incident*, FDA Consumer. [FDA公開PDF](https://www.fda.gov/files/about%20fda/published/The-Sulfanilamide-Disaster.pdf)。製剤開発、毒性試験の欠如、回収、当時の法的手段の本文を確認。1937年調査記録を用いた後世の機関史である。
+2. 〔機関解説〕FDA, *A Brief History of the Center for Drug Evaluation and Research*. [制度史](https://www.fda.gov/about-fda/fda-history-exhibits/brief-history-center-drug-evaluation-and-research)。1938年法と新薬規制の部分を確認。
 
 ## 留保・未確認事項（Limitations）
 

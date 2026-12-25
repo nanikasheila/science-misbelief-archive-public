@@ -5,6 +5,11 @@
 - 検索語: ラインハート, ロゴフ, エクセル, Excel, 国の借金, 緊縮財政, 90パーセント, 平均成長率
 - カテゴリ: 解析ミス・統計錯誤, 原因帰属・モデルの不完全さ
 - 事例区分: 国際比較での表計算と重み付けをめぐる再検討
+- 類型: 範囲・解釈の修正
+- 比較軸: 分析の選択
+- 比較の焦点: 集計の範囲と各国の重みを変えても同じ境目があるか
+- 年表: 2010 原論文を公表[1][2] | 2013 再集計を公表[2] | 2014 IMFの別分析を公表[3]
+- 年差: 1→2 報告から修正
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,9 +47,9 @@ IMFの別の研究も中期成長に明瞭な境目を見いださず、債務�
 
 ## 出典（Sources）
 
-1. Reinhart CM・Rogoff KS（2010年）、[Growth in a Time of Debt](https://www.aeaweb.org/articles?id=10.1257/aer.100.2.573)。米国経済学会の掲載誌、著者、巻号と頁。数値は次の再分析による引用で原報との対応を確認。
-2. Herndon T・Ash M・Pollin R（2013年4月15日）、[Does High Public Debt Consistently Stifle Economic Growth?（PDF）](https://peri.umass.edu/images/WP322.pdf)。原報からの引用と表、作業用表計算ファイルの入手、除外国、集計方法の組合せと政策論争に関する記述を確認。
-3. Pescatori A・Sandri D・Simon J（2014年）、[Debt and Growth: Is There a Magic Threshold?](https://www.imf.org/en/Publications/WP/Issues/2016/12/31/Debt-and-Growth-Is-There-a-Magic-Threshold-41352)。IMFワーキングペーパーの機関掲載概要で中期成長率、債務の水準と変化方向に関する結果を確認。
+1. 〔書誌のみ〕Reinhart CM・Rogoff KS（2010年）、[Growth in a Time of Debt](https://www.aeaweb.org/articles?id=10.1257/aer.100.2.573)。米国経済学会の掲載誌、著者、巻号と頁。数値は次の再分析による引用で原報との対応を確認。
+2. 〔原著本文〕Herndon T・Ash M・Pollin R（2013年4月15日）、[Does High Public Debt Consistently Stifle Economic Growth?（PDF）](https://peri.umass.edu/images/WP322.pdf)。原報からの引用と表、作業用表計算ファイルの入手、除外国、集計方法の組合せと政策論争に関する記述を確認。
+3. 〔要旨〕Pescatori A・Sandri D・Simon J（2014年）、[Debt and Growth: Is There a Magic Threshold?](https://www.imf.org/en/Publications/WP/Issues/2016/12/31/Debt-and-Growth-Is-There-a-Magic-Threshold-41352)。IMFワーキングペーパーの機関掲載概要で中期成長率、債務の水準と変化方向に関する結果を確認。
 
 ## 留保・未確認事項（Limitations）
 

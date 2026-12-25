@@ -5,6 +5,11 @@
 - 検索語: ナウンドルフ, ノーンドルフ, マリー・アントワネット, テンプル塔, タンプル塔, Louis XVII, Naundorff
 - カテゴリ: 文化的・宗教的誤認との交錯, 原因帰属・モデルの不完全さ
 - 事例区分: 王子の生存説と母系による照合
+- 類型: 主張の否定
+- 比較軸: 資料の真正性
+- 比較の焦点: 身元を主張した人物と王子の遺物を親族に別々に照合したか
+- 関連地域: FR[1], NL[2]
+- 年表: 1998 ナウンドルフの骨の照合を報告[2] | 2001 王子のものと伝わる心臓の照合を報告[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +47,8 @@
 
 ## 出典（Sources）
 
-1. Jehaes E et al. (2001), Mitochondrial DNA analysis of the putative heart of Louis XVII, son of Louis XVI and Marie-Antoinette. [Europe PMC](https://europepmc.org/article/MED/11313757)。収載要旨を確認。
-2. Jehaes E et al. (1998), Mitochondrial DNA analysis on remains of a putative son of Louis XVI, King of France and Marie-Antoinette. [Europe PMC](https://europepmc.org/article/MED/9781047)。収載要旨を確認。
+1. 〔要旨〕Jehaes E et al. (2001), Mitochondrial DNA analysis of the putative heart of Louis XVII, son of Louis XVI and Marie-Antoinette. [Europe PMC](https://europepmc.org/article/MED/11313757)。収載要旨を確認。
+2. 〔要旨〕Jehaes E et al. (1998), Mitochondrial DNA analysis on remains of a putative son of Louis XVI, King of France and Marie-Antoinette. [Europe PMC](https://europepmc.org/article/MED/9781047)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

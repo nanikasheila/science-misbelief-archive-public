@@ -5,6 +5,11 @@
 - 検索語: 血液サラサラ検査, 生血液分析, ライブブラッド分析, 暗視野顕微鏡, 微小胞
 - カテゴリ: 観測誤認, 実験汚染, 疑似科学への接近
 - 事例区分: 観測の再解釈と診断への転用
+- 類型: 範囲・解釈の修正
+- 比較軸: 混入と由来
+- 比較の焦点: 血液標本中の粒子は微生物か別の物質か
+- 関連地域: US[2]
+- 年表: 1998 診療施設が検査を宣伝[2] | 2017 粒子の組成を報告[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,9 +47,9 @@ Quackwatchは、標本の状態の変化による像から健康状態を読み�
 
 ## 出典（Sources）
 
-1. Martel J et al. (2017), Pleomorphic bacteria-like structures in human blood represent non-living membrane vesicles and protein particles. [Europe PMC](https://europepmc.org/article/MED/28878382)。収載要旨を確認。
-2. S. Barrett、Quackwatch（2019年）、[Live Blood Cell Analysis: Another Gimmick to Sell You Something](https://quackwatch.org/related/tests/livecell/)。1998年の米バージニア州での説明、標本の変化と像の解釈への批判を確認。
-3. Jones SL et al. (2019), Laboratory tests commonly used in complementary and alternative medicine: a review of the evidence. [Europe PMC](https://europepmc.org/article/MED/30813740)。収載要旨を確認。
+1. 〔要旨〕Martel J et al. (2017), Pleomorphic bacteria-like structures in human blood represent non-living membrane vesicles and protein particles. [Europe PMC](https://europepmc.org/article/MED/28878382)。収載要旨を確認。
+2. 〔二次資料〕S. Barrett、Quackwatch（2019年）、[Live Blood Cell Analysis: Another Gimmick to Sell You Something](https://quackwatch.org/related/tests/livecell/)。1998年の米バージニア州での説明、標本の変化と像の解釈への批判を確認。
+3. 〔要旨〕Jones SL et al. (2019), Laboratory tests commonly used in complementary and alternative medicine: a review of the evidence. [Europe PMC](https://europepmc.org/article/MED/30813740)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

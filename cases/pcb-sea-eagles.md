@@ -5,6 +5,11 @@
 - 検索語: ポリ塩化ビフェニル, 生物濃縮, 残留性
 - カテゴリ: 長期残留物質に対する誤評価
 - 事例区分: 環境汚染の発見と規制
+- 類型: 範囲・解釈の修正
+- 比較軸: 長期の影響
+- 比較の焦点: 意図した用途を離れた後も物質はどこに残るか
+- 関連地域: SE[1], US[2]
+- 年表: 1966 オジロワシで高濃度の未知物質を検出[1] | 1972 スウェーデンで開放系の使用禁止[1] | 1979 米国での規制[2]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +47,8 @@
 
 ## 出典（Sources）
 
-1. 欧州環境庁（EEA、2002年公開）、[Late lessons from early warnings: the precautionary principle 1896–2000](https://www.eea.europa.eu/publications/environmental_issue_report_2001_22)。掲載PDFの第6章、PCBの利用、分解抵抗性、表6.1を確認。
-2. 米環境保護庁（EPA）、[Learn about Polychlorinated Biphenyls](https://www.epa.gov/pcbs/learn-about-polychlorinated-biphenyls)。用途、米国での規制と環境中の動態を確認。
+1. 〔公的総括資料〕欧州環境庁（EEA、2002年公開）、[Late lessons from early warnings: the precautionary principle 1896–2000](https://www.eea.europa.eu/publications/environmental_issue_report_2001_22)。掲載PDFの第6章、PCBの利用、分解抵抗性、表6.1を確認。
+2. 〔機関解説〕米環境保護庁（EPA）、[Learn about Polychlorinated Biphenyls](https://www.epa.gov/pcbs/learn-about-polychlorinated-biphenyls)。用途、米国での規制と環境中の動態を確認。
 
 ## 留保・未確認事項（Limitations）
 

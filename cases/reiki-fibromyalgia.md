@@ -5,6 +5,10 @@
 - 検索語: 霊気, エネルギー療法, 手かざし
 - カテゴリ: 文化的・宗教的誤認との交錯
 - 事例区分: 伝統的な説明と比較試験
+- 類型: 裏付け不足
+- 比較軸: 比較対照
+- 比較の焦点: 施術者と接触の効果を分けて測れるか
+- 年表: 2008 線維筋痛症について比較試験[2] | 2015 不安と抑うつについてレビュー[3]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,9 +46,9 @@ Assefiらは成人100人を、レイキの施術者か俳優か、接触を伴�
 
 ## 出典（Sources）
 
-1. 米国国立補完統合衛生センター（NCCIH）、[Reiki](https://www.nccih.nih.gov/health/reiki)。想定する作用と研究結果に関する機関解説を確認。
-2. Assefi N et al. (2008), Reiki for the treatment of fibromyalgia: a randomized controlled trial. [Europe PMC](https://europepmc.org/article/MED/18991519)。収載要旨の該当記述を確認。
-3. Joyce J et al. (2015), Reiki for depression and anxiety. [Europe PMC](https://europepmc.org/article/MED/25835541)。収載要旨の該当記述を確認。
+1. 〔機関解説〕米国国立補完統合衛生センター（NCCIH）、[Reiki](https://www.nccih.nih.gov/health/reiki)。想定する作用と研究結果に関する機関解説を確認。
+2. 〔要旨〕Assefi N et al. (2008), Reiki for the treatment of fibromyalgia: a randomized controlled trial. [Europe PMC](https://europepmc.org/article/MED/18991519)。収載要旨の該当記述を確認。
+3. 〔要旨〕Joyce J et al. (2015), Reiki for depression and anxiety. [Europe PMC](https://europepmc.org/article/MED/25835541)。収載要旨の該当記述を確認。
 
 ## 留保・未確認事項（Limitations）
 

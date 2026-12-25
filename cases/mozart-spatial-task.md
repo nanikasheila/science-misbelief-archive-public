@@ -5,6 +5,11 @@
 - 検索語: モーツアルト効果, 幼児教育, クラシック音楽, 空間推論, IQ, K448, Mozart effect
 - カテゴリ: メディアによる熱狂, 技術的誤伝・概念誤解
 - 事例区分: 一時的な課題成績の一般化
+- 類型: 期待・宣伝の先行, 範囲・解釈の修正
+- 比較軸: 情報の伝わり方
+- 比較の焦点: 短い課題の成績がなぜ持続する知能の向上として伝わったか
+- 年表: 1993 空間課題の論文を発表[2] | 1999 別の比較で明確な差なし[3] | 2001 気分と覚醒の影響を検討[4] | 2004 科学報道の広がりを分析[5]
+- 年差: 1→2 報告から再検討
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,11 +47,11 @@
 
 ## 出典（Sources）
 
-1. Rauscher FH, Shaw GL. (1998), Key components of the Mozart effect. [Europe PMC](https://europepmc.org/article/MED/9656277)。収載要旨を確認。
-2. F. H. Rauscher ほか（1993年）、[Music and spatial task performance](https://doi.org/10.1038/365611a0)。Crossref書誌で原報の著者・題名・年・DOIのみを確認。
-3. Steele KM et al. (1999), Failure to confirm the Rauscher and Shaw description of recovery of the Mozart effect. [Europe PMC](https://europepmc.org/article/MED/10407891)。収載要旨を確認。
-4. Thompson WF et al. (2001), Arousal, mood, and the Mozart effect. [Europe PMC](https://europepmc.org/article/MED/11437309)。収載要旨を確認。
-5. Bangerter A, Heath C. (2004), The Mozart effect: tracking the evolution of a scientific legend. [Europe PMC](https://europepmc.org/article/MED/15601511)。収載要旨を確認。
+1. 〔要旨〕Rauscher FH, Shaw GL. (1998), Key components of the Mozart effect. [Europe PMC](https://europepmc.org/article/MED/9656277)。収載要旨を確認。
+2. 〔書誌のみ〕F. H. Rauscher ほか（1993年）、[Music and spatial task performance](https://doi.org/10.1038/365611a0)。Crossref書誌で原報の著者・題名・年・DOIのみを確認。
+3. 〔要旨〕Steele KM et al. (1999), Failure to confirm the Rauscher and Shaw description of recovery of the Mozart effect. [Europe PMC](https://europepmc.org/article/MED/10407891)。収載要旨を確認。
+4. 〔要旨〕Thompson WF et al. (2001), Arousal, mood, and the Mozart effect. [Europe PMC](https://europepmc.org/article/MED/11437309)。収載要旨を確認。
+5. 〔要旨〕Bangerter A, Heath C. (2004), The Mozart effect: tracking the evolution of a scientific legend. [Europe PMC](https://europepmc.org/article/MED/15601511)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

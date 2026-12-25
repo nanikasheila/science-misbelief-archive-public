@@ -5,6 +5,11 @@
 - 検索語: メラノーマ, ゲルソン食事療法, 自然療法, 生存バイアス
 - カテゴリ: 解析ミス・統計錯誤
 - 事例区分: 治療効果の評価（追跡不能と外部比較）
+- 類型: 範囲・解釈の修正
+- 比較軸: 集団の選び方
+- 比較の焦点: 追跡できなかった患者を除いた比較で生存率を評価できるか
+- 関連地域: MX[1], US[2]
+- 年表: 1995 黒色腫の生存率を報告[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +47,8 @@ PDQ編集委員会は入手できた資料から、がん治療としての有�
 
 ## 出典（Sources）
 
-1. Hildenbrand GL et al. (1995), Five-year survival rates of melanoma patients treated by diet therapy after the manner of Gerson: a retrospective review. [Europe PMC](https://europepmc.org/article/MED/9359807)。収載要旨を確認。
-2. 米国立がん研究所（NCI）掲載、PDQ編集委員会、[Gerson Therapy, Health Professional Version](https://www.cancer.gov/about-cancer/treatment/cam/hp/gerson-pdq)。治療歴、NCIによる症例の評価、黒色腫の分析と追跡不能例、総括（更新終了資料）を確認。
+1. 〔要旨〕Hildenbrand GL et al. (1995), Five-year survival rates of melanoma patients treated by diet therapy after the manner of Gerson: a retrospective review. [Europe PMC](https://europepmc.org/article/MED/9359807)。収載要旨を確認。
+2. 〔機関解説〕米国立がん研究所（NCI）掲載、PDQ編集委員会、[Gerson Therapy, Health Professional Version](https://www.cancer.gov/about-cancer/treatment/cam/hp/gerson-pdq)。治療歴、NCIによる症例の評価、黒色腫の分析と追跡不能例、総括（更新終了資料）を確認。
 
 ## 留保・未確認事項（Limitations）
 

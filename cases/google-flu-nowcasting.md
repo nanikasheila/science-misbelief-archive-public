@@ -5,6 +5,12 @@
 - 検索語: Google Flu Trends, GFT, グーグルインフルエンザ, 検索トレンド, ビッグデータ, ナウキャスト, 季節性, 中南米
 - カテゴリ: 解析ミス・統計錯誤, 原因帰属・モデルの不完全さ
 - 事例区分: 検索行動を流行の代理にした推定の地域差と条件付きの有用性
+- 類型: 範囲・解釈の修正
+- 比較軸: モデルの仮定
+- 比較の焦点: 検索と流行の関係を時期や場所を変えても使えるか
+- 関連地域: US[3], AR[2], BO[2], BR[2], CL[2], MX[2], PY[2], PE[2], UY[2]
+- 年表: 2009 米国での推定方法を報告[1] | 2016 中南米8か国で検証[2] | 2019 米国で速報との併用を再評価[3]
+- 年差: 1→3 報告から再検討
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,9 +48,9 @@ Googleの検索語の頻度でインフルエンザのような症状による�
 
 ## 出典（Sources）
 
-1. Ginsberg J et al. (2009), Detecting influenza epidemics using search engine query data. [Europe PMC](https://europepmc.org/article/MED/19020500)。収載要旨を確認。
-2. Pollett S ほか（2016年オンライン、2017年号）、[Evaluating Google Flu Trends in Latin America: Important Lessons for the Next Phase of Digital Disease Detection](https://pmc.ncbi.nlm.nih.gov/articles/PMC6394128/)。PMC版の冒頭で8か国の選択、比較対象と期間、地域ごとの傾向と結論を確認。
-3. Kandula S・Shaman J（2019年）、[Reappraising the utility of Google Flu Trends](https://pmc.ncbi.nlm.nih.gov/articles/PMC6693776/)。PMC版で米国の速報・確定データの違い、表1・2に対応する誤差と補正の説明、要旨の結論を確認。
+1. 〔要旨〕Ginsberg J et al. (2009), Detecting influenza epidemics using search engine query data. [Europe PMC](https://europepmc.org/article/MED/19020500)。収載要旨を確認。
+2. 〔原著本文〕Pollett S ほか（2016年オンライン、2017年号）、[Evaluating Google Flu Trends in Latin America: Important Lessons for the Next Phase of Digital Disease Detection](https://pmc.ncbi.nlm.nih.gov/articles/PMC6394128/)。PMC版の冒頭で8か国の選択、比較対象と期間、地域ごとの傾向と結論を確認。
+3. 〔原著本文〕Kandula S・Shaman J（2019年）、[Reappraising the utility of Google Flu Trends](https://pmc.ncbi.nlm.nih.gov/articles/PMC6693776/)。PMC版で米国の速報・確定データの違い、表1・2に対応する誤差と補正の説明、要旨の結論を確認。
 
 ## 留保・未確認事項（Limitations）
 

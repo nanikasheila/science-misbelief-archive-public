@@ -5,6 +5,11 @@
 - 検索語: 代替フロン, トリフルオロメタン, キガリ改正, 温室効果ガス, HFC23, 副生ガス, 排出削減
 - カテゴリ: 解析ミス・統計錯誤, 長期残留物質に対する誤評価
 - 事例区分: 報告値と大気観測からの逆推定の照合
+- 類型: 範囲・解釈の修正
+- 比較軸: 対策の実効性
+- 比較の焦点: 総量が合うことは地域別の推計の正しさも保証するか
+- 関連地域: CN[1], IN[1]
+- 年表: 2015 大規模な排出削減策が始動[1] | 2020 大気観測とのずれを報告[1] | 2026 総量で相殺される誤差を検討[3]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,9 +47,9 @@ HFC-23は工業生産の副産物として生じる温室効果ガスで、研�
 
 ## 出典（Sources）
 
-1. Stanley KM ほか（2020年）、[Increase in global emissions of HFC-23 despite near-total expected reductions](https://pmc.ncbi.nlm.nih.gov/articles/PMC6972758/)。要旨、大気中での寿命、2015年以降の削減計画と報告量を扱った箇所を確認。
-2. Rust D et al. (2024), Effective realization of abatement measures can reduce HFC-23 emissions. [Europe PMC](https://europepmc.org/article/MED/39169190)。収載要旨を確認。
-3. Hu X et al. (2026), Observation-Based Emission Estimates of the Potent Greenhouse Gas HFC-23 for Article 5 and Non-Article 5 Country Groups under the Montreal Protocol. [Europe PMC](https://europepmc.org/article/MED/43007205)。収載要旨を確認。
+1. 〔原著本文〕Stanley KM ほか（2020年）、[Increase in global emissions of HFC-23 despite near-total expected reductions](https://pmc.ncbi.nlm.nih.gov/articles/PMC6972758/)。要旨、大気中での寿命、2015年以降の削減計画と報告量を扱った箇所を確認。
+2. 〔要旨〕Rust D et al. (2024), Effective realization of abatement measures can reduce HFC-23 emissions. [Europe PMC](https://europepmc.org/article/MED/39169190)。収載要旨を確認。
+3. 〔要旨〕Hu X et al. (2026), Observation-Based Emission Estimates of the Potent Greenhouse Gas HFC-23 for Article 5 and Non-Article 5 Country Groups under the Montreal Protocol. [Europe PMC](https://europepmc.org/article/MED/43007205)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

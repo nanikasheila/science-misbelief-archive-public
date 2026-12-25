@@ -5,6 +5,12 @@
 - 検索語: 自動運転, テスラ, オートパイロット, 自動車事故
 - カテゴリ: 安全設計・検証の不足, 危険認識・安全管理の不備
 - 事例区分: 科学・技術事故
+- 類型: 安全対策の再検討
+- 比較軸: 複数の要因の連鎖
+- 比較の焦点: 進路を誤った後に残る防護は機能したか
+- 関連地域: US[1]
+- 年表: 2018 運転支援中に衝突[1] | 2020 NTSBが調査報告[1]
+- 年差: 1→2 発生から調査・対策
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,7 +48,7 @@ NTSBはシステムの限界による操舵と運転者の過信・注意散漫�
 
 ## 出典（Sources）
 
-1. 米国国家運輸安全委員会（NTSB）、[Collision Between a Sport Utility Vehicle Operating With Partial Driving Automation and a Crash Attenuator](https://www.ntsb.gov/investigations/Pages/HWY18FH011.aspx)（HWY18FH011、HAR-20-01、2020年）。調査ページのWhat HappenedとWhat We Foundを確認。報告書全文は未照合。
+1. 〔公的調査概要〕米国国家運輸安全委員会（NTSB）、[Collision Between a Sport Utility Vehicle Operating With Partial Driving Automation and a Crash Attenuator](https://www.ntsb.gov/investigations/Pages/HWY18FH011.aspx)（HWY18FH011、HAR-20-01、2020年）。調査ページのWhat HappenedとWhat We Foundを確認。報告書全文は未照合。
 
 ## 留保・未確認事項（Limitations）
 

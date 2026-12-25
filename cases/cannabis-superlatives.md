@@ -5,6 +5,10 @@
 - 検索語: CBD, カンナビジオール, 医療用大麻, 最上級表現
 - カテゴリ: メディアによる熱狂
 - 事例区分: 報道の内容分析
+- 類型: 期待・宣伝の先行
+- 比較軸: 情報の伝わり方
+- 比較の焦点: 強い賛辞を含む記事で臨床データを示しているか
+- 年表: 2022 大麻を称賛する記事を集計[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,7 +46,7 @@ Ottwellらは、大麻やその由来製品を際立って高く評価する語�
 
 ## 出典（Sources）
 
-1. Ottwell R et al. (2022), Superlatives in news articles reporting non-FDA approved indications for use of cannabis and cannabis products with a focus on psychiatric disorders: a cross-sectional analysis. [Europe PMC](https://europepmc.org/article/MED/34842024)。収載要旨の該当記述を確認。
+1. 〔要旨〕Ottwell R et al. (2022), Superlatives in news articles reporting non-FDA approved indications for use of cannabis and cannabis products with a focus on psychiatric disorders: a cross-sectional analysis. [Europe PMC](https://europepmc.org/article/MED/34842024)。収載要旨の該当記述を確認。
 
 ## 留保・未確認事項（Limitations）
 

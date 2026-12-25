@@ -5,8 +5,13 @@
 - 検索語: 太陽コロナ, 未知の元素, 分光分析
 - カテゴリ: 原因帰属・モデルの不完全さ
 - 事例区分: 科学的解釈の更新（スペクトル線の同定）
+- 類型: 主張の否定
+- 比較軸: 競合する説明
+- 比較の焦点: 地上でなじみのない色の光は未知元素を意味するか
+- 年表: 1869 日食で緑の輝線を観測[1] | 1939 高電離の鉄との一致を指摘[2] | 1941 エドレンが線の同定を予報[2] | 1942 同定の詳細を報告[2]
+- 年差: 1→3 観察から原因の特定
 - 検証状態: 出典確認済み
-- 最終確認日: 2026-10-01
+- 最終確認日: 2026-12-25
 
 ## 概要（Overview）
 
@@ -45,10 +50,14 @@ Grotrianは1939年、鉄の高電離イオンの禁制遷移と複数のコロ�
 
 ## 出典（Sources）
 
-1. NASA (2018), *NASA’s Parker Solar Probe and the Curious Case of the Hot Corona*. [機関解説](https://www.nasa.gov/science-research/heliophysics/nasas-parker-solar-probe-and-the-curious-case-of-the-hot-corona/)。1869年の緑線、鉄の電離、加熱問題の歴史部分を確認。2026年の加熱研究全体の総説ではない。
-2. E. A. Milne (1945), *The President’s Address on the Award of the Gold Medal to Professor Bengt Edlén*, MNRAS 105, 138–145. [ADSの学会講演原文PDF](https://adsabs.harvard.edu/pdf/1945MNRAS.105..138M)。特にpp.142–145のGrotrian、Edlénと同定表を確認。Edlén自身の原報の代用であることに留意する。
+1. 〔機関解説〕NASA (2018), *NASA’s Parker Solar Probe and the Curious Case of the Hot Corona*. [機関解説](https://www.nasa.gov/science-research/heliophysics/nasas-parker-solar-probe-and-the-curious-case-of-the-hot-corona/)。1869年の緑線、鉄の電離、加熱問題の歴史部分を確認。2026年の加熱研究全体の総説ではない。
+2. 〔原資料〕E. A. Milne (1945), *The President’s Address on the Award of the Gold Medal to Professor Bengt Edlén*, MNRAS 105, 138–145. [DOI](https://doi.org/10.1093/mnras/105.2.138) / [ADSの学会講演原文PDF](https://articles.adsabs.harvard.edu/pdf/1945MNRAS.105..138M)。特にpp.142–145のGrotrian、Edlénと同定表を確認。Edlén自身の原報の代用であることに留意する。
 
 ## 留保・未確認事項（Limitations）
 
 - 1941年予報と1942年詳報を区別し、一つの年だけを唯一の「解決年」としない。
 - 1869年の観測原報およびEdlénの1942年原報の全文は独立に照合していない。
+
+## 再評価履歴（Review History）
+
+- 2026-12-25 講演記録で1939年の波長の一致と1941年・1942年の報告の順序を再確認し、検索画面に転送されていた引用先を掲載誌の紙面に更新した。[2]

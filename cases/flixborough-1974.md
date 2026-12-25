@@ -5,6 +5,12 @@
 - 検索語: フリックスボロー, 化学工場事故, 爆発事故
 - カテゴリ: 安全設計・検証の不足, 危険認識・安全管理の不備
 - 事例区分: 科学・技術事故（仮設変更と蒸気雲爆発）
+- 類型: 安全対策の再検討
+- 比較軸: 複数の要因の連鎖
+- 比較の焦点: 仮設の変更が他の設備に加える力も検討したか
+- 関連地域: GB[1]
+- 年表: 1974 工場で爆発[1] | 1975 仮設配管の破壊をめぐる調査報告[1]
+- 年差: 1→2 発生から調査・対策
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-10-01
 
@@ -45,9 +51,9 @@ IChemEは、危険物の保有量低減、本質的に安全な設計、重大�
 
 ## 出典（Sources）
 
-1. Department of Employment (1975), *The Flixborough Disaster: Report of the Court of Inquiry*. [IChemE公開原報PDF](https://www.icheme.org/media/17752/the-flixborough-disaster-report-of-the-court-of-inquiry.pdf)。本文§225–226（pp.37–38）の結論、代替説、責任範囲を確認。付録の全実験は未再解析。
-2. HSE, *Flixborough (Nypro UK) Explosion 1st June 1974*. [公的事故要約](https://www.hse.gov.uk/comah/sragtech/caseflixboroug74.htm)。事故概要とFailings in technical measuresを確認。先行火災に関する表現が原報と異なる。
-3. IChemE (2014), *Lasting safety lessons as Flixborough remembered*. [学会の回顧](https://www.icheme.org/about-us/news-releases/lasting-safety-lessons-as-flixborough-remembered/)。安全設計・制度への影響を確認。工学的原因の唯一の原典としては用いない。
+1. 〔公的調査報告〕Department of Employment (1975), *The Flixborough Disaster: Report of the Court of Inquiry*. [IChemE公開原報PDF](https://www.icheme.org/media/17752/the-flixborough-disaster-report-of-the-court-of-inquiry.pdf)。本文§225–226（pp.37–38）の結論、代替説、責任範囲を確認。付録の全実験は未再解析。
+2. 〔機関解説〕HSE, *Flixborough (Nypro UK) Explosion 1st June 1974*. [公的事故要約](https://www.hse.gov.uk/comah/sragtech/caseflixboroug74.htm)。事故概要とFailings in technical measuresを確認。先行火災に関する表現が原報と異なる。
+3. 〔二次資料〕IChemE (2014), *Lasting safety lessons as Flixborough remembered*. [学会の回顧](https://www.icheme.org/about-us/news-releases/lasting-safety-lessons-as-flixborough-remembered/)。安全設計・制度への影響を確認。工学的原因の唯一の原典としては用いない。
 
 ## 留保・未確認事項（Limitations）
 

@@ -5,6 +5,12 @@
 - 検索語: レーグル, レーグル隕石, ラーグル, エーグル, L'Aigle, クラドニ, ビオ, 空から降る石, 隕石落下
 - カテゴリ: 理論バイアス, 原因帰属・モデルの不完全さ
 - 事例区分: 疑われた地球外起源説を現地調査が支えた例
+- 類型: 後に支持
+- 比較軸: 独立した証拠
+- 比較の焦点: 空から石が落ちたという証言を現地の地質や産物で確かめたか
+- 関連地域: FR[2]
+- 年表: 1794 クラドニの地球外起源説[1] | 1803 ビオの現地調査[1][2]
+- 年差: 1→2 提案から支持
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,9 +48,9 @@
 
 ## 出典（Sources）
 
-1. Ashworth WB Jr.（リンダホール図書館、2017年）、[Scientist of the Day – Jean-Baptiste Biot](https://www.lindahall.org/about/news/scientist-of-the-day/jean-baptiste-biot/)。科学史解説で1794年の提案、1803年の落下、住民からの聞き取りと工場を含む現地の調査を確認。
-2. Moatti A（Bibnum）、[Une enquête de Biot en 1803, sur l’origine extra-terrestre des météorites](https://journals.openedition.org/bibnum/499)。1803年報告を引用した解説で調査の委嘱、爆発音の証言、科学アカデミーでの報告を確認。
-3. García-Cruz CM（2021年）、[Ernst Florens Friedrich Chladni (1756-1827) and the origin of meteorites](https://doi.org/10.29077/bol.115.e03.garciacruz)。Crossref収載要旨で競合説、クラドニによる各地の記録と標本の比較、受容の経過を確認。
+1. 〔二次資料〕Ashworth WB Jr.（リンダホール図書館、2017年）、[Scientist of the Day – Jean-Baptiste Biot](https://www.lindahall.org/about/news/scientist-of-the-day/jean-baptiste-biot/)。科学史解説で1794年の提案、1803年の落下、住民からの聞き取りと工場を含む現地の調査を確認。
+2. 〔二次資料〕Moatti A（Bibnum）、[Une enquête de Biot en 1803, sur l’origine extra-terrestre des météorites](https://journals.openedition.org/bibnum/499)。1803年報告を引用した解説で調査の委嘱、爆発音の証言、科学アカデミーでの報告を確認。
+3. 〔要旨〕García-Cruz CM（2021年）、[Ernst Florens Friedrich Chladni (1756-1827) and the origin of meteorites](https://doi.org/10.29077/bol.115.e03.garciacruz)。Crossref収載要旨で競合説、クラドニによる各地の記録と標本の比較、受容の経過を確認。
 
 ## 留保・未確認事項（Limitations）
 

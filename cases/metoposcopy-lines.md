@@ -5,6 +5,11 @@
 - 検索語: 観相学, 額相術, 額のしわ, 人相占い, メトポスコピア, カルダーノ, 運勢, 顔で性格がわかる
 - カテゴリ: 疑似科学への接近, 文化的・宗教的誤認との交錯
 - 事例区分: 皮膚の線と性格・運命を結び付けた占術の歴史
+- 類型: 裏付け不足
+- 比較軸: 検証可能な予測
+- 比較の焦点: 額に見える線に将来の出来事を予測する裏付けがあるか
+- 関連地域: FR[2]
+- 年表: 1658 パリ刊の図書の書誌[2]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,9 +47,9 @@ Torenらは、額を中心とした顔の線や印から性格や未来を読む
 
 ## 出典（Sources）
 
-1. Toren K et al. (2024), Metoposcopy redux. [Europe PMC](https://europepmc.org/article/MED/37924996)。収載要旨を確認。
-2. Wellcome Collection、[Metoposcopia libris tredecim, et octingentis faciei humanae eiconibus complexa](https://wellcomecollection.org/works/paf23c9p)。所蔵書の目録で表題、著者名と1658年のパリ刊行の記録を確認。
-3. Foo YZ et al. (2022), Accuracy in Facial Trustworthiness Impressions: Kernel of Truth or Modern Physiognomy? A Meta-Analysis. [Europe PMC](https://europepmc.org/article/MED/34609231)。収載要旨を確認。
+1. 〔要旨〕Toren K et al. (2024), Metoposcopy redux. [Europe PMC](https://europepmc.org/article/MED/37924996)。収載要旨を確認。
+2. 〔書誌のみ〕Wellcome Collection、[Metoposcopia libris tredecim, et octingentis faciei humanae eiconibus complexa](https://wellcomecollection.org/works/paf23c9p)。所蔵書の目録で表題、著者名と1658年のパリ刊行の記録を確認。
+3. 〔要旨〕Foo YZ et al. (2022), Accuracy in Facial Trustworthiness Impressions: Kernel of Truth or Modern Physiognomy? A Meta-Analysis. [Europe PMC](https://europepmc.org/article/MED/34609231)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

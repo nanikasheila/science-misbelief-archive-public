@@ -5,6 +5,12 @@
 - 検索語: 祈りの効果, 代祷, 心臓手術
 - カテゴリ: 文化的・宗教的誤認との交錯
 - 事例区分: 境界領域の無作為化試験
+- 類型: 裏付け不足
+- 比較軸: 比較対照
+- 比較の焦点: 祈りと祈られていると知ることを分けて比較できるか
+- 関連地域: US[3]
+- 年表: 1999 経過スコアの改善を報告[1] | 2001 退院後の追跡試験[2] | 2006 STEP試験で告知の影響も比較[3]
+- 年差: 1→3 報告から再検討
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,9 +48,9 @@ STEPは祈りを受けると明示された群も設けた。この群では合�
 
 ## 出典（Sources）
 
-1. Harris WS et al. (1999), A randomized, controlled trial of the effects of remote, intercessory prayer on outcomes in patients admitted to the coronary care unit. [Europe PMC](https://europepmc.org/article/MED/10547166)。収載要旨の該当記述を確認。
-2. Aviles JM et al. (2001), Intercessory prayer and cardiovascular disease progression in a coronary care unit population: a randomized controlled trial. [Europe PMC](https://europepmc.org/article/MED/11761499)。収載要旨の該当記述を確認。
-3. Benson H et al. (2006), Study of the Therapeutic Effects of Intercessory Prayer (STEP) in cardiac bypass patients: a multicenter randomized trial of uncertainty and certainty of receiving intercessory prayer. [Europe PMC](https://europepmc.org/article/MED/16569567)。収載要旨の該当記述を確認。
+1. 〔要旨〕Harris WS et al. (1999), A randomized, controlled trial of the effects of remote, intercessory prayer on outcomes in patients admitted to the coronary care unit. [Europe PMC](https://europepmc.org/article/MED/10547166)。収載要旨の該当記述を確認。
+2. 〔要旨〕Aviles JM et al. (2001), Intercessory prayer and cardiovascular disease progression in a coronary care unit population: a randomized controlled trial. [Europe PMC](https://europepmc.org/article/MED/11761499)。収載要旨の該当記述を確認。
+3. 〔要旨〕Benson H et al. (2006), Study of the Therapeutic Effects of Intercessory Prayer (STEP) in cardiac bypass patients: a multicenter randomized trial of uncertainty and certainty of receiving intercessory prayer. [Europe PMC](https://europepmc.org/article/MED/16569567)。収載要旨の該当記述を確認。
 
 ## 留保・未確認事項（Limitations）
 

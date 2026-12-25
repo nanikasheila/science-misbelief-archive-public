@@ -5,6 +5,10 @@
 - 検索語: 予測処理, 予測誤差, 精度重み付け, 脳の予測, predictive coding, 潜時
 - カテゴリ: 検証困難・反証不能性
 - 事例区分: 補助仮説に別の予測を求める対照例
+- 類型: 対照例
+- 比較軸: 検証可能な予測
+- 比較の焦点: 仮定を補うと反応の大きさ以外にも予測が生まれるか
+- 年表: 2023 反応の大きさと時間特性を合わせる案を公表[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,7 +46,7 @@
 
 ## 出典（Sources）
 
-1. Bowman H et al. (2023), Is predictive coding falsifiable? [Europe PMC](https://europepmc.org/article/MED/37748661)。収載要旨を確認。
+1. 〔要旨〕Bowman H et al. (2023), Is predictive coding falsifiable? [Europe PMC](https://europepmc.org/article/MED/37748661)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

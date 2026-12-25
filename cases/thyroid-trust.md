@@ -5,6 +5,11 @@
 - 検索語: 甲状腺ホルモン, 甲状腺機能低下
 - カテゴリ: 原因帰属・モデルの不完全さ
 - 事例区分: 検査値と治療効果の再評価
+- 類型: 範囲・解釈の修正
+- 比較軸: 代理指標
+- 比較の焦点: 検査値の変化は症状や生活の質の改善を伴ったか
+- 年表: 2017 TRUST試験で症状を評価[1] | 2018 試験を統合して検討[2] | 2019 診療指針を公表[3]
+- 年差: 1→3 報告から再検討
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,9 +47,9 @@ TRUSTの1年後の平均TSHは治療群3.63、プラセボ群5.48 mIU/Lだった
 
 ## 出典（Sources）
 
-1. Stott DJ et al. (2017), Thyroid Hormone Therapy for Older Adults with Subclinical Hypothyroidism. [Europe PMC](https://europepmc.org/article/MED/28402245)。収載要旨の該当記述を確認。
-2. Feller M et al. (2018), Association of Thyroid Hormone Therapy With Quality of Life and Thyroid-Related Symptoms in Patients With Subclinical Hypothyroidism: A Systematic Review and Meta-analysis. [Europe PMC](https://europepmc.org/article/MED/30285179)。収載要旨の該当記述を確認。
-3. Bekkering GE et al. (2019), Thyroid hormones treatment for subclinical hypothyroidism: a clinical practice guideline. [Europe PMC](https://europepmc.org/article/MED/31088853)。収載要旨の該当記述を確認。
+1. 〔要旨〕Stott DJ et al. (2017), Thyroid Hormone Therapy for Older Adults with Subclinical Hypothyroidism. [Europe PMC](https://europepmc.org/article/MED/28402245)。収載要旨の該当記述を確認。
+2. 〔要旨〕Feller M et al. (2018), Association of Thyroid Hormone Therapy With Quality of Life and Thyroid-Related Symptoms in Patients With Subclinical Hypothyroidism: A Systematic Review and Meta-analysis. [Europe PMC](https://europepmc.org/article/MED/30285179)。収載要旨の該当記述を確認。
+3. 〔要旨〕Bekkering GE et al. (2019), Thyroid hormones treatment for subclinical hypothyroidism: a clinical practice guideline. [Europe PMC](https://europepmc.org/article/MED/31088853)。収載要旨の該当記述を確認。
 
 ## 留保・未確認事項（Limitations）
 

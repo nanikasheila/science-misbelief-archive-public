@@ -5,6 +5,11 @@
 - 検索語: 排卵シフト仮説, 月経周期, ホルモン, 顔の好み, 配偶者選択, ovulatory shift
 - カテゴリ: 検証困難・反証不能性, 理論バイアス
 - 事例区分: 特定の予測を検証した対照例と分野をめぐる論争
+- 類型: 範囲・解釈の修正, 未決着
+- 比較軸: 一般化の範囲
+- 比較の焦点: 一つの予測の検証は研究分野全体について何を教えるか
+- 年表: 2014 複数の特徴をまとめた解析[1] | 2018 顔の好みを同じ人で繰り返し調査[2]
+- 年差: 1→2 報告から再検討
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,11 +47,11 @@
 
 ## 出典（Sources）
 
-1. Gildersleeve K et al. (2014), Do women's mate preferences change across the ovulatory cycle? A meta-analytic review. [Europe PMC](https://europepmc.org/article/MED/24564172)。収載要旨を確認。
-2. Jones BC et al. (2018), No Compelling Evidence that Preferences for Facial Masculinity Track Changes in Women's Hormonal Status. [Europe PMC](https://europepmc.org/article/MED/29708849)。収載要旨を確認。
-3. Costello W et al. (2026), Evolutionary psychology hypotheses are testable and falsifiable. [Europe PMC](https://europepmc.org/article/MED/41609601)。収載要旨を確認。
-4. Moore DS. (2026), Components of evolutionary psychology are falsifiable, but does that make it a good theory? Commentary on Costello et al. (2026). [Europe PMC](https://europepmc.org/article/MED/41609603)。収載要旨を確認。
-5. Costello W et al. (2026), Beyond falsifiability: Evolutionary psychology's many theoretical strengths-Reply to Geary (2026) and Moore (2026). [Europe PMC](https://europepmc.org/article/MED/41609604)。収載要旨を確認。
+1. 〔要旨〕Gildersleeve K et al. (2014), Do women's mate preferences change across the ovulatory cycle? A meta-analytic review. [Europe PMC](https://europepmc.org/article/MED/24564172)。収載要旨を確認。
+2. 〔要旨〕Jones BC et al. (2018), No Compelling Evidence that Preferences for Facial Masculinity Track Changes in Women's Hormonal Status. [Europe PMC](https://europepmc.org/article/MED/29708849)。収載要旨を確認。
+3. 〔要旨〕Costello W et al. (2026), Evolutionary psychology hypotheses are testable and falsifiable. [Europe PMC](https://europepmc.org/article/MED/41609601)。収載要旨を確認。
+4. 〔要旨〕Moore DS. (2026), Components of evolutionary psychology are falsifiable, but does that make it a good theory? Commentary on Costello et al. (2026). [Europe PMC](https://europepmc.org/article/MED/41609603)。収載要旨を確認。
+5. 〔要旨〕Costello W et al. (2026), Beyond falsifiability: Evolutionary psychology's many theoretical strengths-Reply to Geary (2026) and Moore (2026). [Europe PMC](https://europepmc.org/article/MED/41609604)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

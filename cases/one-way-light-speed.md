@@ -5,6 +5,10 @@
 - 検索語: 片道光速度, 時計の同期, アインシュタイン同期, 同時性の規約
 - カテゴリ: 検証困難・反証不能性, 技術的誤伝・概念誤解
 - 事例区分: 科学哲学上の論争（同時性の定義）
+- 類型: 未決着
+- 比較軸: 測定と定義
+- 比較の焦点: 片道の速さを測る時計の合わせ方に同じ速さを仮定していないか
+- 年表: 1905 標準的な同期の定義[2]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +46,8 @@
 
 ## 出典（Sources）
 
-1. アルベルト・アインシュタイン（英訳）、[Relativity: The Special and General Theory](https://www.gutenberg.org/files/5001/5001-h/5001-h.htm)。Project Gutenberg所収版、線路上の二つの落雷と同時性の定義をめぐる対話を確認。
-2. Stanford Encyclopedia of Philosophy、[Conventionality of Simultaneity](https://plato.stanford.edu/entries/spacetime-convensimul/)。標準同期の定義、運動量保存則による提案と1977年の議論を確認。
+1. 〔原資料〕アルベルト・アインシュタイン（英訳）、[Relativity: The Special and General Theory](https://www.gutenberg.org/files/5001/5001-h/5001-h.htm)。Project Gutenberg所収版、線路上の二つの落雷と同時性の定義をめぐる対話を確認。
+2. 〔二次資料〕Stanford Encyclopedia of Philosophy、[Conventionality of Simultaneity](https://plato.stanford.edu/entries/spacetime-convensimul/)。標準同期の定義、運動量保存則による提案と1977年の議論を確認。
 
 ## 留保・未確認事項（Limitations）
 

@@ -5,6 +5,11 @@
 - 検索語: ガンツフェルト, ガンツフェルド, Ganzfeld, 超感覚的知覚, ESP, 自由反応, ベイズ因子
 - カテゴリ: 解析ミス・統計錯誤, 文化的・宗教的誤認との交錯
 - 事例区分: 統合分析の選定条件と訂正
+- 類型: 裏付け不足, 未決着
+- 比較軸: 分析の選択
+- 比較の焦点: 割り当て方の異なる研究を一緒に集計した影響はどれほどか
+- 年表: 2010 実験群の効果量を比較[1] | 2013 無作為化の違いを考慮して再解析[3] | 2015 式などの訂正[2] | 2021 事前登録した統合分析を報告[4]
+- 年差: 1→2 報告から再検討
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,10 +47,10 @@
 
 ## 出典（Sources）
 
-1. Storm L et al. (2010), Meta-analysis of free-response studies, 1992-2008: assessing the noise reduction model in parapsychology. [Europe PMC](https://europepmc.org/article/MED/20565164)。収載要旨を確認。
-2. Psychological Bulletin（2015年）、[Correction to Storm, Tressoldi, and Di Risio (2010)](https://europepmc.org/article/MED/25730257)。Europe PMC収載要旨で式の記述の訂正と、先の要旨訂正の再掲を確認。
-3. Rouder JN et al. (2013), A Bayes factor meta-analysis of recent extrasensory perception experiments: comment on Storm, Tressoldi, and Di Risio (2010). [Europe PMC](https://europepmc.org/article/MED/23294092)。収載要旨を確認。
-4. Tressoldi PE, Storm L. (2021), Stage 2 Registered Report: Anomalous perception in a Ganzfeld condition - A meta-analysis of more than 40 years investigation. [Europe PMC](https://europepmc.org/article/MED/38813059)。収載要旨を確認。
+1. 〔要旨〕Storm L et al. (2010), Meta-analysis of free-response studies, 1992-2008: assessing the noise reduction model in parapsychology. [Europe PMC](https://europepmc.org/article/MED/20565164)。収載要旨を確認。
+2. 〔要旨〕Psychological Bulletin（2015年）、[Correction to Storm, Tressoldi, and Di Risio (2010)](https://europepmc.org/article/MED/25730257)。Europe PMC収載要旨で式の記述の訂正と、先の要旨訂正の再掲を確認。
+3. 〔要旨〕Rouder JN et al. (2013), A Bayes factor meta-analysis of recent extrasensory perception experiments: comment on Storm, Tressoldi, and Di Risio (2010). [Europe PMC](https://europepmc.org/article/MED/23294092)。収載要旨を確認。
+4. 〔要旨〕Tressoldi PE, Storm L. (2021), Stage 2 Registered Report: Anomalous perception in a Ganzfeld condition - A meta-analysis of more than 40 years investigation. [Europe PMC](https://europepmc.org/article/MED/38813059)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

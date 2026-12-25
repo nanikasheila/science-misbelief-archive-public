@@ -5,6 +5,12 @@
 - 検索語: みなまた病, みなまたびょう, メチル水銀, 四大公害病, 公害
 - カテゴリ: 危険認識・安全管理の不備
 - 事例区分: 科学・技術に関わる公害（継続的排出と予防の判断）
+- 類型: 対応の遅れ
+- 比較軸: 警告と初動
+- 比較の焦点: 原因を確定する前に被害を防ぐ根拠はどれだけあったか
+- 関連地域: JP[1]
+- 年表: 1956 水俣病を公式確認[1] | 1959 有機水銀が有力な原因に[2] | 1968 政府統一見解[2] | 2026 胎児期の曝露をめぐる長期的影響を報告[3]
+- 年差: 1→3 観察から原因の特定
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -51,9 +57,9 @@
 
 ## 出典（Sources）
 
-1. National Institute for Minamata Disease. *Occurrence and cause of Minamata disease*, Mercury Q&A. [公的研究機関の解説](https://nimd.env.go.jp/english/qa/)。公式確認時期、排水・魚介類を介する曝露、神経・胎児への影響を確認。個々の原症例論文ではない。
-2. Ministry of the Environment (2011). *Minamata Disease: The History and Measures*. [環境省資料PDF](https://www.env.go.jp/en/focus/docs/files/20110101-39.pdf)。原因究明・予防の遅れ、排水処理、政府見解、救済と2004年判決の記述（印刷頁3–12）を中心に確認。行政による回顧・制度説明で、判決原文や研究史料全体の独立確認ではない。
-3. Yorifuji T et al. (2026), Long-term neurological and neurocognitive deficits in adults prenatally exposed to methylmercury: Minamata disease. [Europe PMC](https://europepmc.org/article/MED/41765117)。収載要旨で調査年、対象の選び方と検査結果を確認。
+1. 〔機関解説〕National Institute for Minamata Disease. *Occurrence and cause of Minamata disease*, Mercury Q&A. [公的研究機関の解説](https://nimd.env.go.jp/english/qa/)。公式確認時期、排水・魚介類を介する曝露、神経・胎児への影響を確認。個々の原症例論文ではない。
+2. 〔機関解説〕Ministry of the Environment (2011). *Minamata Disease: The History and Measures*. [環境省資料PDF](https://www.env.go.jp/en/focus/docs/files/20110101-39.pdf)。原因究明・予防の遅れ、排水処理、政府見解、救済と2004年判決の記述（印刷頁3–12）を中心に確認。行政による回顧・制度説明で、判決原文や研究史料全体の独立確認ではない。
+3. 〔要旨〕Yorifuji T et al. (2026), Long-term neurological and neurocognitive deficits in adults prenatally exposed to methylmercury: Minamata disease. [Europe PMC](https://europepmc.org/article/MED/41765117)。収載要旨で調査年、対象の選び方と検査結果を確認。
 
 ## 留保・未確認事項（Limitations）
 

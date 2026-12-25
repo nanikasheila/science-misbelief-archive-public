@@ -5,6 +5,11 @@
 - 検索語: インフューズ, INFUSE, メドトロニック, rhBMP-2, 骨形成タンパク質, 脊椎固定術, 腸骨移植, YODA
 - カテゴリ: 社会的・政治的圧力, 危険認識・安全管理の不備
 - 事例区分: 有害事象の報告と研究費提供者の関与を検討した事例
+- 類型: 範囲・解釈の修正
+- 比較軸: 選択的な報告
+- 比較の焦点: 有害事象が記載されていなければ起きなかったと言えるか
+- 関連地域: US[1]
+- 年表: 2011 米上院委員会スタッフの調査開始[1] | 2013 患者データを用いた再評価の公表[2][3]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,9 +47,9 @@
 
 ## 出典（Sources）
 
-1. United States Senate Finance Committee. (2013), Staff report on Medtronic's influence on INFUSE clinical studies. [Europe PMC](https://europepmc.org/article/MED/23684264)。収載要旨を確認。
-2. Simmonds MC et al. (2013), Safety and effectiveness of recombinant human bone morphogenetic protein-2 for spinal fusion: a meta-analysis of individual-participant data. [Europe PMC](https://europepmc.org/article/MED/23778905)。収載要旨を確認。
-3. Fu R et al. (2013), Effectiveness and harms of recombinant human bone morphogenetic protein-2 in spine fusion: a systematic review and meta-analysis. [Europe PMC](https://europepmc.org/article/MED/23778906)。収載要旨を確認。
+1. 〔要旨〕United States Senate Finance Committee. (2013), Staff report on Medtronic's influence on INFUSE clinical studies. [Europe PMC](https://europepmc.org/article/MED/23684264)。収載要旨を確認。
+2. 〔要旨〕Simmonds MC et al. (2013), Safety and effectiveness of recombinant human bone morphogenetic protein-2 for spinal fusion: a meta-analysis of individual-participant data. [Europe PMC](https://europepmc.org/article/MED/23778905)。収載要旨を確認。
+3. 〔要旨〕Fu R et al. (2013), Effectiveness and harms of recombinant human bone morphogenetic protein-2 in spine fusion: a systematic review and meta-analysis. [Europe PMC](https://europepmc.org/article/MED/23778906)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

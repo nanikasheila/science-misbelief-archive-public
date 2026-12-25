@@ -5,6 +5,12 @@
 - 検索語: エリック・ポールマン, Eric Poehlman, バーモント大学, 追跡研究, 閉経前後, エネルギー代謝, 研究不正
 - カテゴリ: 意図的な捏造・不正
 - 事例区分: 実施されなかった縦断研究と研究費申請への引用
+- 類型: 研究不正の認定
+- 比較軸: 記録と原データ
+- 比較の焦点: 追跡したと記した全員について2回目の記録があるか
+- 関連地域: US[3]
+- 年表: 1995 閉経前後の追跡研究を発表[1] | 2003 撤回告知を掲載[2]
+- 年差: 1→2 公表から撤回
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,9 +48,9 @@
 
 ## 出典（Sources）
 
-1. Poehlman ET et al. (1995), Changes in energy balance and body composition at menopause: a controlled longitudinal study. [Europe PMC](https://europepmc.org/article/MED/7574222)。収載要旨を確認。
-2. Sox HC（2003年）、[Notice of retraction](https://europepmc.org/article/MED/14568863)。Europe PMCで撤回告知の書誌と1995年の原報への対応を確認。
-3. 米研究公正局（ORI）、[Case Summary – Eric T. Poehlman](https://ori.hhs.gov/poehlman_notice)。調査と本人の認めた事実、Group 3 の項目6・7で1995年の報告と研究費申請への引用を確認。
+1. 〔要旨〕Poehlman ET et al. (1995), Changes in energy balance and body composition at menopause: a controlled longitudinal study. [Europe PMC](https://europepmc.org/article/MED/7574222)。収載要旨を確認。
+2. 〔書誌のみ〕Sox HC（2003年）、[Notice of retraction](https://europepmc.org/article/MED/14568863)。Europe PMCで撤回告知の書誌と1995年の原報への対応を確認。
+3. 〔公的調査概要〕米研究公正局（ORI）、[Case Summary – Eric T. Poehlman](https://ori.hhs.gov/poehlman_notice)。調査と本人の認めた事実、Group 3 の項目6・7で1995年の報告と研究費申請への引用を確認。
 
 ## 留保・未確認事項（Limitations）
 

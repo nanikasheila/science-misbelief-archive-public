@@ -5,6 +5,11 @@
 - 検索語: アスベスト, 青石綿, 石綿被害, 中皮腫
 - カテゴリ: 原因帰属・モデルの不完全さ
 - 事例区分: 曝露リスクの推定と適用限界
+- 類型: 範囲・解釈の修正
+- 比較軸: 長期の影響
+- 比較の焦点: 閉山後も働いた人と住民を区別して追跡できたか
+- 関連地域: AU[1]
+- 年表: 1943 採鉱開始[2] | 1966 閉山[1][2] | 2018 初回曝露時の年齢で比較[3] | 2020 閉山後の被害を総括[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,9 +47,9 @@ Reidらが検討したのは、子どもの頃に初めて曝露した住民は�
 
 ## 出典（Sources）
 
-1. Musk AWB et al. (2020), The Wittenoom legacy. [Europe PMC](https://europepmc.org/article/MED/31670764)。収載要旨の該当記述を確認。
-2. Rogers AJ. (2018), Exposures estimates of the Wittenoom mining workforce and town residents - Implications associated with risk estimation for persons exposed to asbestiform riebeckite. [Europe PMC](https://europepmc.org/article/MED/30563645)。収載要旨の該当記述を確認。
-3. Reid A et al. (2018), Are children more vulnerable to mesothelioma than adults? A comparison of mesothelioma risk among children and adults exposed non-occupationally to blue asbestos at Wittenoom. [Europe PMC](https://europepmc.org/article/MED/30158318)。収載要旨の該当記述を確認。
+1. 〔要旨〕Musk AWB et al. (2020), The Wittenoom legacy. [Europe PMC](https://europepmc.org/article/MED/31670764)。収載要旨の該当記述を確認。
+2. 〔要旨〕Rogers AJ. (2018), Exposures estimates of the Wittenoom mining workforce and town residents - Implications associated with risk estimation for persons exposed to asbestiform riebeckite. [Europe PMC](https://europepmc.org/article/MED/30563645)。収載要旨の該当記述を確認。
+3. 〔要旨〕Reid A et al. (2018), Are children more vulnerable to mesothelioma than adults? A comparison of mesothelioma risk among children and adults exposed non-occupationally to blue asbestos at Wittenoom. [Europe PMC](https://europepmc.org/article/MED/30158318)。収載要旨の該当記述を確認。
 
 ## 留保・未確認事項（Limitations）
 

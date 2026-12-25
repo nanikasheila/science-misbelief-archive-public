@@ -5,6 +5,11 @@
 - 検索語: 遅延型アレルギー検査, 食物不耐症, IgG4, フードパネル, 除去食
 - カテゴリ: 疑似科学への接近, 技術的誤伝・概念誤解
 - 事例区分: 検査の評価（測定値から除去食品を選ぶ主張）
+- 類型: 裏付け不足
+- 比較軸: 測定と定義
+- 比較の焦点: 抗体の検出だけで食物と症状を結び付けられるか
+- 関連地域: JP[2]
+- 年表: 2011 成人の臨床報告[1] | 2014 日本の学会が注意喚起[2]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,9 +47,9 @@ IgGは食物アレルギーがない人にもあり、食べてきた事実を�
 
 ## 出典（Sources）
 
-1. Antico A et al. (2011), Food-specific IgG4 lack diagnostic value in adult patients with chronic urticaria and other suspected allergy skin symptoms. [Europe PMC](https://europepmc.org/article/MED/21109748)。収載要旨を確認。
-2. 日本小児アレルギー学会 食物アレルギー委員会（2014年11月19日）、[血中食物抗原特異的IgG抗体検査に関する注意喚起（PDF）](https://www.jspaci.jp/uploads/2021/05/kenkai_IgG4.pdf)。1頁の見解全文を確認。
-3. 米国アレルギー・喘息・免疫学会（AAAAI）、[The myth of IgG food panel testing](https://www.aaaai.org/tools-for-the-public/conditions-library/allergies/igg-food-test)。検査の表示とIgG・IgG4の意味、学会の推奨を確認。
+1. 〔要旨〕Antico A et al. (2011), Food-specific IgG4 lack diagnostic value in adult patients with chronic urticaria and other suspected allergy skin symptoms. [Europe PMC](https://europepmc.org/article/MED/21109748)。収載要旨を確認。
+2. 〔原資料〕日本小児アレルギー学会 食物アレルギー委員会（2014年11月19日）、[血中食物抗原特異的IgG抗体検査に関する注意喚起（PDF）](https://www.jspaci.jp/uploads/2021/05/kenkai_IgG4.pdf)。1頁の見解全文を確認。
+3. 〔機関解説〕米国アレルギー・喘息・免疫学会（AAAAI）、[The myth of IgG food panel testing](https://www.aaaai.org/tools-for-the-public/conditions-library/allergies/igg-food-test)。検査の表示とIgG・IgG4の意味、学会の推奨を確認。
 
 ## 留保・未確認事項（Limitations）
 

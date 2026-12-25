@@ -5,6 +5,11 @@
 - 検索語: パワーバランス, 誇大広告, スポーツ用品
 - カテゴリ: メディアによる熱狂
 - 事例区分: 広告表示の撤回
+- 類型: 期待・宣伝の先行
+- 比較軸: 情報の伝わり方
+- 比較の焦点: 選手の愛用と効果の実証が結び付くか
+- 関連地域: AU[1]
+- 年表: 2010 豪州当局が是正の約束を公表[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,7 +47,7 @@
 
 ## 出典（Sources）
 
-1. 豪州競争・消費者委員会（ACCC、2010年12月）、[Power Balance admits no reasonable basis for wristband claims, consumers offered refunds](https://www.accc.gov.au/media-release/power-balance-admits-no-reasonable-basis-for-wristband-claims-consumers-offered-refunds)。表示の内容、企業の回答、是正の約束を確認。
+1. 〔原資料〕豪州競争・消費者委員会（ACCC、2010年12月）、[Power Balance admits no reasonable basis for wristband claims, consumers offered refunds](https://www.accc.gov.au/media-release/power-balance-admits-no-reasonable-basis-for-wristband-claims-consumers-offered-refunds)。表示の内容、企業の回答、是正の約束を確認。
 
 ## 留保・未確認事項（Limitations）
 

@@ -5,6 +5,11 @@
 - 検索語: 偽性高血糖, 血糖値が高い, 血糖自己測定, 指先, 果汁, みかん, 手洗い, 血糖計
 - カテゴリ: 実験汚染
 - 事例区分: 食品の付着による見かけの高値を比較した事例
+- 類型: 範囲・解釈の修正
+- 比較軸: 混入と由来
+- 比較の焦点: 皮膚に残った糖が体内の糖として測られていないか
+- 関連地域: JP[1], NG[2]
+- 年表: 2011 果物を扱った後の比較報告[1] | 2016 ナイジェリアでの別の比較[2]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +47,8 @@
 
 ## 出典（Sources）
 
-1. Hirose T ほか（2011年）、[Glucose Monitoring After Fruit Peeling: Pseudohyperglycemia When Neglecting Hand Washing Before Fingertip Blood Sampling](https://pmc.ncbi.nlm.nih.gov/articles/PMC3041187/)。PMC公開版の日本の研究グループの所属、観察の発端、対象人数と果物別の比較を確認。
-2. Olamoyegun MA ほか（2016年）、[Pseudohyperglycemia: Effects of Unwashed Hand after Fruit Peeling or Handling on Fingertips Blood Glucose Monitoring Results](https://pmc.ncbi.nlm.nih.gov/articles/PMC5423336/)。PMC公開版でナイジェリアの実施施設、対象者、測定器の数と手の状態による違いを確認。
+1. 〔原著本文〕Hirose T ほか（2011年）、[Glucose Monitoring After Fruit Peeling: Pseudohyperglycemia When Neglecting Hand Washing Before Fingertip Blood Sampling](https://pmc.ncbi.nlm.nih.gov/articles/PMC3041187/)。PMC公開版の日本の研究グループの所属、観察の発端、対象人数と果物別の比較を確認。
+2. 〔原著本文〕Olamoyegun MA ほか（2016年）、[Pseudohyperglycemia: Effects of Unwashed Hand after Fruit Peeling or Handling on Fingertips Blood Glucose Monitoring Results](https://pmc.ncbi.nlm.nih.gov/articles/PMC5423336/)。PMC公開版でナイジェリアの実施施設、対象者、測定器の数と手の状態による違いを確認。
 
 ## 留保・未確認事項（Limitations）
 

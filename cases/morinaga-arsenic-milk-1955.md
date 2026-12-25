@@ -5,6 +5,12 @@
 - 検索語: 森永砒素ミルク, 粉ミルク中毒, 食品公害
 - カテゴリ: 危険認識・安全管理の不備, 安全設計・検証の不足
 - 事例区分: 食品事故（不純物混入と被害追跡）
+- 類型: 安全対策の再検討, 対応の遅れ
+- 比較軸: 長期の影響
+- 比較の焦点: 製品の回収後も続く影響をどう記録したか
+- 関連地域: JP[1]
+- 年表: 1955 粉ミルクによる中毒が発生[1] | 1969 後遺症の再調査の転機[2] | 1973 恒久救済で合意[1] | 2020 長期追跡研究を公表[3]
+- 年差: 1→3 発生から調査・対策
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -47,9 +53,9 @@
 
 ## 出典（Sources）
 
-1. 厚生労働省「森永ひ素ミルク中毒事件について」。[行政資料PDF](https://www.mhlw.go.jp/file/06-Seisakujouhou-11130500-Shokuhinanzenbu/0000193139.pdf)。全3ページの原因材料、1973年合意、ひかり協会、被害者の高齢化を確認。掲載される人数の基準日は2017年末であり、現在値ではない。
-2. 株式会社ぎょうせい (2006)『食品安全に係る情報の収集と提供に関する調査報告書』。 [食品安全委員会公開PDF](https://www.fsc.go.jp/fsciis/attachedFile/download?fileId=02-001&retrievalId=cho20060331050)。第1編の事件概要、原因究明、丸山報告前後の対応を確認。文献をまとめた調査報告であり、当時の診療記録そのものではない。
-3. Liu R et al.（2020年）[Long-term observational study on 6223 survivors of arsenic poisoning due to contaminated milk powder during infancy](https://pmc.ncbi.nlm.nih.gov/articles/PMC7540997/)。本文の対象者、表2、考察の限界を確認。
+1. 〔機関解説〕厚生労働省「森永ひ素ミルク中毒事件について」。[行政資料PDF](https://www.mhlw.go.jp/file/06-Seisakujouhou-11130500-Shokuhinanzenbu/0000193139.pdf)。全3ページの原因材料、1973年合意、ひかり協会、被害者の高齢化を確認。掲載される人数の基準日は2017年末であり、現在値ではない。
+2. 〔二次資料〕株式会社ぎょうせい (2006)『食品安全に係る情報の収集と提供に関する調査報告書』。 [食品安全委員会公開PDF](https://www.fsc.go.jp/fsciis/attachedFile/download?fileId=02-001&retrievalId=cho20060331050)。第1編の事件概要、原因究明、丸山報告前後の対応を確認。文献をまとめた調査報告であり、当時の診療記録そのものではない。
+3. 〔原著本文〕Liu R et al.（2020年）[Long-term observational study on 6223 survivors of arsenic poisoning due to contaminated milk powder during infancy](https://pmc.ncbi.nlm.nih.gov/articles/PMC7540997/)。本文の対象者、表2、考察の限界を確認。
 
 ## 留保・未確認事項（Limitations）
 

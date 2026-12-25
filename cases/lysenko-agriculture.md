@@ -5,6 +5,11 @@
 - 検索語: ルイセンコ, ルィセンコ, ソ連の農業, 遺伝学, リセンコ説
 - カテゴリ: 社会的・政治的圧力, 理論バイアス, 疑似科学への接近
 - 事例区分: 学説と制度的抑圧
+- 類型: 主張の否定
+- 比較軸: 権威と慣習
+- 比較の焦点: 組織の決定で反対する研究を続けられなくなると何が起きるか
+- 関連地域: RU[2]
+- 年表: 1948 ソ連の総会で公認の立場が決まる[1][2]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-09-30
 
@@ -43,9 +48,9 @@ Trofim Lysenko（リセンコ／ルイセンコ）は植物の生育条件を変
 
 ## 出典（Sources）
 
-1. Lysenko, T. D.（1948）[Soviet Biology: Report to the Lenin Academy of Agricultural Sciences](https://www.marxists.org/reference/archive/lysenko/works/1940s/report.htm)。本人報告の英訳転記という一次資料。遺伝・農業への主張、Concluding Remarksを確認。主張の記録として用い、科学的正しさを保証する出典にはしない。
-2. Borinskaya, S. A., Ermolaev, A. I., Kolchinsky, E. I.（2019）[Lysenkoism Against Genetics: The Meeting … of August 1948, Its Background, Causes, and Aftermath](https://pmc.ncbi.nlm.nih.gov/articles/PMC6499510/), Genetics 212, 1–12. DOI: 10.1534/genetics.118.301413。史料に基づく学術研究。公開本文の背景、1948年総会後の解職・閉鎖、後年の評価を確認。
-3. Roll-Hansen, N.（2005）[The Lysenko effect: undermining the autonomy of science](https://pubmed.ncbi.nlm.nih.gov/16271764/), Endeavour. DOI: 10.1016/j.endeavour.2005.10.003。科学史研究の要旨を確認。1930年代から1960年代の制度的支配と科学の自律性についての分析。
+1. 〔原資料〕Lysenko, T. D.（1948）[Soviet Biology: Report to the Lenin Academy of Agricultural Sciences](https://www.marxists.org/reference/archive/lysenko/works/1940s/report.htm)。本人報告の英訳転記という一次資料。遺伝・農業への主張、Concluding Remarksを確認。主張の記録として用い、科学的正しさを保証する出典にはしない。
+2. 〔原著本文〕Borinskaya, S. A., Ermolaev, A. I., Kolchinsky, E. I.（2019）[Lysenkoism Against Genetics: The Meeting … of August 1948, Its Background, Causes, and Aftermath](https://pmc.ncbi.nlm.nih.gov/articles/PMC6499510/), Genetics 212, 1–12. DOI: 10.1534/genetics.118.301413。史料に基づく学術研究。公開本文の背景、1948年総会後の解職・閉鎖、後年の評価を確認。
+3. 〔要旨〕Roll-Hansen, N.（2005）[The Lysenko effect: undermining the autonomy of science](https://pubmed.ncbi.nlm.nih.gov/16271764/), Endeavour. DOI: 10.1016/j.endeavour.2005.10.003。科学史研究の要旨を確認。1930年代から1960年代の制度的支配と科学の自律性についての分析。
 
 ## 留保・未確認事項（Limitations）
 

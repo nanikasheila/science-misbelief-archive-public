@@ -5,6 +5,11 @@
 - 検索語: バイオントダム, ヴァイオントダム, ダム事故, 地すべり
 - カテゴリ: 危険認識・安全管理の不備, 安全設計・検証の不足
 - 事例区分: 科学・技術災害（斜面崩壊と貯水池の波）
+- 類型: 安全対策の再検討
+- 比較軸: 複数の要因の連鎖
+- 比較の焦点: 斜面の動きと貯水池の波を一つの災害過程として捉えたか
+- 関連地域: IT[1]
+- 年表: 1959 斜面の調査[1] | 1960 斜面の滑動を記録[1] | 1963 地すべりと越流による災害[1][2]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-10-01
 
@@ -47,8 +52,8 @@ CNRの記録によれば、当時は貯水池斜面の安定評価が法的に�
 
 ## 出典（Sources）
 
-1. CNR-IRPI, *Il disastro del Vajont*. [研究機関の歴史・技術解説](https://polaris.irpi.cnr.it/event/il-disastro-del-vajont/)。1959年以降の調査、1960年の報告・滑落、1963年の水位低下と運動、被害の本文を確認。
-2. Dipartimento della Protezione Civile, *La frana del Vajont*. [公的解説](https://servizio-nazionale.protezionecivile.gov.it/it/pagina-base/la-frana-del-vajont/)。地すべり、貯水池の波、越流の記述を確認。
+1. 〔機関解説〕CNR-IRPI, *Il disastro del Vajont*. [研究機関の歴史・技術解説](https://polaris.irpi.cnr.it/event/il-disastro-del-vajont/)。1959年以降の調査、1960年の報告・滑落、1963年の水位低下と運動、被害の本文を確認。
+2. 〔機関解説〕Dipartimento della Protezione Civile, *La frana del Vajont*. [公的解説](https://servizio-nazionale.protezionecivile.gov.it/it/pagina-base/la-frana-del-vajont/)。地すべり、貯水池の波、越流の記述を確認。
 
 ## 留保・未確認事項（Limitations）
 

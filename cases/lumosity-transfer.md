@@ -5,6 +5,11 @@
 - 検索語: 脳トレ, ルモシティ, 誇大広告, 転移効果
 - カテゴリ: メディアによる熱狂, 技術的誤伝・概念誤解
 - 事例区分: 広告と実験の評価項目
+- 類型: 期待・宣伝の先行
+- 比較軸: 一般化の範囲
+- 比較の焦点: 練習課題の上達は日常の能力にも広がるか
+- 関連地域: US[1]
+- 年表: 2010 脳トレ一般の転移を検討[2] | 2016 FTCが製品広告の和解案を発表[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +47,8 @@
 
 ## 出典（Sources）
 
-1. 米連邦取引委員会（FTC、2016年1月）、[Lumosity to Pay $2 Million to Settle FTC Deceptive Advertising Charges for Its “Brain Training” Program](https://www.ftc.gov/news-events/news/press-releases/2016/01/lumosity-pay-2-million-settle-ftc-deceptive-advertising-charges-its-brain-training-program)。当局発表の広告内容、申立てと和解案を確認。
-2. Owen AM et al. (2010), Putting brain training to the test. [Europe PMC](https://europepmc.org/article/MED/20407435)。収載要旨の該当記述を確認。
+1. 〔原資料〕米連邦取引委員会（FTC、2016年1月）、[Lumosity to Pay $2 Million to Settle FTC Deceptive Advertising Charges for Its “Brain Training” Program](https://www.ftc.gov/news-events/news/press-releases/2016/01/lumosity-pay-2-million-settle-ftc-deceptive-advertising-charges-its-brain-training-program)。当局発表の広告内容、申立てと和解案を確認。
+2. 〔要旨〕Owen AM et al. (2010), Putting brain training to the test. [Europe PMC](https://europepmc.org/article/MED/20407435)。収載要旨の該当記述を確認。
 
 ## 留保・未確認事項（Limitations）
 

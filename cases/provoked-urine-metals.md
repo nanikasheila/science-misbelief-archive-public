@@ -5,6 +5,11 @@
 - 検索語: 誘発尿検査, キレーション負荷試験, 水銀中毒, 重金属デトックス, provoked urine test
 - カテゴリ: 解析ミス・統計錯誤, 技術的誤伝・概念誤解
 - 事例区分: 基準範囲の不一致と診断の照合
+- 類型: 裏付け不足
+- 比較軸: 測定と定義
+- 比較の焦点: 検査時と基準値を決めたときの条件はそろっているか
+- 年表: 2013 比較基準の問題を指摘[1] | 2022 紹介患者で診断との対応を報告[2]
+- 年差: 1→2 報告から再検討
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,9 +47,9 @@
 
 ## 出典（Sources）
 
-1. Ruha AM. (2013), Recommendations for provoked challenge urine testing. [Europe PMC](https://europepmc.org/article/MED/24113861)。収載要旨を確認。
-2. Weiss ST et al. (2022), Failure of chelator-provoked urine testing results to predict heavy metal toxicity in a prospective cohort of patients referred for medical toxicology evaluation. [Europe PMC](https://europepmc.org/article/MED/34184587)。収載要旨を確認。
-3. Crinnion WJ. (2009), The benefits of pre- and post-challenge urine heavy metal testing: Part 1. [Europe PMC](https://europepmc.org/article/MED/19364190)。収載要旨を確認。
+1. 〔要旨〕Ruha AM. (2013), Recommendations for provoked challenge urine testing. [Europe PMC](https://europepmc.org/article/MED/24113861)。収載要旨を確認。
+2. 〔要旨〕Weiss ST et al. (2022), Failure of chelator-provoked urine testing results to predict heavy metal toxicity in a prospective cohort of patients referred for medical toxicology evaluation. [Europe PMC](https://europepmc.org/article/MED/34184587)。収載要旨を確認。
+3. 〔要旨〕Crinnion WJ. (2009), The benefits of pre- and post-challenge urine heavy metal testing: Part 1. [Europe PMC](https://europepmc.org/article/MED/19364190)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

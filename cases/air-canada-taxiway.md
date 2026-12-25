@@ -5,6 +5,12 @@
 - 検索語: エア・カナダ759便, AC759, サンフランシスコ空港, NOTAM, ノータム, 誘導路誤進入, 期待バイアス
 - カテゴリ: 観測誤認, 危険認識・安全管理の不備
 - 事例区分: 視覚的な期待と運航情報の提示が重なった進入経路の誤認
+- 類型: 安全対策の再検討
+- 比較軸: 期待と暗示
+- 比較の焦点: 滑走路の見え方についての予想が進入先の認識を左右したか
+- 関連地域: US[1]
+- 年表: 2017 誘導路への進入[1] | 2018 調査報告採択[2]
+- 年差: 1→2 発生から調査・対策
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +48,8 @@
 
 ## 出典（Sources）
 
-1. 米国家運輸安全委員会（NTSB）、[Taxiway Overflight, Air Canada Flight 759](https://www.ntsb.gov/investigations/Pages/DCA17IA148.aspx)。公式概要で夜間進入の経路、待機機の状況、推定原因と寄与要因を確認。
-2. NTSB（2018年）、[AIR-18/01 Taxiway Overflight（PDF）](https://www.ntsb.gov/investigations/AccidentReports/Reports/AIR1801.pdf)。結論の項目9〜11で滑走路閉鎖の情報提示、思い込みを覆す手掛かりと進入復行、報告採択日を確認。
+1. 〔公的調査概要〕米国家運輸安全委員会（NTSB）、[Taxiway Overflight, Air Canada Flight 759](https://www.ntsb.gov/investigations/Pages/DCA17IA148.aspx)。公式概要で夜間進入の経路、待機機の状況、推定原因と寄与要因を確認。
+2. 〔公的調査報告〕NTSB（2018年）、[AIR-18/01 Taxiway Overflight（PDF）](https://www.ntsb.gov/investigations/AccidentReports/Reports/AIR1801.pdf)。結論の項目9〜11で滑走路閉鎖の情報提示、思い込みを覆す手掛かりと進入復行、報告採択日を確認。
 
 ## 留保・未確認事項（Limitations）
 

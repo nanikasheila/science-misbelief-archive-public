@@ -5,6 +5,11 @@
 - 検索語: MTO, 住宅バウチャー, 住宅補助, 貧困地区, 所得格差, 引っ越し, 住む場所, 社会移動
 - カテゴリ: 解析ミス・統計錯誤, 原因帰属・モデルの不完全さ
 - 事例区分: 追跡できる世代が増えたことで評価が広がった例
+- 類型: 範囲・解釈の修正
+- 比較軸: 集団の選び方
+- 比較の焦点: 事業開始時に幼かった子どもの成人後の結果も追えたか
+- 関連地域: US[1]
+- 年表: 1994 住宅支援の実験開始[1] | 2015 幼少期の参加者の追跡結果を公開[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +47,8 @@ Chettyらは納税記録を結び付けて追跡した。割付け時に13歳未
 
 ## 出典（Sources）
 
-1. Chetty R・Hendren N・Katz LF（2015年8月版）、[The Effects of Exposure to Better Neighborhoods on Children: New Evidence from the Moving to Opportunity Experiment（PDF）](https://opportunityinsights.org/wp-content/uploads/2018/03/mto_paper.pdf)。著者らの公開稿の冒頭で従来評価、割付け時の年齢、地域の条件、所得を調べられる時期と利用率を確認。
-2. Chetty R et al. (2016), The Effects of Exposure to Better Neighborhoods on Children: New Evidence from the Moving to Opportunity Experiment. [Europe PMC](https://europepmc.org/article/MED/29546974)。収載要旨を確認。
+1. 〔原著本文〕Chetty R・Hendren N・Katz LF（2015年8月版）、[The Effects of Exposure to Better Neighborhoods on Children: New Evidence from the Moving to Opportunity Experiment（PDF）](https://opportunityinsights.org/wp-content/uploads/2018/03/mto_paper.pdf)。著者らの公開稿の冒頭で従来評価、割付け時の年齢、地域の条件、所得を調べられる時期と利用率を確認。
+2. 〔要旨〕Chetty R et al. (2016), The Effects of Exposure to Better Neighborhoods on Children: New Evidence from the Moving to Opportunity Experiment. [Europe PMC](https://europepmc.org/article/MED/29546974)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

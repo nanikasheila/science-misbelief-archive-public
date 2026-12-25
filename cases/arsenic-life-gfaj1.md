@@ -5,6 +5,11 @@
 - 検索語: ヒ素細菌, ヒ素生命体, 砒素生物, ヒ素生物
 - カテゴリ: 実験汚染, メディアによる熱狂
 - 事例区分: 実験解釈の修正・撤回
+- 類型: 主張の否定
+- 比較軸: 競合する説明
+- 比較の焦点: 耐性があることから必須元素の代替まで言えるか
+- 年表: 2010 ヒ素による置換説を公表[3] | 2012 リンへの依存を確認[1] | 2025 論文撤回[2][3]
+- 年差: 1→3 公表から撤回
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-09-30
 
@@ -43,9 +48,9 @@
 
 ## 出典（Sources）
 
-1. Erb, T. J. et al.（2012）[GFAJ-1 is an arsenate-resistant, phosphate-dependent organism](https://pubmed.ncbi.nlm.nih.gov/22773139/), Science 337, 467–470. DOI: 10.1126/science.1218455。原研究の要旨を確認。培地条件と元素・代謝物分析の結果を参照。
-2. Thorp, H. H.（2025-07-24）[Retraction](https://pubmed.ncbi.nlm.nih.gov/40705905/), Science 389, 357. DOI: 10.1126/science.adu5488。撤回告知の書誌・原論文との対応を確認。原論文DOI: 10.1126/science.1197258。告知本文は出版社側で取得不可。
-3. Thorp, H. H. / Vinson, V.（2025-07-24）[The last step in a long process on arsenic life](https://www.science-forever.com/p/the-last-step-in-a-long-process-on)。編集長本人の公開ページに掲載された編集部の説明原文を確認。撤回理由、不正認定ではないこと、著者の反対、編集責任を直接読むための一次資料。
+1. 〔要旨〕Erb, T. J. et al.（2012）[GFAJ-1 is an arsenate-resistant, phosphate-dependent organism](https://pubmed.ncbi.nlm.nih.gov/22773139/), Science 337, 467–470. DOI: 10.1126/science.1218455。原研究の要旨を確認。培地条件と元素・代謝物分析の結果を参照。
+2. 〔書誌のみ〕Thorp, H. H.（2025-07-24）[Retraction](https://pubmed.ncbi.nlm.nih.gov/40705905/), Science 389, 357. DOI: 10.1126/science.adu5488。撤回告知の書誌・原論文との対応を確認。原論文DOI: 10.1126/science.1197258。告知本文は出版社側で取得不可。
+3. 〔原資料〕Thorp, H. H. / Vinson, V.（2025-07-24）[The last step in a long process on arsenic life](https://www.science-forever.com/p/the-last-step-in-a-long-process-on)。編集長本人の公開ページに掲載された編集部の説明原文を確認。撤回理由、不正認定ではないこと、著者の反対、編集責任を直接読むための一次資料。
 
 ## 留保・未確認事項（Limitations）
 

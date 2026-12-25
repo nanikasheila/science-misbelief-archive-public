@@ -5,6 +5,12 @@
 - 検索語: ピロリ菌, 胃潰瘍, ヘリコバクター, ピロリきん
 - カテゴリ: 理論バイアス
 - 事例区分: 対照例・後に支持された説
+- 類型: 後に支持
+- 比較軸: 独立した証拠
+- 比較の焦点: 細菌と炎症の関連を再発の変化からも検証できるか
+- 関連地域: AU[1]
+- 年表: 1984 胃粘膜での細菌の観察を報告[2] | 1993 十二指腸潰瘍の再発を比較[3] | 2005 ノーベル生理学・医学賞[1] | 2016 系統的レビュー[4]
+- 年差: 1→2 提案から支持
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -49,10 +55,10 @@ Warrenは胃粘膜の細菌と炎症の対応に注目し、Marshallと生検試
 
 ## 出典（Sources）
 
-1. The Nobel Assembly at Karolinska Institutet（2005-10-03）[The Nobel Prize in Physiology or Medicine 2005: Press release](https://www.nobelprize.org/prizes/medicine/2005/press-release/)。授賞機関の公表本文を取得して確認。観察・培養・治療研究・感染と発症の違いを参照。歴史的な研究を整理した機関資料であり、原臨床試験ではない。
-2. Marshall BJ, Warren JR. (1984), Unidentified curved bacilli in the stomach of patients with gastritis and peptic ulceration. [Europe PMC](https://europepmc.org/article/MED/6145023)。原報の収載要旨で観察人数と病因についての表現を確認。
-3. Wang WM et al. (1993), Eradication of Helicobacter pylori infection and the recurrence of duodenal ulcers. [Europe PMC](https://europepmc.org/article/MED/7904847)。収載要旨で割付、治癒後の追跡対象と再発を確認。
-4. Ford AC et al. (2016), Eradication therapy for peptic ulcer disease in Helicobacter pylori-positive people. [PMC](https://pmc.ncbi.nlm.nih.gov/articles/PMC7163278/)。コクランレビュー本文の再発の要約表、証拠の質の評価と結論を確認。
+1. 〔機関解説〕The Nobel Assembly at Karolinska Institutet（2005-10-03）[The Nobel Prize in Physiology or Medicine 2005: Press release](https://www.nobelprize.org/prizes/medicine/2005/press-release/)。授賞機関の公表本文を取得して確認。観察・培養・治療研究・感染と発症の違いを参照。歴史的な研究を整理した機関資料であり、原臨床試験ではない。
+2. 〔要旨〕Marshall BJ, Warren JR. (1984), Unidentified curved bacilli in the stomach of patients with gastritis and peptic ulceration. [Europe PMC](https://europepmc.org/article/MED/6145023)。原報の収載要旨で観察人数と病因についての表現を確認。
+3. 〔要旨〕Wang WM et al. (1993), Eradication of Helicobacter pylori infection and the recurrence of duodenal ulcers. [Europe PMC](https://europepmc.org/article/MED/7904847)。収載要旨で割付、治癒後の追跡対象と再発を確認。
+4. 〔総説・論評本文〕Ford AC et al. (2016), Eradication therapy for peptic ulcer disease in Helicobacter pylori-positive people. [PMC](https://pmc.ncbi.nlm.nih.gov/articles/PMC7163278/)。コクランレビュー本文の再発の要約表、証拠の質の評価と結論を確認。
 
 ## 留保・未確認事項（Limitations）
 

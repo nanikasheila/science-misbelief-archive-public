@@ -5,6 +5,12 @@
 - 検索語: NF3, 三フッ化窒素, 太陽電池, 液晶パネル, 温室効果ガス, 校正ミス, インベントリ, 排出係数
 - カテゴリ: 解析ミス・統計錯誤, 長期残留物質に対する誤評価
 - 事例区分: 低濃度測定の基準と温室効果ガスの排出量
+- 類型: 範囲・解釈の修正
+- 比較軸: 測定と定義
+- 比較の焦点: 基準のずれが世界の排出量の推定にどれだけ影響したか
+- 関連地域: JP[2], KR[2], CN[2]
+- 年表: 2008 初期の測定基準を使用[1] | 2013 校正を改めて濃度と排出量を推計[1] | 2024 観測所のデータから排出量を推計[2]
+- 年差: 1→2 報告から修正
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +48,8 @@
 
 ## 出典（Sources）
 
-1. Arnold T ほか（2013年）、[Nitrogen trifluoride global emissions estimated from updated atmospheric measurements](https://pmc.ncbi.nlm.nih.gov/articles/PMC3568375/)。要旨、温暖化への累積的な影響、2008年の校正のずれと新しい尺度への修正を確認。
-2. Liu Y et al. (2024), Increases in Global and East Asian Nitrogen Trifluoride (NF3) Emissions Inferred from Atmospheric Observations. [Europe PMC](https://europepmc.org/article/MED/39009035)。収載要旨を確認。
+1. 〔原著本文〕Arnold T ほか（2013年）、[Nitrogen trifluoride global emissions estimated from updated atmospheric measurements](https://pmc.ncbi.nlm.nih.gov/articles/PMC3568375/)。要旨、温暖化への累積的な影響、2008年の校正のずれと新しい尺度への修正を確認。
+2. 〔要旨〕Liu Y et al. (2024), Increases in Global and East Asian Nitrogen Trifluoride (NF3) Emissions Inferred from Atmospheric Observations. [Europe PMC](https://europepmc.org/article/MED/39009035)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

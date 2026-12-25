@@ -5,6 +5,11 @@
 - 検索語: 笑顔, ペンをくわえる, 表情フィードバック, 心理学の再現性
 - カテゴリ: 原因帰属・モデルの不完全さ
 - 事例区分: 追試による仮説の限定
+- 類型: 範囲・解釈の修正
+- 比較軸: 再現の条件
+- 比較の焦点: 笑顔を作る方法が違っても気分への効果は同じか
+- 年表: 2018 観察される条件を再検討[1] | 2022 多国間で表情の作り方を比較[2]
+- 年差: 1→2 報告から再検討
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +47,8 @@ Noahらによると、従来の効果を17研究室の追試が支持しなか�
 
 ## 出典（Sources）
 
-1. Noah T et al. (2018), When both the original study and its failed replication are correct: Feeling observed eliminates the facial-feedback effect. [Europe PMC](https://europepmc.org/article/MED/29672101)。収載要旨の該当記述を確認。
-2. Coles NA et al. (2022), A multi-lab test of the facial feedback hypothesis by the Many Smiles Collaboration. [Europe PMC](https://europepmc.org/article/MED/36266452)。収載要旨の該当記述を確認。
+1. 〔要旨〕Noah T et al. (2018), When both the original study and its failed replication are correct: Feeling observed eliminates the facial-feedback effect. [Europe PMC](https://europepmc.org/article/MED/29672101)。収載要旨の該当記述を確認。
+2. 〔要旨〕Coles NA et al. (2022), A multi-lab test of the facial feedback hypothesis by the Many Smiles Collaboration. [Europe PMC](https://europepmc.org/article/MED/36266452)。収載要旨の該当記述を確認。
 
 ## 留保・未確認事項（Limitations）
 

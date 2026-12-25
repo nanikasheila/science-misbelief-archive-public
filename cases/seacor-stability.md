@@ -5,6 +5,12 @@
 - 検索語: SEACOR Power, シーコア・パワー, 昇降式作業船, リフトボート, 雷雨, 海上警報, 復原性, 低空レーダー
 - カテゴリ: 安全設計・検証の不足, 危険認識・安全管理の不備
 - 事例区分: 復原性の余裕と警報が捉えられる風の限界
+- 類型: 安全対策の再検討
+- 比較軸: 防護の前提
+- 比較の焦点: 安定性の基準と気象警報の双方の限界を把握していたか
+- 関連地域: US[1]
+- 年表: 2021 作業船転覆[1] | 2022 調査報告採択[2]
+- 年差: 1→2 発生から調査・対策
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +48,8 @@
 
 ## 出典（Sources）
 
-1. 米国家運輸安全委員会（NTSB）、[Capsizing of Liftboat SEACOR Power](https://www.ntsb.gov/investigations/Pages/DCA21MM024.aspx)。公式概要で転覆と被害、出港判断、警報の伝達と風の予測の限界を確認。
-2. NTSB（2022年）、[MIR-22/26 Capsizing of Liftboat SEACOR Power（PDF）](https://www.ntsb.gov/investigations/AccidentReports/Reports/MIR2226.pdf)。結論の項目6〜14で低空の観測、復原性基準への適合と船の姿勢、基準の引上げに関する評価を確認。
+1. 〔公的調査概要〕米国家運輸安全委員会（NTSB）、[Capsizing of Liftboat SEACOR Power](https://www.ntsb.gov/investigations/Pages/DCA21MM024.aspx)。公式概要で転覆と被害、出港判断、警報の伝達と風の予測の限界を確認。
+2. 〔公的調査報告〕NTSB（2022年）、[MIR-22/26 Capsizing of Liftboat SEACOR Power（PDF）](https://www.ntsb.gov/investigations/AccidentReports/Reports/MIR2226.pdf)。結論の項目6〜14で低空の観測、復原性基準への適合と船の姿勢、基準の引上げに関する評価を確認。
 
 ## 留保・未確認事項（Limitations）
 

@@ -5,6 +5,10 @@
 - 検索語: 信念防衛, 反証不可能性, 信念の分極化, 宗教的信念, moral opinion, unfalsifiability
 - カテゴリ: 検証困難・反証不能性, 文化的・宗教的誤認との交錯
 - 事例区分: 主張の検証条件が変わる過程を調べた実験
+- 類型: 対照例
+- 比較軸: 検証可能な予測
+- 比較の焦点: 反対の証拠に直面すると事実の議論が価値判断に移るか
+- 年表: 2015 信念の表現に関する4実験を報告[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,7 +46,7 @@
 
 ## 出典（Sources）
 
-1. Friesen JP et al. (2015), The psychological advantage of unfalsifiability: the appeal of untestable religious and political ideologies. [Europe PMC](https://europepmc.org/article/MED/25402678)。収載要旨を確認。
+1. 〔要旨〕Friesen JP et al. (2015), The psychological advantage of unfalsifiability: the appeal of untestable religious and political ideologies. [Europe PMC](https://europepmc.org/article/MED/25402678)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

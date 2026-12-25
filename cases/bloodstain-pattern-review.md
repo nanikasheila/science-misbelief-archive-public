@@ -5,6 +5,11 @@
 - 検索語: 血痕形態分析, 血痕パターン, 再鑑定, 二重チェック, 鑑定人, bloodstain pattern analysis
 - カテゴリ: 観測誤認
 - 事例区分: 鑑定の正解率と再現性を比べた実験
+- 類型: 範囲・解釈の修正
+- 比較軸: 再現の条件
+- 比較の焦点: 同じ資料で鑑定人が同じ誤りをすることはあるか
+- 関連地域: US[2]
+- 年表: 2016 背景情報と分類の研究[3] | 2021 75人の鑑定を比較した結果を公表[1][2]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,9 +47,9 @@
 
 ## 出典（Sources）
 
-1. Hicklin RA et al. (2021), Accuracy and reproducibility of conclusions by forensic bloodstain pattern analysts. [Europe PMC](https://europepmc.org/article/MED/34116402)。収載要旨を確認。
-2. 米国立司法研究所（2022年2月28日）、[Study Reports Error Rates for Bloodstain Pattern Analysis](https://nij.ojp.gov/topics/articles/study-reports-error-rates-bloodstain-pattern-analysis)。模擬課題と実際の資料の違い、誤りを別の人が繰り返す割合と用語の問題を確認。
-3. Osborne NK et al. (2016), Bloodstain pattern classification: Accuracy, effect of contextual information and the role of analyst characteristics. [Europe PMC](https://europepmc.org/article/MED/26976471)。収載要旨を確認。
+1. 〔要旨〕Hicklin RA et al. (2021), Accuracy and reproducibility of conclusions by forensic bloodstain pattern analysts. [Europe PMC](https://europepmc.org/article/MED/34116402)。収載要旨を確認。
+2. 〔機関解説〕米国立司法研究所（2022年2月28日）、[Study Reports Error Rates for Bloodstain Pattern Analysis](https://nij.ojp.gov/topics/articles/study-reports-error-rates-bloodstain-pattern-analysis)。模擬課題と実際の資料の違い、誤りを別の人が繰り返す割合と用語の問題を確認。
+3. 〔要旨〕Osborne NK et al. (2016), Bloodstain pattern classification: Accuracy, effect of contextual information and the role of analyst characteristics. [Europe PMC](https://europepmc.org/article/MED/26976471)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

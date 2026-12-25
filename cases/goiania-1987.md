@@ -5,6 +5,12 @@
 - 検索語: ゴイアニア, セシウム137, 放射線事故, 被ばく
 - カテゴリ: 危険認識・安全管理の不備
 - 事例区分: 科学・技術事故（管理を失った線源と環境汚染）
+- 類型: 安全対策の再検討
+- 比較軸: 防護の前提
+- 比較の焦点: 使われなくなった機器は誰が管理するか
+- 関連地域: BR[1]
+- 年表: 1987 ゴイアニアで被ばく事故[1] | 1988 IAEAが報告[1]
+- 年差: 1→2 発生から調査・対策
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-10-01
 
@@ -47,7 +53,7 @@ IAEAの1988年報告では、約11万2千人を検査し、249人に内部また
 
 ## 出典（Sources）
 
-1. IAEA (1988). *The Radiological Accident in Goiânia*. STI/PUB/815. [公式調査報告PDF](https://www-pub.iaea.org/MTCD/Publications/PDF/Pub815_web.pdf)。Executive Summary、§1、規制・管理責任の記述、Part IVの提言を中心に確認。ブラジル当局の情報等をまとめた一次的な事故報告。全157 PDFページの医療・線量評価を独立検証したものではない。
+1. 〔公的調査報告〕IAEA (1988). *The Radiological Accident in Goiânia*. STI/PUB/815. [公式調査報告PDF](https://www-pub.iaea.org/MTCD/Publications/PDF/Pub815_web.pdf)。Executive Summary、§1、規制・管理責任の記述、Part IVの提言を中心に確認。ブラジル当局の情報等をまとめた一次的な事故報告。全157 PDFページの医療・線量評価を独立検証したものではない。
 
 ## 留保・未確認事項（Limitations）
 

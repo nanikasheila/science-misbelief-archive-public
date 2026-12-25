@@ -5,6 +5,11 @@
 - 検索語: トリアジン系除草剤, 地下水, 農薬残留, 観測井, Zwischenscholle
 - カテゴリ: 長期残留物質に対する誤評価, 解析ミス・統計錯誤
 - 事例区分: 規制後の追跡と空間平均の限界
+- 類型: 範囲・解釈の修正
+- 比較軸: 長期の影響
+- 比較の焦点: 地域平均の低下で高濃度のままの地点が見えなくならないか
+- 関連地域: DE[1]
+- 年表: 1991 使用禁止と監視の開始[1] | 2014 長期観測結果を発表[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +47,8 @@
 
 ## 出典（Sources）
 
-1. Vonberg D et al. (2014), 20 years of long-term atrazine monitoring in a shallow aquifer in western Germany. [Europe PMC](https://europepmc.org/article/MED/24188580)。収載要旨を確認。
-2. Petrova E et al. (2023), Legacy pollutants in fractured aquifers: Analytical approximations for back diffusion to predict atrazine concentrations under uncertainty. [Europe PMC](https://europepmc.org/article/MED/36870120)。収載要旨を確認。
+1. 〔要旨〕Vonberg D et al. (2014), 20 years of long-term atrazine monitoring in a shallow aquifer in western Germany. [Europe PMC](https://europepmc.org/article/MED/24188580)。収載要旨を確認。
+2. 〔要旨〕Petrova E et al. (2023), Legacy pollutants in fractured aquifers: Analytical approximations for back diffusion to predict atrazine concentrations under uncertainty. [Europe PMC](https://europepmc.org/article/MED/36870120)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

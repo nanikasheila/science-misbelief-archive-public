@@ -5,6 +5,12 @@
 - 検索語: ニューメキシコ州, 古代人の足跡, 最終氷期最盛期, リザーバー効果, 花粉, White Sands
 - カテゴリ: 原因帰属・モデルの不完全さ, 解析ミス・統計錯誤
 - 事例区分: 対照例（古い炭素の影響を別の資料で検証）
+- 類型: 後に支持, 対照例
+- 比較軸: 独立した証拠
+- 比較の焦点: 水草が古い炭素を取り込む影響を別の資料で点検したか
+- 関連地域: US[1]
+- 年表: 2021 足跡を挟む種子の年代を発表[1] | 2022 年代への異論と応答[2][3] | 2023 独立の方法で検証[4] | 2025 古湖の地層から追加検証[5]
+- 年差: 1→3 提案から支持
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,11 +48,11 @@
 
 ## 出典（Sources）
 
-1. Bennett MR et al. (2021), Evidence of humans in North America during the Last Glacial Maximum. [Europe PMC](https://europepmc.org/article/MED/34554787)。収載要旨を確認。
-2. Madsen DB et al. (2022), Comment on "Evidence of humans in North America during the Last Glacial Maximum". [Europe PMC](https://europepmc.org/article/MED/35025634)。収載要旨を確認。
-3. Pigati JS et al. (2022), Response to Comment on "Evidence of humans in North America during the Last Glacial Maximum". [Europe PMC](https://europepmc.org/article/MED/35025662)。収載要旨を確認。
-4. Pigati JS et al. (2023), Independent age estimates resolve the controversy of ancient human footprints at White Sands. [Europe PMC](https://europepmc.org/article/MED/37797035)。収載要旨を確認。
-5. Holliday VT et al. (2025), Paleolake geochronology supports Last Glacial Maximum (LGM) age for human tracks at White Sands, New Mexico. [Europe PMC](https://europepmc.org/article/MED/40531991)。収載要旨を確認。
+1. 〔要旨〕Bennett MR et al. (2021), Evidence of humans in North America during the Last Glacial Maximum. [Europe PMC](https://europepmc.org/article/MED/34554787)。収載要旨を確認。
+2. 〔要旨〕Madsen DB et al. (2022), Comment on "Evidence of humans in North America during the Last Glacial Maximum". [Europe PMC](https://europepmc.org/article/MED/35025634)。収載要旨を確認。
+3. 〔要旨〕Pigati JS et al. (2022), Response to Comment on "Evidence of humans in North America during the Last Glacial Maximum". [Europe PMC](https://europepmc.org/article/MED/35025662)。収載要旨を確認。
+4. 〔要旨〕Pigati JS et al. (2023), Independent age estimates resolve the controversy of ancient human footprints at White Sands. [Europe PMC](https://europepmc.org/article/MED/37797035)。収載要旨を確認。
+5. 〔要旨〕Holliday VT et al. (2025), Paleolake geochronology supports Last Glacial Maximum (LGM) age for human tracks at White Sands, New Mexico. [Europe PMC](https://europepmc.org/article/MED/40531991)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

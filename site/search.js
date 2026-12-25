@@ -28,11 +28,16 @@
   if (!data) return;
   const params = new URLSearchParams(location.search);
   const fields = {q: form.querySelector('#search'), subject: form.querySelector('#subject'),
-    category: form.querySelector('#category'), status: form.querySelector('#status')};
+    category: form.querySelector('#category'), status: form.querySelector('#status'),
+    type:form.querySelector('#type'),topic:form.querySelector('#topic'),place:form.querySelector('#place'),
+    scope:form.querySelector('#scope')};
+  const more=form.querySelector('#more-filters');
+  const extra=[fields.type,fields.topic,fields.place,fields.scope];
   for (const [key, field] of Object.entries(fields)) {
     field.value = params.get(key) || '';
     if (!field.value) field.value = '';
   }
+  if (extra.some(field=>field.value)) more.open=true;
   const find = archiveFinder.prepare(data);
   const container = document.querySelector('.cards');
   const cards = [...container.querySelectorAll('[data-slug]')];
@@ -46,7 +51,9 @@
   let previousQuery = null;
   let ranking;
   function filter() {
-    const {q,subject,category,status} = fields;
+    const {q,subject,category,status,type,topic,place,scope} = fields;
+    const countExtra=extra.filter(field=>field.value).length;
+    document.querySelector('#more-count').textContent=countExtra?'（指定 '+countExtra+'）':'';
     const query=q.value.trim();
     if (query!==previousQuery) {
       ranking=new Map(find(query).map((hit,index)=>[hit.slug,{...hit,index}]));
@@ -60,9 +67,13 @@
     matches = cards.filter(card => {
       const item = data[card.dataset.slug];
       const hit = ranking.get(card.dataset.slug);
-      card.hidden = !hit || (subject.value && card.dataset.subject !== subject.value) ||
+      card.hidden = !hit || (subject.value && !item.subjects.includes(subject.value)) ||
         (category.value && !item.tags.includes(category.value)) ||
-        (status.value && item.status !== status.value);
+        (status.value && item.status !== status.value) ||
+        (type.value && !item.types.includes(type.value)) ||
+        (topic.value && item.topic !== topic.value) ||
+        (place.value && !item.places.includes(place.value)) ||
+        (scope.value && !item.scopes.includes(scope.value));
       const hint=hints.get(card);
       hint.hidden=!hit?.hints.length;
       if (!hint.hidden) hint.textContent='近い語で一致「'+hit.hints.join('」「')+'」';

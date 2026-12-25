@@ -5,6 +5,12 @@
 - 検索語: USエアウェイズ1549便, ハドソン川の奇跡, バードストライク, 不時着水, シミュレーター, 反応時間
 - カテゴリ: 安全設計・検証の不足, 原因帰属・モデルの不完全さ
 - 事例区分: 事後の模擬飛行と緊急時の判断条件の比較
+- 類型: 安全対策の再検討
+- 比較軸: モデルの仮定
+- 比較の焦点: 試験では実際の乗員が判断に使った時間を考慮したか
+- 関連地域: US[1]
+- 年表: 2009 ハドソン川に着水[1] | 2010 調査報告採択[2]
+- 年差: 1→2 発生から調査・対策
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +48,8 @@
 
 ## 出典（Sources）
 
-1. 米国家運輸安全委員会（NTSB）、[Loss of Thrust in Both Engines After Encountering a Flock of Birds and Subsequent Ditching on the Hudson River](https://www.ntsb.gov/investigations/Pages/DCA09MA026.aspx)。公式概要で推力の喪失、避難、着水認証条件、乗員の判断と救助に関する評価を確認。
-2. NTSB（2010年）、[AAR-10/03 US Airways Flight 1549（PDF）](https://www.ntsb.gov/investigations/AccidentReports/Reports/AAR1003.pdf)。空港への帰還試験の集計、脚注88・89の時間条件、第2.3.2節で着水の判断への評価を確認。
+1. 〔公的調査概要〕米国家運輸安全委員会（NTSB）、[Loss of Thrust in Both Engines After Encountering a Flock of Birds and Subsequent Ditching on the Hudson River](https://www.ntsb.gov/investigations/Pages/DCA09MA026.aspx)。公式概要で推力の喪失、避難、着水認証条件、乗員の判断と救助に関する評価を確認。
+2. 〔公的調査報告〕NTSB（2010年）、[AAR-10/03 US Airways Flight 1549（PDF）](https://www.ntsb.gov/investigations/AccidentReports/Reports/AAR1003.pdf)。空港への帰還試験の集計、脚注88・89の時間条件、第2.3.2節で着水の判断への評価を確認。
 
 ## 留保・未確認事項（Limitations）
 

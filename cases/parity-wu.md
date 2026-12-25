@@ -5,6 +5,11 @@
 - 検索語: ウーの実験, 左右対称性, 空間反転, 弱い相互作用, パリティ非保存, リーとヤン
 - カテゴリ: 理論バイアス, 検証困難・反証不能性
 - 事例区分: 学説史（区別できなかった予測の実験）
+- 類型: 範囲・解釈の修正
+- 比較軸: 一般化の範囲
+- 比較の焦点: ある相互作用で成り立つ対称性を別の過程にも適用できるか
+- 関連地域: US[1]
+- 年表: 1956 年末に最初の実験結果[1] | 1957 授賞式で鏡映対称性の破れを解説[2]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +47,8 @@
 
 ## 出典（Sources）
 
-1. 米国立標準技術研究所（NIST）、[The Fall of Parity](https://www.nist.gov/pml/fall-parity)。旧標準局で行われた実験の場所、時期と従来の想定を確認。
-2. スウェーデン王立科学アカデミー（1957年）、[Nobel Prize in Physics 1957, Presentation Speech](https://www.nobelprize.org/prizes/physics/1957/ceremony-speech/)。授賞式演説のK中間子、実験的裏付けの再点検と電子の方向に関する説明を確認。
+1. 〔機関解説〕米国立標準技術研究所（NIST）、[The Fall of Parity](https://www.nist.gov/pml/fall-parity)。旧標準局で行われた実験の場所、時期と従来の想定を確認。
+2. 〔原資料〕スウェーデン王立科学アカデミー（1957年）、[Nobel Prize in Physics 1957, Presentation Speech](https://www.nobelprize.org/prizes/physics/1957/ceremony-speech/)。授賞式演説のK中間子、実験的裏付けの再点検と電子の方向に関する説明を確認。
 
 ## 留保・未確認事項（Limitations）
 

@@ -5,6 +5,11 @@
 - 検索語: オビエドの聖顔布, アルジャントゥイユの聖衣, トリノの聖骸布, 聖体の奇跡, イエス, 血液型, AB抗原
 - カテゴリ: 文化的・宗教的誤認との交錯, メディアによる熱狂, 実験汚染
 - 事例区分: 聖遺物の判定と共通起源説の検討
+- 類型: 範囲・解釈の修正
+- 比較軸: 資料の真正性
+- 比較の焦点: 複数の遺物で抗原が一致すれば一人の人物まで特定できるか
+- 関連地域: IT[1], ES[1], FR[1]
+- 年表: 2025 血液型の解釈を検討[1] | 2026 論評への応答を掲載[2]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +47,8 @@
 
 ## 出典（Sources）
 
-1. Kearse KP. (2025), The relics of Jesus and Eucharistic miracles: scientific analysis of shared AB blood type. [Europe PMC](https://europepmc.org/article/MED/39520651)。収載要旨を確認。
-2. Kearse KP. (2026), Scientific analysis of shared AB blood type among relics and eucharistic miracles: A reply to Franco Serafini's commentary. [Europe PMC](https://europepmc.org/article/MED/40234367)。収載要旨を確認。
+1. 〔要旨〕Kearse KP. (2025), The relics of Jesus and Eucharistic miracles: scientific analysis of shared AB blood type. [Europe PMC](https://europepmc.org/article/MED/39520651)。収載要旨を確認。
+2. 〔要旨〕Kearse KP. (2026), Scientific analysis of shared AB blood type among relics and eucharistic miracles: A reply to Franco Serafini's commentary. [Europe PMC](https://europepmc.org/article/MED/40234367)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

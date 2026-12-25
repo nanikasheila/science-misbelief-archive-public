@@ -5,6 +5,11 @@
 - 検索語: ゴードシェン, Gårdsjön, 酸性雨, 硫酸イオン, 森林土壌, 酸性化
 - カテゴリ: 長期残留物質に対する誤評価, 原因帰属・モデルの不完全さ
 - 事例区分: 環境回復の予測（過去の蓄積）
+- 類型: 範囲・解釈の修正
+- 比較軸: 長期の影響
+- 比較の焦点: 流入を抑えた森で水に出てくる硫黄はいつ蓄積されたか
+- 関連地域: SE[1]
+- 年表: 1991 流入を抑えた実験の開始[1] | 2000 9年後の収支を評価[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,9 +47,9 @@
 
 ## 出典（Sources）
 
-1. Mörth CM et al. (2005), Mineralization of organic sulfur delays recovery from anthropogenic acidification. [Europe PMC](https://europepmc.org/article/MED/16082951)。収載要旨を確認。
-2. M. N. Futter ほか（2014年）、[Long-term trends in water chemistry of acid-sensitive Swedish lakes show slow recovery from historic acidification](https://pmc.ncbi.nlm.nih.gov/articles/PMC4235927/)。PMC公開版の観測期間、要旨と考察の土壌・湖水の回復を確認。
-3. Rosseland BO. (2021), The legacy from the 50 years of acid rain research, forming present and future research and monitoring of ecosystem impact : This article belongs to Ambio's 50th Anniversary Collection. Theme: Acidification. [Europe PMC](https://europepmc.org/article/MED/33294955)。収載要旨を確認。
+1. 〔要旨〕Mörth CM et al. (2005), Mineralization of organic sulfur delays recovery from anthropogenic acidification. [Europe PMC](https://europepmc.org/article/MED/16082951)。収載要旨を確認。
+2. 〔原著本文〕M. N. Futter ほか（2014年）、[Long-term trends in water chemistry of acid-sensitive Swedish lakes show slow recovery from historic acidification](https://pmc.ncbi.nlm.nih.gov/articles/PMC4235927/)。PMC公開版の観測期間、要旨と考察の土壌・湖水の回復を確認。
+3. 〔要旨〕Rosseland BO. (2021), The legacy from the 50 years of acid rain research, forming present and future research and monitoring of ecosystem impact : This article belongs to Ambio's 50th Anniversary Collection. Theme: Acidification. [Europe PMC](https://europepmc.org/article/MED/33294955)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

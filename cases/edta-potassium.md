@@ -5,6 +5,11 @@
 - 検索語: 偽性高カリウム血症, 高K血症, カリウム, EDTA, 検査異常, 採血管, コンタミ
 - カテゴリ: 実験汚染
 - 事例区分: 試料への混入を見落とす誤りと過剰に疑う誤り
+- 類型: 範囲・解釈の修正
+- 比較軸: 混入と由来
+- 比較の焦点: 異常値の組合せだけで試料への混入を確定できるか
+- 年表: 2008 混入の調査[1] | 2010 複数施設での調査[2]
+- 年差: 1→2 報告から再検討
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,9 +47,9 @@
 
 ## 出典（Sources）
 
-1. Cornes MP et al. (2008), Spurious hyperkalaemia due to EDTA contamination: common and not always easy to identify. [Europe PMC](https://europepmc.org/article/MED/18768536)。収載要旨を確認。
-2. Cornes MP et al. (2010), Multi-centre observational study of spurious hyperkalaemia due to EDTA contamination. [Europe PMC](https://europepmc.org/article/MED/21141447)。収載要旨を確認。
-3. Ercan Ş et al. (2021), Order of draw of blood samples affect potassium results without K-EDTA contamination during routine workflow. [Europe PMC](https://europepmc.org/article/MED/33927554)。収載要旨を確認。
+1. 〔要旨〕Cornes MP et al. (2008), Spurious hyperkalaemia due to EDTA contamination: common and not always easy to identify. [Europe PMC](https://europepmc.org/article/MED/18768536)。収載要旨を確認。
+2. 〔要旨〕Cornes MP et al. (2010), Multi-centre observational study of spurious hyperkalaemia due to EDTA contamination. [Europe PMC](https://europepmc.org/article/MED/21141447)。収載要旨を確認。
+3. 〔要旨〕Ercan Ş et al. (2021), Order of draw of blood samples affect potassium results without K-EDTA contamination during routine workflow. [Europe PMC](https://europepmc.org/article/MED/33927554)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

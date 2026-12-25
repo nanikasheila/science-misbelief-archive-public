@@ -5,6 +5,11 @@
 - 検索語: Obermeyer, 医療格差, 人種差, ブラックボックス, リスクスコア, 代理指標, 医療アクセス, 公平性
 - カテゴリ: 解析ミス・統計錯誤, 技術的誤伝・概念誤解
 - 事例区分: 必要性の代理に費用を使った患者選定の偏り
+- 類型: 範囲・解釈の修正
+- 比較軸: 代理指標
+- 比較の焦点: 医療費が同じなら支援の必要性も同じか
+- 関連地域: US[1]
+- 年表: 2013 分析対象の記録が始まる[1] | 2019 比較を発表[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,7 +47,7 @@ Obermeyerらは大学病院の患者記録で、同じ点数の人の疾患の�
 
 ## 出典（Sources）
 
-1. Obermeyer Z ほか（2019年）、[Dissecting racial bias in an algorithm used to manage the health of populations（カリフォルニア大学公開版、PDF）](https://escholarship.org/content/qt6h92v832/qt6h92v832.pdf?t=q5l8ac)。対象の選び方、図1Bの97パーセンタイルでの試算、費用と健康指標を区別した分析を確認。
+1. 〔原著本文〕Obermeyer Z ほか（2019年）、[Dissecting racial bias in an algorithm used to manage the health of populations（カリフォルニア大学公開版、PDF）](https://escholarship.org/content/qt6h92v832/qt6h92v832.pdf?t=q5l8ac)。対象の選び方、図1Bの97パーセンタイルでの試算、費用と健康指標を区別した分析を確認。
 
 ## 留保・未確認事項（Limitations）
 

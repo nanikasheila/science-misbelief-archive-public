@@ -5,6 +5,11 @@
 - 検索語: 地下水汚染, ガンジスデルタ, 井戸水, 砒素中毒, 慢性ヒ素中毒, 管井戸, チューブウェル
 - カテゴリ: 危険認識・安全管理の不備
 - 事例区分: 飲料水源の切り替えで評価から漏れた危険
+- 類型: 安全対策の再検討
+- 比較軸: 代替策の副作用
+- 比較の焦点: 水源の切替えはもとの問題のほかの危険も減らしたか
+- 関連地域: BD[2]
+- 年表: 2000 汚染が判明した42地区の調査を公表[2]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,10 +47,10 @@
 
 ## 出典（Sources）
 
-1. Alam MG et al. (2002), Arsenic contamination in Bangladesh groundwater: a major environmental and social disaster. [Europe PMC](https://europepmc.org/article/MED/12396524)。収載要旨を確認。
-2. Chowdhury UK et al. (2000), Groundwater arsenic contamination in Bangladesh and West Bengal, India. [Europe PMC](https://europepmc.org/article/MED/10811564)。収載要旨を確認。
-3. Smith AH et al. (2000), Contamination of drinking-water by arsenic in Bangladesh: a public health emergency. [Europe PMC](https://europepmc.org/article/MED/11019458)。収載要旨を確認。
-4. 世界保健機関（WHO）、[Arsenic](https://www.who.int/news-room/fact-sheets/detail/arsenic)。無機ヒ素への長期曝露、飲料水の暫定指針値と対策に関する説明を確認。
+1. 〔要旨〕Alam MG et al. (2002), Arsenic contamination in Bangladesh groundwater: a major environmental and social disaster. [Europe PMC](https://europepmc.org/article/MED/12396524)。収載要旨を確認。
+2. 〔要旨〕Chowdhury UK et al. (2000), Groundwater arsenic contamination in Bangladesh and West Bengal, India. [Europe PMC](https://europepmc.org/article/MED/10811564)。収載要旨を確認。
+3. 〔要旨〕Smith AH et al. (2000), Contamination of drinking-water by arsenic in Bangladesh: a public health emergency. [Europe PMC](https://europepmc.org/article/MED/11019458)。収載要旨を確認。
+4. 〔機関解説〕世界保健機関（WHO）、[Arsenic](https://www.who.int/news-room/fact-sheets/detail/arsenic)。無機ヒ素への長期曝露、飲料水の暫定指針値と対策に関する説明を確認。
 
 ## 留保・未確認事項（Limitations）
 

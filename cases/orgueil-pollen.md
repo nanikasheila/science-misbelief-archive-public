@@ -5,6 +5,10 @@
 - 検索語: オルゲイユ隕石, オルゲーユ, 炭素質コンドライト, ブタクサ, 地球外生命, organized elements
 - カテゴリ: 観測誤認, 実験汚染
 - 事例区分: 代替説明の提示（花粉の変形と隕石の混入物）
+- 類型: 未決着
+- 比較軸: 混入と由来
+- 比較の焦点: 標本作製時に形の変わった花粉でも同じ構造に見えるか
+- 年表: 1963 花粉との類似を報告[1] | 1964 同じ落下群の石の混入物を報告[3]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,9 +46,9 @@
 
 ## 出典（Sources）
 
-1. Fitch FW, Anders E. (1963), Organized Element: Possible Indentification in Orgueil Meteorite. [Europe PMC](https://europepmc.org/article/MED/17794903)。収載要旨を確認。
-2. G. Claus ほか（1963年）、[Further observations on the properties of the “organized elements” in carbonaceous chondrites](https://europepmc.org/article/MED/14021604)。Europe PMCで関連する論文の題名・著者・年の書誌のみを確認。
-3. Anders E et al. (1964), Contaminated Meteorite. [Europe PMC](https://europepmc.org/article/MED/17832241)。収載要旨を確認。
+1. 〔要旨〕Fitch FW, Anders E. (1963), Organized Element: Possible Indentification in Orgueil Meteorite. [Europe PMC](https://europepmc.org/article/MED/17794903)。収載要旨を確認。
+2. 〔書誌のみ〕G. Claus ほか（1963年）、[Further observations on the properties of the “organized elements” in carbonaceous chondrites](https://europepmc.org/article/MED/14021604)。Europe PMCで関連する論文の題名・著者・年の書誌のみを確認。
+3. 〔要旨〕Anders E et al. (1964), Contaminated Meteorite. [Europe PMC](https://europepmc.org/article/MED/17832241)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

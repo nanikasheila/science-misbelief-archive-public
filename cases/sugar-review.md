@@ -5,6 +5,11 @@
 - 検索語: 砂糖業界, 製糖業界, 利益相反
 - カテゴリ: 社会的・政治的圧力
 - 事例区分: 産業資金と文献評価
+- 類型: 範囲・解釈の修正
+- 比較軸: 利害関係と制度
+- 比較の焦点: 発表された総説のどの段階に資金提供者が関わったか
+- 年表: 1965 財団が支援を開始[1] | 1967 総説を公表[1] | 2016 財団の文書を分析[1]
+- 年差: 2→3 報告から再検討
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -44,8 +49,8 @@ Kearnsらによれば、砂糖研究財団が1965年に支援を始めた総説�
 
 ## 出典（Sources）
 
-1. Kearns CE et al. (2016), Sugar Industry and Coronary Heart Disease Research: A Historical Analysis of Internal Industry Documents. [PMC](https://pmc.ncbi.nlm.nih.gov/articles/PMC5099084/)。文書を分析した原著本文で1965年の通信、1967年の公表、考察と研究の限界を確認。
-2. JAMA Internal Medicine（2016年）[Error in Acknowledgments](https://europepmc.org/article/MED/27695828)。収載書誌で題名と対象との対応を確認。
+1. 〔原著本文〕Kearns CE et al. (2016), Sugar Industry and Coronary Heart Disease Research: A Historical Analysis of Internal Industry Documents. [PMC](https://pmc.ncbi.nlm.nih.gov/articles/PMC5099084/)。文書を分析した原著本文で1965年の通信、1967年の公表、考察と研究の限界を確認。
+2. 〔書誌のみ〕JAMA Internal Medicine（2016年）[Error in Acknowledgments](https://europepmc.org/article/MED/27695828)。収載書誌で題名と対象との対応を確認。
 
 ## 留保・未確認事項（Limitations）
 

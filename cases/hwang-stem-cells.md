@@ -5,6 +5,12 @@
 - 検索語: ファンウソク, ヒトES細胞, 幹細胞, 論文捏造
 - カテゴリ: 意図的な捏造・不正, 社会的・政治的圧力
 - 事例区分: 研究不正
+- 類型: 研究不正の認定
+- 比較軸: 記録と原データ
+- 比較の焦点: 一つの研究グループの複数の成果をどう切り分けるか
+- 関連地域: KR[1]
+- 年表: 2004 最初の論文を発表[1] | 2006 対象の二論文を撤回[1]
+- 年差: 1→2 公表から撤回
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-09-30
 
@@ -43,7 +49,7 @@ National Academiesは、内部告発者が受けた圧力や職への影響を�
 
 ## 出典（Sources）
 
-1. National Academies of Sciences, Engineering, and Medicine（2017）[Fostering Integrity in Research, Appendix D: Case Studies](https://www.nationalacademies.org/read/21896/chapter/21), pp.271–274、Hwang Woo-Sukの項。公的学術機関の事例分析であり、ソウル大学調査報告そのものではない。2論文、捏造認定、撤回、卵子・内部告発・共同著者の問題の本文を確認。
+1. 〔機関解説〕National Academies of Sciences, Engineering, and Medicine（2017）[Fostering Integrity in Research, Appendix D: Case Studies](https://www.nationalacademies.org/read/21896/chapter/21), pp.271–274、Hwang Woo-Sukの項。公的学術機関の事例分析であり、ソウル大学調査報告そのものではない。2論文、捏造認定、撤回、卵子・内部告発・共同著者の問題の本文を確認。
 
 ## 留保・未確認事項（Limitations）
 

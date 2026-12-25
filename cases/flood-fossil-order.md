@@ -5,6 +5,10 @@
 - 検索語: 洪水地質学, ノアの箱舟, 進化論, 創造論
 - カテゴリ: 文化的・宗教的誤認との交錯, 疑似科学への接近, 理論バイアス
 - 事例区分: 地層記録をめぐる論争
+- 類型: 主張の否定
+- 比較軸: 検証可能な予測
+- 比較の焦点: 洪水で逃げる能力の差は化石の並ぶ順序を説明できるか
+- 年表: 1961 洪水による説明を著作で展開[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +46,8 @@
 
 ## 出典（Sources）
 
-1. Stanford Encyclopedia of Philosophy、[Creationism](https://plato.stanford.edu/entries/creationism/)。創造科学の成立と第2節の反論の比較を確認。
-2. Stanford Encyclopedia of Philosophy、[Science and Pseudo-Science](https://plato.stanford.edu/entries/pseudo-science/)。第8節 Unity in diversity における評価を確認。
+1. 〔二次資料〕Stanford Encyclopedia of Philosophy、[Creationism](https://plato.stanford.edu/entries/creationism/)。創造科学の成立と第2節の反論の比較を確認。
+2. 〔二次資料〕Stanford Encyclopedia of Philosophy、[Science and Pseudo-Science](https://plato.stanford.edu/entries/pseudo-science/)。第8節 Unity in diversity における評価を確認。
 
 ## 留保・未確認事項（Limitations）
 

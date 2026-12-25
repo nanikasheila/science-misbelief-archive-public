@@ -5,6 +5,11 @@
 - 検索語: クロルデコン, キーポン, ジェームズ川, バージニア州, Kepone
 - カテゴリ: 長期残留物質に対する誤評価
 - 事例区分: 事故と長期追跡（底泥と食用魚）
+- 類型: 安全対策の再検討
+- 比較軸: 代理指標
+- 比較の焦点: 水試料の値から食用魚への残留を判断できるか
+- 関連地域: US[4]
+- 年表: 1975 工場と河口の汚染が表面化[1][4] | 1988 基準を超える魚が減少[1] | 2002 魚の長期調査の対象期間末[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,10 +47,10 @@
 
 ## 出典（Sources）
 
-1. Luellen DR et al. (2006), Kepone in James River fish: 1976-2002. [Europe PMC](https://europepmc.org/article/MED/16256173)。収載要旨を確認。
-2. Lunsford CA. (1981), Kepone distribution in the water column of the James River estuary--1976-78. [Europe PMC](https://europepmc.org/article/MED/6170046)。収載要旨を確認。
-3. Cutshall NH et al. (1981), Man-made radionuclides confirm rapid burial of kepone in james river sediments. [Europe PMC](https://europepmc.org/article/MED/17760190)。収載要旨を確認。
-4. Cannon SB et al. (1978), Epidemic kepone poisoning in chemical workers. [Europe PMC](https://europepmc.org/article/MED/78669)。収載要旨を確認。
+1. 〔要旨〕Luellen DR et al. (2006), Kepone in James River fish: 1976-2002. [Europe PMC](https://europepmc.org/article/MED/16256173)。収載要旨を確認。
+2. 〔要旨〕Lunsford CA. (1981), Kepone distribution in the water column of the James River estuary--1976-78. [Europe PMC](https://europepmc.org/article/MED/6170046)。収載要旨を確認。
+3. 〔要旨〕Cutshall NH et al. (1981), Man-made radionuclides confirm rapid burial of kepone in james river sediments. [Europe PMC](https://europepmc.org/article/MED/17760190)。収載要旨を確認。
+4. 〔要旨〕Cannon SB et al. (1978), Epidemic kepone poisoning in chemical workers. [Europe PMC](https://europepmc.org/article/MED/78669)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

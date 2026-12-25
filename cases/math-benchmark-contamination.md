@@ -5,6 +5,11 @@
 - 検索語: GSM8K, GSM1k, 数学ベンチマーク, テストデータ混入, データリーク, 事前学習, 過適合, 丸暗記, LLM
 - カテゴリ: 解析ミス・統計錯誤, 検証困難・反証不能性
 - 事例区分: ベンチマーク汚染と新しい課題への一般化を区別した比較
+- 類型: 範囲・解釈の修正
+- 比較軸: 評価データの独立性
+- 比較の焦点: 既出問題での成績と新作問題を解く力を区別できるか
+- 年表: 2023 再表現した問題での検討[1] | 2024 新しい算数問題による評価[2]
+- 年差: 1→2 報告から再検討
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +47,8 @@ Yangらは表現の違う問題を学習に含める条件で、元の問題の�
 
 ## 出典（Sources）
 
-1. Shuo Yang ほか（2023年）、[Rethinking Benchmark and Contamination for Language Models with Rephrased Samples（arXiv、PDF）](https://arxiv.org/pdf/2311.04850)。掲載版の要旨と第5節の再表現した問題による実験、表4の算数の成績を確認。
-2. Hugh Zhang ほか（2024年）、[A Careful Examination of Large Language Model Performance on Grade School Arithmetic（arXiv、PDF）](https://arxiv.org/pdf/2405.00332)。掲載版の要旨と冒頭のGSM1k作成、過適合と新問への一般化、モデル群ごとの差についての記述を確認。
+1. 〔原著本文〕Shuo Yang ほか（2023年）、[Rethinking Benchmark and Contamination for Language Models with Rephrased Samples（arXiv、PDF）](https://arxiv.org/pdf/2311.04850)。掲載版の要旨と第5節の再表現した問題による実験、表4の算数の成績を確認。
+2. 〔原著本文〕Hugh Zhang ほか（2024年）、[A Careful Examination of Large Language Model Performance on Grade School Arithmetic（arXiv、PDF）](https://arxiv.org/pdf/2405.00332)。掲載版の要旨と冒頭のGSM1k作成、過適合と新問への一般化、モデル群ごとの差についての記述を確認。
 
 ## 留保・未確認事項（Limitations）
 

@@ -5,6 +5,12 @@
 - 検索語: テストステロンゲル, ホルモン補充, 塗り薬, 偽高値, 採血, ゲル剤
 - カテゴリ: 実験汚染
 - 事例区分: 薬の全身への作用と試料への付着を区別した事例
+- 類型: 範囲・解釈の修正
+- 比較軸: 混入と由来
+- 比較の焦点: 体内の濃度と体外で加わった薬剤を分けられるか
+- 関連地域: US[2]
+- 年表: 2013 混入を疑う2例を報告[1] | 2023 診療記録を調査[2] | 2025 同じ人の左右の腕で比較[3]
+- 年差: 1→3 報告から再検討
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,9 +48,9 @@
 
 ## 出典（Sources）
 
-1. Kirk D, Misita C. (2013), Spuriously elevated testosterone measurements caused by application of testosterone gel at or near the phlebotomy site. [Europe PMC](https://europepmc.org/article/MED/23324503)。収載要旨を確認。
-2. Pichilingue AP ほか（2023年）、[Falsely elevated serum testosterone measurements resulting from testosterone topical gel contamination of the venipuncture site](https://pmc.ncbi.nlm.nih.gov/articles/PMC10716548/)。PMC公開版で米国の対象施設と調査期間、高値の件数と診療記録による評価を確認。
-3. Stangl TA et al. (2025), Recognition, prevalence and prevention of falsely high serum testosterone concentrations in testosterone gel users. [Europe PMC](https://europepmc.org/article/MED/40541729)。収載要旨を確認。
+1. 〔要旨〕Kirk D, Misita C. (2013), Spuriously elevated testosterone measurements caused by application of testosterone gel at or near the phlebotomy site. [Europe PMC](https://europepmc.org/article/MED/23324503)。収載要旨を確認。
+2. 〔原著本文〕Pichilingue AP ほか（2023年）、[Falsely elevated serum testosterone measurements resulting from testosterone topical gel contamination of the venipuncture site](https://pmc.ncbi.nlm.nih.gov/articles/PMC10716548/)。PMC公開版で米国の対象施設と調査期間、高値の件数と診療記録による評価を確認。
+3. 〔要旨〕Stangl TA et al. (2025), Recognition, prevalence and prevention of falsely high serum testosterone concentrations in testosterone gel users. [Europe PMC](https://europepmc.org/article/MED/40541729)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

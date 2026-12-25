@@ -5,6 +5,12 @@
 - 検索語: ピルトダウンじん, ピルトダウン人, 偽造化石, 化石捏造
 - カテゴリ: 意図的な捏造・不正, 理論バイアス
 - 事例区分: 標本偽造
+- 類型: 偽造・虚偽の記録
+- 比較軸: 資料の真正性
+- 比較の焦点: 骨の由来と加工を別の方法で確かめられるか
+- 関連地域: GB[2]
+- 年表: 1912 標本を公表[2] | 1953 加工の証拠を公表[1][2] | 1955 追加の調査[1] | 2016 遺伝情報と形態を再分析[1]
+- 年差: 1→2 報告から修正
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-09-30
 
@@ -43,9 +49,9 @@
 
 ## 出典（Sources）
 
-1. De Groote, I. et al.（2016）[New genetic and morphological evidence suggests a single hoaxer created ‘Piltdown man’](https://pmc.ncbi.nlm.nih.gov/articles/PMC5108962/), Royal Society Open Science 3, 160328. DOI: 10.1098/rsos.160328。原研究の要旨、Introduction、標本分析と結論の公開本文を確認。
-2. Pavid, K. / Natural History Museum（2016-08-10）[Piltdown Man hoax findings: Charles Dawson the likely fraudster](https://www.nhm.ac.uk/discover/news/2016/august/piltdown-man-charles-dawson-likely-fraudster.html)。当事博物館の解説本文。初期の疑義、標本アクセス、2016年研究者の評価を確認。
-3. De Groote, I. et al.（2016）[Correction](https://pmc.ncbi.nlm.nih.gov/articles/PMC5099009/), Royal Society Open Science 3, 160679. DOI: 10.1098/rsos.160679。訂正本文を確認。共著者Lucia Burgioの氏名の誤植を直すもの。
+1. 〔原著本文〕De Groote, I. et al.（2016）[New genetic and morphological evidence suggests a single hoaxer created ‘Piltdown man’](https://pmc.ncbi.nlm.nih.gov/articles/PMC5108962/), Royal Society Open Science 3, 160328. DOI: 10.1098/rsos.160328。原研究の要旨、Introduction、標本分析と結論の公開本文を確認。
+2. 〔機関解説〕Pavid, K. / Natural History Museum（2016-08-10）[Piltdown Man hoax findings: Charles Dawson the likely fraudster](https://www.nhm.ac.uk/discover/news/2016/august/piltdown-man-charles-dawson-likely-fraudster.html)。当事博物館の解説本文。初期の疑義、標本アクセス、2016年研究者の評価を確認。
+3. 〔原資料〕De Groote, I. et al.（2016）[Correction](https://pmc.ncbi.nlm.nih.gov/articles/PMC5099009/), Royal Society Open Science 3, 160679. DOI: 10.1098/rsos.160679。訂正本文を確認。共著者Lucia Burgioの氏名の誤植を直すもの。
 
 ## 留保・未確認事項（Limitations）
 

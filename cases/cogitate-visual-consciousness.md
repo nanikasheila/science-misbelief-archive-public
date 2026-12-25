@@ -5,6 +5,11 @@
 - 検索語: COGITATE, 敵対的共同研究, グローバル・ニューロナル・ワークスペース, GNWT, 統合情報理論, 視覚意識, 事前登録
 - カテゴリ: 検証困難・反証不能性
 - 事例区分: 競合理論の予測を先に合意した対照例
+- 類型: 対照例, 未決着
+- 比較軸: 検証可能な予測
+- 比較の焦点: 事前に合意した予測が外れたら理論のどこを修正すべきか
+- 年表: 2023 二理論を比べる計画を公表[1] | 2025 共同研究の結果と論評を公表[2][3] | 2026 論評の著者名を訂正[4]
+- 年差: 1→2 報告から再検討
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,10 +47,10 @@
 
 ## 出典（Sources）
 
-1. Melloni L et al. (2023), An adversarial collaboration protocol for testing contrasting predictions of global neuronal workspace and integrated information theory. [Europe PMC](https://europepmc.org/article/MED/36763595)。収載要旨を確認。
-2. Cogitate Consortium et al. (2025), Adversarial testing of global neuronal workspace and integrated information theories of consciousness. [Europe PMC](https://europepmc.org/article/MED/40307561)。収載要旨を確認。
-3. L. Naccache ほか（2025年）、[GNW theoretical framework and the “adversarial testing of global neuronal workspace and integrated information theories of consciousness”](https://pmc.ncbi.nlm.nih.gov/articles/PMC12510449/)。PMC公開版の冒頭と、刺激が消えた後の反応の予測についての反論を確認。
-4. Neuroscience of Consciousness（2026年）、[Correction to: GNW theoretical framework and the “adversarial testing of global neuronal workspace and integrated information theories of consciousness”](https://pmc.ncbi.nlm.nih.gov/articles/PMC13134662/)。PMC公開版の著者名の訂正告知を確認。
+1. 〔要旨〕Melloni L et al. (2023), An adversarial collaboration protocol for testing contrasting predictions of global neuronal workspace and integrated information theory. [Europe PMC](https://europepmc.org/article/MED/36763595)。収載要旨を確認。
+2. 〔要旨〕Cogitate Consortium et al. (2025), Adversarial testing of global neuronal workspace and integrated information theories of consciousness. [Europe PMC](https://europepmc.org/article/MED/40307561)。収載要旨を確認。
+3. 〔総説・論評本文〕L. Naccache ほか（2025年）、[GNW theoretical framework and the “adversarial testing of global neuronal workspace and integrated information theories of consciousness”](https://pmc.ncbi.nlm.nih.gov/articles/PMC12510449/)。PMC公開版の冒頭と、刺激が消えた後の反応の予測についての反論を確認。
+4. 〔原資料〕Neuroscience of Consciousness（2026年）、[Correction to: GNW theoretical framework and the “adversarial testing of global neuronal workspace and integrated information theories of consciousness”](https://pmc.ncbi.nlm.nih.gov/articles/PMC13134662/)。PMC公開版の著者名の訂正告知を確認。
 
 ## 留保・未確認事項（Limitations）
 

@@ -5,6 +5,12 @@
 - 検索語: ヴィンディジャ洞窟, クロアチア, ヒドロキシプロリン, 放射性炭素, 現生人類, Vindija
 - カテゴリ: 実験汚染, 原因帰属・モデルの不完全さ
 - 事例区分: 年代の再評価（新しい炭素と遺物の混在）
+- 類型: 範囲・解釈の修正
+- 比較軸: 混入と由来
+- 比較の焦点: 新しい炭素の混入で古い人骨が若く見えていないか
+- 関連地域: HR[1]
+- 年表: 1999 2点の人骨の年代を報告[1] | 2006 年代を再検討[2] | 2017 同じ標本を改めて測定し報告[3]
+- 年差: 1→3 報告から修正
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,9 +48,9 @@
 
 ## 出典（Sources）
 
-1. Smith FH et al. (1999), Direct radiocarbon dates for Vindija G(1) and Velika Pecína late Pleistocene hominid remains. [Europe PMC](https://europepmc.org/article/MED/10535913)。収載要旨を確認。
-2. Higham T et al. (2006), Revised direct radiocarbon dating of the Vindija G1 Upper Paleolithic Neandertals. [Europe PMC](https://europepmc.org/article/MED/16407102)。収載要旨を確認。
-3. Devièse T et al. (2017), Direct dating of Neanderthal remains from the site of Vindija Cave and implications for the Middle to Upper Paleolithic transition. [Europe PMC](https://europepmc.org/article/MED/28874524)。収載要旨を確認。
+1. 〔要旨〕Smith FH et al. (1999), Direct radiocarbon dates for Vindija G(1) and Velika Pecína late Pleistocene hominid remains. [Europe PMC](https://europepmc.org/article/MED/10535913)。収載要旨を確認。
+2. 〔要旨〕Higham T et al. (2006), Revised direct radiocarbon dating of the Vindija G1 Upper Paleolithic Neandertals. [Europe PMC](https://europepmc.org/article/MED/16407102)。収載要旨を確認。
+3. 〔要旨〕Devièse T et al. (2017), Direct dating of Neanderthal remains from the site of Vindija Cave and implications for the Middle to Upper Paleolithic transition. [Europe PMC](https://europepmc.org/article/MED/28874524)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

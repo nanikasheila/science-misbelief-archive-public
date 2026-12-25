@@ -5,6 +5,11 @@
 - 検索語: チェルノブイリ, チョルノービリ, ヒツジ, ウェールズ, カンブリア, 牧羊, セシウム137, 移動制限
 - カテゴリ: 長期残留物質に対する誤評価
 - 事例区分: 土壌による違いを見落とした予測と規制の経過
+- 類型: 範囲・解釈の修正
+- 比較軸: モデルの仮定
+- 比較の焦点: 低地と高地で異なる土の性質を残留予測に含めたか
+- 関連地域: GB[1]
+- 年表: 1986 降下物を受けた牧草と土の調査[1] | 2012 イングランドとウェールズが羊に関する規制命令を廃止[3][4]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,10 +47,10 @@
 
 ## 出典（Sources）
 
-1. Bell JN, Shaw G. (2005), Ecological lessons from the Chernobyl accident. [Europe PMC](https://europepmc.org/article/MED/16005971)。収載要旨を確認。
-2. Beresford NA et al. (2007), Factors contributing to radiocaesium variability in upland sheep flocks in west Cumbria (United Kingdom). [Europe PMC](https://europepmc.org/article/MED/17720285)。収載要旨を確認。
-3. 英国法令データベース（2012年）、[The Food Protection (Emergency Prohibitions) (Radioactivity in Sheep) (England) (Revocation) Order 2012](https://www.legislation.gov.uk/uksi/2012/2658/made)。第1・2条、廃止対象の別表と説明書きを確認。
-4. 英国法令データベース（2012年）、[The Food Protection (Emergency Prohibitions) (Radioactivity in Sheep) (Wales) (Revocation) Order 2012](https://www.legislation.gov.uk/wsi/2012/2978/made)。適用範囲と発効の規定、廃止対象の別表と説明書きを確認。
+1. 〔要旨〕Bell JN, Shaw G. (2005), Ecological lessons from the Chernobyl accident. [Europe PMC](https://europepmc.org/article/MED/16005971)。収載要旨を確認。
+2. 〔要旨〕Beresford NA et al. (2007), Factors contributing to radiocaesium variability in upland sheep flocks in west Cumbria (United Kingdom). [Europe PMC](https://europepmc.org/article/MED/17720285)。収載要旨を確認。
+3. 〔原資料〕英国法令データベース（2012年）、[The Food Protection (Emergency Prohibitions) (Radioactivity in Sheep) (England) (Revocation) Order 2012](https://www.legislation.gov.uk/uksi/2012/2658/made)。第1・2条、廃止対象の別表と説明書きを確認。
+4. 〔原資料〕英国法令データベース（2012年）、[The Food Protection (Emergency Prohibitions) (Radioactivity in Sheep) (Wales) (Revocation) Order 2012](https://www.legislation.gov.uk/wsi/2012/2978/made)。適用範囲と発効の規定、廃止対象の別表と説明書きを確認。
 
 ## 留保・未確認事項（Limitations）
 

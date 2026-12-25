@@ -5,6 +5,11 @@
 - 検索語: マーシャル諸島, ビキニ島, サンゴ礁, 再定住, 核実験, 放射性降下物, ココナツ, セシウム137
 - カテゴリ: 長期残留物質に対する誤評価, 危険認識・安全管理の不備
 - 事例区分: 居住の安全性に関する判断と食物経由の被ばく
+- 類型: 安全対策の再検討
+- 比較軸: 長期の影響
+- 比較の焦点: 帰還後の食生活と島による濃度差を想定したか
+- 関連地域: MH[1], US[1]
+- 年表: 1946 核実験に伴って移転[1] | 1978 帰還住民が再移転[1] | 1997 現地食品などに基づく線量を再評価[2] | 2019 果実調査を公表[3]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,9 +47,9 @@
 
 ## 出典（Sources）
 
-1. Niedenthal J. (1997), A history of the people of Bikini following nuclear weapons testing in the Marshall Islands: with recollections and views of elders of Bikini Atoll. [Europe PMC](https://europepmc.org/article/MED/9199216)。収載要旨を確認。
-2. Robison WL et al. (1997), An updated dose assessment for resettlement options at Bikini Atoll--a U.S. nuclear test site. [Europe PMC](https://europepmc.org/article/MED/9199221)。収載要旨を確認。
-3. Topping CEW ほか（2019年）、[In situ measurement of cesium-137 contamination in fruits from the northern Marshall Islands](https://pmc.ncbi.nlm.nih.gov/articles/PMC6681726/)。ビキニ島とエニュー島の測定値、図3の比較と食物経由の被ばくを扱う考察・結論を確認。
+1. 〔要旨〕Niedenthal J. (1997), A history of the people of Bikini following nuclear weapons testing in the Marshall Islands: with recollections and views of elders of Bikini Atoll. [Europe PMC](https://europepmc.org/article/MED/9199216)。収載要旨を確認。
+2. 〔要旨〕Robison WL et al. (1997), An updated dose assessment for resettlement options at Bikini Atoll--a U.S. nuclear test site. [Europe PMC](https://europepmc.org/article/MED/9199221)。収載要旨を確認。
+3. 〔原著本文〕Topping CEW ほか（2019年）、[In situ measurement of cesium-137 contamination in fruits from the northern Marshall Islands](https://pmc.ncbi.nlm.nih.gov/articles/PMC6681726/)。ビキニ島とエニュー島の測定値、図3の比較と食物経由の被ばくを扱う考察・結論を確認。
 
 ## 留保・未確認事項（Limitations）
 

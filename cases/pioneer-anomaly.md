@@ -5,6 +5,12 @@
 - 検索語: パイオニア異常, パイオニア探査機, パイオニアアノマリー
 - カテゴリ: 原因帰属・モデルの不完全さ
 - 事例区分: 科学的解釈の更新（軌道モデル）
+- 類型: 範囲・解釈の修正
+- 比較軸: 競合する説明
+- 比較の焦点: 未知の力を仮定する前に機体の熱の影響を説明できるか
+- 関連地域: US[2]
+- 年表: 1998 探査機の見かけの異常加速を報告[3] | 2012 熱放射による反作用を支持[1]
+- 年差: 1→2 観察から原因の特定
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -49,9 +55,9 @@ NASAの報告は、古いデータと工学資料の回収が原因の検証を�
 
 ## 出典（Sources）
 
-1. S. G. Turyshev et al. (2012), *Support for the thermal origin of the Pioneer anomaly*, Physical Review Letters 108, 241101. [著者公開本文](https://arxiv.org/html/1204.2507v1)・[書誌](https://arxiv.org/abs/1204.2507)。導入、熱モデル、誤差表、ドップラー比較、結論を確認。
-2. NASA/JPL (2012), *Study Finds Heat is Source of ‘Pioneer Anomaly’*. [研究機関発表](https://science.nasa.gov/missions/pioneer/study-finds-heat-is-source-of-pioneer-anomaly/)。資料回収と研究経緯を確認。
-3. John D. Anderson et al. (1998). [Indication, from Pioneer 10/11, Galileo, and Ulysses Data, of an Apparent Anomalous, Weak, Long-Range Acceleration](https://arxiv.org/abs/gr-qc/9808081). arXiv:gr-qc/9808081v2。要旨を確認。
+1. 〔原著本文〕S. G. Turyshev et al. (2012), *Support for the thermal origin of the Pioneer anomaly*, Physical Review Letters 108, 241101. [著者公開本文](https://arxiv.org/html/1204.2507v1)・[書誌](https://arxiv.org/abs/1204.2507)。導入、熱モデル、誤差表、ドップラー比較、結論を確認。
+2. 〔原資料〕NASA/JPL (2012), *Study Finds Heat is Source of ‘Pioneer Anomaly’*. [研究機関発表](https://science.nasa.gov/missions/pioneer/study-finds-heat-is-source-of-pioneer-anomaly/)。資料回収と研究経緯を確認。
+3. 〔要旨〕John D. Anderson et al. (1998). [Indication, from Pioneer 10/11, Galileo, and Ulysses Data, of an Apparent Anomalous, Weak, Long-Range Acceleration](https://arxiv.org/abs/gr-qc/9808081). arXiv:gr-qc/9808081v2。要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

@@ -5,6 +5,11 @@
 - 検索語: う蝕, う歯, むし歯, 砂糖産業, NIDR, National Caries Program, 糖類制限
 - カテゴリ: 社会的・政治的圧力
 - 事例区分: 研究計画で優先されなかった問いの検証
+- 類型: 範囲・解釈の修正
+- 比較軸: 利害関係と制度
+- 比較の焦点: 研究費の公募にどの予防策が残りどの策が外れたか
+- 関連地域: US[1]
+- 年表: 1971 米国の虫歯予防研究で公募[1] | 2015 業界案との比較を発表[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,7 +47,7 @@
 
 ## 出典（Sources）
 
-1. Kearns CE ほか（2015年）、[Sugar Industry Influence on the Scientific Agenda of the National Institute of Dental Research’s 1971 National Caries Program](https://pmc.ncbi.nlm.nih.gov/articles/PMC4355299/)。公募文と提案を対照した結果（Comparison of ISRF and the NIDR Research Priorities）、考察、要旨の限界を確認。
+1. 〔原著本文〕Kearns CE ほか（2015年）、[Sugar Industry Influence on the Scientific Agenda of the National Institute of Dental Research’s 1971 National Caries Program](https://pmc.ncbi.nlm.nih.gov/articles/PMC4355299/)。公募文と提案を対照した結果（Comparison of ISRF and the NIDR Research Priorities）、考察、要旨の限界を確認。
 
 ## 留保・未確認事項（Limitations）
 

@@ -5,6 +5,12 @@
 - 検索語: チャレンジャー号, チャレンジャー事故, スペースシャトル, 宇宙船事故, Oリング
 - カテゴリ: 危険認識・安全管理の不備, 安全設計・検証の不足
 - 事例区分: 科学・技術事故（設計と組織の意思決定）
+- 類型: 安全対策の再検討
+- 比較軸: 警告と初動
+- 比較の焦点: 低温への懸念が意思決定者に届いていたか
+- 関連地域: US[1]
+- 年表: 1986 チャレンジャー号事故[1] | 1986 委員会が判断過程を検討[2] | 1988 改修を経て飛行再開[3]
+- 年差: 1→3 発生から調査・対策
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-10-01
 
@@ -47,9 +53,9 @@
 
 ## 出典（Sources）
 
-1. Presidential Commission (1986). *Report on the Space Shuttle Challenger Accident*, Vol. I, Chapter IV. [NASA掲載の原因調査](https://www.nasa.gov/history/rogersrep/v1ch4.htm)。冒頭の原因認定、回収機体、継手・シールの分析を確認。調査委員会の一次報告。
-2. 同委員会 (1986). Chapter V, *The Contributing Cause of the Accident*. [意思決定の調査](https://www.nasa.gov/history/rogersrep/v1ch5.htm)。冒頭、通信・判断過程と結論を確認。証言は調査報告内の記録として読み、全証言を独立検証していない。
-3. John A. Logsdon. *Return to Flight: Richard H. Truly and the Recovery from the Challenger Accident*, NASA SP-4219, Chapter 15. [NASA掲載の歴史研究](https://www.nasa.gov/history/SP-4219/Chapter15.html)。冒頭、事故後対応・復帰の記述を確認。委員会報告そのものではなく、著者の歴史的分析である。
+1. 〔公的調査報告〕Presidential Commission (1986). *Report on the Space Shuttle Challenger Accident*, Vol. I, Chapter IV. [NASA掲載の原因調査](https://www.nasa.gov/history/rogersrep/v1ch4.htm)。冒頭の原因認定、回収機体、継手・シールの分析を確認。調査委員会の一次報告。
+2. 〔公的調査報告〕同委員会 (1986). Chapter V, *The Contributing Cause of the Accident*. [意思決定の調査](https://www.nasa.gov/history/rogersrep/v1ch5.htm)。冒頭、通信・判断過程と結論を確認。証言は調査報告内の記録として読み、全証言を独立検証していない。
+3. 〔二次資料〕John A. Logsdon. *Return to Flight: Richard H. Truly and the Recovery from the Challenger Accident*, NASA SP-4219, Chapter 15. [NASA掲載の歴史研究](https://www.nasa.gov/history/SP-4219/Chapter15.html)。冒頭、事故後対応・復帰の記述を確認。委員会報告そのものではなく、著者の歴史的分析である。
 
 ## 留保・未確認事項（Limitations）
 

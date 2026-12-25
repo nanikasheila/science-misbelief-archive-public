@@ -5,6 +5,10 @@
 - 検索語: 四体液説, したいえきせつ, 体液病理説, ヒポクラテス, ガレノス
 - カテゴリ: 理論バイアス
 - 事例区分: 学説史・段階的に置換された医学理論
+- 類型: 主張の否定
+- 比較軸: モデルの仮定
+- 比較の焦点: 体液の均衡から組織や細胞へと病気の説明単位がどう移ったか
+- 年表: 1858 細胞病理学の著作[3]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-09-30
 
@@ -48,10 +52,10 @@
 
 ## 出典（Sources）
 
-1. Jouanna, J.（2012）『Greek Medicine from Hippocrates to Galen』第16章「The Legacy of the Hippocratic Treatise The Nature of Man: The Theory of the Four Humours」pp.335–359。[Library of Congressの公開PDF](https://tile.loc.gov/storage-services/master/gdc/gdcebookspublic/20/19/66/80/37/2019668037/2019668037.pdf)。医学史研究。章の成立・他説との相違・後世の体系化に関する該当箇所を確認。全書の精査ではない。
-2. Galen, *On Hippocrates' On the Nature of Man*, W. J. Lewis英訳。[UCL公開訳](https://www.homepages.ucl.ac.uk/~ucgajpd/medicina%20antiqua/tr_GNatHom.html)。古代一次資料の翻訳。特に59–74節の均衡、性質、排出についての議論を確認。ヒポクラテス文書単独の訳ではなく、ガレノスの引用と注解を含む。
-3. National Library of Medicine, [Emotions + Disease](https://www.nlm.nih.gov/exhibition/emotions-and-disease/index.html)。公的医学史展示。18世紀の病変への定位、19世紀の組織・細胞研究、Virchowの1858年著作の解説を確認。
-4. National Library of Medicine, [Shakespeare and The Four Humors](https://www.nlm.nih.gov/exhibition/shakespeare-and-the-four-humors/index.html)。公的展示の概説。医学・体質・文学表現の関係を参照。
+1. 〔二次資料〕Jouanna, J.（2012）『Greek Medicine from Hippocrates to Galen』第16章「The Legacy of the Hippocratic Treatise The Nature of Man: The Theory of the Four Humours」pp.335–359。[Library of Congressの公開PDF](https://tile.loc.gov/storage-services/master/gdc/gdcebookspublic/20/19/66/80/37/2019668037/2019668037.pdf)。医学史研究。章の成立・他説との相違・後世の体系化に関する該当箇所を確認。全書の精査ではない。
+2. 〔原資料〕Galen, *On Hippocrates' On the Nature of Man*, W. J. Lewis英訳。[UCL公開訳](https://www.homepages.ucl.ac.uk/~ucgajpd/medicina%20antiqua/tr_GNatHom.html)。古代一次資料の翻訳。特に59–74節の均衡、性質、排出についての議論を確認。ヒポクラテス文書単独の訳ではなく、ガレノスの引用と注解を含む。
+3. 〔機関解説〕National Library of Medicine, [Emotions + Disease](https://www.nlm.nih.gov/exhibition/emotions-and-disease/index.html)。公的医学史展示。18世紀の病変への定位、19世紀の組織・細胞研究、Virchowの1858年著作の解説を確認。
+4. 〔機関解説〕National Library of Medicine, [Shakespeare and The Four Humors](https://www.nlm.nih.gov/exhibition/shakespeare-and-the-four-humors/index.html)。公的展示の概説。医学・体質・文学表現の関係を参照。
 
 ## 留保・未確認事項（Limitations）
 

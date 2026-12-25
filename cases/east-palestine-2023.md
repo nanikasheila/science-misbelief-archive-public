@@ -5,6 +5,12 @@
 - 検索語: オハイオ州, 列車事故, 貨物列車脱線
 - カテゴリ: 危険認識・安全管理の不備
 - 事例区分: 科学・技術事故
+- 類型: 安全対策の再検討
+- 比較軸: 警告と初動
+- 比較の焦点: 緊急措置の根拠とした追加の危険は現実的だったか
+- 関連地域: US[1]
+- 年表: 2023 脱線とその後の緊急対応[1] | 2024 NTSBが対応の必要性を再評価[1]
+- 年差: 1→2 発生から調査・対策
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,7 +48,7 @@
 
 ## 出典（Sources）
 
-1. 米国国家運輸安全委員会（NTSB）、[Norfolk Southern Railway Derailment and Hazardous Materials Release](https://www.ntsb.gov/investigations/Pages/RRD23MR005.aspx)（RRD23MR005、RIR-24-05、2024年）。調査ページのWhat HappenedとWhat We Foundを確認。報告書全文は未照合。
+1. 〔公的調査概要〕米国国家運輸安全委員会（NTSB）、[Norfolk Southern Railway Derailment and Hazardous Materials Release](https://www.ntsb.gov/investigations/Pages/RRD23MR005.aspx)（RRD23MR005、RIR-24-05、2024年）。調査ページのWhat HappenedとWhat We Foundを確認。報告書全文は未照合。
 
 ## 留保・未確認事項（Limitations）
 

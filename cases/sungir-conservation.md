@@ -5,6 +5,11 @@
 - 検索語: スンギリ, スンギル遺跡, ロシア, 副葬品, マンモス, 放射性炭素年代
 - カテゴリ: 実験汚染
 - 事例区分: 年代の再評価（複数の骨の値が一致するまで）
+- 類型: 範囲・解釈の修正
+- 比較軸: 混入と由来
+- 比較の焦点: 収蔵中の処理がどの年代値に影響したか
+- 関連地域: RU[1]
+- 年表: 2014 人骨2点の再測定結果を公表[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,7 +47,7 @@
 
 ## 出典（Sources）
 
-1. S. Nalawade-Chavan ほか（2014年）、[New Hydroxyproline Radiocarbon Dates from Sungir, Russia, Confirm Early Mid Upper Palaeolithic Burials in Eurasia](https://pmc.ncbi.nlm.nih.gov/articles/PMC3885387/)。PMC公開版の要旨、出土後の保存処理、個体別の年代と保存剤の考察を確認。
+1. 〔原著本文〕S. Nalawade-Chavan ほか（2014年）、[New Hydroxyproline Radiocarbon Dates from Sungir, Russia, Confirm Early Mid Upper Palaeolithic Burials in Eurasia](https://pmc.ncbi.nlm.nih.gov/articles/PMC3885387/)。PMC公開版の要旨、出土後の保存処理、個体別の年代と保存剤の考察を確認。
 
 ## 留保・未確認事項（Limitations）
 

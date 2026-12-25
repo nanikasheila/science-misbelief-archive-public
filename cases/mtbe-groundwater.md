@@ -5,6 +5,12 @@
 - 検索語: ガソリン添加剤, 地下水汚染, 残留性
 - カテゴリ: 長期残留物質に対する誤評価
 - 事例区分: 環境リスク評価の見直し
+- 類型: 範囲・解釈の修正
+- 比較軸: 代替策の副作用
+- 比較の焦点: 燃料の性能を変える物質が地下水でどう振る舞うか
+- 関連地域: US[1]
+- 年表: 1990 実験室で地下水汚染の可能性を指摘[1] | 1997 現地の調査で残留性などを報告[1]
+- 年差: 1→2 報告から再検討
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,7 +48,7 @@
 
 ## 出典（Sources）
 
-1. 欧州環境庁（EEA、2002年公開）、[Late lessons from early warnings: the precautionary principle 1896–2000](https://www.eea.europa.eu/publications/environmental_issue_report_2001_22)。掲載PDFの第11章、地下水での残留性と早期警告、表11.1を確認。
+1. 〔公的総括資料〕欧州環境庁（EEA、2002年公開）、[Late lessons from early warnings: the precautionary principle 1896–2000](https://www.eea.europa.eu/publications/environmental_issue_report_2001_22)。掲載PDFの第11章、地下水での残留性と早期警告、表11.1を確認。
 
 ## 留保・未確認事項（Limitations）
 

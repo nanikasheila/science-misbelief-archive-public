@@ -5,6 +5,10 @@
 - 検索語: オレアミド, プラスチック製品, 滑剤, 溶出物
 - カテゴリ: 実験汚染
 - 事例区分: 測定の妨げになる物質の検出
+- 類型: 範囲・解釈の修正
+- 比較軸: 混入と由来
+- 比較の焦点: 試料以外から反応に影響する物質が加わらないか
+- 年表: 2008 器具から溶け出す成分の影響を報告[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,7 +46,7 @@ McDonaldらは、研究室のプラスチック器具に使われる添加剤が
 
 ## 出典（Sources）
 
-1. McDonald GR et al. (2008), Bioactive contaminants leach from disposable laboratory plasticware. [Europe PMC](https://europepmc.org/article/MED/18988846)。収載要旨の該当記述を確認。
+1. 〔要旨〕McDonald GR et al. (2008), Bioactive contaminants leach from disposable laboratory plasticware. [Europe PMC](https://europepmc.org/article/MED/18988846)。収載要旨の該当記述を確認。
 
 ## 留保・未確認事項（Limitations）
 

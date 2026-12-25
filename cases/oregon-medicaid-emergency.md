@@ -5,6 +5,11 @@
 - 検索語: メディケイド, Medicaid, 医療保険, 無保険, 救急受診, プライマリケア, オレゴン, くじ引き
 - カテゴリ: 理論バイアス, 原因帰属・モデルの不完全さ
 - 事例区分: 競合する政策予測を地域の診療記録で検証した例
+- 類型: 範囲・解釈の修正
+- 比較軸: 対策の実効性
+- 比較の焦点: 保険に加入して他の受診先が増えれば救急外来の利用は減るか
+- 関連地域: US[1]
+- 年表: 2008 加入申請機会の抽選[1] | 2014 救急外来の記録を使った報告[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +47,8 @@
 
 ## 出典（Sources）
 
-1. Taubman SL ほか（2014年）、[Medicaid Increases Emergency-Department Use: Evidence from Oregon’s Health Insurance Experiment](https://pmc.ncbi.nlm.nih.gov/articles/PMC3955206/)。PMC公開版の冒頭で政策上の期待、抽選と対象者、受診件数の推計値を確認。
-2. Baicker K et al. (2013), The Oregon experiment--effects of Medicaid on clinical outcomes. [Europe PMC](https://europepmc.org/article/MED/23635051)。収載要旨を確認。
+1. 〔原著本文〕Taubman SL ほか（2014年）、[Medicaid Increases Emergency-Department Use: Evidence from Oregon’s Health Insurance Experiment](https://pmc.ncbi.nlm.nih.gov/articles/PMC3955206/)。PMC公開版の冒頭で政策上の期待、抽選と対象者、受診件数の推計値を確認。
+2. 〔要旨〕Baicker K et al. (2013), The Oregon experiment--effects of Medicaid on clinical outcomes. [Europe PMC](https://europepmc.org/article/MED/23635051)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

@@ -5,6 +5,11 @@
 - 検索語: 統合情報理論, トノーニ, 意識の有無, サイレントニューロン, IIT, silent brain
 - カテゴリ: 検証困難・反証不能性
 - 事例区分: 意識を報告する条件をめぐる論争
+- 類型: 未決着
+- 比較軸: 検証可能な予測
+- 比較の焦点: 体験を報告する行為で検証の条件が壊れてしまわないか
+- 年表: 2022 検証の論理的な障害を指摘[1] | 2026 報告を担う機構を区別して反論[2]
+- 年差: 1→2 報告から再検討
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,8 +47,8 @@
 
 ## 出典（Sources）
 
-1. G. Bartlett（2022年）、[Does integrated information theory make testable predictions about the role of silent neurons in consciousness?](https://pmc.ncbi.nlm.nih.gov/articles/PMC9574698/)。PMC公開版の要旨、冒頭のトノーニらの議論の紹介と二つの予測の定義を確認。
-2. Ponce de Leon S, Yoshimi J. (2026), Integrated information theory (IIT) and the testability of the silent neuron predictions. [Europe PMC](https://europepmc.org/article/MED/42571580)。収載要旨を確認。
+1. 〔原著本文〕G. Bartlett（2022年）、[Does integrated information theory make testable predictions about the role of silent neurons in consciousness?](https://pmc.ncbi.nlm.nih.gov/articles/PMC9574698/)。PMC公開版の要旨、冒頭のトノーニらの議論の紹介と二つの予測の定義を確認。
+2. 〔要旨〕Ponce de Leon S, Yoshimi J. (2026), Integrated information theory (IIT) and the testability of the silent neuron predictions. [Europe PMC](https://europepmc.org/article/MED/42571580)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

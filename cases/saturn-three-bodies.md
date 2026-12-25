@@ -5,6 +5,12 @@
 - 検索語: 土星の耳, ホイヘンス, ガリレオの望遠鏡, 土星の輪
 - カテゴリ: 観測誤認
 - 事例区分: 機器による見え方の再解釈
+- 類型: 範囲・解釈の修正
+- 比較軸: 競合する説明
+- 比較の焦点: 三つの球に見えた像の変化は一つの環で説明できるか
+- 関連地域: IT[2], NL[3]
+- 年表: 1610 三つの像を観測[1][2] | 1659 環の見え方を公刊[3]
+- 年差: 1→2 報告から修正
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -42,10 +48,10 @@
 
 ## 出典（Sources）
 
-1. ガリレオの書簡、ケプラー『屈折光学』序文所収（1611年、E. S. Carlos英訳、1880年）、[The Sidereal Messenger 附録](https://www.gutenberg.org/files/46036/46036-h/46036-h.htm)。土星の見え方に関する英訳90〜91頁付近と訳者の注25を確認。
-2. セント・アンドルーズ大学 MacTutor、[Galileo Galilei](https://mathshistory.st-andrews.ac.uk/Biographies/Galileo/)。1610年の土星の三つの像と環の向きによる見え方を確認。
-3. セント・アンドルーズ大学 MacTutor、[Christiaan Huygens](https://mathshistory.st-andrews.ac.uk/Biographies/Huygens/)。1650年代の望遠鏡、1659年の著書と環の説明をめぐる論争を確認。
-4. 米航空宇宙局（NASA）、[Saturn Facts](https://science.nasa.gov/saturn/facts/)。Ringsの環を構成する物質と厚さを確認。
+1. 〔原資料〕ガリレオの書簡、ケプラー『屈折光学』序文所収（1611年、E. S. Carlos英訳、1880年）、[The Sidereal Messenger 附録](https://www.gutenberg.org/files/46036/46036-h/46036-h.htm)。土星の見え方に関する英訳90〜91頁付近と訳者の注25を確認。
+2. 〔機関解説〕セント・アンドルーズ大学 MacTutor、[Galileo Galilei](https://mathshistory.st-andrews.ac.uk/Biographies/Galileo/)。1610年の土星の三つの像と環の向きによる見え方を確認。
+3. 〔機関解説〕セント・アンドルーズ大学 MacTutor、[Christiaan Huygens](https://mathshistory.st-andrews.ac.uk/Biographies/Huygens/)。1650年代の望遠鏡、1659年の著書と環の説明をめぐる論争を確認。
+4. 〔機関解説〕米航空宇宙局（NASA）、[Saturn Facts](https://science.nasa.gov/saturn/facts/)。Ringsの環を構成する物質と厚さを確認。
 
 ## 留保・未確認事項（Limitations）
 
