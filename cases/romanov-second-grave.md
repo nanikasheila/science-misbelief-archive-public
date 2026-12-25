@@ -44,7 +44,7 @@
 
 1. M. D. Coble ほか（2009年）、[Mystery Solved: The Identification of the Two Missing Romanov Children Using DNA Analysis](https://pmc.ncbi.nlm.nih.gov/articles/PMC2652717/)。PMC公開版の要旨、生存説と発見の経緯、娘の名前についての考察を確認。
 2. Rogaev EI et al. (2009), Genomic identification in the historical case of the Nicholas II royal family. [Europe PMC](https://europepmc.org/article/MED/19251637)。収載要旨を確認。
-3. Coble MD. (2011), The identification of the Romanovs: Can we (finally) put the controversies to rest?. [Europe PMC](https://europepmc.org/article/MED/21943354)。収載要旨を確認。
+3. Coble MD. (2011), The identification of the Romanovs: Can we (finally) put the controversies to rest? [Europe PMC](https://europepmc.org/article/MED/21943354)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

@@ -43,7 +43,7 @@
 ## 出典（Sources）
 
 1. DeSalle R et al. (1992), DNA sequences from a fossil termite in Oligo-Miocene amber and their phylogenetic implications. [Europe PMC](https://europepmc.org/article/MED/1411508)。収載要旨を確認。
-2. Austin JJ et al. (1997), Problems of reproducibility--does geologically ancient DNA survive in amber-preserved insects?. [Europe PMC](https://europepmc.org/article/MED/9149422)。収載要旨を確認。
+2. Austin JJ et al. (1997), Problems of reproducibility--does geologically ancient DNA survive in amber-preserved insects? [Europe PMC](https://europepmc.org/article/MED/9149422)。収載要旨を確認。
 3. Penney D et al. (2013), Absence of ancient DNA in sub-fossil insect inclusions preserved in 'Anthropocene' Colombian copal. [Europe PMC](https://europepmc.org/article/MED/24039876)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）

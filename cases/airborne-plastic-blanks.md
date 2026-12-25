@@ -42,7 +42,7 @@
 
 ## 出典（Sources）
 
-1. Bhat MA et al. (2024), How can contamination be prevented during laboratory analysis of atmospheric samples for microplastics?. [Europe PMC](https://europepmc.org/article/MED/38231440)。収載要旨の該当記述を確認。
+1. Bhat MA et al. (2024), How can contamination be prevented during laboratory analysis of atmospheric samples for microplastics? [Europe PMC](https://europepmc.org/article/MED/38231440)。収載要旨の該当記述を確認。
 
 ## 留保・未確認事項（Limitations）
 

@@ -6,7 +6,7 @@
 - カテゴリ: 危険認識・安全管理の不備
 - 事例区分: 科学・技術に関わる公害（継続的排出と予防の判断）
 - 検証状態: 出典確認済み
-- 最終確認日: 2026-10-01
+- 最終確認日: 2026-12-25
 
 ## 概要（Overview）
 
@@ -36,6 +36,8 @@
 
 単発の漏出事故とは異なり、継続的な排出と曝露、原因追究と対策の遅れを扱う公害史である。メチル水銀による病因の理解と、個別の患者認定・補償をめぐる判断は区別する。
 
+2024〜2025年、研究者らは1970年に水俣で始まった調査の参加者27人と、曝露の少ない地域に住んでいた同年代の24人を比べた。胎児期に曝露を受けたグループは約70歳になった時点で神経・認知機能の検査成績が低かった。[3] 少人数の横断比較であり、地域の住民全体でどれだけの人に症状があるかを数えた調査ではない。
+
 ## 教訓（Lessons）
 
 - 原因のすべてが確定する前でも、被害防止に使える証拠を明示する。
@@ -51,9 +53,14 @@
 
 1. National Institute for Minamata Disease. *Occurrence and cause of Minamata disease*, Mercury Q&A. [公的研究機関の解説](https://nimd.env.go.jp/english/qa/)。公式確認時期、排水・魚介類を介する曝露、神経・胎児への影響を確認。個々の原症例論文ではない。
 2. Ministry of the Environment (2011). *Minamata Disease: The History and Measures*. [環境省資料PDF](https://www.env.go.jp/en/focus/docs/files/20110101-39.pdf)。原因究明・予防の遅れ、排水処理、政府見解、救済と2004年判決の記述（印刷頁3–12）を中心に確認。行政による回顧・制度説明で、判決原文や研究史料全体の独立確認ではない。
+3. Yorifuji T et al. (2026), Long-term neurological and neurocognitive deficits in adults prenatally exposed to methylmercury: Minamata disease. [Europe PMC](https://europepmc.org/article/MED/41765117)。収載要旨で調査年、対象の選び方と検査結果を確認。
 
 ## 留保・未確認事項（Limitations）
 
 - 新潟水俣病は昭和電工の別工場に由来する。本稿でチッソの経過へ合算しない。
 - 認定患者、救済対象、申請者、死亡者の人数は同じ統計ではないため、総数を一つにまとめない。
 - 最新の訴訟・認定状況の網羅は未実施。「すべて解決済み」とは扱わない。
+
+## 再評価履歴（Review History）
+
+- 2026-12-25 2026年の研究を追加。胎児期の曝露から約70年後の比較と患者認定の範囲を分けた。[3]

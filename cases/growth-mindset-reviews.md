@@ -43,7 +43,7 @@ Macnamaraらが最も質が高いとした6研究での標準化平均差は0.02
 ## 出典（Sources）
 
 1. Macnamara BN et al. (2023), Do growth mindset interventions impact students' academic achievement? A systematic review and meta-analysis with recommendations for best practices. [Europe PMC](https://europepmc.org/article/MED/36326645)。収載要旨の該当記述を確認。
-2. Burnette JL et al. (2023), A systematic review and meta-analysis of growth mindset interventions: For whom, how, and why might such interventions work?. [Europe PMC](https://europepmc.org/article/MED/36227318)。収載要旨の該当記述を確認。
+2. Burnette JL et al. (2023), A systematic review and meta-analysis of growth mindset interventions: For whom, how, and why might such interventions work? [Europe PMC](https://europepmc.org/article/MED/36227318)。収載要旨の該当記述を確認。
 
 ## 留保・未確認事項（Limitations）
 

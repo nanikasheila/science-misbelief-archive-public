@@ -42,7 +42,7 @@
 
 ## 出典（Sources）
 
-1. Leibetseder V et al. (2006), Does oxygenated water support aerobic performance and lactate kinetics?. [Europe PMC](https://europepmc.org/article/MED/16541380)。収載要旨を確認。
+1. Leibetseder V et al. (2006), Does oxygenated water support aerobic performance and lactate kinetics? [Europe PMC](https://europepmc.org/article/MED/16541380)。収載要旨を確認。
 2. Wing-Gaia SL et al. (2005), Effects of purified oxygenated water on exercise performance during acute hypoxic exposure. [Europe PMC](https://europepmc.org/article/MED/16521851)。収載要旨を確認。
 3. Fleming N et al. (2017), Ingestion of oxygenated water enhances lactate clearance kinetics in trained runners. [Europe PMC](https://europepmc.org/article/MED/28360825)。収載要旨を確認。
 4. Izawa H et al. (2022), Effects of Drinking Oxygenated Water on Blood Oxygen Saturation During Exercise Under Normobaric Hypoxic Conditions: A Randomized Placebo-controlled Single-blinded Trial. [Europe PMC](https://europepmc.org/article/MED/39021722)。収載要旨を確認。

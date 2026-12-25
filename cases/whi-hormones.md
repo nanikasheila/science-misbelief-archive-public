@@ -1,6 +1,6 @@
 # 閉経後ホルモン療法と冠疾患——観察研究からHERS・WHIへ
 
-- 年代: 1985–2002年
+- 年代: 1985〜2002年、2017年の追跡報告
 - 分野: 婦人科学、循環器疫学
 - 検索語: ホルモン補充療法, 更年期, 女性ホルモン
 - カテゴリ: 原因帰属・モデルの不完全さ
@@ -32,6 +32,8 @@ WHIは1万人年あたり冠疾患が7件、脳卒中が8件多く、股関節�
 
 発症前の予防と再発予防のいずれでも、試験した併用療法を始める根拠が問われた。WHIの試験期間中、全死亡には差を認めなかった。[2][3]
 
+2017年に報告された累計18年間の追跡でも、併用療法群の全死亡のハザード比はプラセボ群に対し1.02（95％信頼区間0.96〜1.08）だった。併用療法の実施期間の中央値は5.6年である。[4] 発症のリスクと死亡のリスク、投与期間と追跡期間をそれぞれ区別する。
+
 ## 教訓（Lessons）
 
 同じ治療名でも、薬剤の組み合わせ、開始時の病歴、治療目的をそろえて比較する。
@@ -45,7 +47,12 @@ WHIは1万人年あたり冠疾患が7件、脳卒中が8件多く、股関節�
 1. Stampfer MJ et al. (1985), A prospective study of postmenopausal estrogen therapy and coronary heart disease. [Europe PMC](https://europepmc.org/article/MED/4047106)。収載要旨の該当記述を確認。
 2. Hulley S et al. (1998), Randomized trial of estrogen plus progestin for secondary prevention of coronary heart disease in postmenopausal women. Heart and Estrogen/progestin Replacement Study (HERS) Research Group. [Europe PMC](https://europepmc.org/article/MED/9718051)。収載要旨の該当記述を確認。
 3. Rossouw JE et al. (2002), Risks and benefits of estrogen plus progestin in healthy postmenopausal women: principal results From the Women's Health Initiative randomized controlled trial. [Europe PMC](https://europepmc.org/article/MED/12117397)。収載要旨の該当記述を確認。
+4. Manson JE et al. (2017), Menopausal Hormone Therapy and Long-term All-Cause and Cause-Specific Mortality: The Women's Health Initiative Randomized Trials. [Europe PMC](https://europepmc.org/article/MED/28898378)。収載要旨で試験ごとの投与期間と追跡中の全死亡を確認。
 
 ## 留保・未確認事項（Limitations）
 
-更年期症状の軽減、エストロゲン単剤、開始年齢による違い、後の長期追跡を含めた診療判断は対象外とした。
+更年期症状の軽減、エストロゲン単剤の評価、開始年齢による違いを含めた個別の診療判断は対象外とした。
+
+## 再評価履歴（Review History）
+
+- 2026-12-25 併用療法の累計18年間の死亡追跡を追加し、冠疾患の発症と全死亡を分けた。[4]

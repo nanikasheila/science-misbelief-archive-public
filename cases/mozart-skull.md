@@ -43,7 +43,7 @@
 ## 出典（Sources）
 
 1. Puech B et al. (1989), Craniofacial dysmorphism in Mozart's skull. [Europe PMC](https://europepmc.org/article/MED/2651556)。収載要旨を確認。
-2. Hauser G, Kritscher H. (1994), Brief communication: the skull attributed to Mozart--craniosynostosis or not?. [Europe PMC](https://europepmc.org/article/MED/8085616)。収載要旨を確認。
+2. Hauser G, Kritscher H. (1994), Brief communication: the skull attributed to Mozart--craniosynostosis or not? [Europe PMC](https://europepmc.org/article/MED/8085616)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

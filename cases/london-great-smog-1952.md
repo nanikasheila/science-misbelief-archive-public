@@ -6,7 +6,7 @@
 - カテゴリ: 危険認識・安全管理の不備, 原因帰属・モデルの不完全さ
 - 事例区分: 公害史（汚染の蓄積と健康影響評価）
 - 検証状態: 出典確認済み
-- 最終確認日: 2026-10-01
+- 最終確認日: 2026-12-25
 
 ## 概要（Overview）
 
@@ -32,6 +32,8 @@ Met Officeは1956年と1968年のClean Air Acts、燃料や暖房の変化を、
 
 よく示される約4,000人と、後年の約12,000人は、観察期間・推計方法を伴う数値として読む必要がある。[1][2] 「公式が人数を意図的に隠した」といった動機の認定は本稿の資料からは行わない。
 
+スモッグの後も数か月にわたって死亡数が多かったのは、インフルエンザのためだったのか。Bellらは2004年にこの説明を複数の方法で調べ、通常想定する流行では一部しか説明できず、超過死亡の大半を説明するには極めて深刻な流行を仮定する必要があると報告した。[3]
+
 ## 教訓（Lessons）
 
 - 気象条件による曝露の増幅を考える。
@@ -47,8 +49,13 @@ Met Officeは1956年と1968年のClean Air Acts、燃料や暖房の変化を、
 
 1. Met Office, *The Great Smog of 1952*. [気象機関の解説](https://weather.metoffice.gov.uk/learn-about/weather/case-studies/great-smog)。発生条件、12月5–9日の経過、影響、政策対応の本文を確認。
 2. M. L. Bell, D. L. Davis (2001), *Reassessment of the lethal London fog of 1952*, Environmental Health Perspectives 109 Suppl.3, 389–394, doi:10.1289/ehp.01109s3389. [PubMed](https://pubmed.ncbi.nlm.nih.gov/11427388/)。書誌と公開要旨の資料・比較期間・推計・インフルエンザの検討を確認。統計モデルの全文査読や再計算は未実施。
+3. Bell ML et al. (2004), A retrospective assessment of mortality from the London smog episode of 1952: the role of influenza and pollution. [Europe PMC](https://europepmc.org/article/MED/14698923)。収載要旨で当初の説明、複数の推定法と感度分析の結論を確認。
 
 ## 留保・未確認事項（Limitations）
 
 - 特定の汚染成分一つへの死亡の全帰属は行わない。
 - 約12,000人は上記研究の推計として提示し、現在までの全研究の統一値とは呼ばない。
+
+## 再評価履歴（Review History）
+
+- 2026-12-25 スモッグ後の超過死亡をインフルエンザ流行でどこまで説明できるか検討した研究を追加した。[3]

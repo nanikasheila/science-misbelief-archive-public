@@ -39,9 +39,11 @@
 
 ## 既に公開済みの未同定候補3件
 
-- [鉛室の発光細菌](../cases/luminous-bacteria-misinterpretation.md): 1902年の同分野の記事は書誌のみ。旧稿のいう19世紀の鉛室と燐化合物の記述は未同定。
-- [高温超伝導「ブーム期の誤認」](../cases/high-tc-superconductivity-misreports-1980s.md): 1987年のCaplinの論説要旨は報道の過熱に触れるが、旧稿の試料・誤報・追試の組は未同定。
-- [メタマテリアル超光速](../cases/metamaterial-superluminal-misunderstanding.md): 2006年のLuoらの要旨は実験の提案。情報を運ばないと明記しており、旧稿のいう通信の誤報と訂正は未同定。
+2026-12-25再調査。資料のURLと確認範囲は各記事の出典欄に記録した。
+
+- [鉛室の発光細菌](../cases/luminous-bacteria-misinterpretation.md) — 1883年の会報はキノコなどの発光に関する討議。1920年の回顧が触れるリンによる説明とは独立で、同じ鉛室を扱う原報と反証が必要。
+- [高温超伝導「ブーム期の誤認」](../cases/high-tc-superconductivity-misreports-1980s.md) — 1987年のウェイン州立大学の記事は完全に超伝導になる温度の記述を訂正。対象試料、追試、試料交換による解決をつなぐ資料は未同定。
+- [メタマテリアル超光速](../cases/metamaterial-superluminal-misunderstanding.md) — 2001年の主張、2003年の数値モデルと2004年の批判を確認。群速度の実測から超光速通信と報じた記事、訂正の対が必要。
 
 ## キューの更新
 

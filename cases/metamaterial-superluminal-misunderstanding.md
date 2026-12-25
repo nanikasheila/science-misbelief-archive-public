@@ -27,6 +27,8 @@
 
 時期と材料が近いLuoらの2006年論文[2]を照合した。異方性メタマテリアル内での群速度を理論的に調べ、波束のピークは情報を運ばないと明記し、結晶を使う測定を提案している。実測による超光速通信の発表でも、その報道を訂正した文書でもない。
 
+Ziolkowskiの2001年論文では著者自身が、設計した媒質で因果律に反せず超光速の情報交換が可能だと主張した。[3] 2003年には同氏らが理論と数値計算でモデルを提示し、実験による確認を提案した。[4] これに対しTretyakovは、瞬時の応答が必要なので線形の受動材料として実現できないと論じた。[5] 著者の応答の書誌もある。[6] 研究者間でモデルの実現可能性が争われたことと、報道機関が実測値の解釈を訂正したことは別の主張である。
+
 ## 教訓（Lessons）
 
 測定量、著者の解釈、報道の表現を一対一で照合する。一般的な物理法則の説明で、個別の誤報が起きたという歴史的主張を代用しない。
@@ -40,7 +42,15 @@
 
 1. Yang, Z. et al. (2013). *Physical mechanism and information velocity of fast light*. Physical Review A 87, 023801. [DOI・公開要旨](https://doi.org/10.1103/PhysRevA.87.023801)。背景となる一次資料。波形のピークと信号速度に関する公開要旨を確認。本候補の時期・材料・報道を同定する資料ではない。
 2. Luo, H. et al. (2006), [Superluminal group velocity in an anisotropic metamaterial](https://iopscience.iop.org/article/10.1209/epl/i2006-10046-4), Europhysics Letters 74, 1081。出版社の公開要旨で計算の対象と実験の提案を確認。
+3. Ziolkowski RW. (2001), Superluminal transmission of information through an electromagnetic metamaterial. [Europe PMC](https://europepmc.org/article/MED/11308965)。収載要旨で著者自身の主張を確認。
+4. Ziolkowski RW, Cheng CY. (2003), Existence and design of trans-vacuum-speed metamaterials. [Europe PMC](https://europepmc.org/article/MED/14525138)。収載要旨で数値計算と今後の実験の区別を確認。
+5. Tretyakov SA. (2004), Comment on "Existence and design of trans-vacuum-speed metamaterials". [Europe PMC](https://europepmc.org/article/MED/15697567)。収載要旨と対象論文の書誌を確認。
+6. Ziolkowski R. W.（2004年）[Reply to “Comment on ‘Existence and design of trans-vacuum-speed metamaterials’”](https://doi.org/10.1103/PhysRevE.70.068602)。Crossrefの書誌のみ確認。応答内容は未確認。
 
 ## 留保・未確認事項（Limitations）
 
 採用には、具体的な原報、測定した速度の定義、報道のURL・日付・該当表現、訂正または批判文献が必要。
+
+## 再評価履歴（Review History）
+
+- 2026-12-25 類似する研究者自身の主張と、後続の数値モデルをめぐる批判・応答を確認。旧稿のいう測定、報道、訂正の組合せは依然未同定。[3][4][5][6]

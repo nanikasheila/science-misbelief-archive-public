@@ -44,7 +44,7 @@
 
 1. Pyun YD, Kim YJ. (2009), Experimental production of past-life memories in hypnosis. [Europe PMC](https://europepmc.org/article/MED/19459088)。収載要旨を確認。
 2. Pyun YD. (2015), Creating past-life identity in hypnotic regression. [Europe PMC](https://europepmc.org/article/MED/25978087)。収載要旨を確認。
-3. Andrade G. (2017), Is past life regression therapy ethical?. [Europe PMC](https://europepmc.org/article/MED/29416831)。収載要旨を確認。
+3. Andrade G. (2017), Is past life regression therapy ethical? [Europe PMC](https://europepmc.org/article/MED/29416831)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

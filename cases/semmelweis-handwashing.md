@@ -6,7 +6,7 @@
 - カテゴリ: 理論バイアス
 - 事例区分: 対照例・後に支持された介入
 - 検証状態: 出典確認済み
-- 最終確認日: 2026-10-01
+- 最終確認日: 2026-12-25
 
 ## 概要（Overview）
 
@@ -25,6 +25,8 @@ Ignaz Semmelweisはウィーンの産科で、診療者の手を介して有害�
 ## 反証と終息（Refutation）
 
 2013年の再解析は、1847年の導入前後の月次死亡率を比較し、季節性等を扱う時系列分析でも大きな低下を認めた。[2] これは過去の観察資料の再解析であり、現代的な無作為化比較試験ではない。手指消毒の効果が支持されることと、Semmelweisの病因説明の全要素が正しかったことは同じではない。
+
+比較の分母にも論点がある。Lynøeらは1847年2月の出産数と死亡率の記載が整合しないと指摘し、別の出産数を仮定すれば、同年1〜5月の死亡率は5.6％から約7.8％になると試算した。[4] これは前後の月の記録を踏まえた再構成で、出産数が別の原簿から確定したという意味ではない。
 
 ## 社会的影響（Impact）
 
@@ -50,9 +52,14 @@ Loudonの医学史研究は、当時の普及が限られたこと、後の産�
 1. I. Semmelweis (1861), *Die Aetiologie, der Begriff und die Prophylaxis des Kindbettfiebers*. [James Lind Libraryの原資料紹介・英訳抜粋](https://www.jameslindlibrary.org/semmelweis-i-1861/)。入院割当と病棟差の抜粋を確認。原著全巻を通読したものではない。
 2. P. La Rochelle, A.-S. Julien (2013), *How dramatic were the effects of handwashing on maternal mortality observed by Ignaz Semmelweis?* [著者による再解析全文](https://www.jameslindlibrary.org/articles/how-dramatic-were-the-effects-of-handwashing-on-maternal-mortality-observed-by-ignaz-semmelweis/)。図の説明、前後比較と時系列モデル、留保を確認。
 3. I. Loudon (2013), *Ignaz Phillip Semmelweis’ studies of death in childbirth*. [医学史研究全文](https://www.jameslindlibrary.org/articles/ignaz-phillip-semmelweis-studies-of-death-in-childbirth/)。病棟の診療過程、介入、受容史を確認。本文の人物評や死因については本稿で採用しない。
+4. Lynøe N et al.（2025年）[The disservice of publishing preliminary results based on a premature hypothesis](https://pmc.ncbi.nlm.nih.gov/articles/PMC12103370/)。本文の「An unfortunate miscalculation of data」節と受容をめぐる考察を確認。
 
 ## 留保・未確認事項（Limitations）
 
 - 入院割当は無作為化ではなく、各時期の患者構成を本稿で再解析していない。
 - 著書の刊記年と実際の刊行時期には区別がある。本稿は1861年付の書誌に従う。
 - 不受容の全原因を心理や権威への固執だけで説明しない。
+
+## 再評価履歴（Review History）
+
+- 2026-12-25 2025年の歴史研究が指摘した1847年の分母の疑問を追記。補正案と当時の記録を区別した。[4]

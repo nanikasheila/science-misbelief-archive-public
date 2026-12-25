@@ -3,7 +3,7 @@
 - 年代: 1995年の報告、2022〜2026年の再評価
 - 分野: 歯科医学、痛みの研究
 - 検索語: NICO, 顎骨空洞, キャビテーション, 口腔顔面痛, 三叉神経痛, 神経痛誘発性空洞性骨壊死
-- カテゴリ: 理論バイアス
+- カテゴリ: 理論バイアス, 疑似科学への接近
 - 事例区分: 診断の妥当性と侵襲的な治療の根拠
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
@@ -32,6 +32,8 @@
 
 2026年の41研究の検討でも独立した疾患としての裏づけが足りず、取り返しのつかない手術のリスクを考慮する必要があるとされた。[4]
 
+Keithは疑似科学という観点から診断や研究設計、結果報告の問題を検討した。とくに、治療を受けなかった患者や、手術以外の治療を受けた患者との比較を挙げている。[3]
+
 ## 教訓（Lessons）
 
 治療後に楽になったという報告と、診断の正確さや手術の上乗せ効果を分けて調べる。
@@ -44,9 +46,13 @@
 
 1. Bouquot JE, Christian J. (1995), Long-term effects of jawbone curettage on the pain of facial neuralgia. [Europe PMC](https://europepmc.org/article/MED/7699492)。収載要旨を確認。
 2. Sekundo C et al. (2022), Neuralgia-inducing cavitational osteonecrosis - A systematic review. [Europe PMC](https://europepmc.org/article/MED/33893686)。収載要旨を確認。
-3. Keith DA. (2025), Neuralgia Inducing Cavitational Osteonecrosis of the Jaw: Scientific Controversy or pseudoscience? [Europe PMC](https://europepmc.org/article/MED/40893123)。収載要旨を確認。
+3. Keith DA. (2025), Neuralgia Inducing Cavitational Osteonecrosis of the Jaw: Scientific Controversy or pseudoscience? [PMC](https://pmc.ncbi.nlm.nih.gov/articles/PMC12393081/)。論評の「Pseudoscience」「Conclusion」節などで対照群、診断、結果報告の批判を確認。
 4. Biancardi MR et al. (2026), Neuralgia-inducing cavitational osteonecrosis (NICO): A scoping review of a controversial concept in orofacial pain. [Europe PMC](https://europepmc.org/article/MED/41849956)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 
 患者の痛みを否定する議論ではない。ほかの顎骨疾患の存在や個々の手術の適否をここで判定しない。
+
+## 再評価履歴（Review History）
+
+- 2026-12-25 Keithの論評本文で疑似科学性の検討根拠を確認し、対照群に関する批判と分類を追記。[3]

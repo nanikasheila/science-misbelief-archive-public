@@ -1,6 +1,6 @@
 # 健康ニュースの誇張はどこで生じるか——論文、大学広報、記事の比較
 
-- 年代: 2011年の英国、2015年のオランダ
+- 年代: 2011〜2015年の英国とオランダ、2019年の追試報告
 - 分野: 科学報道、医学広報
 - 検索語: プレスリリース, 誇大報道, 科学ニュース, 因果と相関
 - カテゴリ: メディアによる熱狂, 技術的誤伝・概念誤解
@@ -32,6 +32,8 @@
 
 英国研究で誇張が報道されやすさを増す証拠は乏しかったが、オランダ研究では関連がみられた。報道されるかと、表現が引き継がれるかは異なる。[1][2]
 
+2014〜2015年の英国の別の標本で追試すると、広報と報道で誇張が連動する傾向は、因果の主張と人以外の研究から人への一般化で再現した。一方、生活上の助言では再現せず、誇張のある発表ほどニュースになりやすいという証拠も得られなかった。[4]
+
 ## 教訓（Lessons）
 
 同じ研究を紹介する三つの文書で、主語、対象集団、因果を示す動詞を照合する。
@@ -44,7 +46,13 @@
 
 1. Sumner P et al. (2014), The association between exaggeration in health related science news and academic press releases: retrospective observational study. [Europe PMC](https://europepmc.org/article/MED/25498121)。収載要旨の該当記述を確認。
 2. Schat J et al. (2018), Exaggerated health news: association between exaggeration in university press releases and exaggeration in news media coverage. [Europe PMC](https://europepmc.org/article/MED/30295017)。収載要旨の該当記述を確認。
+3. BMJ（2014年）[訂正 g7666](https://www.bmj.com/content/349/bmj.g7666)。訂正文と対象論文の対応を確認。
+4. Bratton L et al. (2019), [The association between exaggeration in health-related science news and academic press releases: a replication study](https://pmc.ncbi.nlm.nih.gov/articles/PMC6833989/)。第2版の要旨、序論、結果を確認。
 
 ## 留保・未確認事項（Limitations）
 
-観察研究なので文言の伝達経路を一意には決められない。英国論文の訂正（BMJ 349:g7666）は書誌のみ確認。数値は収載要旨による。
+観察研究なので文言の伝達経路を一意には決められない。英国の初報で訂正されたのは図2と図3の見出しの誤字（casual → causal）。[3] 初報の数値は収載要旨による。[1]
+
+## 再評価履歴（Review History）
+
+- 2026-12-25 英国の初報の訂正が図の見出しに限られることを確認。別の時期を調べた追試から、誇張の種類による違いを追記。[3][4]

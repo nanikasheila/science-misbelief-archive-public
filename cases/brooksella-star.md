@@ -42,7 +42,7 @@
 
 ## 出典（Sources）
 
-1. Nolan MR et al. (2023), Is the middle Cambrian Brooksella a hexactinellid sponge, trace fossil or pseudofossil?. [Europe PMC](https://europepmc.org/article/MED/36860767)。収載要旨を確認。
+1. Nolan MR et al. (2023), Is the middle Cambrian Brooksella a hexactinellid sponge, trace fossil or pseudofossil? [Europe PMC](https://europepmc.org/article/MED/36860767)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

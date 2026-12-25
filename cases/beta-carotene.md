@@ -1,6 +1,6 @@
 # βカロテンと肺がん——食事の観察から喫煙者の補充試験へ
 
-- 年代: 1994–1996年
+- 年代: 1994〜1996年の試験報告と2004〜2014年の追跡報告
 - 分野: 栄養疫学、がん予防
 - 検索語: ベータカロチン, βカロチン, ベータカロテン, サプリメント
 - カテゴリ: 原因帰属・モデルの不完全さ
@@ -32,6 +32,8 @@
 
 これらの試験は、対象となった高リスク集団で試験製剤を肺がん予防に使うという仮説を支持しない。[1][2]
 
+投与をやめた後の肺がん罹患の相対リスクは、併用試験の2001年末までの追跡で1.12（95％信頼区間0.97〜1.31）、フィンランドの試験の終了後18年間で1.04（同0.96〜1.11）だった。[3][4] いずれも区間に1を含む。投与中に観察した増加が、そのままの大きさで続いたとは言えない。
+
 ## 教訓（Lessons）
 
 栄養素を多く含む食品、血中濃度、補充製剤を区別して記録する。
@@ -44,7 +46,13 @@
 
 1. Alpha-Tocopherol, Beta Carotene Cancer Prevention Study Group (1994), The effect of vitamin E and beta carotene on the incidence of lung cancer and other cancers in male smokers. [Europe PMC](https://europepmc.org/article/MED/8127329)。収載要旨の該当記述を確認。
 2. Omenn GS et al. (1996), Effects of a combination of beta carotene and vitamin A on lung cancer and cardiovascular disease. [Europe PMC](https://europepmc.org/article/MED/8602180)。収載要旨の該当記述を確認。
+3. Goodman GE et al. (2004), The Beta-Carotene and Retinol Efficacy Trial: incidence of lung cancer and cardiovascular disease mortality during 6-year follow-up after stopping beta-carotene and retinol supplements. [Europe PMC](https://europepmc.org/article/MED/15572756)。収載要旨で併用試験の投与中止後の肺がん罹患と追跡期間を確認。
+4. Virtamo J et al. (2014), Effects of α-tocopherol and β-carotene supplementation on cancer incidence and mortality: 18-year postintervention follow-up of the Alpha-tocopherol, Beta-carotene Cancer Prevention Study. [Europe PMC](https://europepmc.org/article/MED/24338499)。収載要旨でフィンランドの試験の投与終了後18年間の罹患を確認。
 
 ## 留保・未確認事項（Limitations）
 
 併用試験だけで成分別の寄与を決められない。野菜や果物の通常の摂取に同じ害があるとは推論できない。
+
+## 再評価履歴（Review History）
+
+- 2026-12-25 二試験の投与終了後の追跡を追加。試験中の害と終了後の推定値を区別した。[3][4]

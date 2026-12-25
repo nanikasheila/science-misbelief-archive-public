@@ -43,7 +43,7 @@ Franceschiniらは初期の兆候を新しいボソンと仮定し、可能な�
 ## 出典（Sources）
 
 1. ATLAS Collaboration (2016), Search for resonances in diphoton events at √s=13 TeV with the ATLAS detector. [arXiv 1606.03833](https://arxiv.org/abs/1606.03833)。公開版の要旨を確認。
-2. Roberto Franceschini et al. (2015), What is the gamma gamma resonance at 750 GeV?. [arXiv 1512.04933](https://arxiv.org/abs/1512.04933)。公開版の要旨を確認。
+2. Roberto Franceschini et al. (2015), What is the gamma gamma resonance at 750 GeV? [arXiv 1512.04933](https://arxiv.org/abs/1512.04933)。公開版の要旨を確認。
 3. ATLAS Collaboration (2017), Search for new phenomena in high-mass diphoton final states using 37 fb⁻¹ of proton-proton collisions collected at $\sqrt{s}=13$ TeV with the ATLAS detector. [arXiv 1707.04147](https://arxiv.org/abs/1707.04147)。公開版の要旨を確認。
 
 ## 留保・未確認事項（Limitations）

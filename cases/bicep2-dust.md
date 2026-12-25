@@ -1,12 +1,12 @@
 # BICEP2のBモード偏光と銀河塵
 
-- 年代: 2014–2015年
+- 年代: 2014〜2015年の再解釈と2021年の解析
 - 分野: 宇宙論、電波天文学
 - 検索語: ビッグバン, 原始重力波, 宇宙背景放射
 - カテゴリ: 解析ミス・統計錯誤
 - 事例区分: 観測の起源解釈の修正
 - 検証状態: 出典確認済み
-- 最終確認日: 2026-09-30
+- 最終確認日: 2026-12-25
 
 ## 概要（Overview）
 
@@ -15,6 +15,8 @@ BICEP2は2014年、宇宙背景放射を観測した領域にBモード偏光の
 ## 当時信じられていた主張（Claims）
 
 インフレーションに伴う重力波は、宇宙背景放射の偏光に特有のパターンを残し得る。BICEP2は塵の影響が小さいと考えられた空の領域を選んでいたが、観測波長帯では銀河の塵も偏光した光を出す。そのため、検出したBモードをそのまま原始重力波と呼ぶには前景の分離が必要だった。[2]
+
+公刊された2014年論文でも、当時の塵モデルは標準の設定で観測された超過を大幅に下回る一方、超過のすべてを塵で説明できる可能性を排除できないと留保していた。[3]
 
 ## 誤認の原因構造（Cause Analysis）
 
@@ -32,6 +34,8 @@ ESAは、期待された原始重力波検出が頑健ではなくなった経�
 
 2014年の当該信号を原始重力波の確立した検出とする根拠は失われた。しかし、インフレーション仮説全体や原始重力波の存在そのものがこの解析で反証されたわけではない。本稿の結論は2014–2015年の事件の評価であり、以後の全宇宙論データを総括するものではない。[1][2]
 
+2018年の観測分までを含む2021年の解析では、WMAPやPlanckの地図も使って周波数ごとの寄与を比較した。原始重力波の強さにかかわるテンソル・スカラー比 r について、95％信頼水準で上限0.036（原報の表記で r_{0.05}）が得られた。[4]
+
 ## 教訓（Lessons）
 
 編集上の教訓は、検出の有意性と起源の一意性を別々に示すこと。異なる周波数や異なる装置で観測すると、統計精度だけを高める場合とは異なる仕方で代替説明を試せる。
@@ -45,7 +49,13 @@ ESAは、期待された原始重力波検出が頑健ではなくなった経�
 
 1. BICEP2/Keck and Planck Collaborations（2015）[A Joint Analysis of BICEP2/Keck Array and Planck Data](https://arxiv.org/abs/1502.00612), Physical Review Letters 114, 101301. DOI: 10.1103/PhysRevLett.114.101301。原研究の公開要旨を確認。塵、テンソル成分の非検出、重力レンズ成分、上限の記述を参照。
 2. ESA（2015-01-30）[Planck: gravitational waves remain elusive](https://www.esa.int/Science_Exploration/Space_Science/Planck/Planck_gravitational_waves_remain_elusive)。当事機関の発表本文を確認。初期モデル、Planckの塵観測、共同解析の位置づけ。
+3. Ade PA et al. (2014), Detection of B-mode polarization at degree angular scales by BICEP2. [Europe PMC](https://europepmc.org/article/MED/24996078)。収載要旨で対象天域の観測、塵モデルの制約と留保を確認。
+4. Ade PAR et al. (2021), Improved Constraints on Primordial Gravitational Waves using Planck, WMAP, and BICEP/Keck Observations through the 2018 Observing Season. [Europe PMC](https://europepmc.org/article/MED/34678017)。収載要旨で観測期間、前景モデルと制約値を確認。
 
 ## 留保・未確認事項（Limitations）
 
-2014年原報の全図表と2015年の解析コードは今回未監査。原始重力波探索の最新の上限値は扱わない。上限の更新と、過去の検出主張の評価は別に調査する。
+2014年原報の全図表と2015年の解析コードは今回未監査。2021年の値は当該解析での上限であり、最新値の一覧ではない。
+
+## 再評価履歴（Review History）
+
+- 2026-12-25 2014年の論文にあった塵に関する留保を確認。後続解析が得た上限も追加し、検出と制約を区別した。[3][4]

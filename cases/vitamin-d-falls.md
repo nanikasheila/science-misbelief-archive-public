@@ -1,6 +1,6 @@
 # ビタミンDと転倒予防——まとめて補えば同じ効果か
 
-- 年代: 2010–2016年
+- 年代: 2010〜2016年、2020〜2021年の比較
 - 分野: 老年医学、栄養学
 - 検索語: ビタミンD, サプリメント, 高齢者の転倒
 - カテゴリ: 原因帰属・モデルの不完全さ
@@ -32,6 +32,8 @@ Sandersらは毎日の服用を続けにくいという課題から、年1回ま
 
 対照がプラセボの試験と別用量の試験で、いずれも高用量の間欠投与による転倒予防への期待が支持されなかった。[1][2]
 
+毎日投与を調べたVITAL試験では、欠乏を条件とせずに集めた成人でプラセボに比べ転倒リスクが下がらなかった。[3] 転倒リスクが高くビタミンDの血中指標が低い70歳以上を対象にした別の試験でも、少ない用量に比べ多い用量で転倒を防ぐ効果は示されなかった。[4]
+
 ## 教訓（Lessons）
 
 摂取量を年平均に直すだけでなく、一度に摂取する量と間隔を区別する。
@@ -44,7 +46,13 @@ Sandersらは毎日の服用を続けにくいという課題から、年1回ま
 
 1. Sanders KM et al. (2010), Annual high-dose oral vitamin D and falls and fractures in older women: a randomized controlled trial. [Europe PMC](https://europepmc.org/article/MED/20460620)。収載要旨の該当記述を確認。
 2. Bischoff-Ferrari HA et al. (2016), Monthly High-Dose Vitamin D Treatment for the Prevention of Functional Decline: A Randomized Clinical Trial. [Europe PMC](https://europepmc.org/article/MED/26747333)。収載要旨の該当記述を確認。
+3. LeBoff MS et al. (2020), VITamin D and OmegA-3 TriaL (VITAL): Effects of Vitamin D Supplements on Risk of Falls in the US Population. [Europe PMC](https://europepmc.org/article/MED/32492153)。VITAL試験の収載要旨で対象と転倒リスクの比較を確認。
+4. Appel LJ et al. (2021), The Effects of Four Doses of Vitamin D Supplements on Falls in Older Adults : A Response-Adaptive, Randomized Clinical Trial. [Europe PMC](https://europepmc.org/article/MED/33284677)。収載要旨で対象、対照の種類、主要評価項目と結論を確認。
 
 ## 留保・未確認事項（Limitations）
 
-[1]の2010年の訂正は書誌のみ確認。毎日投与との直接比較ではなく、欠乏症の治療全般についても結論しない。
+[1]の2010年の訂正は書誌のみ確認。間欠投与と毎日投与を同じ集団で直接比べたわけではなく、欠乏症の治療全般についても結論しない。
+
+## 再評価履歴（Review History）
+
+- 2026-12-25 毎日投与を調べた別の二試験を追記。プラセボ対照と用量間の比較を分けた。[3][4]

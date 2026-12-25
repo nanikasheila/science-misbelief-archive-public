@@ -42,7 +42,7 @@
 
 ## 出典（Sources）
 
-1. Escolà-Gascón Á et al. (2025), Placebo effects in alternative medical treatments for anxiety: false hope or healing potential?. [Europe PMC](https://europepmc.org/article/MED/40855750)。収載要旨を確認。
+1. Escolà-Gascón Á et al. (2025), Placebo effects in alternative medical treatments for anxiety: false hope or healing potential? [Europe PMC](https://europepmc.org/article/MED/40855750)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 

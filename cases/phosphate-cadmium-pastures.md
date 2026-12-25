@@ -42,7 +42,7 @@
 
 ## 出典（Sources）
 
-1. McDowell RW, Gray CW. (2022), Do soil cadmium concentrations decline after phosphate fertiliser application is stopped: A comparison of long-term pasture trials in New Zealand?. [Europe PMC](https://europepmc.org/article/MED/34508931)。収載要旨を確認。
+1. McDowell RW, Gray CW. (2022), Do soil cadmium concentrations decline after phosphate fertiliser application is stopped: A comparison of long-term pasture trials in New Zealand? [Europe PMC](https://europepmc.org/article/MED/34508931)。収載要旨を確認。
 2. Carne G et al. (2021), Mass balance approach to assess the impact of cadmium decrease in mineral phosphate fertilizers on health risk: The case-study of French agricultural soils. [Europe PMC](https://europepmc.org/article/MED/33213914)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
