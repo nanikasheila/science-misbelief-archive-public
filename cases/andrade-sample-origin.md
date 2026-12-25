@@ -28,6 +28,8 @@
 
 2026年1月から3年間、公衆衛生局の支援を受ける研究への参加に監督計画が必要になった。[1]
 
+監督措置等を提案した日について、2026年2月9日付の官報は2024年12月8日と記していたが、2月24日に2025年12月8日と訂正された。[2][3] 研究公正局の事例要約も2025年とする。[1]
+
 ## 現在の評価（Current Assessment）
 
 患者由来試料についての予備的根拠という読み方は成り立たない。使用された測定技術の信頼性そのものとは別の問題である。
@@ -43,7 +45,13 @@
 ## 出典（Sources）
 
 1. 米研究公正局（ORI、2026年公示）、[Case Summary: Andrade, Daniel](https://ori.hhs.gov/content/case-summary-andrade-daniel)。認定した図の由来と監督措置を確認。
+2. U.S. Department of Health and Human Services（2026年2月9日）[Findings of Research Misconduct](https://www.govinfo.gov/content/pkg/FR-2026-02-09/pdf/2026-02505.pdf)。Federal Register 91巻5775頁、措置の提案日の原記載を確認。
+3. 同省（2026年2月24日）[Findings of Research Misconduct, Correction](https://www.govinfo.gov/content/pkg/FR-2026-02-24/pdf/2026-03593.pdf)。同巻8894頁、訂正箇所、訂正後の日付、対象文書番号を確認。
 
 ## 留保・未確認事項（Limitations）
 
-同局の事例要約を使用。2026年2月24日の官報訂正への案内を確認したが、訂正前後の全文は未照合。申請の採否や他者の認識は判定していない。
+官報の訂正は行政措置を提案した日付に関するもの。[2][3] 申請の採否や他者の認識は判定していない。
+
+## 再評価履歴（Review History）
+
+- 2026-12-25 米国の官報2件を照合。監督措置等の提案年が2024年から2025年へ訂正されたことを確認。[2][3]

@@ -26,11 +26,13 @@
 
 ## 社会的影響（Impact）
 
-2008年のインターネット販売調査でも、入手できた193点の20.7％から対象の金属が検出された。検出製品の75％には適正な製造管理をうたう表示があった。[2]
+2008年のインターネット販売調査でも、入手できた193点の20.7％から対象の金属が検出された。論文本文によれば、金属を検出した製品の75％で、製造元が適正な製造管理または金属検査の実施をうたっていた。こうした表示のある製品で検出率が低いという関連は見られなかった。[2]
 
 ## 現在の評価（Current Assessment）
 
 米国の専門機関も一部の製剤に毒性を生じ得る量が含まれると注意を促している。伝統医療全体に同じリスクを割り当てる資料ではない。[3]
+
+2008年の調査では米国製とインド製の間で検出率に統計的に有意な差は見られなかった。[2] 製造国の表示だけでも個別製品のリスクは判別できない。
 
 ## 教訓（Lessons）
 
@@ -43,9 +45,14 @@
 ## 出典（Sources）
 
 1. Saper RB et al. (2004), Heavy metal content of ayurvedic herbal medicine products. [Europe PMC](https://europepmc.org/article/MED/15598918)。収載要旨の該当記述を確認。
-2. Saper RB et al. (2008), Lead, mercury, and arsenic in US- and Indian-manufactured Ayurvedic medicines sold via the Internet. [Europe PMC](https://europepmc.org/article/MED/18728265)。収載要旨の該当記述を確認。
+2. Saper RB et al. (2008), Lead, mercury, and arsenic in US- and Indian-manufactured Ayurvedic medicines sold via the Internet. [PMC](https://pmc.ncbi.nlm.nih.gov/articles/PMC2755247/)。収載本文の表2と表4に関する記述で製造国別の比較、金属の検出割合と表示の範囲を確認。
 3. 米国国立補完統合衛生センター（NCCIH）、[Ayurvedic Medicine: In Depth](https://www.nccih.nih.gov/health/ayurvedic-medicine-in-depth)。伝統的な位置づけと一部製品の金属に関する注意を確認。
+4. JAMA（2008年）[Incorrect Numbers in Text](https://doi.org/10.1001/jama.300.14.1652-a)。Crossrefの同誌300巻14号1652頁の訂正題名と対象のみ確認。
 
 ## 留保・未確認事項（Limitations）
 
-当時の市場標本の値で、現在の製品の割合や患者の発症率ではない。2008年論文の訂正（JAMA 300巻1652頁）は書誌のみ確認。
+当時の市場標本の値で、現在の製品の割合や患者の発症率ではない。75％の内訳は要旨と本文で言い回しが異なり、本文によった。2008年論文の訂正は書誌のみ確認し、変更箇所は特定していない。[2][4]
+
+## 再評価履歴（Review History）
+
+- 2026-12-25 原著本文で、75％という数値に付された条件に金属検査の表示も含まれることを確認し、製造管理のみに限った説明を修正。[2]

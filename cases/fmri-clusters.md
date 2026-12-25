@@ -28,9 +28,11 @@ Eklundらは安静時の実データに架空の課題を割り当てるなど�
 
 SPM、FSL、AFNIという複数の解析環境が点検の対象となり、置換法でも比較が行われた。[1]
 
+著者らは同年、妥当性に疑問を投げかける対象を「約4万件」とした記述から具体的な数を外し、特に有意性が弱い結果の解釈に影響し得ると訂正した。論文の結論は変わらないとしている。[2]
+
 ## 現在の評価（Current Assessment）
 
-要旨では置換法の成績は設定水準に沿った。結果は当時の検査条件に依存し、画像研究全体の誤りの割合には換算できない。
+原著本文では、置換法の偽陽性率は二標本の検定で想定範囲に収まったが、一標本の検定では設定水準より高くも低くもなった。[1] 結果は当時の検査条件に依存し、画像研究全体の誤りの割合には換算できない。
 
 ## 教訓（Lessons）
 
@@ -42,8 +44,13 @@ SPM、FSL、AFNIという複数の解析環境が点検の対象となり、置�
 
 ## 出典（Sources）
 
-1. Eklund A et al. (2016), Cluster failure: Why fMRI inferences for spatial extent have inflated false-positive rates. [Europe PMC](https://europepmc.org/article/MED/27357684)。収載要旨の該当記述を確認。
+1. Eklund A et al. (2016), Cluster failure: Why fMRI inferences for spatial extent have inflated false-positive rates. [PMC](https://pmc.ncbi.nlm.nih.gov/articles/PMC4948312/)。原著本文の解析条件、結果と「Permutation Test for One-Sample t Test」節を確認。
+2. PNAS（2016年）[Correction for Eklund et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC4995979/)。7900頁と7904頁の変更点および結論に関する訂正告知の全文を確認。
 
 ## 留保・未確認事項（Limitations）
 
-訂正告知（PMID 27503879）の書誌を確認。訂正本文は未照合のため過去の論文への影響件数は示さない。現在のソフトの性能も評価していない。
+訂正文は過去の研究のうち何件の結論が変わるかを確定していない。[2] 現在のソフトの性能も評価していない。
+
+## 再評価履歴（Review History）
+
+- 2026-12-25 原著本文に従い置換法の結果を検定別に修正。訂正文から、影響を受ける過去の研究数をめぐる表現の変更を追記。[1][2]

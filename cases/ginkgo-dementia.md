@@ -32,6 +32,8 @@ DeKoskyらは米国の5施設で、認知機能が正常か軽度認知障害の
 
 フランスの試験でもプラセボを上回る予防効果は示されなかった。認知状態や参加条件の異なる二集団で、長期の発症予防という期待が支持されなかった。[1][2]
 
+米国の試験で追跡中に認知症を発症したのは、プラセボ群で246人、イチョウ葉エキス群で277人だった。著者らは、脳の初期変化から発症までが長く、さらに長期間を経て現れる影響までは評価できないという限界も挙げている。[1]
+
 ## 教訓（Lessons）
 
 記憶力、日常生活での困難、診断までの時間のどれを評価した研究かを確かめる。
@@ -42,9 +44,14 @@ DeKoskyらは米国の5施設で、認知機能が正常か軽度認知障害の
 
 ## 出典（Sources）
 
-1. DeKosky ST et al. (2008), Ginkgo biloba for prevention of dementia: a randomized controlled trial. [Europe PMC](https://europepmc.org/article/MED/19017911)。収載要旨の該当記述を確認。
+1. DeKosky ST et al. (2008), Ginkgo biloba for prevention of dementia: a randomized controlled trial. [PMC](https://pmc.ncbi.nlm.nih.gov/articles/PMC2823569/)。収載本文の表2で発症数とハザード比、考察で長期効果の限界を確認。
 2. Vellas B et al. (2012), Long-term use of standardised Ginkgo biloba extract for the prevention of Alzheimer's disease (GuidAge): a randomised placebo-controlled trial. [Europe PMC](https://europepmc.org/article/MED/22959217)。収載要旨の該当記述を確認。
+3. JAMA（2008年）[Incorrect Statement in: Ginkgo biloba for Prevention of Dementia](https://doi.org/10.1001/jama.300.23.2730)。Crossrefで対象と訂正の書誌を確認。
 
 ## 留保・未確認事項（Limitations）
 
-[1]の2008年の訂正は書誌まで確認した。既に診断された患者の症状に対する治療効果や、別の抽出製剤を扱わない。
+[1] の訂正は題名・書誌まで確認した。訂正文自体は未確認。[3] 既に診断された患者の症状に対する治療効果や、別の抽出製剤を扱わない。
+
+## 再評価履歴（Review History）
+
+- 2026-12-25 原著本文の表2で発症数とハザード比を照合し、追跡期間の限界も補った。[1]

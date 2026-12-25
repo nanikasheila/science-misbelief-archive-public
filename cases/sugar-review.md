@@ -24,6 +24,8 @@ Kearnsらによれば、砂糖研究財団が1965年に支援を始めた総説�
 
 2016年の歴史分析は、財団が目的を設定して論文を提供し、草稿を受け取ったことと、資金や役割が開示されなかったことを報告した。[1]
 
+分析によると、1965年に執筆者側から財団へ関連論文の提供を依頼し、総説は1967年に公表された。ただし調べた文書は一部で、業界が原稿を執筆したり書き換えたりした直接の証拠はなく、結論への影響は状況証拠によると著者らは明記した。[1]
+
 ## 社会的影響（Impact）
 
 分析者は政策委員会に対し、食品産業が支援した研究に置く重みを見直し、異なる種類の証拠も検討するよう提案した。[1]
@@ -42,8 +44,13 @@ Kearnsらによれば、砂糖研究財団が1965年に支援を始めた総説�
 
 ## 出典（Sources）
 
-1. Kearns CE et al. (2016), Sugar Industry and Coronary Heart Disease Research: A Historical Analysis of Internal Industry Documents. [Europe PMC](https://europepmc.org/article/MED/27617709)。収載要旨の該当記述を確認。
+1. Kearns CE et al. (2016), Sugar Industry and Coronary Heart Disease Research: A Historical Analysis of Internal Industry Documents. [PMC](https://pmc.ncbi.nlm.nih.gov/articles/PMC5099084/)。文書を分析した原著本文で1965年の通信、1967年の公表、考察と研究の限界を確認。
+2. JAMA Internal Medicine（2016年）[Error in Acknowledgments](https://europepmc.org/article/MED/27695828)。収載書誌で題名と対象との対応を確認。
 
 ## 留保・未確認事項（Limitations）
 
-歴史分析の要旨を確認。訂正告知（PMID 27695828）は書誌のみ確認し、原文書と訂正本文は未照合。政策への寄与率や各著者の意図は推定しない。
+歴史分析が用いた原文書一式の再調査はしていない。謝辞に関する訂正は題名・書誌のみ確認し、訂正本文は未照合。[2] 政策への寄与率や各著者の意図は推定しない。
+
+## 再評価履歴（Review History）
+
+- 2026-12-25 文書分析の本文で資料の範囲と著者らの留保を確認。文献提供と原稿の書き換えを分けた。[1]

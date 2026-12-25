@@ -22,7 +22,7 @@ Du Toitらは英国などで回避が推奨されていた時期に、英国と�
 
 ## 反証と終息（Refutation）
 
-LEAPでは重い湿疹や卵アレルギーのある乳児640人を割り付けた。最初の皮膚試験が陰性の集団では、5歳時の有病率は回避群13.7％、摂取群1.9％だった。その後1年間回避した追跡でも群間差が残った。[2][3]
+LEAPでは重い湿疹や卵アレルギーのある乳児640人を割り付けた。最初の皮膚試験が陰性だった542人のうち、主要な結果を評価できた530人では、5歳時の有病率は回避群13.7％、摂取群1.9％だった。その後1年間回避した追跡でも群間差が残った。[2][3]
 
 ## 社会的影響（Impact）
 
@@ -43,10 +43,15 @@ LEAPでは重い湿疹や卵アレルギーのある乳児640人を割り付け�
 ## 出典（Sources）
 
 1. Du Toit G et al. (2008), Early consumption of peanuts in infancy is associated with a low prevalence of peanut allergy. [Europe PMC](https://europepmc.org/article/MED/19000582)。収載要旨の該当記述を確認。
-2. Du Toit G et al. (2015), Randomized trial of peanut consumption in infants at risk for peanut allergy. [Europe PMC](https://europepmc.org/article/MED/25705822)。収載要旨の該当記述を確認。
+2. Du Toit G et al. (2015), Randomized trial of peanut consumption in infants at risk for peanut allergy. [PMC](https://pmc.ncbi.nlm.nih.gov/articles/PMC4416404/)。収載本文の主要評価項目、図1・図2に対応する人数と割合を確認。
 3. Du Toit G et al. (2016), Effect of Avoidance on Peanut Allergy after Early Peanut Consumption. [Europe PMC](https://europepmc.org/article/MED/26942922)。収載要旨の該当記述を確認。
 4. Togias A et al. (2017), Addendum guidelines for the prevention of peanut allergy in the United States: Report of the National Institute of Allergy and Infectious Diseases-sponsored expert panel. [Europe PMC](https://europepmc.org/article/MED/28065278)。収載要旨の該当記述を確認。
+5. New England Journal of Medicine（2016年）[Randomized Trial of Peanut Consumption in Infants at Risk for Peanut Allergy](https://europepmc.org/article/MED/27464222)。訂正と対象原報の書誌上の対応を確認。
 
 ## 留保・未確認事項（Limitations）
 
-[2]の2016年の訂正は書誌のみ確認。数値は皮膚試験陰性群に限定した。個々の乳児に対する導入手順や診療判断は対象外。
+[2] の訂正は書誌のみ確認。訂正箇所は特定していない。[5] 数値は皮膚試験陰性群に限定した。個々の乳児に対する導入手順や診療判断は対象外。
+
+## 再評価履歴（Review History）
+
+- 2026-12-25 LEAPの本文から、対象者全体と皮膚試験陰性群のうち評価できた人数を分けて記載。[2]

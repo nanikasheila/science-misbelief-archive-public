@@ -32,6 +32,8 @@ Buchbinderらは2009年、痛みのある椎体骨折に広く使われていた
 
 急性という語だけで結果をまとめると、参加条件や判定時点の違いが消える。この比較だけで違いの原因を一つに決めることはできない。
 
+VERTOS IVの著者らは、臨床的に意味のある痛みの軽減を「開始時より1.5点低下」から「3点低下」に訂正した。[4] 何点下がったかという基準は、VAPOURで用いた「14日後に4点未満」という基準とは違う。[2]
+
 ## 教訓（Lessons）
 
 平均の差と一定の改善に達した割合を分け、評価した時期も明記する。
@@ -45,7 +47,12 @@ Buchbinderらは2009年、痛みのある椎体骨折に広く使われていた
 1. Buchbinder R et al. (2009), A randomized trial of vertebroplasty for painful osteoporotic vertebral fractures. [Europe PMC](https://europepmc.org/article/MED/19657121)。収載要旨の該当記述を確認。
 2. Clark W et al. (2016), Safety and efficacy of vertebroplasty for acute painful osteoporotic fractures (VAPOUR): a multicentre, randomised, double-blind, placebo-controlled trial. [Europe PMC](https://europepmc.org/article/MED/27544377)。収載要旨の該当記述を確認。
 3. Firanescu CE et al. (2018), Vertebroplasty versus sham procedure for painful acute osteoporotic vertebral compression fractures (VERTOS IV): randomised sham controlled clinical trial. [Europe PMC](https://europepmc.org/article/MED/29743284)。収載要旨の該当記述を確認。
+4. BMJ（2018年7月4日）[VERTOS IVの訂正](https://www.bmj.com/content/362/bmj.k2937)。訂正された著者の姓、要旨・方法・図3の痛みの指標の記述を確認。
 
 ## 留保・未確認事項（Limitations）
 
-[2]の2017年、[3]の2018年の訂正は書誌のみ確認。個々の患者データを同じ定義で再解析したものではなく、手術適応の判断には用いない。
+[2]の2017年の訂正は書誌のみ確認。個々の患者データを同じ定義で再解析したものではなく、手術適応の判断には用いない。
+
+## 再評価履歴（Review History）
+
+- 2026-12-25 VERTOS IVの訂正文で、臨床的に意味のある痛みの軽減の基準を確認。VAPOURの判定方法との違いを補った。[2][3][4]
