@@ -7,11 +7,16 @@ const root=path.resolve(process.argv[2]??fileURLToPath(new URL('..',import.meta.
 const out=path.join(root,'_site');
 const archive=loadArchive(root);
 const slugs=archive.cases.map(c=>c.slug);
-const expected=['.nojekyll','index.html','catalog.md','about.html','style.css','search.js','search-data.js',...slugs.map(s=>'cases/'+s+'.html')].sort();
+const expected=['.nojekyll','index.html','catalog.md','about.html','style.css','observatory.webp','plates.webp','search.js','search-data.js',...slugs.map(s=>'cases/'+s+'.html')].sort();
 function walk(dir){return fs.readdirSync(path.join(out,dir),{withFileTypes:true}).flatMap(e=>{assert(!e.isSymbolicLink(),'No output symlinks');const p=path.posix.join(dir,e.name);return e.isDirectory()?walk(p):[p];});}
 assert.deepEqual(walk('').sort(),expected,'Only allowlisted output files may be published');
 let checkedLinks=0;
 for(const file of expected){
+ if(file.endsWith('.webp')){
+   const bytes=fs.readFileSync(path.join(out,file));
+   assert.equal(bytes.toString('ascii',8,12),'WEBP',file+' image');
+   continue;
+ }
  const text=fs.readFileSync(path.join(out,file),'utf8');
  assert(!nonPublic.test(text),'No internal data: '+file);
  if(!file.endsWith('.html'))continue;

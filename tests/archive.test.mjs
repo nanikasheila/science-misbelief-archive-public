@@ -148,3 +148,16 @@ test('article template and real archive are compatible with the shared schema',(
   for(const section of requiredSections)assert(template.includes('## '+section));
   assert(loadArchive(repo).cases.length>0);
 });
+
+test('browsing groups, return anchors and controls work with new fields',t=>{
+  const root=fixture(t);
+  write(root,'cases/beta.md',article('beta').replace('検査用の架空資料','天文学'));
+  build(root);
+  const html=read(root,'_site/index.html');
+  assert.match(html,/id="case-alpha" data-slug="alpha" data-subject="その他"/);
+  assert.match(html,/id="case-beta" data-slug="beta" data-subject="天文・宇宙"/);
+  assert.match(html,/<option>天文・宇宙<\/option>/);
+  assert.match(html,/<option>その他<\/option>/);
+  assert.doesNotMatch(html,/id="reset"/,'Do not shadow HTMLFormElement.reset');
+  assert.match(read(root,'_site/cases/beta.html'),/href="\.\.\/index.html#browse"/);
+});

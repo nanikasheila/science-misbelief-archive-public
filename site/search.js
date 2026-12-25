@@ -1,38 +1,111 @@
 'use strict';
 (() => {
   const form = document.querySelector('#filters');
-  if (!form) return;
-  const q = document.querySelector('#search');
-  const category = document.querySelector('#category');
-  const status = document.querySelector('#status');
-  const normalize = value => value.normalize('NFKC').toLocaleLowerCase('ja');
-  const params = new URLSearchParams(location.search);
-  q.value = params.get('q') || '';
-  category.value = params.get('category') || '';
-  status.value = params.get('status') || '';
-  const data = window.archiveSearch;
-  const cards = [...document.querySelectorAll('[data-slug]')];
-  function filter() {
-    const words = normalize(q.value).trim().split(/\s+/).filter(Boolean);
-    let count = 0;
-    for (const card of cards) {
-      const item = data[card.dataset.slug];
-      const match = (!category.value || item.tags.includes(category.value)) &&
-        (!status.value || item.status === status.value) && words.every(word => normalize(item.text).includes(word));
-      card.hidden = !match;
-      if (match) count++;
+  const storageKey = 'archive:index';
+  if (!form) {
+    const toc = document.querySelector('.toc details');
+    if (toc && matchMedia('(max-width: 800px)').matches) toc.open = false;
+    // Only carry a query back when this visit actually came from our index.
+    const index = new URL('../', location.href);
+    if (document.referrer) {
+      const from = new URL(document.referrer);
+      if (from.origin === index.origin && [index.pathname, index.pathname+'index.html'].includes(from.pathname)) {
+        for (const a of document.querySelectorAll('a[href="../index.html#browse"]')) {
+          a.search = from.search;
+          try {
+            const last = JSON.parse(sessionStorage.getItem(storageKey));
+            if (last?.query === from.search && last.slug+'.html' === location.pathname.split('/').pop()) {
+              a.hash = 'case-' + last.slug;
+            }
+          } catch { /* Storage may be disabled. */ }
+        }
+      }
     }
-    document.querySelector('#result-count').textContent = `${count} 件 / 全 ${cards.length} 件`;
+    return;
+  }
+
+  const data = window.archiveSearch;
+  if (!data) return;
+  const params = new URLSearchParams(location.search);
+  const fields = {q: form.querySelector('#search'), subject: form.querySelector('#subject'),
+    category: form.querySelector('#category'), status: form.querySelector('#status')};
+  for (const [key, field] of Object.entries(fields)) {
+    field.value = params.get(key) || '';
+    if (!field.value) field.value = '';
+  }
+  const normalize = value => value.normalize('NFKC').toLocaleLowerCase('ja');
+  const container = document.querySelector('.cards');
+  const cards = [...container.querySelectorAll('[data-slug]')];
+  const shuffle = document.querySelector('#shuffle');
+  const views = document.querySelector('.views');
+  const buttons = views.querySelectorAll('button');
+  let list = params.get('view') === 'list';
+  let matches = [];
+  for (const card of cards) {
+    const item = data[card.dataset.slug];
+    item.text = normalize(item.text);
+  }
+
+  function filter() {
+    const {q,subject,category,status} = fields;
+    const words = normalize(q.value).trim().split(/\s+/).filter(Boolean);
+    matches = cards.filter(card => {
+      const item = data[card.dataset.slug];
+      const match = (!subject.value || card.dataset.subject === subject.value) &&
+        (!category.value || item.tags.includes(category.value)) &&
+        (!status.value || item.status === status.value) && words.every(word => item.text.includes(word));
+      card.hidden = !match;
+      return match;
+    });
+    const count = matches.length;
+    document.querySelector('#result-count').textContent =
+      count === cards.length ? `全 ${count} 件` : `${count} 件 / 全 ${cards.length} 件`;
     document.querySelector('#empty').hidden = count !== 0;
+    shuffle.disabled = !count;
+    container.classList.toggle('compact', list);
+    for (const button of buttons) button.setAttribute('aria-pressed', (button.dataset.mode === 'list') === list);
     const next = new URLSearchParams();
-    if (q.value.trim()) next.set('q', q.value.trim());
-    if (category.value) next.set('category', category.value);
-    if (status.value) next.set('status', status.value);
-    history.replaceState(null, '', location.pathname + (next.size ? '?' + next : '') + location.hash);
+    for (const [key, field] of Object.entries(fields)) {
+      if (field.value.trim()) next.set(key, field.value.trim());
+    }
+    if (list) next.set('view', 'list');
+    const hash = location.hash.startsWith('#case-') && document.getElementById(location.hash.slice(1))?.hidden
+      ? '#browse' : location.hash;
+    const url = location.pathname + (next.size ? '?' + next : '') + hash;
+    if (location.protocol !== 'file:' && url !== location.pathname + location.search + location.hash) {
+      history.replaceState(null, '', url);
+    }
+  }
+
+  function reset() {
+    form.reset();
+    filter();
+    fields.q.focus();
   }
   form.addEventListener('submit', event => { event.preventDefault(); filter(); });
   form.addEventListener('input', filter);
   form.addEventListener('change', filter);
-  document.querySelector('#reset').addEventListener('click', () => { q.value = ''; category.value = ''; status.value = ''; filter(); q.focus(); });
+  form.querySelector('#clear-filters').addEventListener('click', reset);
+  document.querySelector('#empty button').addEventListener('click', reset);
+  for (const button of buttons) button.addEventListener('click', () => {
+    list = button.dataset.mode === 'list';
+    filter();
+  });
+  shuffle.addEventListener('click', () => {
+    matches[Math.floor(Math.random()*matches.length)]?.querySelector('a').click();
+  });
+  container.addEventListener('click', event => {
+    const card = event.target.closest('[data-slug]');
+    if (card) {
+      try {
+        sessionStorage.setItem(storageKey, JSON.stringify({query:location.search, slug:card.dataset.slug}));
+      } catch { /* Navigation still works. */ }
+    }
+  });
+  const back = document.querySelector('#to-search');
+  const updateBackLink = () => { back.hidden = window.scrollY < 850; };
+  window.addEventListener('scroll', updateBackLink, {passive:true});
+  updateBackLink();
+  form.hidden = views.hidden = shuffle.hidden = false;
   filter();
 })();

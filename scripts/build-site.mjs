@@ -1,7 +1,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {loadArchive, readInput, catalogMarkdown, nonPublic, relatedCases} from './archive.mjs';
+import {icon, classify} from './presentation.mjs';
+import {readBytes, loadArchive, readInput, catalogMarkdown, nonPublic, relatedCases} from './archive.mjs';
 
 const root = path.resolve(process.argv[2] ?? fileURLToPath(new URL('..', import.meta.url)));
 const out = path.join(root, '_site');
@@ -52,22 +53,93 @@ function render(markdown) {
   return {html,toc};
 }
 const plain = s => s.replace(/\[([^\]]+)\]\([^)]*\)/g,'$1').replace(/[#*`>]/g,'');
-const cases = archive.cases.map(c => ({...c,summary:plain(c.sections['概要（Overview）']).replace(/\[\d+\]/g,''),...render(c.body)}));
+const cases = archive.cases.map(c => ({...c,...classify(c.meta['分野']),summary:plain(c.sections['概要（Overview）']).replace(/\[\d+(?::[^\]]+)?\]/g,''),...render(c.body)}));
 const title = '科学的誤認アーカイブ';
 function page(name,content,prefix='',scripts='') {
-  return `<!doctype html>\n<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="科学的誤認・疑似科学・境界領域と、危険認識や安全対策の問題を出典からたどる日本語の資料集。"><title>${esc(name)} | ${title}</title><link rel="stylesheet" href="${prefix}style.css"></head><body><a class="skip" href="#main">本文へ移動</a><header class="masthead"><a class="brand" href="${prefix}index.html">科学的誤認アーカイブ<small>SCIENCE, CLAIMS &amp; EVIDENCE</small></a><nav aria-label="メイン"><a href="${prefix}index.html">事例を探す</a><a href="${prefix}about.html">この資料集</a></nav></header>${content}<footer class="site-footer"><p>科学的誤認・疑似科学・境界領域事件アーカイブ</p><p>主張・検証・確認限界を分けて読む。本文のライセンスは未決定です。</p><a href="${prefix}about.html">読み方と利用について</a></footer>${scripts}</body></html>\n`;
+  const home = name === '事例を探す';
+  return `<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="科学的誤認・疑似科学・境界領域と、危険認識や安全対策の問題を出典からたどる日本語の資料集。">
+<title>${esc(name)} | ${title}</title><link rel="stylesheet" href="${prefix}style.css"></head>
+<body><a class="skip" href="#main">本文へ移動</a>
+<header class="masthead"><div class="wrap">
+  <a class="brand" href="${prefix}index.html">${icon('logo')}${title}</a>
+  <nav aria-label="メイン">
+    <a href="${home?'#browse':prefix+'index.html#browse'}"${home?' aria-current="page"':''}>事例一覧</a>
+    <a href="${prefix}about.html"${!home&&!prefix?' aria-current="page"':''}><span>この資料集について</span><span class="short">概要</span></a>
+    ${home?`<button id="shuffle" aria-label="ランダムに読む" title="表示中の事例からランダムに読む" hidden>${icon('shuffle')}<span>ランダムに読む</span></button>`:''}
+  </nav>
+</div></header>
+${content}
+<footer class="site-footer"><div class="wrap"><strong>${title}</strong><a href="${prefix}about.html">読み方と利用について</a>
+<p>本文のライセンスは未決定です。</p></div></footer>${scripts}</body></html>\n`;
 }
-const badge = c => `<span class="badge${c.meta['検証状態']==='未検証候補'?' candidate':''}">${esc(c.meta['検証状態'])}</span>`;
+function badge(c) {
+  const candidate = c.meta['検証状態']==='未検証候補';
+  return `<span class="badge${candidate?' candidate':''}">${icon(candidate?'alert':'check')}${esc(c.meta['検証状態'])}</span>`;
+}
 const tags = c => '<div class="tags">'+c.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')+'</div>';
 const allTags = [...new Set(cases.flatMap(c=>c.tags))].sort((a,b)=>a.localeCompare(b,'ja'));
-const cards = cases.map(c=>`<article class="card" data-slug="${c.slug}">${badge(c)}<span class="kind">${esc(c.meta['事例区分']??'主張と検証の記録')}</span><h3><a href="cases/${c.slug}.html">${esc(c.title)}</a></h3><div class="meta">${esc(c.meta['年代'])} · ${esc(c.meta['分野'])}</div><p>${esc(c.summary.slice(0,135))}${c.summary.length>135?'…':''}</p>${tags(c)}</article>`).join('\n');
-const index = page('事例を探す',`<main id="main" class="wrap"><section class="hero"><div><p class="eyebrow">AN ARCHIVE OF SCIENTIFIC THINKING</p><h1>なぜ信じられ、<br>どう確かめられたのか。</h1><p>観測の誤り、変わりゆく学説、科学と疑似科学の境界。<br>危険の認識と安全対策も含め、当時の知識と検証を出典からたどります。</p></div><div class="count"><strong>${cases.length}</strong><span>件の記録<br>出典確認済み ${cases.filter(c=>c.meta['検証状態']==='出典確認済み').length} / 未検証候補 ${cases.filter(c=>c.meta['検証状態']==='未検証候補').length}</span></div></section><form id="filters" class="filters" role="search"><div class="fields"><label for="search">キーワード<input id="search" type="search" placeholder="例：リセンコ、四体液、観測" autocomplete="off"></label><label for="category">分類<select id="category"><option value="">すべての分類</option>${allTags.map(t=>`<option>${esc(t)}</option>`).join('')}</select></label><label for="status">確認状態<select id="status"><option value="">すべての状態</option><option>出典確認済み</option><option>未検証候補</option></select></label></div><div class="filter-bottom"><p>本文も検索します。空白で区切ると、すべての語を含む記事に絞ります。</p><button type="button" id="reset">条件をクリア</button></div></form><noscript><p>JavaScriptが無効のため、全件を表示しています。記事と出典はそのまま読めます。</p></noscript><section aria-labelledby="list-title"><div class="results-head"><h2 id="list-title">事例を読む</h2><span id="result-count" role="status" aria-live="polite">${cases.length} 件 / 全 ${cases.length} 件</span></div><p id="empty" class="empty" hidden>条件に合う記事がありません。語句や絞り込みを変えてみてください。</p><div class="cards">${cards}</div></section></main>`,'','<script src="search-data.js" defer></script><script src="search.js" defer></script>');
+const subjects = [...new Set(cases.map(c=>c.subject))].sort((a,b)=>a.localeCompare(b,'ja'));
+// A varied starting selection. The complete collection remains discoverable from Markdown.
+const intro = ['mars-canals','phrenology','tacoma-narrows-1940','semmelweis-handwashing',
+  'aloha-243-1988','phlogiston','cast-arrhythmia','bicep2-dust','ginkgo-dementia',
+  'stap-cells','ariane-501-1996','london-great-smog-1952'];
+const rank = c => intro.includes(c.slug) ? intro.indexOf(c.slug) : intro.length;
+const cards = [...cases].sort((a,b)=>rank(a)-rank(b)).map(c=>`
+<article class="card" id="case-${c.slug}" data-slug="${c.slug}" data-subject="${esc(c.subject)}">
+  <div aria-hidden="true" class="plate ${c.plate}"></div>
+  <div class="copy">
+    <div class="meta"><span>${esc(c.meta['分野'].split('、')[0])}</span>${badge(c)}</div>
+    <h3><a href="cases/${c.slug}.html">${esc(c.title)}</a></h3>
+    <div class="era">${esc(c.meta['年代'])}</div>
+    <p>${esc(c.summary)}</p>
+    <div class="card-foot"><span class="tag">${esc(c.meta['事例区分']?.split('（')[0] || c.tags[0])}</span>${icon('arrow')}</div>
+  </div>
+</article>`).join('\n');
+function select(id,label,values) {
+  return `<label><span class="sr">${label}</span><select id="${id}"><option value="">すべての${label}</option>${values.map(t=>`<option>${esc(t)}</option>`).join('')}</select>${icon('down')}</label>`;
+}
+const index = page('事例を探す',`
+<main id="main" class="wrap">
+<section class="hero">
+  <div><p class="eyebrow">Science Misbelief Archive</p>
+    <h1>なぜ信じられ、<br>どう確かめられたのか。</h1>
+    <p>科学史に残る誤認や学説の変化、科学・技術事故を、<br>当時の主張と検証の記録からたどる資料集です。</p>
+  </div>
+  <img src="observatory.webp" width="1450" height="630" alt="" fetchpriority="high">
+</section>
+<a id="to-search" href="#browse" aria-label="絞り込みに戻る" title="絞り込みに戻る" hidden>${icon('arrow')}</a>
+<div id="browse" tabindex="-1">
+<form id="filters" role="search" hidden>
+  <label class="query">${icon('search')}<span class="sr">キーワード検索（空白区切りですべての語を含む記事を検索）</span>
+    <input id="search" type="search" placeholder="タイトル・本文を検索" autocomplete="off"></label>
+  ${select('subject','分野',subjects)}
+  ${select('category','分類',allTags)}
+  ${select('status','確認状態',['出典確認済み','未検証候補'])}
+  <button type="button" id="clear-filters" title="検索条件をリセット">${icon('reset')}リセット</button>
+</form>
+<noscript>全件を表示しています。記事と出典はそのまま読めます。</noscript>
+<section aria-labelledby="list-title">
+  <div class="results-head"><h2 id="list-title">${icon('book')}事例一覧</h2>
+    <span id="result-count" role="status" aria-live="polite">全 ${cases.length} 件</span>
+    <div class="views" role="group" aria-label="表示形式" hidden>
+      <button data-mode="grid" aria-label="カード表示" title="カード表示" aria-pressed="true">${icon('grid')}</button>
+      <button data-mode="list" aria-label="リスト表示" title="リスト表示" aria-pressed="false">${icon('list')}</button>
+    </div>
+  </div>
+  <div id="empty" hidden><p>条件に合う事例がありません。キーワードを減らすか、条件を変えてください。</p>
+    <button type="button">すべての事例を表示</button></div>
+  <div class="cards">${cards}</div>
+</section>
+</div></main>`,'','<script src="search-data.js" defer></script><script src="search.js" defer></script>');
 const outputs = new Map([['index.html',index],['catalog.md',catalogMarkdown(archive)],['style.css',read('site/style.css')],['search.js',read('site/search.js')],['.nojekyll','']]);
+for(const file of ['observatory.webp','plates.webp']) outputs.set(file,readBytes(root,'site/'+file));
 for(const c of cases) {
   const suggestions=relatedCases(c,cases);
   if(suggestions.length)c.html+=`<section class="related-suggestions"><h2>同じ分類から読む</h2><p>分類が共通する記事です。同じ原因や結論を示すとは限りません。</p><ul>${suggestions.map(other=>`<li><a href="${other.slug}.html">${esc(other.title)}</a> ${badge(other)}</li>`).join('')}</ul></section>`;
-  const toc='<aside class="toc" aria-label="記事の目次"><strong>この記事の内容</strong>'+c.toc.map(h=>`<a href="#${h.id}">${esc(h.label)}</a>`).join('')+'</aside>';
-  outputs.set('cases/'+c.slug+'.html',page(c.title,`<main id="main" class="wrap"><header class="article-header"><div class="breadcrumb"><a href="../index.html">事例一覧</a> / 記録</div>${badge(c)}<span class="kind">${esc(c.meta['事例区分']??'主張と検証の記録')}</span><h1>${esc(c.title)}</h1><div class="article-meta"><span>${esc(c.meta['年代'])}</span><span>${esc(c.meta['分野'])}</span><span>最終確認 ${esc(c.meta['最終確認日'])}</span></div>${tags(c)}</header><div class="reading-layout"><article class="prose">${c.html}<p class="back"><a href="../index.html">← 事例一覧へ戻る</a></p></article>${toc}</div></main>`,'../'));
+  const toc='<aside class="toc" aria-label="記事の目次"><details open><summary>この記事の目次</summary>'+c.toc.map(h=>`<a href="#${h.id}">${esc(h.label)}</a>`).join('')+'</details></aside>';
+  outputs.set('cases/'+c.slug+'.html',page(c.title,`<main id="main" class="wrap"><header class="article-header"><div class="breadcrumb"><a href="../index.html#browse">← 事例一覧へ戻る</a></div>${badge(c)}<span class="kind">${esc(c.meta['事例区分']??'主張と検証の記録')}</span><h1>${esc(c.title)}</h1><div class="article-meta"><span>${esc(c.meta['年代'])}</span><span>${esc(c.meta['分野'])}</span><span>最終確認 ${esc(c.meta['最終確認日'])}</span></div>${tags(c)}</header><div class="reading-layout"><article class="prose">${c.html}<p class="back"><a href="../index.html#browse">← 事例一覧へ戻る</a></p></article>${toc}</div></main>`,'../','<script src="../search.js" defer></script>'));
 }
 const about=read('site/about.md');
 outputs.set('about.html',page('この資料集について',`<main id="main" class="wrap"><article class="about prose"><h1>この資料集について</h1>${render(about.replace(/^# .+\n/,'')).html}</article></main>`));
@@ -75,7 +147,7 @@ const data=Object.fromEntries(cases.map(c=>[c.slug,{tags:c.tags,status:c.meta['�
 outputs.set('search-data.js','window.archiveSearch = '+JSON.stringify(data).replaceAll('<','\\u003c')+';\n');
 // Only this fixed output map is publishable. Never copy the repository recursively.
 for(const [file,text] of outputs) {
-  if (nonPublic.test(text)) throw new Error('Non-public content in output: '+file);
+  if (typeof text === "string" && nonPublic.test(text)) throw new Error('Non-public content in output: '+file);
 }
 if(path.resolve(out)!==path.resolve(root,'_site')||!out.startsWith(root+path.sep)||fs.existsSync(out)&&fs.lstatSync(out).isSymbolicLink()) throw new Error('Unsafe output path');
 fs.rmSync(out,{recursive:true,force:true});

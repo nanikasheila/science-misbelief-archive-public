@@ -9,7 +9,7 @@ export const requiredSections = [
   '留保・未確認事項（Limitations）',
 ];
 export const nonPublic = /(?:YoutubeMetadata|\b[A-Z]:[\\/]|file:\/\/|\.\.\/docs\/|editorial-audit|reference-data\.md|\.git\/|source\/repos)/i;
-export function readInput(root, relative) {
+export function readBytes(root, relative) {
   const absolute = path.resolve(root, relative);
   if (!absolute.startsWith(root + path.sep)) throw new Error('Input outside repository: '+relative);
   let current = root;
@@ -17,7 +17,10 @@ export function readInput(root, relative) {
     current = path.join(current, part);
     if (fs.lstatSync(current).isSymbolicLink()) throw new Error('Symlink input is not allowed: '+relative);
   }
-  return fs.readFileSync(absolute, 'utf8').replaceAll('\r\n', '\n').replace(/^\uFEFF/, '');
+  return fs.readFileSync(absolute);
+}
+export function readInput(root, relative) {
+  return readBytes(root, relative).toString('utf8').replaceAll('\r\n', '\n').replace(/^\uFEFF/, '');
 }
 export const links = text => [...text.matchAll(/\[[^\]\n]+\]\(([^\s)]+)\)/g)].map(m=>m[1]);
 export function loadArchive(root) {
