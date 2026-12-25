@@ -1,0 +1,52 @@
+# バナナ畑の農薬は何年残るか——クロルデコンの半減期をめぐる推計のずれ
+
+- 年代: 1972〜1993年に使用、2009〜2026年の推計
+- 分野: 土壌科学、環境統計
+- 検索語: クロルデコーン, クロルデコン, ケポン, フランス領西インド諸島, マルティニーク, WISORCH, 検出限界, 定量下限
+- カテゴリ: 長期残留物質に対する誤評価, 解析ミス・統計錯誤
+- 事例区分: 長期残留の予測をめぐる論争と測定限界
+- 検証状態: 出典確認済み
+- 最終確認日: 2026-12-25
+
+## 概要（Overview）
+
+フランス領西インド諸島のバナナ畑では1972〜1993年に殺虫剤クロルデコンが使われた。土壌や水、農作物の汚染がいつまで続くかをめぐり予測が大きく変わった。[1][2]
+
+## 当時信じられていた主張（Claims）
+
+2009年の研究は水への溶け出しを主な減少経路とし、土の種類によっては汚染が約500年続くと予測した。2022年には追加の消失過程を入れ、半減期を5年とするモデルが発表された。[1][2]
+
+## 誤認の原因構造（Cause Analysis）
+
+汚染が問題になる期間と、濃度が半分になる期間は違う。しかも年ごとに採取地点や測れる最低濃度が変わると、見かけの減少率も変わる。
+
+## 反証と終息（Refutation）
+
+2023年には5年という値と使用時期から現在までの残留との整合性を問う批判が出た。[3] 2026年に公表されたマルティニーク島の解析では、2万件を超える記録の57.7%が報告下限未満だった。[4]
+
+## 社会的影響（Impact）
+
+長く汚染が残る農地をどう管理するかに関わる。2022年の著者も、管理への利用には追加の検証が必要としていた。[2]
+
+## 現在の評価（Current Assessment）
+
+新しい解析の共通の減少率を仮定したモデルでは半減期は36.4年で、下限を一律にした場合は14.8年になった。どちらも表土での見かけの変化である。[4]
+
+## 教訓（Lessons）
+
+経年比較には数値が付かなかった試料の報告下限も保存する。
+
+## 関連事件（Related Cases）
+
+- [米国で川に流入したケポン](kepone-james-river.md) — 同じ化合物でも土と川の底で残り方をどう調べるか。
+
+## 出典（Sources）
+
+1. Cabidoche YM et al. (2009), Long-term pollution by chlordecone of tropical volcanic soils in the French West Indies: a simple leaching model accounts for current residue. [Europe PMC](https://europepmc.org/article/MED/19167793)。収載要旨を確認。
+2. Comte I et al. (2022), Long-term pollution by chlordecone of tropical volcanic soils in the French West Indies: New insights and improvement of previous predictions. [Europe PMC](https://europepmc.org/article/MED/35248621)。収載要旨を確認。
+3. Saaidi PL et al. (2023), Is a dissipation half-life of 5 years for chlordecone in soils of the French West Indies relevant? [Europe PMC](https://europepmc.org/article/MED/36804884)。収載要旨を確認。
+4. Lavarenne J ほか（2026年11月26日電子公開、2027年巻）、[Multi-Decadal Effective Decline of Chlordecone in Martinique Soils: Bayesian Inference from Left-Censored Monitoring Data](https://europepmc.org/article/MED/43098406)。Europe PMCの先行公開日と要旨の推定範囲、分析上の限界を確認。
+
+## 留保・未確認事項（Limitations）
+
+異なる場所とモデルの数値を直接順位づけできない。物質の分解速度そのものや、特定の畑が利用できる年を示す値ではない。
