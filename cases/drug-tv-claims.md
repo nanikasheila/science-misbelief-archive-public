@@ -1,6 +1,6 @@
 # テレビの薬の広告——いちばん強調した言葉を根拠と照らす
 
-- 年代: 2008〜2010年の米国の放送、2014年公表
+- 年代: 2008〜2010年の米国の放送、2013年にオンライン公表、2014年号に掲載
 - 分野: 消費者保護、薬事広報
 - 検索語: 処方薬CM, 市販薬の広告, DTC広告, 医薬品広告
 - カテゴリ: メディアによる熱狂
@@ -9,7 +9,7 @@
 - 比較軸: 情報の伝わり方
 - 比較の焦点: 個々の事実が正しければ広告全体の印象も正しいか
 - 関連地域: US[1]
-- 年表: 2014 米国のテレビ広告を分類[1]
+- 年表: 2013 米国の広告を分類した研究を公表[1] | 2021 画像の誇張が受け手に及ぼす影響を別の実験で報告[2]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -27,11 +27,11 @@
 
 ## 反証と終息（Refutation）
 
-全国ニュースの放送記録から広告を抽出し、反復、提示時間、位置などで中心の主張を特定した。処方薬84本と市販薬84本で、誤解を招く可能性があるとされた割合はそれぞれ55％と61％だった。[1]
+全国ニュース内の異なる広告168本には、計996の主張があった。うち、反復や提示時間、位置などから1本につき一つを選んだ。誤解を招く可能性があると判定されたのは、処方薬で84件中46件、市販薬で84件中51件だった。事実に反するか裏付けのない区分は、それぞれ2件と14件だった。[1]
 
 ## 社会的影響（Impact）
 
-どちらの種類の広告でも、中心的なメッセージの半数以上に情報の省略や強調などの懸念が示された。[1]
+広告内容の分類だけでは、見た人が誤解したかは分からない。別の研究では、60歳以上の参加者を対象にした二つの実験で、薬の効果を誇張した画像を見た群は、正確な画像を見た群や画像がない群に比べて効果を過大に見積もりやすかった。[2]
 
 ## 現在の評価（Current Assessment）
 
@@ -47,8 +47,13 @@
 
 ## 出典（Sources）
 
-1. 〔要旨〕Faerber AE, Kreling DH (2014), Content analysis of false and misleading claims in television advertising for prescription and nonprescription drugs. [Europe PMC](https://europepmc.org/article/MED/24030427)。収載要旨の該当記述を確認。
+1. 〔原著本文〕Faerber AE, Kreling DH (2014), Content analysis of false and misleading claims in television advertising for prescription and nonprescription drugs. [PMC公開版](https://pmc.ncbi.nlm.nih.gov/articles/PMC3889958/) / [要旨](https://europepmc.org/article/MED/24030427)。要旨と本文の結果、表2〜4、False Claimsの節を確認。
+2. 〔要旨〕Sullivan HW et al. (2021), Visual images of prescription drug benefits in direct-to-consumer television advertisements. [Europe PMC](https://europepmc.org/article/MED/33618970)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 
-論文要旨内で虚偽区分の全体割合と群別割合が整合しないため、その割合は採用しなかった。視聴者の行動は未評価。
+最初の論文で「虚偽」に当たる市販薬広告の割合は、要旨では7％、本文の該当節と表4では17％。表4の内訳は14件で、処方薬の2件と合わせると全体の16件に一致する。ここでは表の件数を用いた。後の実験は別の広告を扱っており、先の168本が視聴者の行動に与えた影響は分からない。[1][2]
+
+## 再評価履歴（Review History）
+
+- 2026-12-25 要旨で数値が整合しなかった虚偽区分を原著の表4と本文で再確認し、広告内容と受け手の評価を分けて記載した。[1][2]

@@ -26,7 +26,7 @@
 
 ## 反証と終息（Refutation）
 
-2025年の研究では成人138人で、本物と代用品を無作為に割り当て、14日間の前後に不安を評価した。改善は効果を信じていた人で見られたが、どちらの石を受け取ったかによる差は認められなかった。[1]
+成人138人を、質問紙の回答に基づいて効果を信じる70人と信じない68人に分けた。各群でローズクォーツと外観を似せたガラスを無作為に割り当てた。14日後に不安の低下が見られたのは信じていた人で、主な評価項目では石の種類による差を確認できなかった。[1]
 
 ## 社会的影響（Impact）
 
@@ -46,8 +46,12 @@
 
 ## 出典（Sources）
 
-1. 〔要旨〕Escolà-Gascón Á et al. (2025), Placebo effects in alternative medical treatments for anxiety: false hope or healing potential? [Europe PMC](https://europepmc.org/article/MED/40855750)。収載要旨を確認。
+1. 〔原著本文〕Escolà-Gascón Á et al. (2025), Placebo effects in alternative medical treatments for anxiety: false hope or healing potential? [PMC公開版](https://pmc.ncbi.nlm.nih.gov/articles/PMC13064771/) / [要旨](https://europepmc.org/article/MED/40855750)。参加者の選定、手続き、結果、Criticisms and limitationsの節を確認。
 
 ## 留保・未確認事項（Limitations）
 
-一つの試験の要旨に基づく。信念自体を無作為に割り当てた研究ではなく、全ての変化の原因までは特定できない。
+一般の成人を対象とした一試験で、診断を受けた患者での治療効果は調べていない。信念も条件付けも実験で操作しておらず、石の真贋に参加者が気付いた可能性も残る。[1]
+
+## 再評価履歴（Review History）
+
+- 2026-12-25 参加者の分け方と無作為割り付けの対象を原著で照合。著者が挙げた臨床集団への適用、条件付けの説明、代用品の見分けやすさに関する限界を補った。[1]

@@ -1,6 +1,6 @@
 # 公衆衛生研究ネットワークの独立性——コカ・コーラ社とのメールから
 
-- 年代: 2015〜2016年の情報公開請求、2020年公表
+- 年代: 2015〜2016年の情報公開請求、2018年と2020年の分析
 - 分野: 栄養政策、利益相反
 - 検索語: GEBN, Global Energy Balance Network, 清涼飲料, コカコーラ
 - カテゴリ: 社会的・政治的圧力
@@ -9,7 +9,7 @@
 - 比較軸: 利害関係と制度
 - 比較の焦点: 公表された独立性を支援者とのやり取りから検証できるか
 - 関連地域: US[1]
-- 年表: 2020 資金提供者と大学の通信を分析[1]
+- 年表: 2015 米国の消費者団体が大学に情報公開を請求[1] | 2016 二大学からの開示資料を収集[1] | 2018 設立構想に関する文書を分析[2] | 2020 資金提供者と大学の通信を分析[1]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -19,7 +19,7 @@
 
 ## 当時信じられていた主張（Claims）
 
-Global Energy Balance Networkに関して独立性をうたう公表物があった。研究者らはコカ・コーラ社の関与の範囲を検討した。[1]
+研究ネットワークのGEBNは独立性をうたっていた。[1] 設立に関する文書を調べた別の論文は、コカ・コーラ社にとって、肥満をめぐる議論の方向を変えながらGEBNを公正な仲介者と印象付ける狙いがあったと解釈した。[2]
 
 ## 誤認の原因構造（Cause Analysis）
 
@@ -27,7 +27,7 @@ Global Energy Balance Networkに関して独立性をうたう公表物があっ
 
 ## 反証と終息（Refutation）
 
-情報公開請求で得た同社と米国の二大学の研究者との通信を分類し、資金提供者の分散や一部の資金情報の非開示、企業広報に沿う発信をする研究者への支援を報告した。[1]
+米国の団体US Right to Knowは、コロラド大学とウェストバージニア大学から電子メールのやり取りを入手した。Serodioらはうち、資金源について外部から質問を受けた際の相談などを調べた。支援者を増やしたり、資金額の公表を控えたりして、一社の役割を目立たなくする動きを報告した。[1]
 
 ## 社会的影響（Impact）
 
@@ -47,8 +47,13 @@ Global Energy Balance Networkに関して独立性をうたう公表物があっ
 
 ## 出典（Sources）
 
-1. 〔要旨〕Serodio P et al. (2020), Evaluating Coca-Cola's attempts to influence public health 'in their own words': analysis of Coca-Cola emails with public health academics leading the Global Energy Balance Network. [Europe PMC](https://europepmc.org/article/MED/32744984)。収載要旨の該当記述を確認。
+1. 〔原著本文〕Serodio P et al. (2020), Evaluating Coca-Cola's attempts to influence public health 'in their own words': analysis of Coca-Cola emails with public health academics leading the Global Energy Balance Network. [PMC公開版](https://pmc.ncbi.nlm.nih.gov/articles/PMC10200649/) / [要旨](https://europepmc.org/article/MED/32744984)。Methodsの請求日と開示資料の内訳、資金源に関する通信の分析、研究の限界を確認。
+2. 〔要旨〕Barlow P et al. (2018), Science organisations and Coca-Cola's 'war' with the public health community: insights from an internal industry document. [Europe PMC](https://europepmc.org/article/MED/29540465)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 
-論文要旨に基づく。メール原本の全件照合や、各研究者の意図の推定は行っていない。
+論文の要旨には18,030と18,036の二通りのページ数がある。方法欄の内訳は11,714、1,334、4,982で計18,030ページ。これはメールの通数ではない。情報公開請求で得られなかった資料もある。[1] 企業の文書だけで研究者一人ひとりの意図は分からない。
+
+## 再評価履歴（Review History）
+
+- 2026-12-25 設立案と開示された通信の分析を照合した。資料の量は要旨内で表記が異なるため、本文に記された請求別の内訳を示した。[1][2]

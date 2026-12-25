@@ -1,6 +1,6 @@
 # ダウジングで瓶の中身を判別できるか——156組の二重盲検試験
 
-- 年代: 2002年
+- 年代: 2001年の予備試験、2002年のダウジング試験
 - 分野: 代替医療、実験心理学
 - 検索語: 振り子占い, ダウジング, 二重盲検
 - カテゴリ: 文化的・宗教的誤認との交錯
@@ -8,7 +8,8 @@
 - 類型: 裏付け不足
 - 比較軸: 比較対照
 - 比較の焦点: 中身を伏せても偶然を上回るか
-- 年表: 2002 二重盲検で瓶を判別する成績を検証[1]
+- 年表: 2001 英国の実践者を募り服用後の判別を調べた予備試験を報告[2] | 2002 ダウジングによる判別を検証[1]
+- 関連地域: GB[2]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-25
 
@@ -18,7 +19,7 @@
 
 ## 当時信じられていた主張（Claims）
 
-McCarneyらによれば、ホメオパシーの一部ではダウジングを処方の補助などに使っていた。研究者は実践者6人を対象に、Bryonia 12cとプラセボを判別できるかを問うた。[1]
+英国で参加者を募った先行研究の課題は、服用後の変化から製剤とプラセボを区別することだった。[2] その際にダウジングを試みた人がいたため、McCarneyらは実践者6人を対象に、服用せず振り子でBryonia 12cとプラセボを判別できるかを問うた。[1]
 
 ## 誤認の原因構造（Cause Analysis）
 
@@ -26,7 +27,7 @@ McCarneyらによれば、ホメオパシーの一部ではダウジングを処
 
 ## 反証と終息（Refutation）
 
-無作為化した二重盲検試験で、156組に対する正答率は48.1％、95％信頼区間は40.2–56.0％だった。二択で偶然に期待する50％を上回る成績は示されなかった。[1]
+実践者1人につき26組、計156組のうち正答は75組で、正答率は48.1％だった。個人別では9〜16組が正解だった。著者が各回答を独立と仮定して求めた全体の95％信頼区間は40.2〜56.0％で、偶然に期待する50％を含んだ。[1]
 
 ## 社会的影響（Impact）
 
@@ -46,8 +47,13 @@ McCarneyらによれば、ホメオパシーの一部ではダウジングを処
 
 ## 出典（Sources）
 
-1. 〔要旨〕McCarney R et al. (2002), Can homeopaths detect homeopathic medicines by dowsing? A randomized, double-blind, placebo-controlled trial. [Europe PMC](https://europepmc.org/article/MED/11934908)。収載要旨の該当記述を確認。
+1. 〔原著全文〕McCarney R et al. (2002), Can homeopaths detect homeopathic medicines by dowsing? A randomized, double-blind, placebo-controlled trial. [PMC公開版](https://pmc.ncbi.nlm.nih.gov/articles/PMC1279512/) / [要旨](https://europepmc.org/article/MED/11934908)。本文全体、個人別成績を示す表1、反復回答の扱いに関する考察を確認。
+2. 〔要旨〕Vickers A et al. (2001), Can homeopaths detect homeopathic medicines? A pilot study for a randomised, double-blind, placebo controlled investigation of the proving hypothesis. [Europe PMC](https://europepmc.org/article/MED/11479779)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 
-確認したのは公表要旨の集計値で、個人別の全試行記録や無作為化の実装は未確認。地下水探査や実践者の意図には結論を広げない。
+156は瓶の組数で、実践者は6人。同じ人の回答どうしの関連を考慮した解析が望ましいと著者も述べている。試行ごとの生データは照合していない。地下水探査や実践者の意図には結論を広げない。[1]
+
+## 再評価履歴（Review History）
+
+- 2026-12-25 先行試験と振り子の試験の課題を区別し、原著の表1から人数、組数と個人別成績を確認。回答間の独立性に関する留保を加えた。[1][2]

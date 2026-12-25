@@ -26,11 +26,11 @@
 
 ## 反証と終息（Refutation）
 
-既知の実験効果を含まないノイズに広く使われる分析を適用し、見かけの効果が生じ得ることを示した。[1]
+最初に全データを使って調べる場所を絞り、その後で学習用とテスト用に分けた。刺激の種類も判断課題も、二択の正答率が90％を超えた。ところが、同じ手順を正解の情報が入っていない乱数データに適用しても似た成績になった。[1]
 
 ## 社会的影響（Impact）
 
-問題は単一の活動量を見る場合だけでなく、複数の測定値のパターンから情報を読み取る場合にも及んだ。[1]
+場所の選択からテスト用データを外すと、乱数データでは偶然の水準に戻った。実験データでは判断課題の判別は偶然の水準まで落ちたが、刺激の種類の判別は約75％で、偶然の50％を上回った。[1]
 
 ## 現在の評価（Current Assessment）
 
@@ -38,7 +38,7 @@
 
 ## 教訓（Lessons）
 
-探索用に選んだ場所の効果は、独立に用意したデータでも測ってみる。
+テスト用データをいつ取り分けたかを確認する。予測に使う特徴を選ぶ段階ですでに正解を参照していると、後で分割しても性能を過大に見積もり得る。
 
 ## 関連事件（Related Cases）
 
@@ -46,8 +46,12 @@
 
 ## 出典（Sources）
 
-1. 〔要旨〕Kriegeskorte N et al. (2009), Circular analysis in systems neuroscience: the dangers of double dipping. [Europe PMC](https://europepmc.org/article/MED/19396166)。収載要旨の該当記述を確認。
+1. 〔原著本文〕Kriegeskorte N et al. (2009), Circular analysis in systems neuroscience: the dangers of double dipping. [PMC公開版](https://pmc.ncbi.nlm.nih.gov/articles/PMC2841687/) / [要旨](https://europepmc.org/article/MED/19396166)。図2の実データと乱数データの比較、分析手順と選択の独立性の説明を確認。
 
 ## 留保・未確認事項（Limitations）
 
 方法論上の実演を扱う。個別の疾患研究が誤りだった件数や割合を推定していない。
+
+## 再評価履歴（Review History）
+
+- 2026-12-25 原著の図2で選択方法を直す前後の結果を照合。実験データで残った信号と、乱数にも現れた見かけの信号を区別した。[1]

@@ -11,7 +11,7 @@
 - 年表: 2009 慢性疲労症候群との関連を報告[2][3] | 2011 由来を解析[1] | 2012 多施設での盲検研究[2] | 2024 再現性と混入の問題を回顧[4]
 - 年差: 1→3 報告から追試
 - 検証状態: 出典確認済み
-- 最終確認日: 2026-09-30
+- 最終確認日: 2026-12-25
 
 ## 概要（Overview）
 
@@ -50,9 +50,14 @@ XMRVをME/CFSの確立した原因とする主張は支持されていない。�
 
 1. 〔原著本文〕Paprotka, T. et al.（2011）[Recombinant Origin of the Retrovirus XMRV](https://pmc.ncbi.nlm.nih.gov/articles/PMC3278917/), Science 333, 97–101. DOI: 10.1126/science.1205292。原研究の公開要旨・起源解析・結論と適用限界を確認。
 2. 〔原著本文〕Alter, H. J. et al.（2012）[A multicenter blinded analysis indicates no association …](https://pmc.ncbi.nlm.nih.gov/articles/PMC3448165/), mBio 3, e00266-12. DOI: 10.1128/mBio.00266-12。原研究のAbstract、Importance、Introductionを確認。集団・盲検検査・結果と社会的背景を参照。
-3. 〔総説・論評本文〕Arias, M. / Fan, H.（2014）[The saga of XMRV: a virus that infects human cells but is not a human virus](https://pmc.ncbi.nlm.nih.gov/articles/PMC4008767/), Emerging Microbes & Infections 3, e16. DOI: 10.1038/emi.2014.25。学術回顧論文の公開本文を確認。関連報告の撤回と実験系でのウイルスの性質を参照。原報を置き換える一次資料ではない。
+3. 〔総説・論評本文〕Arias, M. / Fan, H.（2014）[The saga of XMRV: a virus that infects human cells but is not a human virus](https://pmc.ncbi.nlm.nih.gov/articles/PMC4008767/), Emerging Microbes & Infections 3, e25. DOI: 10.1038/emi.2014.25。学術回顧論文の公開本文を確認。関連報告の撤回と実験系でのウイルスの性質を参照。原報を置き換える一次資料ではない。
 4. 〔要旨〕Coffin, J. M. / Kearney, M. F.（2024）[False Alarm: XMRV, Cancer, and Chronic Fatigue Syndrome](https://www.annualreviews.org/content/journals/10.1146/annurev-virology-111821-125122), Annual Review of Virology 11, 261–281. DOI: 10.1146/annurev-virology-111821-125122。研究参加者による回顧の公開要旨を確認。再現失敗と汚染による説明の後年の評価。
+5. 〔原資料〕Emerging Microbes & Infections（2014年5月21日）、[論文番号の訂正 e37](https://pmc.ncbi.nlm.nih.gov/articles/PMC4051367/)。訂正対象のDOIと正しい引用表記を確認。
 
 ## 留保・未確認事項（Limitations）
 
-主要論文の撤回告知本文は今回未確認で、撤回の経緯には回顧資料を用いた。各患者の原因や現行の治療を判断する記事ではない。病因候補の否定から心因説を導かず、研究者の意図や不正を新たに認定しない。
+主要論文の撤回告知本文は今回未確認で、撤回の経緯には回顧資料を用いた。各患者の原因や現行の治療を判断する記事ではない。病因候補の否定から心因説を導かず、研究者の意図や不正を新たに認定しない。[3]への訂正は、掲載時に欠けていた論文番号をe25とする書誌の修正である。[5]
+
+## 再評価履歴（Review History）
+
+- 2026-12-25 出版社の訂正文で対象を照合し、本記事で回顧論文の番号をe16としていた誤記をe25に修正した。[3][5]
