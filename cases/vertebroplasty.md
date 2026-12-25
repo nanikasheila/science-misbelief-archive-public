@@ -1,0 +1,50 @@
+# 椎体形成術と痛み——急性骨折の模擬処置試験はなぜ違って見えるか
+
+- 年代: 2009–2018年
+- 分野: 整形外科、疼痛研究
+- カテゴリ: 原因帰属・モデルの不完全さ
+- 事例区分: 臨床試験の相違と適用限界
+- 検証状態: 出典確認済み
+- 最終確認日: 2026-12-25
+
+## 概要（Overview）
+
+骨粗鬆症で背骨がつぶれた患者に行う椎体形成術について、模擬処置を上回る鎮痛効果が報告された試験と、差を示せなかった試験がある。[1][2][3]
+
+## 当時信じられていた主張（Claims）
+
+Buchbinderらは2009年、痛みのある椎体骨折に広く使われていた一方、根拠は限られていたと述べた。彼らの試験では1週から6か月の評価で模擬処置を上回る利益はなかった。[1]
+
+## 誤認の原因構造（Cause Analysis）
+
+骨折からの日数、最初の痛みの強さ、平均的な痛みの変化を測るか一定の点数を下回った人数を数えるかで、検出しようとする差が変わる。[2][3]
+
+## 反証と終息（Refutation）
+
+2016年のVAPOUR試験は骨折後6週未満で痛みが10点中7点以上の患者を対象とした。14日後に4点未満になった割合は椎体形成術群44％、対照群21％だった。[2]
+
+## 社会的影響（Impact）
+
+オランダの4病院で行われたVERTOS IVでは急性の椎体圧迫骨折の患者180人を割り付け、12か月にわたる痛みの軽減で模擬処置を有意に上回らなかった。[3]
+
+## 現在の評価（Current Assessment）
+
+急性という語だけで結果をまとめると、参加条件や判定時点の違いが消える。この比較だけで違いの原因を一つに決めることはできない。
+
+## 教訓（Lessons）
+
+平均の差と一定の改善に達した割合を分け、評価した時期も明記する。
+
+## 関連事件（Related Cases）
+
+- [膝関節鏡手術](knee-arthroscopy.md) — 痛みの変化を模擬手術と比べた。
+
+## 出典（Sources）
+
+1. Buchbinder R et al. (2009), A randomized trial of vertebroplasty for painful osteoporotic vertebral fractures. [Europe PMC](https://europepmc.org/article/MED/19657121)。収載要旨の該当記述を確認。
+2. Clark W et al. (2016), Safety and efficacy of vertebroplasty for acute painful osteoporotic fractures (VAPOUR): a multicentre, randomised, double-blind, placebo-controlled trial. [Europe PMC](https://europepmc.org/article/MED/27544377)。収載要旨の該当記述を確認。
+3. Firanescu CE et al. (2018), Vertebroplasty versus sham procedure for painful acute osteoporotic vertebral compression fractures (VERTOS IV): randomised sham controlled clinical trial. [Europe PMC](https://europepmc.org/article/MED/29743284)。収載要旨の該当記述を確認。
+
+## 留保・未確認事項（Limitations）
+
+[2]の2017年、[3]の2018年の訂正は書誌のみ確認。個々の患者データを同じ定義で再解析したものではなく、手術適応の判断には用いない。
