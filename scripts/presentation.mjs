@@ -13,6 +13,7 @@ const subjects = [
   ['物理・化学', /物理|化学|電磁気|光学|量子|相対|熱学|力学|物性|高分子|結晶|素粒子/, 'flask'],
   ['科学史・方法論', /科学史|科学哲学|統計|測定|科学論|研究評価|科学方法|計量|科学教育|実験計画/, 'scope'],
 ];
+export const subjectNames=subjects.map(([name])=>name);
 export function classify(field) {
   const order=field.split(/[,、，]/).map(value=>value.trim());
   const matches=order.map(value=>subjects.find(([,pattern])=>pattern.test(value))).filter(Boolean);

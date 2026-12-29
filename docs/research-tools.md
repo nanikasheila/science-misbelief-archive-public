@@ -15,6 +15,19 @@ node scripts/manage.mjs info mars-canals
 
 再確認の優先度は通知の種類ごとに90点、要旨・書誌しかない記事22点、出典1項目と期限到来が各20点、同じ識別子を複数番号で使う場合15点、未決着7点、書誌のみの項目あり6点、期限到来時に履歴なし4点、基準日より後の確認日1点を加算した編集作業用の目安。しきい値は既定で180日。出典の独立性、真偽や緊急性は、別途資料を読んで判断する。
 
+### 未収録の組み合わせを調べる
+
+```sh
+node scripts/manage.mjs gaps --stdin < docs/collection-pilot.json
+printf '%s\n' '[{"title":"津波警報の更新","subject":"生物・地球","topic":"警告と初動"}]' | node scripts/manage.mjs gaps --stdin
+```
+
+`collect --stdin` と同じ候補1〜500件に、分野名 `subject` と比較軸 `topic` を各一つ指定する。分野名は `scripts/presentation.mjs` の `subjectNames`、比較軸は `scripts/comparison.mjs` の `topics` を使用する。`decision` が「新規候補」または未指定のものを集計する。「既存記事の補強」と「保留」も重複候補は返す。
+
+- `coveredPairs` は確認済み記事で扱う分野と比較軸の組み合わせ数。既存記事は各分野で一度ずつ数える。`items[].current` は同じ組み合わせの確認済み記事のslug。未検証候補も題名や出典の照合には含む。
+- `uncoveredItems` はその組み合わせをまだ扱っていない候補の件数。`uncovered` は該当する組み合わせごとに入力の項目番号（1始まり）をまとめる。同じ組み合わせが3回出ても `uncoveredPairs` では1通り。題名や出典の重複は自動で除外しない。以下の `checkExisting` などと合わせて点検する。
+- [追加調査のJSON](collection-pilot.json)は2026年12月29日時点の判断を残す。調査を進める際は最新の記事と照合する。`closest` は比較先や反映先、`investigatedCategory` は調査の入口にした分類番号、`rank` と `next` は次の調査順と確認事項。`urls` と `scopes` は同じ順で対応する。記録を訂正した場合は `node scripts/pilot.mjs > docs/collection-pilot.md` で一覧を再生成する。この補助スクリプトだけはMarkdownを出力する。
+
 ## 2　論文を探し、重複の可能性を調べる
 
 ```sh

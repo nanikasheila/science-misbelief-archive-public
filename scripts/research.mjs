@@ -3,10 +3,12 @@ import {matchCandidates,recordKeys} from './identity.mjs';
 import {collectOnline,monitor} from './literature.mjs';
 import {monitorReports} from './check-reports.mjs';
 import {reviewQueue} from './review.mjs';
+import {coverage} from './coverage.mjs';
 
-export const researchCommands=['collect','monitor','review'];
+export const researchCommands=['collect','gaps','monitor','review'];
 export const researchHelp=`  collect <語句> [--from=both|europepmc|crossref] [--limit=6]  公開書誌から候補を収集
   collect --stdin                JSONの候補と出典を既存記事と比較（通信なし）
+  gaps --stdin                   候補の分野と比較軸を照合し、未収録の組み合わせを抽出
   monitor [slug...] [--baseline] PubMed・PMC・DOIの関連書誌を照合し、前回と比較
   monitor --web [slug...] [--baseline]  対象の機関資料を取得し前回JSONと比較
   review [--days=180] [--limit=25] [--as-of=YYYY-MM-DD] [--stdin]  再確認の順番を提案`;
@@ -29,7 +31,7 @@ async function inputJSON(stream) {
 function parseArgs(command,args) {
   const options={};
   const positionals=[];
-  const keys={collect:['from','limit','stdin'],monitor:['web','baseline'],review:['stdin','days','limit','as-of']};
+  const keys={collect:['from','limit','stdin'],gaps:['stdin'],monitor:['web','baseline'],review:['stdin','days','limit','as-of']};
   for (const arg of args) {
     if (!arg.startsWith('--')) {positionals.push(arg);continue;}
     const [name,...rest]=arg.slice(2).split('=');
@@ -66,6 +68,10 @@ function parseCandidates(input) {
 export async function research(root,command,args,{stream=process.stdin,...services}={}) {
   const {options,positionals}=parseArgs(command,args);
   const archive=loadArchive(root);
+  if(command==='gaps') {
+    requireValue(options.stdin&&!positionals.length,'gaps --stdin に JSON を指定してください');
+    return coverage(archive.cases,parseCandidates(await inputJSON(stream)));
+  }
   if (command==='collect') {
     let result;
     if (options.stdin) {
