@@ -12,7 +12,7 @@ Science Misbelief & Pseudoscience Boundary Archive
 
 2026年12月25日に出典確認済みの事例が**500件**に達しました。未検証候補はこの数に含めません。最新の数は[事例一覧](https://nanikasheila.github.io/science-misbelief-archive-public/)に表示します。
 
-[500件の次に何を集めるか](docs/after-500.md)に、収録の偏り、[追加調査104件とその出典](docs/collection-pilot.md)、[優先した20件の再調査](docs/priority-review.md)と既存記事を補強した例をまとめました。
+[500件の次に何を集めるか](docs/after-500.md)に、602件時点での評価、[追加調査104件とその出典](docs/collection-pilot.md)、[優先した20件の再調査](docs/priority-review.md)をまとめました。[その後の収録状況](https://nanikasheila.github.io/science-misbelief-archive-public/coverage.html#growth)では、追加した記事が過去のどの事例とどう違うかを、出典に戻りながら比較できます。
 
 [出典と訂正・撤回の点検](docs/notice-review.md)には、500件の根拠をどこまで確認したか、再調査が必要な資料を記録しました。[論文別の確認記録](https://nanikasheila.github.io/science-misbelief-archive-public/data.html#publications)から、個別の原報と掲載誌の対応をたどれます。
 
