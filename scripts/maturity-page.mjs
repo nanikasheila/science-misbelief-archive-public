@@ -1,8 +1,9 @@
 import {escapeHTML as esc} from './annotations.mjs';
+import {patternKinds} from './intake.mjs';
 
 const fmt=n=>n.toLocaleString('ja-JP');
-const explore=(params,text,title='')=>'<a href="explore.html?'+
-  esc(new URLSearchParams({view:'timeline',...params}))+'"'+(title?' aria-label="'+esc(title)+'"':'')+'>'+esc(text)+'</a>';
+const explore=(params,text,title='',hash='')=>'<a href="explore.html?'+
+  esc(new URLSearchParams({view:'timeline',...params}))+hash+'"'+(title?' aria-label="'+esc(title)+'"':'')+'>'+esc(text)+'</a>';
 const tone=n=>n===0?0:n<5?1:n<10?2:n<25?3:4;
 const sorted=rows=>[...rows].sort((a,b)=>a.articles-b.articles);
 const head=names=>'<thead><tr>'+names.map(s=>'<th scope="col">'+s+'</th>').join('')+'</tr></thead>';
@@ -42,27 +43,71 @@ function distribution(rows,filter,label) {
   }).join('')}</tbody></table>`;
 }
 
-function changes(waves,lookup) {
+function trend(collection) {
+  const {groupSize,groups,assessed,byKind,unassessed}=collection;
+  function bar(r) {
+    if(!r.assessed) return '—';
+    let x=0;
+    const rects=patternKinds.map((kind,i)=>{
+      const width=r.byKind[kind];
+      const rect=`<rect class="kind-${i}" x="${x}" width="${width}" height="1"/>`;
+      x+=width;
+      return rect;
+    });
+    return `<svg aria-hidden="true" viewBox="0 0 ${r.assessed} 1" preserveAspectRatio="none">${rects.join('')}</svg>`;
+  }
+  const label=waves=>waves.length===1?waves[0]:waves[0]+'〜'+waves.at(-1);
+  const row=(r,name)=>`<tr><th scope="row">${name}</th><td>${bar(r)}</td>
+    <td>${r.assessed}</td>${patternKinds.map(k=>'<td>'+r.byKind[k]+'</td>').join('')}
+    ${unassessed?'<td>'+r.unassessed+'</td>':''}</tr>`;
+  const labelFor={'新しい仕組み':'新規','既出の仕組み':'既出','対照・検証':'対照・<wbr>検証'};
+  const legend=patternKinds.map((k,i)=>`<th scope="col"><i class="kind-${i}"></i>${labelFor[k]}</th>`);
+  const summary=unassessed?'追加した'+collection.articles+'件のうち、'+assessed+'件を比較':'追加した'+assessed+'件を比較';
+  return `<figure class="trend">
+    <figcaption>${summary}。<strong>新しい仕組みは${byKind['新しい仕組み']}件</strong></figcaption>
+    <table aria-label="収録順にまとめた判定の内訳（件）">
+      <thead><tr><th scope="col">収録回</th><th scope="col">割合</th><th scope="col">比較数</th>
+        ${legend.join('')}${unassessed?'<th scope="col">未判定</th>':''}</tr></thead>
+      <tbody>${groups.map(r=>row(r,label(r.waves))).join('')}</tbody>
+      <tfoot>${row(collection,'合計')}</tfoot>
+    </table>
+    <p>収録順に${groupSize}回ずつまとめ、各組で比較した件数を100%として内訳を示しました。テーマや収録数は回ごとに異なり、新しい仕組みが見つからない回が続いても、探し尽くしたとはいえません。</p>
+  </figure>`;
+}
+
+function changes(waves,collection,lookup) {
   const [base,...batches]=waves;
   if(!batches.length) return '<p>収録回を記録した事例はまだありません。</p>';
-  const article=slug=>'<a href="cases/'+esc(slug)+'.html">'+esc(lookup.get(slug))+'</a>';
-  const notes=({slug,pattern})=>'<li><div><b>'+esc(pattern?.kind??'未判定')+'</b>'+article(slug)+'</div>'+
-    (pattern?'<p>'+esc(pattern.note)+'</p><p>比較先　'+article(pattern.prior)+'</p>':'')+'</li>';
+  const article=slug=>'<a href="cases/'+esc(slug)+'.html">'+esc(lookup.get(slug).title)+'</a>';
+  const prefix='2件の判断を比べる';
+  function pair(slug,prior) {
+    const a=lookup.get(slug),b=lookup.get(prior);
+    if(!a.evidence||!b.evidence) return '';
+    return '<div class="pair-link">'+explore({view:'evidence',case:slug,pair:prior},prefix,
+      prefix+'　'+a.title+' と '+b.title,'#ex-output')+'</div>';
+  }
+  const notes=({slug,pattern},featured=false)=>'<li><div>'+
+    (featured?'':'<b>'+esc(pattern?.kind??'未判定')+'</b>')+article(slug)+'</div>'+
+    (pattern?'<p>'+esc(pattern.note)+'</p><p>比較先　'+article(pattern.prior)+'</p>'+pair(slug,pattern.prior):'')+'</li>';
+  const discoveries=batches.flatMap(r=>r.comparisons.filter(c=>c.pattern?.kind==='新しい仕組み'));
   const pairs=(items,a,b)=>items.length?'<ul class="growth-pairs">'+items.map(({pair:[x,y],articles})=>
     '<li>'+explore({[a]:x,[b]:y},x+' × '+y)+'　'+articles.map(article).join('、')+'</li>').join('')+'</ul>':'<p>この回の追加はありません。</p>';
   return `<p>収録回の記録を始める前の${base.articles}件を基準に、追加した事例と以前の記事を比べます。「新しい仕組み」は、以前の記事では説明しにくかった誤認の過程を、編集時に比較先と理由を付けて記録したものです。「対照・検証」には、疑われた説の一部を支持した例などを含みます。</p>
+  ${trend(collection)}
+  ${discoveries.length?`<h3 id="discoveries">新しい仕組みと判定した事例</h3>
+  <ol class="growth-notes featured">${discoveries.map(c=>notes(c,true)).join('')}</ol>`:''}
+  <details><summary>各回の判定を表で見る <span>全${batches.length}回</span></summary>
   <table class="waves"><caption class="sr">各回の収録数と編集時の判定。下の記録で比較先を確認できます</caption>
     ${head(['収録回','収録','新しい<br>仕組み','既出の<br>仕組み','対照・<br>検証','未判定'])}
     <tbody>${batches.map(r=>`<tr><th scope="row"><a href="#wave-${r.wave}">第${r.wave}回</a></th>
       <td>${r.articles}</td><td>${r.byKind['新しい仕組み']}</td><td>${r.byKind['既出の仕組み']}</td>
       <td>${r.byKind['対照・検証']}</td><td>${r.articles-r.assessed}</td></tr>`).join('')}</tbody>
-  </table>
-  <p>取り上げるテーマや一回の件数が違います。対照例を集めた回に新しい仕組みがなくても、探し尽くしたとはいえません。</p>
-  <h3>初めて扱った組み合わせ</h3>
+  </table></details>
+  <h3>各回の比較理由と初めて扱った組み合わせ</h3>
   <p>分野と比較軸の組は${base.subjectTopicCount}通りから${waves.at(-1).subjectTopicCount}通りに、分類と類型の組は${base.categoryTypeCount}通りから${waves.at(-1).categoryTypeCount}通りになりました。いまの分類で収録順に数え直した値です。同じ仕組みでも、別の分野で初めて扱えば組み合わせは増えます。</p>
-  ${batches.map(r=>`<details id="wave-${r.wave}">
+  ${batches.map(r=>`<details>
     <summary>第${r.wave}回　${r.articles}件の比較先と理由 <span>${r.date}</span></summary>
-    <ol class="growth-notes">${r.comparisons.map(notes).join('')}</ol>
+    <ol class="growth-notes" id="wave-${r.wave}">${r.comparisons.map(c=>notes(c)).join('')}</ol>
     <h4>新しい分野と比較軸の組　${r.newSubjectTopics.length}通り</h4>
     ${pairs(r.newSubjectTopics,'subject','topic')}
     <h4>新しい分類と類型の組　${r.newCategoryTypes.length}通り</h4>
@@ -72,7 +117,7 @@ function changes(waves,lookup) {
 
 export function maturityPage(report,records) {
   const {totals:t,categories,types,topics,subjects,waves,asOf,days}=report;
-  const lookup=new Map(records.articles.filter(a=>a.status==='出典確認済み').map(a=>[a.slug,a.title]));
+  const lookup=new Map(records.articles.filter(a=>a.status==='出典確認済み').map(a=>[a.slug,a]));
   const stat=(label,n,suffix)=>'<div><dt>'+label+'</dt><dd>'+fmt(n)+'<span>'+suffix+'</span></dd></div>';
   const metric=(n,explain)=>'<div><dt>'+explain+'</dt><dd>'+fmt(n)+'<span>件</span></dd></div>';
   const low=fewest(categories),few=fewest(subjects);
@@ -111,7 +156,7 @@ export function maturityPage(report,records) {
     ${distribution(categories,'category','分類')}
     ${[['分野','subject',subjects],['類型','type',types],['比較軸','topic',topics]].map(([name,key,rows])=>'<details><summary>'+name+'別の内訳</summary>'+distribution(rows,key,name)+'</details>').join('')}
     </section>
-    <section id="growth"><h2>事例を加えると何が分かるか</h2>${changes(waves,lookup)}</section>
+    <section id="growth"><h2>事例を加えると何が分かるか</h2>${changes(waves,report.collection,lookup)}</section>
     <p class="end"><a href="index.html#browse">事例一覧へ</a>　<a href="data.html#download">事例ごとのデータを取得する</a></p>
   </main>`;
 }

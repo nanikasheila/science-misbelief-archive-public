@@ -6,6 +6,7 @@ import {coverage} from '../scripts/coverage.mjs';
 import {searchData} from '../scripts/discovery.mjs';
 import {parsePattern,checkIntakes} from '../scripts/intake.mjs';
 import {firstPeriod,maturity} from '../scripts/maturity.mjs';
+import {maturityPage} from '../scripts/maturity-page.mjs';
 import {research} from '../scripts/research.mjs';
 import {reviewQueue} from '../scripts/review.mjs';
 import X from '../site/compare.js';
@@ -68,6 +69,38 @@ test('growth is cumulative, stable within a wave, and independent of mechanism a
   assert.equal(rows[2].byKind['新しい仕組み'],1);
   assert.equal(rows[2].newSubjectTopics.length,0);
   assert(!JSON.stringify(rows).includes('A09'));
+});
+
+test('collection groups recorded waves in order, excluding the baseline and pooling only assessed articles',()=>{
+  const pattern={kind:'新しい仕組み',prior:'base',note:'判断。'};
+  const cases=[sample('base'),...[1,2,4,5,6,7].map(wave=>sample('w'+wave,{
+    intake:{...intake,wave},pattern:wave===7?null:pattern})),sample('a',{intake,pattern:{...pattern,kind:'対照・検証'}})];
+  const {collection}=maturity(group(cases));
+  assert.deepEqual(collection,maturity(group([...cases].reverse())).collection);
+  assert.deepEqual(collection.byKind,{'新しい仕組み':5,'既出の仕組み':0,'対照・検証':1});
+  assert.equal(collection.groupSize,5);
+  assert.deepEqual(collection.groups.map(r=>r.waves),[[1,2,4,5,6],[7]]);
+  assert.deepEqual([collection,...collection.groups].map(r=>[r.articles,r.assessed,r.unassessed]),[[7,6,1],[6,6,0],[1,0,1]]);
+  assert.deepEqual(maturity(group([sample('base')])).collection.groups,[]);
+});
+
+test('featured comparisons deep-link only when both judgments are available and escape editorial text',()=>{
+  const pattern={kind:'新しい仕組み',prior:'base',note:'判断 <b>1</b>。'};
+  const evidence={checks:[{relation:'問いの違い'}]};
+  const cases=[sample('base',{evidence}),sample('next',{intake,pattern,evidence}),sample('missing',{intake})];
+  const articles=cases.map(({slug,evidence})=>({slug,evidence,title:'「'+slug+'」<img>',status:'出典確認済み'}));
+  const html=()=>maturityPage(maturity(group(cases)),{articles});
+  const link='explore.html?view=evidence&amp;case=next&amp;pair=base#ex-output';
+  assert(html().includes(link));
+  assert.match(html(),/id="discoveries"/);
+  assert.match(html(),/id="wave-1"/);
+  assert.match(html(),/判断 &lt;b&gt;1&lt;\/b&gt;。/);
+  assert.doesNotMatch(html(),/<img>|NaN|Infinity/);
+  delete articles[0].evidence;
+  assert(!html().includes(link));
+  delete cases[1].pattern;
+  assert.doesNotMatch(html(),/id="discoveries"|viewBox="0 0 0 1"|NaN|Infinity/);
+  assert.match(html(),/未判定/);
 });
 
 test('the comparison must cite a related, previously confirmed case from an earlier intake',()=>{

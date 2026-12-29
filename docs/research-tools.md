@@ -101,6 +101,9 @@ node scripts/manage.mjs maturity --as-of=2026-12-29 --days=180
 - `multipleSources` は出典番号が複数、`multipleBeyondAbstract` は要旨・書誌にとどまらない資料が複数。`withEvidence` は照合の記録、`withIndependentObservation` はその中で「独立した観測」を確認した論点が一つ以上ある記事。全主張の裏付けの強弱は点数化しない。
 - `stale` は最終確認日から指定日数以上経過。`withHistory` は再評価履歴がある件数、`multipleHistoryDates` は複数の異なる日付に履歴を残した記事数。`withRecentHistory` は基準日を含む直近の指定日数内に履歴がある記事数。見直しの候補を得るには同じ条件で `review` を使う。
 - `waves` は収録回の記録がない基準の群と各回の追加分。分野と比較軸の組（`subjectTopicCount`）、分類と類型の組（`categoryTypeCount`）は累計。同じ回で初めて現れた組は記事が複数あっても1通り。現在の分類で再集計するため、既存記事を修正すると過去の回の値も変わり得る。
+- `collection` は基準の群を除いた追加分の合計。`groups` に収録順で5回（`groupSize`）ずつ、末尾は残りの回をまとめる。`waves` は各組に含まれる収録回の番号。`articles` は追加した件数、`assessed` は判定済み、`unassessed` は未判定、`byKind` は判定別の件数。新しい仕組みの割合を求めるときは `byKind["新しい仕組み"]` を `assessed` で割る。分母がゼロなら計算しない。回ごとの率を単純平均すると、少数の回を重く扱うことになる。
+
+[追加分の内訳](https://nanikasheila.github.io/science-misbelief-archive-public/coverage.html#growth)では、各回の比較理由と、両方に「判断の変化」がある記事の比較画面を開ける。`waves[].comparisons` の `slug` と `pattern.prior` がその組。未判定の `pattern` は `null`。未検証候補は集計外。調べたテーマが偏るため、この割合を科学史全体で新たな型が発見される確率として扱わない。
 
 新しい記事を追加する際、題名、比較軸、文献識別子、似た記事を検索し、既存のどの事例とどう違うかを確認する。収録回と併せ、記事に次のように記録できる。
 

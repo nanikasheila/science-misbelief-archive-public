@@ -50,15 +50,35 @@
 .tone-3 { color:white; background:#297469 }
 .tone-4 { color:white; background:#134f4b }
 .coverage details { border-top:1px solid var(--rule); padding:.85rem 0; scroll-margin:1rem }
-.coverage details:target summary { background:#e8f3ec }
+.coverage details:has(:target) summary { background:#e8f3ec }
 .coverage summary { font-weight:650; color:var(--accent); padding:.35rem .2rem }
 .coverage summary span { font-size:.86rem; color:var(--muted); font-weight:500; margin-left:.4rem }
 .coverage summary:hover { text-decoration:underline }
 .coverage .waves th:first-child { width:18% }
-.growth-notes { padding:0; list-style:none; line-height:1.65 }
+.coverage .trend { margin:1.35rem 0; padding:1.2rem 1.45rem; background:white; border:1px solid var(--rule); border-radius:12px }
+.trend figcaption { font-size:1.05rem; line-height:1.65 }
+.trend figcaption strong { color:#88451d; display:inline-block }
+.coverage .trend table { margin:.8rem 0 }
+.coverage .trend th:first-child { width:17% }
+.trend th:nth-child(2) { width:32% }
+.trend svg { display:block; width:100%; height:.75rem; border-radius:2px }
+.trend i { display:inline-block; width:.68em; height:.68em; border-radius:2px; margin-right:.28em }
+.trend .kind-0 { background:#b26028; fill:#b26028 }
+.trend .kind-1 { background:#146d67; fill:#146d67 }
+.trend .kind-2 { background:#a6b9cf; fill:#a6b9cf }
+.coverage .trend tfoot :is(th,td) { background:#f3f6f3; border:none; font-weight:bold }
+.coverage .trend p:not(.kicker) { margin-bottom:0; font-size:.88rem; max-width:none }
+.growth-notes { padding:0; list-style:none; line-height:1.65; scroll-margin-top:4rem }
 .growth-notes li { padding:1rem; background:white; margin-bottom:.6rem; border-radius:9px; border:1px solid var(--rule) }
 .growth-notes li b { display:inline-block; font-size:.81rem; color:#733b1d; background:#f8efe1; padding:.08rem .42rem; margin:0 .55rem .22rem 0; border-radius:5px }
 .coverage .growth-notes p { margin:.28rem 0; font-size:.91rem }
+.growth-notes.featured { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(16rem,100%),1fr)); gap:.8rem }
+.featured li { display:flex; flex-direction:column; margin:0; padding:1.16rem }
+.featured li>div:first-child { font-weight:650; margin-bottom:.28rem }
+.pair-link { margin-top:auto; padding-top:.7rem; font-size:.89rem }
+.pair-link a { display:inline-block; padding:.44rem .77rem; background:#e6f2ee; font-weight:650; border-radius:6px; text-decoration:none }
+.pair-link a::after { content:' →' }
+.pair-link a:hover { text-decoration:underline }
 .growth-pairs { padding-left:1.4rem; font-size:.9rem }
 @media (max-width:850px) {
   .reach { grid-template-columns:1fr 1fr }
@@ -89,6 +109,14 @@
   .coverage :is(.dist,.waves) th a { font-size:.77rem }
   .coverage .dist td a { display:block; padding:.3rem 0 }
   .coverage .waves th:first-child { width:19% }
+  .coverage .trend { padding:.9rem .67rem }
+  .trend figcaption { font-size:.95rem }
+  .coverage .trend p:not(.kicker) { font-size:.82rem }
+  .coverage .trend th:first-child { width:20% }
+  .trend th:nth-child(2) { width:23% }
+  .trend i { display:block; margin:0 auto .3rem }
+  .trend tbody th { font-size:.76rem }
+  .growth-notes.featured { grid-template-columns:1fr }
   .coverage summary { font-size:.9rem }
   .coverage summary span { display:block; margin-left:1rem }
   .growth-notes li { padding:.78rem; font-size:.9rem }

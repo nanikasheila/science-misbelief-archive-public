@@ -106,7 +106,8 @@ export function priorityReview(archive,records,reviews) {
   const total=rows.reduce((n,{v})=>n+v.additional.length,0);
   const lines=['# 優先候補'+rows.length+'件の再調査','',
     '2026年12月29日　[収集方針と結論](after-500.md) ・ [初回調査](collection-pilot.md) ・ [再調査データ](priority-review.json) ・ [出典の確認範囲](comparison.md)','',
-    decisions.map(d=>d+' '+count(d)+'件').join('、')+'。追加で参照した資料は延べ'+total+'件。同じ研究の別版も含む。','',
+    '**現在の収録先あり　'+rows.filter(({r})=>published.has(r.id)).length+' / '+rows.length+'件**。下の表から各記事へ移動できます。','',
+    '再調査時点の判定は'+decisions.map(d=>d+' '+count(d)+'件').join('、')+'。追加で参照した資料は延べ'+total+'件。同じ研究の別版も含む。','',
     '「執筆に進める」は根拠を示せる問いとその限界を特定できた候補。「追加確認」は結論を左右する資料や対象の特定が残る候補。判定は[記事の採用](../CONTRIBUTING.md)に先立つ調査時点のもの。掲載先のある記事だけを確認済みの件数に含める。','',
     '| 順 | 調べた問い | 分野と比較軸 | 再調査時の判定 | 収録先 |','| ---: | --- | --- | --- | --- |',
     ...rows.map(({r,v})=>'| '+r.rank+' | ['+r.id+'　'+r.title+'](#'+r.id.toLowerCase()+') | '+r.subject+' × '+r.topic+' | '+v.decision+' | '+

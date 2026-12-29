@@ -55,6 +55,22 @@ function growth(rows) {
   });
 }
 
+// A wave is one editorial intake, not one unit of time or a fixed sample size.
+// Pool the article counts, never the per-wave percentages. Keep a short last group.
+function collection(waves) {
+  const batches=waves.slice(1),groupSize=5,groups=[];
+  function tally(items) {
+    const articles=sum(items,r=>r.articles),assessed=sum(items,r=>r.assessed);
+    const byKind=Object.fromEntries(patternKinds.map(k=>[k,sum(items,r=>r.byKind[k])]));
+    return {articles,assessed,unassessed:articles-assessed,byKind};
+  }
+  for(let start=0;start<batches.length;start+=groupSize) {
+    const slice=batches.slice(start,start+groupSize);
+    groups.push({waves:slice.map(r=>r.wave),...tally(slice)});
+  }
+  return {...tally(batches),groupSize,groups};
+}
+
 function metrics(rows) {
   return {
     articles:rows.length,
@@ -87,6 +103,7 @@ export function maturity(archive,{asOf,days=180}={}) {
     };
   });
   const by=(names,test)=>names.map(name=>({name,...metrics(rows.filter(row=>test(row,name)))}));
+  const waves=growth(rows);
   const subjects=unique([...subjectNames,...rows.flatMap(r=>r.subjects)]).map(name=>{
     const items=rows.filter(r=>r.subjects.includes(name));
     return {name,...metrics(items),periods:periods.map(p=>count(items,r=>r.period===p.code))};
@@ -106,6 +123,6 @@ export function maturity(archive,{asOf,days=180}={}) {
     periods:periods.map(({code,name})=>({code,name,...metrics(rows.filter(r=>r.period===code))})),
     types:by(Object.keys(outcomes),(r,name)=>r.types.includes(name)),
     topics:by(topics,(r,name)=>r.topic===name),
-    waves:growth(rows)
+    waves,collection:collection(waves)
   };
 }
