@@ -169,6 +169,61 @@ test('Diet speech checks match the exact identifier and ignore API envelope chan
   assert.equal((await check(id+'1','記録',4,first)).pages[0].state,'unexpected-content');
 });
 
+test('trial registry checks require the cited identifier and a valid JSON record',async()=>{
+  const url='https://clinicaltrials.gov/api/v2/studies/NCT00000526';
+  assert.equal(reportURL(url+'#study'),url);
+  for(const bad of [url.slice(0,-1),url+'1',url+'?format=json',url+'/results',url.replace('/NCT','/ABC'),
+    url.replace('/v2','/v1'),url.replace('clinicaltrials.gov','clinicaltrials.gov.example')]) {
+    assert.equal(reportURL(bad),'');
+  }
+  const cases=[article('alpha',[url,url+'#results'])];
+  const run=async (body,mime='application/json')=>(await monitorReports(cases,{pause:echo,request:async (target,opts)=>{
+    assert.equal(target,url);
+    assert.equal(opts.redirect,'manual');
+    return new Response(body,{headers:{'content-type':mime}});
+  }})).pages[0];
+  const valid=JSON.stringify({protocolSection:{identificationModule:{nctId:'NCT00000526'}}});
+  assert.equal((await run(valid,'text/html')).state,'unexpected-type');
+  for(const text of ['{}','{','null',valid.replace('526','527'),valid.replace('{','{"resultsSection":[],')]) {
+    const result=await run(text);
+    assert.equal(result.state,'unexpected-content');
+    assert(!result.sha256);
+  }
+  const trial=await run(valid,'application/json; charset=UTF-8');
+  assert.equal(trial.references.length,2);
+  assert.equal(trial.trial.id,'NCT00000526');
+  assert.equal(trial.trialChanges,null);
+});
+
+test('trial updates identify changed sections and distinguish derived metadata in review',async()=>{
+  const url='https://clinicaltrials.gov/api/v2/studies/NCT00981019';
+  const cases=[article('alpha',[url])];
+  const protocolSection={identificationModule:{nctId:'NCT00981019'},designModule:{enrollmentInfo:{count:300}}};
+  const run=(extra={},previous)=>monitorReports(cases,{pause:echo,previous,
+    request:async()=>Response.json({protocolSection,hasResults:false,...extra})});
+  const first=await run();
+  const noChange=await run({},first);
+  assert.equal(noChange.pages[0].changed,false);
+  assert.deepEqual(noChange.pages[0].trialChanges,[]);
+  const ancillary=await run({derivedSection:{timestamp:'other'}},first);
+  assert.equal(ancillary.pages[0].changed,true);
+  assert.deepEqual(ancillary.pages[0].trialChanges,[]);
+  const changed=await run({protocolSection:{...protocolSection,eligibilityModule:{criteria:'sample text'}},
+    resultsSection:{participantFlowModule:{}},hasResults:true},first);
+  assert.deepEqual(changed.pages[0].trialChanges,['protocolSection','resultsSection']);
+  assert(!JSON.stringify(changed).includes('sample text'));
+  assert.deepEqual((await run({hasResults:true},first)).pages[0].trialChanges,['resultsSection']);
+  assert.deepEqual((await run({documentSection:{largeDocumentModule:{}}},first)).pages[0].trialChanges,['documentSection']);
+  const item=report=>reviewQueue(cases,{reports:[report]}).queue[0];
+  assert.match(item(changed).reasons.join(' '),/試験計画・結果.*\[1\]/);
+  assert.match(item(ancillary).reasons.join(' '),/文書情報に差なし/);
+  assert(item(changed).priority>item(ancillary).priority);
+  for(const trial of [null,{...first.pages[0].trial,id:'NCT00000000'},{...first.pages[0].trial,digests:{}}]) {
+    const old={pages:[{...first.pages[0],trial}]};
+    assert.equal((await run({hasResults:true},old)).pages[0].trialChanges,null);
+  }
+});
+
 test('journal article URLs resolve only their own DOI on a supported publisher path',()=>{
   for (const [url,id] of [
     ['www.bmj.com/content/362/bmj.k2937','10.1136/bmj.k2937'],
@@ -325,6 +380,10 @@ test('no textual equality is claimed for documents without extractable text',asy
 
 test('additional archive and research URLs follow tightly scoped path and query rules',()=>{
   for(const path of ['www.gutenberg.org/cache/epub/1234/pg1234.txt','www.gutenberg.org/files/123/123-h/123-h.htm',
+    'www.riken.jp/en/news_pubs/research_news/pr/2014/20140401_2/','www.atsdr.cdc.gov/toxprofiles/tp66.pdf',
+    'publications.parliament.uk/pa/cm200910/cmselect/cmsctech/45/45.pdf','www.osti.gov/servlets/purl/5144772',
+    'www.accessdata.fda.gov/cdrh_docs/pdf22/P220026B.pdf','www.jstage.jst.go.jp/article/jjpsy/85/2/85_85.13016/_pdf/-char/ja',
+    'www.legislation.gov.uk/wsi/2012/2978/made','yoda.yale.edu/wp-content/uploads/2023/01/York-rhBMP-2-Final-Report.pdf',
     'www.povertyactionlab.org/sites/default/files/research-paper/33%20Textbooks%20Kenya.pdf',
     'www.osti.gov/biblio/5716119','www.povertyactionlab.org/evaluation/textbooks-and-test-scores-kenya',
     'www.eso.org/public/news/eso2208-eht-mw/','opentextbc.ca/physicalgeology2ed/chapter/10-3-geological-renaissance-of-the-mid-20th-century/',
@@ -335,6 +394,8 @@ test('additional archive and research URLs follow tightly scoped path and query 
     assert.equal(reportURL(url+'/test'),'');
   }
   for(const path of ['www.gutenberg.org/cache/epub/1234/pg123.txt','www.bpo.gr.jp/?p=11824&meta_key=other',
+    'www.accessdata.fda.gov/cdrh_docs/pdf22/P210026B.pdf','publications.parliament.uk/pa/cm200910/cmselect/cmsctech/45/46.pdf',
+    'www.osti.gov/servlets/purl/example','yoda.yale.edu/wp-content/uploads/2023/01/other.pdf',
     'www.povertyactionlab.org/sites/default/files/research-paper/33%2Ftest.pdf','www.osti.gov/search/123']) {
     assert.equal(reportURL('https://'+path),'');
   }

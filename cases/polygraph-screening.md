@@ -11,7 +11,7 @@
 - 関連地域: US[1]
 - 年表: 2002 委員会が一斉審査への依存に警告[1] | 2003 報告書の刊行[2]
 - 検証状態: 出典確認済み
-- 最終確認日: 2026-12-25
+- 最終確認日: 2026-12-29
 
 ## 概要（Overview）
 
@@ -24,6 +24,8 @@
 ## 誤認の原因構造（Cause Analysis）
 
 特定の事件を調べる場合と、何かが起きたか自体が不明な場合で質問の意味は変わる。さらに、実際に該当する人が非常に少ないと誤って疑われる人が多くなる。
+
+呼吸や血流の変化は、検査を受ける不安などでも起きる。委員会は、測定した生理反応と虚偽の関係を説明する理論そのものにも、検証が足りないと指摘した。[1]
 
 ## 反証と終息（Refutation）
 
@@ -47,9 +49,13 @@
 
 ## 出典（Sources）
 
-1. 〔原資料〕米国科学アカデミーズ（2002年10月8日）、[Polygraph Testing Too Flawed for Security Screening](https://www.nationalacademies.org/news/2002/10/polygraph-testing-too-flawed-for-security-screening)。委員会に調査を依頼した経緯、個別事件と一斉検査の違いに関する報告発表時の解説を確認。
+1. 〔原資料〕米国科学アカデミーズ（2002年10月8日）、[Polygraph Testing Too Flawed for Security Screening](https://www.nationalacademies.org/news/polygraph-testing-too-flawed-for-security-screening)。委員会に調査を依頼した経緯、個別事件と一斉検査の違いに関する報告発表時の解説を確認。
 2. 〔公的調査報告〕米国研究評議会（2003年）、[The Polygraph and Lie Detection, Executive Summary](https://www.nationalacademies.org/read/10420/chapter/2)。精度の評価に採用した57研究の範囲、委員会の結論と仮想集団での表S-1を確認。
 
 ## 留保・未確認事項（Limitations）
 
 人数は報告書の表S-1の仮定に基づく例で、実際の職場での調査結果ではない。
+
+## 再評価履歴（Review History）
+
+- 2026-12-29 米国科学アカデミーズの移転後の資料で審査の目的を再確認し、生理反応と虚偽を結びつける難しさを補った。[1]

@@ -15,15 +15,33 @@ const paths=new Map([
   ['www.mhlw.go.jp',/^\/(?:toukei\/saikin\/hw\/jinkou|file\/\d+-[a-zA-Z0-9-]+)\/[\w/-]+\.pdf$/],
   ['www.bousai.go.jp',/^\/jishin\/nankai\/yosoku\/pdf\/[\w-]+\.pdf$/],
   ['www.nihs.go.jp',/^\/tox\/history\.html$/],
+  ['www.riken.jp',/^\/en\/news_pubs\/research_news\/pr\/(\d{4})\/\1\d{4}_\d+\/$/],
+  ['www.jspaci.jp',/^\/uploads\/\d{4}\/\d\d\/kenkai_[a-zA-Z0-9]+\.pdf$/],
+  ['www.pref.toyama.jp',/^\/documents\/\d+\/[a-z_]+\d{4}\.pdf$/],
+  ['www.jstage.jst.go.jp',/^\/article\/jjpsy\/(\d+)\/\d+\/\1_\d+\.\d+\/_pdf\/-char\/ja$/],
   ['jtsb.mlit.go.jp',/^\/(?:railway|aircraft|ship|jtsb|kaisetsu|fukuchiyama)\//],
   ['kokkai.ndl.go.jp',/^\/txt\/[A-Z0-9]+\/\d+\/?$/i],
   ['www.bpo.gr.jp',/^\/(?:wordpress\/wp-content\/themes\/codex\/pdf\/kensyo\/determination\/\d{4}\/\d+\/dec\/\d+\.pdf)?$/],
   ['www-sk.icrr.u-tokyo.ac.jp',/^\/sk\/(?:neutrino\/kajita\/vibration|about\/research)\/$/],
   ['www.ntsb.gov',/^\/investigations\//],
-  ['www.osti.gov',/^\/biblio\/\d+$/],
+  ['www.osti.gov',/^\/(?:biblio|servlets\/purl)\/\d+$/],
+  ['www.nist.gov',/^\/pml\/[a-z-]+$/],
+  ['www.grassley.senate.gov',/^\/news\/news-releases\/[a-z0-9-]+$/],
+  ['www.fbi.gov',/^\/(?:news\/press-releases|how-we-can-help-you)\/[a-z0-9-]+$/],
+  ['www.nationalacademies.org',/^\/(?:read\/\d+\/chapter\/\d+|news\/[a-z0-9-]+)$/],
   ['pubs.usgs.gov',/^\/gip\/dynamic\/[a-z]+\.html$/],
   ['www.osha.gov',/^\/(?:laws-regs\/federalregister\/\d{4}-\d\d-\d\d|publications\/hib\d+)$/],
   ['www.cdc.gov',/^\/(?:mmwr\/preview\/mmwrhtml\/\d+\.htm|vaccine-safety\/historical-concerns\/index\.html|niosh\/bulletin\/\d{4}\/[a-z-]+\.html)$/],
+  ['www.atsdr.cdc.gov',/^\/toxprofiles\/tp\d+(?:-c\d+)?\.pdf$/],
+  ['www.accessdata.fda.gov',/^\/cdrh_docs\/pdf(\d\d)\/P\1\d{4}B\.pdf$/],
+  ['clinicaltrials.gov',/^\/api\/v2\/studies\/NCT\d{8}$/],
+  ['biolincc.nhlbi.nih.gov',/^\/studies\/[a-z0-9_]+\/$/],
+  ['safetosleep.nichd.nih.gov',/^\/campaign\/history$/],
+  ['www.nlm.nih.gov',/^\/exhibition\/[a-z-]+\/index\.html$/],
+  ['yoda.yale.edu',/^\/(?:medtronic-systematic-reviews\/|wp-content\/uploads\/\d{4}\/\d\d\/(?:OHSU|York)-rhBMP-2-Final-Report\.pdf)$/],
+  ['www.asha.org',/^\/policy\/ps\d{4}-\d{5}\/$/],
+  ['www.endocrine.org',/^\/patient-engagement\/endocrine-library\/[a-z-]+$/],
+  ['www.psychologicalscience.org',/^\/news\/releases\/[a-z0-9-]+\.html$/],
   ['www.fda.gov',/^\/(?:files\/about%20fda\/published\/[\w-]+\.pdf|about-fda\/fda-history-exhibits\/[a-z-]+|cosmetics\/cosmetic-ingredients\/[a-z-]+)$/],
   ['www-pub.iaea.org',/^\/MTCD\/[Pp]ublications\/PDF\/[\w-]+\.pdf$/],
   ['www.bankofengland.co.uk',/^\/(?:quarterly-bulletin\/\d{4}\/q[1-4]\/[a-z-]+|-\/media\/boe\/files\/quarterly-bulletin\/\d{4}\/[a-z-]+\.pdf)$/],
@@ -33,17 +51,22 @@ const paths=new Map([
   ['www.faa.gov',/^\/lessons_learned\/transport_airplane\/accidents\/[A-Z0-9-]+\/?$/],
   ['www.hse.gov.uk',/^\/comah\/sragtech\/case\w+\.htm$/],
   ['www.gov.uk',/^\/raib-reports\/[a-z0-9-]+\/?$/],
+  ['publications.parliament.uk',/^\/pa\/cm\d{6}\/cmselect\/cmsctech\/(\d+)\/\1\.pdf$/],
+  ['www.legislation.gov.uk',/^\/(?:uksi|wsi)\/\d{4}\/\d+\/made$/],
+  ['www.inrae.fr',/^\/actualites\/[a-z0-9-]+$/],
+  ['www.cirad.fr',/^\/dans-le-monde\/nos-directions-regionales\/[a-z-]+\/actualites\/[a-z0-9-]+$/],
   ['assets.publishing.service.gov.uk',/^\/media\/[a-f0-9]{24}\/R[\w-]+\.pdf$/],
   ['evostc.state.ak.us',/^\/(?:status-of-restoration\/[a-z-]+\/|media\/\d+\/[\w.-]+\.pdf)$/],
   ['ori.hhs.gov',/^\/(?:content\/)?case-summary-/],
   ['www.govinfo.gov',/^\/content\/pkg\/FR-\d{4}-\d{2}-\d{2}\/(?:pdf\/\d{4}-\d+\.pdf|html\/\d{4}-\d+\.htm)$/],
   ['www.ftc.gov',/^\/(?:(?:news-events|legal-library)\/|system\/files\/ftc_gov\/pdf\/[\w.-]+\.pdf$)/],
-  ['www.cancer.gov',/^\/about-cancer\/(?:treatment\/cam\/hp|causes-prevention\/risk\/hormones)\/[a-z-]+$/],
+  ['www.cancer.gov',/^\/about-cancer\/(?:treatment\/cam\/hp|causes-prevention\/risk\/hormones|screening(?:\/research)?)\/[a-z-]+$/],
   ['www.nccih.nih.gov',/^\/health\/[a-z-]+$/],
   ['www.who.int',/^\/news-room\/fact-sheets\/detail\/[a-z-]+$/],
   ['www.nobelprize.org',/^\/(?:prizes\/|uploads\/\d{4}\/\d{2}\/[\w.-]+\.pdf$)/],
   ['www.nasa.gov',/^\/(?:history\/[\w/-]+\.html?|history\/[a-z0-9-]+\/|science-research\/heliophysics\/[a-z0-9-]+\/|wp-content\/uploads\/static\/history\/[\w/-]+\.pdf)$/],
   ['ntrs.nasa.gov',/^\/citations\/\d+$/],
+  ['discovery.larc.nasa.gov',/^\/(?:pdf_files|discovery\/PDF_FILES)\/\w+\.pdf$/],
   ['astrobiology.nasa.gov',/^\/news\/[a-z0-9-]+\/$/],
   ['curator.jsc.nasa.gov',/^\/antmet\/mmc\/[a-z0-9]+\.pdf$/],
   ['www.eso.org',/^\/public\/news\/eso\d+(?:-[a-z0-9-]+)?\/$/],
@@ -55,6 +78,10 @@ const paths=new Map([
   ['www.eea.europa.eu',/^\/(?:en\/analysis\/)?publications\//],
   ['plato.stanford.edu',/^\/entries\/[a-z0-9-]+\/?$/],
   ['opentextbc.ca',/^\/physicalgeology2ed\/chapter\/[a-z0-9-]+\/$/],
+  ['www.library.hbs.edu',/^\/hc\/hawthorne\/\d\d\.html$/],
+  ['evolution.berkeley.edu',/^\/the-history-of-evolutionary-thought\/[a-z0-9-]+\/[a-z-]+\/$/],
+  ['undsci.berkeley.edu',/^\/wp-content\/uploads\/\d{4}\/\d\d\/[a-z_]+\.pdf$/],
+  ['davidcard.berkeley.edu',/^\/papers\/[a-z-]+\.pdf$/],
   ['mathshistory.st-andrews.ac.uk',/^\/(?:Biographies|HistTopics)\//],
   ['arxiv.org',/^\/(?:abs|html|pdf)\/(?:\d{4}\.\d{4,5}|[a-z.-]+\/\d{7})(?:v\d+)?(?:\.pdf)?\/?$/i]
 ]);
@@ -125,6 +152,27 @@ function htmlFingerprint(bytes,contentType) {
   }
   return hasText?{textMethod:'html-v1',textSha256:hash.digest('hex')}:{};
 }
+// Keep only digests in the report. The raw response is still compared in full,
+// including API-generated metadata that can change independently of a trial.
+const trialSections=['protocolSection','resultsSection','documentSection'];
+function trialFingerprint(bytes,id) {
+  const record=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));
+  if(record?.protocolSection?.identificationModule?.nctId!==id) return null;
+  const digests={};
+  for(const key of trialSections) {
+    const data=record[key]??null;
+    if(Array.isArray(data)||(data!==null&&typeof data!=='object')) return null;
+    // Include the results flag, even if no detailed outcome tables are posted.
+    const content=key==='resultsSection'?[record.hasResults,data]:data;
+    digests[key]=createHash('sha256').update(JSON.stringify(content)).digest('hex');
+  }
+  return {id,method:'ctgov-v2-sections-v1',digests};
+}
+function compareTrial(trial,old) {
+  if(old?.method!==trial.method||old.id!==trial.id||
+    !trialSections.every(key=>/^[a-f0-9]{64}$/.test(old.digests?.[key]))) return null;
+  return trialSections.filter(key=>trial.digests[key]!==old.digests[key]);
+}
 async function inspect(url,request) {
   const r=await request(url,{redirect:'manual',signal:AbortSignal.timeout(25000),
     headers:{'user-agent':'ScienceMisbeliefArchive/1.0 (https://github.com/nanikasheila/science-misbelief-archive-public)'}});
@@ -135,7 +183,9 @@ async function inspect(url,request) {
   }
   const mime=(r.headers.get('content-type')??'').split(';')[0].toLowerCase().trim();
   const ndl=url.startsWith('https://kokkai.ndl.go.jp/api/speech?');
-  if(!ndl&&!['application/pdf','text/html','application/xhtml+xml','text/plain'].includes(mime)) {
+  const trialId=url.startsWith('https://clinicaltrials.gov/api/v2/studies/')?url.split('/').at(-1):null;
+  const documentTypes=['application/pdf','text/html','application/xhtml+xml','text/plain'];
+  if(!ndl && !(trialId?mime==='application/json':documentTypes.includes(mime))) {
     await r.body.cancel();
     return {status,state:'unexpected-type',mime};
   }
@@ -144,13 +194,19 @@ async function inspect(url,request) {
   const hash=createHash('sha256');
   const sample=[];
   for await(const chunk of r.body) {
-    if(ndl||html) sample.push(chunk);
+    if(ndl||trialId||html) sample.push(chunk);
     else if(length<16000) sample.push(chunk.subarray(0,16000-length));
     length+=chunk.byteLength;
     if(length>(mime==='application/pdf'?32:12)*MB) return {status,state:'oversize',mime};
     hash.update(chunk);
   }
   const bytes=Buffer.concat(sample);
+  if(trialId) {
+    let trial;
+    try { trial=trialFingerprint(bytes,trialId); } catch { trial=null; }
+    if(!trial) return {status,state:'unexpected-content',mime};
+    return {status,state:'retrieved',mime,bytes:length,sha256:hash.digest('hex'),trial};
+  }
   const header=bytes.subarray(0,ndl?bytes.length:16000).toString('utf8');
   if (ndl) {
     const record=JSON.parse(header)?.speechRecord?.[0];
@@ -158,8 +214,8 @@ async function inspect(url,request) {
     const content=JSON.stringify([record.date,record.speaker,record.speech]);
     return {status,state:'retrieved',mime,bytes:Buffer.byteLength(content),sha256:createHash('sha256').update(content).digest('hex')};
   }
-  if (!length||(/\.pdf$/i.test(url)&&!header.startsWith('%PDF-'))||
-      /<title>[^<]*(?:access denied|forbidden|not found|404|just a moment|captcha|ページが見つかりません)/i.test(header)) {
+  if (!length||((mime==='application/pdf'||/\.pdf$/i.test(url))&&!header.startsWith('%PDF-'))||
+      /<title>[^<]*(?:access denied|forbidden|not found|404|just a moment|captcha|crowdsec challenge|ページが見つかりません)/i.test(header)) {
     return {status,state:'unexpected-content',mime};
   }
   const text=html?htmlFingerprint(bytes,r.headers.get('content-type')):{};
@@ -195,12 +251,13 @@ export async function monitorReports(cases,{request=fetch,pause=delay,previous=n
     }
     const old=before.get(url);
     const changed=check.sha256&&old?check.sha256!==old.sha256:null;
+    if(check.trial) check.trialChanges=compareTrial(check.trial,old?.trial);
     const textChanged=check.textSha256&&old?.textSha256&&check.textMethod===old.textMethod
       ?check.textSha256!==old.textSha256:null;
     pages.push({url,references,...check,changed,textChanged});
   }
   const ok=pages.filter(p=>p.state==='retrieved').length;
-  return {guidance:'arXivは要旨ページ、国会会議録は会議録APIで日付・発言者・発言本文を照合します。changed は書式の変更も含みます。textChanged はHTMLから抽出できた文字列の比較で、リンク先や図の変更を見逃します。null は比較不能です。資料の同一性や主張の根拠は別途確認してください。',
+  return {guidance:'arXivは要旨ページ、国会会議録は会議録APIで日付・発言者・発言本文を照合します。ClinicalTrials.govは登録番号を照合し、trialChanges に試験計画・結果・文書情報の差を示します。changed は書式の変更も含みます。textChanged はHTMLから抽出できた文字列の比較で、リンク先や図の変更を見逃します。null は比較不能です。資料の同一性や主張の根拠は別途確認してください。',
     counts:{totalReferences:all,eligibleReferences:covered,targets:pages.length,retrieved:ok,
       unverified:pages.length-ok,changed:pages.filter(p=>p.changed).length,
       textChanged:pages.filter(p=>p.textChanged).length,textCompared:pages.filter(p=>p.textChanged!==null).length},pages};

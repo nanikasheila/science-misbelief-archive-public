@@ -11,7 +11,7 @@
 - 関連地域: US[1]
 - 年表: 2015 証言の点検について中間公表[1]
 - 検証状態: 出典確認済み
-- 最終確認日: 2026-12-25
+- 最終確認日: 2026-12-29
 
 ## 概要（Overview）
 
@@ -31,7 +31,7 @@
 
 ## 社会的影響（Impact）
 
-検察と弁護側に点検結果を伝える枠組みが設けられ、州に独自の確認も求めた。[1][2]
+条件に合う裁判記録は、FBIとは別にイノセンス・プロジェクトと全米刑事弁護人協会も点検した。米司法省が各組織の点検結果を担当の検察と弁護側に通知する仕組みを設けた。FBIも州知事に点検についての書簡を送った。[1][2]
 
 ## 現在の評価（Current Assessment）
 
@@ -48,8 +48,12 @@
 ## 出典（Sources）
 
 1. 〔公的調査概要〕FBIほか（2015年4月20日）、[FBI Testimony on Microscopic Hair Analysis Contained Errors in at Least 90 Percent of Cases in Ongoing Review](https://www.fbi.gov/news/press-releases/fbi-testimony-on-microscopic-hair-analysis-contained-errors-in-at-least-90-percent-of-cases-in-ongoing-review)。点検のきっかけ、2015年3月までの対象数と誤りの集計、調査方針を確認。
-2. 〔原資料〕FBI・米司法省、[Microscopic Hair Comparison Analysis Review](https://www.fbi.gov/services/laboratory/scientific-analysis/fbidoj-microscopic-hair-comparison-analysis-review)。証拠に関わる類似と点検対象の基準、点検の目的と検察・弁護側への通知を確認。
+2. 〔原資料〕FBI・米司法省、[Microscopic Hair Comparison Analysis Review](https://www.fbi.gov/how-we-can-help-you/fbidoj-microscopic-hair-comparison-analysis-review)。証拠に関わる類似と点検対象の基準、点検の目的と検察・弁護側への通知を確認。
 
 ## 留保・未確認事項（Limitations）
 
-有罪となった事件で、対象の毛髪についてDNA分析が行われていないなどの点検条件があった。あらゆる事件を無作為に選んだ標本ではない。[2]
+FBIの基準では、被告人が有罪となり、対象の毛髪をDNA分析しておらず、1999年12月31日より前にFBIの分析が行われ、捜査機関に報告書が渡されたことなどが条件だった。あらゆる事件を無作為に選んだ標本ではない。[2]
+
+## 再評価履歴（Review History）
+
+- 2026-12-29 FBIの移転後のページで、点検対象の期限と条件、外部団体による独立の点検、通知先を再確認した。[2]
