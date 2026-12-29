@@ -53,6 +53,18 @@
   let matches = [];
   const help = document.querySelector('#search-help');
   const hints = new Map(cards.map(card=>[card,card.querySelector('.hint')]));
+  function renderHint(hint,hit) {
+    hint.hidden=!hit?.hints.length&&!hit?.anchors?.length;
+    hint.textContent=hit?.hints.length?'近い語で一致「'+hit.hints.join('」「')+'」':'';
+    if(!hit?.anchors?.length) return;
+    hint.append(hit.hints.length?' ・ 識別子の一致 ':'識別子の一致 ');
+    for(const anchor of hit.anchors) {
+      const link=document.createElement('a');
+      link.href='cases/'+hit.slug+'.html#'+anchor;
+      link.textContent=anchor.replace('source-','出典 ').replace('paper-','論文 ');
+      hint.append(link);
+    }
+  }
   let previousQuery = null;
   let ranking;
   function filter() {
@@ -62,6 +74,9 @@
     const query=q.value.trim();
     if (query!==previousQuery) {
       ranking=new Map(find(query).map((hit,index)=>[hit.slug,{...hit,index}]));
+      // Moving focus from the input to a result also fires change.
+      // Replacing links then would discard the pending focus or click.
+      for(const card of cards) renderHint(hints.get(card),ranking.get(card.dataset.slug));
       previousQuery=query;
       const ordered=!query ? cards : cards.slice().sort((a,b)=>{
         const x=ranking.get(a.dataset.slug),y=ranking.get(b.dataset.slug);
@@ -79,9 +94,6 @@
         (topic.value && item.topic !== topic.value) ||
         (place.value && !item.places.includes(place.value)) ||
         (scope.value && !item.scopes.includes(scope.value));
-      const hint=hints.get(card);
-      hint.hidden=!hit?.hints.length;
-      if (!hint.hidden) hint.textContent='近い語で一致「'+hit.hints.join('」「')+'」';
       return !card.hidden;
     });
     help.hidden = !query && document.activeElement !== q;

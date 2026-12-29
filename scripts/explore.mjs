@@ -1,6 +1,6 @@
 import {escapeHTML as esc} from './annotations.mjs';
 import {icon} from './presentation.mjs';
-import {plain} from './discovery.mjs';
+import {identifierLinks,plain} from './discovery.mjs';
 
 // This script works from a downloaded site as well as from a Pages subdirectory.
 // Keep the full research record in archive.json, not in the interaction layer.
@@ -9,7 +9,7 @@ export function explorerData(records) {
   const included=new Set(articles.filter(a=>a.status==='出典確認済み'&&a.comparison).map(a=>a.slug));
   return {counts,definitions,articles:articles.filter(a=>included.has(a.slug)).map(a=>({
     slug:a.slug,title:a.title,subjects:a.subjects,tags:a.categories,aliases:a.aliases,
-    ...a.comparison,history:a.history,
+    ...a.comparison,history:a.history,identifiers:Object.keys(identifierLinks(a)),
     refs:a.references.map(r=>({number:r.number,scope:r.scope,description:plain(r.description)})),
     editorial:a.links.editorial.filter(r=>included.has(r.slug)),
     automatic:a.links.automatic.filter(r=>included.has(r.slug))
@@ -48,7 +48,7 @@ export function explorerPage(records) {
     <div class="ex-tabs" role="navigation" aria-label="比較方法">${exploreViews.map(([key,label])=>
       `<a href="?view=${key}" data-view="${key}">${icon(key)}${label}</a>`).join('')}</div>
     <form id="compare-filter" aria-label="比較する事例の絞り込み">
-      <label class="ex-query">${icon('search')}<span class="sr">題名・別名・問いを検索</span><input type="search" name="q" placeholder="題名・別名・問いで検索" autocomplete="off"></label>
+      <label class="ex-query">${icon('search')}<span class="sr">題名・別名・問い・DOIなどの識別子を検索</span><input type="search" name="q" placeholder="題名・別名・問い・DOIで検索" autocomplete="off"></label>
       <button type="reset" id="ex-reset">${icon('reset')}リセット</button>
       <details id="ex-more" open><summary>比較する事例を絞る <span></span></summary>
         <div>${Object.entries(filters).map(select).join('')}</div>

@@ -36,6 +36,43 @@ const archiveFinder = (() => {
     .replace(/[ァ-ヶ]/gu,letter=>String.fromCharCode(letter.charCodeAt(0)-96))
     .normalize('NFD').replace(/[\u0300-\u036f]/gu,'').normalize('NFC')
     .replace(/[\s・･_‐‑‒–—―−-]+/gu,'');
+
+  // Bibliographic identifiers use exact matches. Stripping punctuation or
+  // applying spelling corrections here could point to an unrelated paper.
+  function identifier(raw) {
+    if(typeof raw!=='string') return '';
+    let token=raw.trim().normalize('NFKC').toLowerCase();
+    if(/^(?:dx\.)?doi\.org\//.test(token)) token='https://'+token;
+    if(/^https?:\/\//.test(token)) {
+      let u;
+      try {u=new URL(token);} catch {return '';}
+      if(u.username||u.password||u.port) return '';
+      const host=u.hostname.replace(/^www\./,''),path=u.pathname;
+      if(host==='doi.org'||host==='dx.doi.org') token='doi:'+path.slice(1);
+      else if(host==='api.crossref.org'&&path.startsWith('/works/')) token='doi:'+path.slice(7);
+      else if(host==='pubmed.ncbi.nlm.nih.gov'&&/^\/\d+\/?$/.test(path)) token='pmid:'+path.split('/')[1];
+      else if(host==='ncbi.nlm.nih.gov'&&/^\/pubmed\/\d+\/?$/.test(path)) token='pmid:'+path.split('/')[2];
+      else if(host==='europepmc.org'&&/^\/article\/med\/\d+\/?$/.test(path)) token='pmid:'+path.split('/')[3];
+      else if(host==='pmc.ncbi.nlm.nih.gov'&&/^\/articles\/pmc\d+\/?$/.test(path)) token=path.split('/')[2];
+      else if(host==='ncbi.nlm.nih.gov'&&/^\/pmc\/articles\/pmc\d+\/?$/.test(path)) token=path.split('/')[3];
+      else if(host==='europepmc.org'&&/^\/article\/pmc\/pmc\d+\/?$/.test(path)) token=path.split('/')[3];
+      else if(host==='arxiv.org'&&/^\/(abs|pdf|html)\//.test(path)) token='arxiv:'+path.split('/').slice(2).join('/').replace(/\/$/,'');
+      else if(host==='clinicaltrials.gov'&&/^\/(?:study|ct2\/show|api\/v2\/studies)\/nct\d+\/?$/.test(path))
+        token=path.split('/').filter(Boolean).pop();
+      else return '';
+    }
+    if(/^(?:doi\s*:?\s*)?10\.\d{4,9}\//.test(token)) {
+      try {token=decodeURIComponent(token.replace(/^doi\s*:?\s*/,''));} catch {return '';}
+      return /^10\.\d{4,9}\/[^\s"?#]+$/.test(token)?'doi:'+token.toLowerCase():'';
+    }
+    let m=token.match(/^pmid\s*:?\s*([1-9]\d{0,9})$/);
+    if(m) return 'pmid:'+m[1];
+    m=token.match(/^(?:pmcid\s*:?\s*)?(pmc[1-9]\d{0,9})$/);
+    if(m) return 'pmcid:'+m[1];
+    m=token.match(/^arxiv\s*:?\s*(\d{4}\.\d{4,5}|[a-z.-]+\/\d{7})(?:v\d+)?(?:\.pdf)?$/);
+    if(m) return 'arxiv:'+m[1];
+    return /^nct\d{8}$/.test(token)?token:'';
+  }
   const alternatives = new Map();
   for (const group of groups) for (const word of group) {
     const key=normalize(word);
@@ -54,14 +91,18 @@ const archiveFinder = (() => {
   }
 
   function prepare(data) {
+    const known=new Set();
     const rows=Object.entries(data).map(([slug,item])=>{
+      const locations=Array.isArray(item.identifiers)?
+        new Map(item.identifiers.map(id=>[id,[]])):new Map(Object.entries(item.identifiers??{}));
+      for(const id of locations.keys()) known.add(id);
       const candidates=[...item.aliases,...item.title.split(/[\s（）、。のと「」—]+/u),...slug.split('-')];
       const terms=[...new Set(candidates)].map(label=>({label,key:normalize(label)}));
       // Keep word boundaries before stripping spaces. A short acronym such as
       // AI must not match the middle of the English heading "Claims".
       const shortWords=new Set([slug,item.text,item.title,item.meta,...item.aliases,...(item.subjects??[])]
         .join(' ').normalize('NFKC').toLowerCase().match(/(?<![a-z0-9])[a-z]{1,3}(?![a-z0-9])/g)??[]);
-      return {slug,shortWords,title:normalize(item.title),aliases:item.aliases.map(normalize),
+      return {slug,locations,shortWords,title:normalize(item.title),aliases:item.aliases.map(normalize),
         meta:normalize(item.meta+' '+(item.subjects??[]).join(' ')),text:item.text.split('\n').map(normalize).join('\n'),slugKey:normalize(slug),
         terms:terms.filter(t=>t.key.length>=4 && t.key.length<=32 && !/\d/.test(t.key))};
     });
@@ -92,10 +133,31 @@ const archiveFinder = (() => {
       return null;
     }
     return query=>{
-      const words=[...new Set(query.trim().split(/\s+/u).map(normalize).filter(Boolean))];
+      const tokens=query.normalize('NFKC').trim()
+        .replace(/\b(doi|pmid|pmcid|arxiv)\s*:\s*/gi,'$1:')
+        .replace(/\b(doi|pmid|pmcid|arxiv)\s+(?=pmc\d|\d|[a-z.-]+\/\d{7})/gi,'$1:').split(/\s+/u);
+      const ids=new Set(),words=new Set();
+      for(const token of tokens) {
+        let id=identifier(token);
+        if(!id&&/^\d{6,9}$/.test(token)&&known.has('pmid:'+token)) id='pmid:'+token;
+        if(!id&&/^(?:\d{4}\.\d{4,5}|[a-z.-]+\/\d{7})(?:v\d+)?$/i.test(token)) {
+          const arxiv=identifier('arxiv:'+token);
+          if(known.has(arxiv)) id=arxiv;
+        }
+        if(id) ids.add(id);
+        else if(/^(?:(?:doi|pmid|pmcid|arxiv):|10\.\d{4,9}\/|pmc\d|nct\d)/i.test(token)) return [];
+        else if(normalize(token)) words.add(normalize(token));
+      }
       const results=[];
       for (const row of rows) {
+        const anchors=[];
         let score=0;
+        for(const id of ids) {
+          if(!row.locations.has(id)) {score=-1;break;}
+          anchors.push(...row.locations.get(id));
+          score+=150;
+        }
+        if(score<0) continue;
         const hints=[];
         for (const key of words) {
           const hit=match(row,key);
@@ -103,11 +165,11 @@ const archiveFinder = (() => {
           score+=hit.score;
           if (hit.label) hints.push(hit.label);
         }
-        if (score>=0) results.push({slug:row.slug,score,hints});
+        if (score>=0) results.push({slug:row.slug,score,hints,...(anchors.length?{anchors:[...new Set(anchors)]}:{})});
       }
       return results.sort((a,b)=>a.hints.length-b.hints.length || b.score-a.score);
     };
   }
-  return {prepare,normalize};
+  return {prepare,normalize,identifier};
 })();
 if (typeof module !== 'undefined') module.exports=archiveFinder;

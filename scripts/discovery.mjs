@@ -1,13 +1,54 @@
 import {classify} from './presentation.mjs';
-import {links, markdownLink} from './archive.mjs';
+import {links,markdownLink,plain} from './archive.mjs';
+import {sourceKey} from './identity.mjs';
+import finder from '../site/finder.js';
 
-export const plain = s => s.replace(markdownLink,'$1').replace(/[#*`>]/g,'');
+export {plain};
+
+// Index only identifiers present in the article, never unpublished metadata
+// or local monitor results. A notice may lead to several different papers.
+export function identifierLinks(article) {
+  const found=new Map();
+  function index(value,fragment) {
+    const id=finder.identifier(value);
+    if(!id) return;
+    if(!found.has(id)) found.set(id,new Set());
+    found.get(id).add(fragment);
+  }
+  function url(value,fragment) {
+    const key=sourceKey(value);
+    index(key.startsWith('url:')?value:key,fragment);
+  }
+  for(const r of article.references) {
+    const target='source-'+r.number;
+    for(const href of r.urls) url(href,target);
+    // A PubMed link can be accompanied by an explicitly printed DOI. Preserve
+    // both angle brackets in older Wiley records and skip URL destinations.
+    const text=r.description.replace(markdownLink,'$1').normalize('NFKC');
+    const doi=/\b10\.\d{4,9}\/[\w./():;+%<>-]+/gi;
+    const other=/\b(?:PMID\s*:?\s*\d+|PMC\d+|NCT\d{8}|arxiv\s*:?\s*(?:\d{4}\.\d{4,5}|[a-z.-]+\/\d{7})(?:v\d+)?)\b/gi;
+    for(const [id] of text.matchAll(other)) index(id,target);
+    for(const [id] of text.matchAll(doi)) {
+      let value=id.replace(/[.;]+$/,'');
+      if(value.endsWith(')')&&value.split(')').length>value.split('(').length) value=value.slice(0,-1);
+      if(value.endsWith('>')&&!value.includes('<')) value=value.slice(0,-1);
+      index(value,target);
+    }
+  }
+  for(const p of article.publications?.items??[]) {
+    url(p.url,'paper-'+p.number);
+    if(p.noticeUrl) url(p.noticeUrl,'paper-'+p.number);
+  }
+  return Object.fromEntries([...found].map(([id,set])=>[id,[...set]]));
+}
+
 export function searchData(cases) {
   return Object.fromEntries(cases.map(c=>[c.slug,{
     title:c.title, aliases:c.aliases, tags:c.tags, status:c.meta['検証状態'],
     subjects:classify(c.meta['分野']).subjects,
     types:c.comparison?.types??[],topic:c.comparison?.topic??'',
     places:c.comparison?.places.map(p=>p.code)??[],
+    identifiers:identifierLinks(c),
     scopes:[...new Set(c.references.map(r=>r.scope).filter(Boolean))],
     meta:[c.meta['分野'],c.meta['年代'],c.meta['事例区分'],...c.tags,...(c.comparison?.types??[]),
       c.comparison?.topic,...(c.comparison?.places.map(p=>p.name)??[])].join(' '),

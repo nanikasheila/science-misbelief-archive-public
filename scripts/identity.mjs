@@ -1,7 +1,7 @@
 // Bibliographic identifiers and local duplicate suggestions. These are review
 // leads. One source can cover several cases, and several URLs can be one work.
 import finder from '../site/finder.js';
-import {plain} from './discovery.mjs';
+import {plain} from './archive.mjs';
 import {publicationSources} from './publications.mjs';
 
 // Some Wiley DOIs include a Serial Item and Contribution Identifier.

@@ -81,7 +81,9 @@ export function manage(directory,command,args) {
   if (command==='find') {
     const query=args.join(' ');
     requireValue(query.trim(),'検索語が必要です');
-    return finder.prepare(searchData(archive.cases))(query).map(({slug,hints})=>({...summary(get(slug).article),hints}));
+    return finder.prepare(searchData(archive.cases))(query).map(({slug,hints,anchors})=>({
+      ...summary(get(slug).article),hints,...(anchors?{anchors}:{})
+    }));
   }
   if (command==='info' && args.length===1) {
     const {article:c,outgoing,incoming,suggestions,sources}=get(args[0]);

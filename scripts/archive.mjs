@@ -29,6 +29,7 @@ export function readInput(root, relative) {
 // Keep the validator, HTML renderer and plain-text index on the same syntax.
 export const markdownLink = /\[([^\]\n]+)\]\(((?:[^\s()]|\([^\s()]*\))+)\)/g;
 export const links = text => [...text.matchAll(markdownLink)].map(m=>m[2]);
+export const plain = s => s.replace(markdownLink,'$1').replace(/[#*`>]/g,'');
 export function loadArchive(root) {
   root = path.resolve(root);
   const errors = [];

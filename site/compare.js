@@ -4,7 +4,7 @@ const archiveExplorer = (() => {
   const bySlug=(a,b)=>a.slug<b.slug?-1:a.slug>b.slug?1:0;
   const year=y=>(y<0?'紀元前':'')+Math.abs(y)+'年';
   const searchIndex=articles=>Object.fromEntries(articles.map(a=>[a.slug,{
-    title:a.title,aliases:a.aliases,meta:a.focus,text:a.focus
+    title:a.title,aliases:a.aliases,meta:a.focus,text:a.focus,identifiers:a.identifiers
   }]));
   function select(articles,filters,find) {
     const {subject,category,type,topic,place,q}=filters;
