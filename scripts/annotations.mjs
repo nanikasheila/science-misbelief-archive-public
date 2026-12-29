@@ -1,7 +1,7 @@
 import {csvFiles} from './public-data.mjs';
 import {scopes} from './comparison.mjs';
 import {publicationOutcomes} from './publications.mjs';
-import {stages,evidenceRelations,supportPaths} from './evidence.mjs';
+import {stages,evidenceRelations,supportPaths,intentFindings} from './evidence.mjs';
 
 export const escapeHTML = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const esc=escapeHTML;
@@ -37,11 +37,15 @@ export function evidencePanel(c) {
   const url=values=>'../explore.html?'+esc(new URLSearchParams({view:'evidence',...values}));
   const steps=Object.entries(stages).map(([key,label])=>
     '<div><dt>'+label+'</dt><dd>'+esc(e[key].note)+cite(e[key].sources)+'</dd></div>').join('');
+  const findings=e.findings?'<h3>調査での故意の扱い</h3><dl class="evidence-notes evidence-findings">'+
+    e.findings.map(r=>'<div><dt><a href="'+url({intent:r.intent})+'" title="'+esc(intentFindings[r.intent])+'">'+
+      esc(r.intent)+'</a></dt><dd>'+esc(r.note)+cite(r.sources)+'</dd></div>').join('')+
+    '</dl><h3>出典の照合</h3>':'';
   const checks=e.checks.map(row=>'<div><dt><a href="'+url({relation:row.relation})+'" title="'+
     esc(evidenceRelations[row.relation])+'">'+esc(row.relation)+'</a></dt><dd>'+esc(row.note)+cite(row.sources)+'</dd></div>').join('');
   return '<section class="evidence-box" aria-labelledby="evidence"><div class="evidence-heading">'+
     '<h2 id="evidence">判断の変化</h2>'+(e.path?'<a href="'+url({path:e.path})+'" title="'+esc(supportPaths[e.path])+'">'+esc(e.path)+'</a>':'')+
-    '</div><dl class="evidence-steps">'+steps+'</dl><dl class="evidence-notes" aria-label="出典どうしの関係">'+checks+'</dl>'+
+    '</div><dl class="evidence-steps">'+steps+'</dl>'+findings+'<dl class="evidence-notes" aria-label="出典どうしの関係">'+checks+'</dl>'+
     '<a href="'+url({case:c.slug})+'">別の記事と判断の根拠を比べる →</a></section>';
 }
 
@@ -72,6 +76,20 @@ export function sourceHTML(text,inline) {
 const dictionary=(id,definitions,counts)=>`<dl class="glossary">${Object.entries(definitions).map(([name,desc],i)=>
   `<div id="${id}-${i+1}"><dt>${esc(name)}${counts?` <span>${counts(name).toLocaleString('ja-JP')}</span>`:''}</dt><dd>${esc(desc)}</dd></div>`).join('')}</dl>`;
 
+function findingsIndex(items) {
+  const records=items.filter(a=>a.evidence.findings);
+  if(!records.length) return '';
+  const link=entry=>'explore.html?view=evidence&amp;'+esc(new URLSearchParams(entry));
+  return `<h3 id="findings">研究不正の認定と故意</h3>
+    <p><a href="${link({type:'研究不正の認定'})}">研究不正の認定を扱う${records.length}件の記事</a>から、調査結果を行為や対象者ごとに分けて${records.flatMap(a=>a.evidence.findings).length}行に整理しました。下の数は該当する記事数です。行為や対象者によって判断が異なる場合、同じ記事が複数の区分に入ります。</p>
+    <dl class="glossary">${Object.entries(intentFindings).map(([intent,desc])=>{
+      const n=records.filter(a=>a.evidence.findings.some(r=>r.intent===intent)).length;
+      const label=n?'<a href="'+link({intent})+'">'+esc(intent)+'</a>':esc(intent);
+      return `<div><dt>${label} <span>${n}</span></dt><dd>${esc(desc)}</dd></div>`;
+    }).join('')}</dl>
+    <p><code>findings.csv</code> と JSON の <code>evidence.findings</code> には区分、対象と判断の説明、出典番号があります。<code>intent</code> と <code>note</code> を一緒に読んでください。</p>`;
+}
+
 function evidenceIndex(articles) {
   const items=articles.filter(a=>a.evidence);
   if(!items.length) return '';
@@ -85,7 +103,7 @@ function evidenceIndex(articles) {
     dictionary('relation',evidenceRelations,name=>pairings.filter(r=>r.relation===name).length)+
     '<p><code>evidence.csv</code> は「当初」「転機」「現在」と、2項目ずつ照合した根拠を1行ずつ収録します。'+
     '<code>path</code> は「後に支持」の経緯、<code>relation</code> は出典どうしの関係です。'+
-    '<code>slug</code> と各出典番号で <code>sources.csv</code> と照合できます。</p>';
+    '<code>slug</code> と各出典番号で <code>sources.csv</code> と照合できます。</p>'+findingsIndex(items);
 }
 
 function publicationIndex(articles) {
@@ -153,6 +171,6 @@ export function dataPage(data) {
   <h2 id="reuse">利用について</h2>
   <p>本文のライセンスは未決定です。公開データの提供による新たなライセンスの付与はありません。引用先の資料の権利は各提供元に従います。</p>
   </article><aside class="toc" aria-label="このページの目次"><details open><summary>このページの目次</summary>
-    <a href="#download">ダウンロード</a><a href="#outcomes">類型の定義</a>${confirmed.some(a=>a.evidence)?'<a href="#evidence">判断の変化と照合</a>':''}<a href="#sources">出典の確認範囲</a>${papers.length?'<a href="#publications">論文別の確認記録</a>':''}<a href="#comparison">年表・年差・地域</a><a href="#reviews">再評価履歴</a><a href="#reuse">利用について</a>
+    <a href="#download">ダウンロード</a><a href="#outcomes">類型の定義</a>${confirmed.some(a=>a.evidence)?'<a href="#evidence">判断の変化と照合</a>':''}${confirmed.some(a=>a.evidence?.findings)?'<a href="#findings">研究不正と故意</a>':''}<a href="#sources">出典の確認範囲</a>${papers.length?'<a href="#publications">論文別の確認記録</a>':''}<a href="#comparison">年表・年差・地域</a><a href="#reviews">再評価履歴</a><a href="#reuse">利用について</a>
   </details></aside></div></main>`;
 }

@@ -144,3 +144,25 @@ test('network distinguishes editorial directions, automatic links and subject ch
     for(const e of related) assert(e.out||e.back||e.reasons?.length,a.slug+' comparison reason');
   }
 });
+test('misconduct filters select the article without dropping the other findings or either pin', async()=>{
+  const cases=articles.filter(a=>a.types.includes('研究不正の認定'));
+  assert(cases.length>0);
+  assert.deepEqual(articles.filter(a=>a.evidence?.findings?.length),cases);
+  const filter=intent=>X.evidenceList(articles,articles,{case:'stap-cells',pair:'continental-drift',intent},definitions);
+  for(const intent of Object.keys(definitions.intentFindings)) {
+    const {filtered,left,right}=filter(intent);
+    assert.deepEqual(filtered,cases.filter(a=>a.evidence.findings.some(f=>f.intent===intent)));
+    assert.equal(left.slug,'stap-cells');
+    assert.equal(right.slug,'continental-drift');
+  }
+  for(const key of ['__proto__','not a label','constructor']) assert.deepEqual(filter(key),filter(''));
+  const stap=byId.get('stap-cells');
+  assert(filter('認定に至らず').filtered.includes(stap));
+  assert(filter('故意を認定').filtered.includes(stap));
+  assert(X.select(articles,{q:'故意を認定'},find).includes(stap));
+  assert(X.searchIndex([stap])[stap.slug].text.includes(stap.evidence.findings[1].note));
+  const {exportData}=await import('../scripts/public-data.mjs');
+  const csv=exportData(records).get('data/findings.csv');
+  assert.equal(csv.trim().split('\r\n').length,cases.flatMap(a=>a.evidence.findings).length+1);
+  assert(csv.includes('"stap-cells","認定に至らず","'+stap.evidence.findings[1].note+'","7"'));
+});

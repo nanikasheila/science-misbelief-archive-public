@@ -90,3 +90,12 @@ PNASは2006年、別誌の論文と図や本文が大きく重なり、先行論
 - 10｜2008｜ACS Nano｜[Bottom-Up Engineering of Peptide Cell Translocators Based on Environmentally Modulated Quadrupole Switches](https://europepmc.org/article/MED/19206548)｜[撤回の書誌](https://europepmc.org/article/MED/43076599)
 - 11｜2009｜Drug Discovery Today｜[Is there a case for selectively promiscuous anticancer drugs?](https://europepmc.org/article/MED/19038361)｜処理未確認
 - 12｜2009｜Trends in Pharmacological Sciences｜[Selective antagonism of anticancer drugs for side-effect removal](https://europepmc.org/article/MED/19595465)｜処理未確認
+
+## 判断の変化（Evidence）
+
+- 当初: 複数の論文が新たな化合物の合成や測定の結果を報告した。[1]
+- 転機: 米研究公正局は画像の複製や表示変更などを認定した。本人は認定と措置案を争った。[1][3]
+- 現在: 審理では、仮に画像を他人が作成していても、検証せず自分の研究成果として繰り返し報告した責任が問われた。[3]
+- 故意の扱い: 複数の要件を併記｜米研究公正局は新規化合物の報告や画像などについて故意、認識または重大な注意不足とした。審理では、本人が画像を作成したかとは別に、確認を欠いた報告も検討された。[1][3]
+- 照合: 問いの違い｜2006年に掲載誌が撤回した理由は他誌の論文との重複と参照の欠如。後の米研究公正局の認定とは調べた内容が違う。[1][2]
+- 照合: 史料の照合｜審判官が検討した当事者の主張と、米研究公正局が公示した審理後の処理を照合した。[3][1]

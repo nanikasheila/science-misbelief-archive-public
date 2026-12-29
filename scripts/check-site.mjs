@@ -102,7 +102,7 @@ for(const c of archive.cases){
  if(c.evidence) {
    const block=article.match(/<section class="evidence-box"[^>]*>([\s\S]*?)<\/section>/)?.[1]??'';
    const cited=[...block.matchAll(/href="#source-(\d+)"/g)].map(m=>+m[1]);
-   const rows=[...Object.keys(stages).map(k=>c.evidence[k]),...c.evidence.checks];
+   const rows=[...Object.keys(stages).map(k=>c.evidence[k]),...(c.evidence.findings??[]),...c.evidence.checks];
    assert.deepEqual(cited,rows.flatMap(row=>row.sources),c.slug+' evidence citations');
    assert(block.includes('view=evidence&amp;case='+c.slug+'"'),c.slug+' evidence navigation');
  }

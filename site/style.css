@@ -361,6 +361,8 @@ label .icon { position:absolute; pointer-events:none; color:#455959 }
 .evidence-heading a { color:#804415; font-size:.86rem; font-weight:600 }
 .evidence-box { margin:1.7rem 0; font-size:.95rem; line-height:1.85 }
 .prose .evidence-heading h2 { margin:0; font-size:1.23rem }
+.prose .evidence-box h3 { margin:1em 0 .3em; font-size:1rem }
+.evidence-notes.evidence-findings { padding:0 .65rem; border-left:3px solid #98613a; background:#fbf5ed }
 .evidence-box>a { display:inline-block; font-size:.88rem; font-weight:600; margin-top:.45rem }
 .evidence-steps { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:3px; margin:.85rem 0; border-radius:10px; overflow:hidden }
 .evidence-steps>div { padding:1rem; background:#edf0ed }

@@ -77,3 +77,12 @@ National Academiesは、内部告発者が受けた圧力や職への影響も�
 
 - 1｜2004｜Science｜[Evidence of a Pluripotent Human Embryonic Stem Cell Line Derived from a Cloned Blastocyst](https://europepmc.org/article/MED/14963337)｜[撤回の書誌](https://europepmc.org/article/MED/16410485)
 - 2｜2005｜Science｜[Patient-Specific Embryonic Stem Cells Derived from Human SCNT Blastocysts](https://europepmc.org/article/MED/15905366)｜[撤回の書誌](https://europepmc.org/article/MED/16410485)
+
+## 判断の変化（Evidence）
+
+- 当初: 黄禹錫らは患者ごとにヒトES細胞が得られるとする報告を発表した。[1][8]
+- 転機: 内部からの告発などを経て、ソウル大学の調査が2004年と2005年の報告の根拠を覆した。[1]
+- 現在: 2編は撤回された。データを作る側と論文を執筆する側の責任を、異なる大学がそれぞれの基準で検討した。[1][8]
+- 故意の扱い: 資料では不明｜ソウル大学が2編のデータの捏造を認定したと機関解説が伝える。本人の説明も紹介されるが、委員会が各人の故意をどう判断したかはこの解説では特定できない。[1]
+- 故意の扱い: 認定に至らず｜Parkによると、ピッツバーグ大学は米国側の共著者Schattenの捏造・改ざんへの関与や、意図的な見過ごしを立証できなかった。著者としての責任は別に問われた。[8]
+- 照合: 問いの違い｜2編を裏付けるデータの真偽と、米国側の共著者が何を知っていたかは別の調査事項だった。[1][8]

@@ -130,3 +130,14 @@ ScienceとNatureで交わされた議論をたどった研究は、Schönと黄�
 - 33｜2000｜Advanced Materials｜[Electron Transport in Fluorinated Copper-Phthalocyanine](https://api.crossref.org/works/10.1002/1521-4095%28200010%2912%3A20%3C1539%3A%3Aaid-adma1539%3E3.0.co%3B2-s)｜[懸念表明の書誌](https://api.crossref.org/works/10.1002/adma.200390130)
 - 34｜2001｜physica status solidi (b)｜[New Phenomena in High Mobility Organic Semiconductors](https://api.crossref.org/works/10.1002/1521-3951%28200108%29226%3A2%3C257%3A%3Aaid-pssb257%3E3.0.co%3B2-c)｜処理未確認
 - 35｜2001｜physica status solidi (b)｜[Band-Like Charge Transport in C60 Single Crystals](https://api.crossref.org/works/10.1002/%28sici%291521-3951%28200105%29225%3A1%3C209%3A%3Aaid-pssb209%3E3.0.co%3B2-t)｜処理未確認
+
+## 判断の変化（Evidence）
+
+- 当初: 異なる実験のグラフが似ていた。2002年6月の報道時点では、なぜそうなったのかは分からなかった。[9]
+- 転機: 作図用のデータと説明を照合した委員会は、24件の疑義のうち16件でSchönの研究不正を認定した。[1]
+- 現在: 件数は調べた疑義の単位で読む。曲線の作り方とその曲線が公表されたかどうかは、別々に確かめる必要があった。[1]
+- 故意の扱い: 故意を認定｜付録Eの疑義XとXIIでは、Schönが意図的なデータ捏造を認めたと委員会が明記し、いずれも不正と認定した。[1]
+- 故意の扱い: 複数の要件を併記｜疑義Iのデータの置き換えは、意図的または重大な注意不足によると判断した。不正と認定された16件の一つだが、故意に絞った判断ではない。[1]
+- 故意の扱い: 認定に至らず｜疑義XIの曲線については、本人が意図的な捏造を認めても、公表データとの対応を確定できず研究不正の認定を見送った。[1]
+- 照合: 史料の照合｜6月時点で報じられた疑義と、委員会が調査後に下した判断を比べた。[9][1]
+- 照合: 根拠の重なり｜9月の報道が伝えた16件という数字は同じ委員会に由来し、新たな不正の発見を表さない。[1][10]

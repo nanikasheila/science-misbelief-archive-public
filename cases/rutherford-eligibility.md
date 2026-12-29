@@ -74,3 +74,11 @@
 - 3｜2021｜Neuropsychopharmacology｜[Association between neuromelanin-sensitive MRI signal and psychomotor slowing in late-life depression](https://europepmc.org/article/MED/32919398)｜[撤回の告知](https://pmc.ncbi.nlm.nih.gov/articles/PMC11109102/)
 - 4｜2021｜American Journal of Geriatric Psychiatry｜[Slowed Processing Speed Disrupts Patient Expectancy in Late Life Depression](https://europepmc.org/article/MED/33250338)｜[訂正の告知](https://pmc.ncbi.nlm.nih.gov/articles/PMC9701168/)
 - 5｜2021｜American Journal of Geriatric Psychiatry｜[Association of White Matter Integrity With Executive Function and Antidepressant Treatment Outcome in Patients With Late-Life Depression](https://europepmc.org/article/MED/33551234)｜[訂正の告知](https://pmc.ncbi.nlm.nih.gov/articles/PMC9762497/)
+
+## 判断の変化（Evidence）
+
+- 当初: 参加者は全員、研究の選択基準を満たしたと報告された。[1]
+- 転機: 同意した47人のうち15人が、登録時に除外基準に関係する薬を服用していたと判明した。[1][2]
+- 現在: 参加時の条件と最終的な解析対象を分けて確認する。基準から外れた人がいたことだけで結果への影響の向きは分からない。[1][2]
+- 故意の扱い: 重大な注意不足｜米研究公正局は、参加者全員が条件を満たしたという報告を重大な注意を欠く行為と認定し、recklessly と記した。故意とは断定していない。[1]
+- 照合: 史料の照合｜撤回通知では著者らが自発的に知らせた誤りを honest errors と記す。後の研究公正局は、適格性についての虚偽報告を重大な注意不足と評価した。[1][2]

@@ -69,3 +69,11 @@ ORIは図1F〜Hで追跡ソフトの位置データの群が入れ替わり、�
 
 - 1｜2020｜eLife｜[Alcohol drinking alters stress response to predator odor via BNST kappa opioid receptor signaling in male mice](https://europepmc.org/article/MED/32692311)｜[撤回の告知](https://pmc.ncbi.nlm.nih.gov/articles/PMC8562998/)
 - 2｜2019｜Neuropsychopharmacology｜[Predator odor increases avoidance and glutamatergic synaptic transmission in the prelimbic cortex via corticotropin-releasing factor receptor 1 signaling](https://europepmc.org/article/MED/30470839)｜[撤回の告知](https://pmc.ncbi.nlm.nih.gov/articles/PMC10876657/)
+
+## 判断の変化（Evidence）
+
+- 当初: マウスの行動を位置の記録と代表画像で比較し、群によって反応に違いがあると報告した。[1][2]
+- 転機: 追跡記録を再分析すると、公表値と違う箇所があり、図1Gの比較では有意な差が消えた。[2]
+- 現在: データの群名と、代表画像がどの実験に由来するかの両方に問題があった。[1][2]
+- 故意の扱い: 複数の要件を併記｜米研究公正局は、群の表示変更などを事実を知りながら、または重大な注意を欠いて行ったとした。公示の表現は knowingly or recklessly である。[1]
+- 照合: 史料の照合｜撤回告知は図1Gで二つの値が元の記録と違ったことも記す。米研究公正局が認定した図1F〜Hでの群の入れ替えと区別する。[1][2]

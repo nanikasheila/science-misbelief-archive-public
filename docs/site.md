@@ -22,7 +22,7 @@
 | `_site/cases/*.html` | 本文、比較の視点、出典と確認範囲、目次、関連記事、再評価履歴 |
 | `_site/search-data.js` | 記事の本文とメタデータから生成する検索データ |
 | `_site/data.html` | データの読み方、類型と出典区分、ダウンロード |
-| `_site/data/` | `archive.json` と `articles`、`events`、`places`、`sources`、`history`、`links`、`publications`、`evidence` のCSV |
+| `_site/data/` | `archive.json` と `articles`、`events`、`places`、`sources`、`history`、`links`、`publications`、`evidence`、`findings` のCSV |
 
 [比較情報と出典の記録方法](comparison.md)と `scripts/public-data.mjs` を参照。データには未検証候補も含む。記事ごとの `status` を照合する。比較情報は確認済みの記事に限る。
 
@@ -42,7 +42,7 @@
 - [分野と年代の表](https://nanikasheila.github.io/science-misbelief-archive-public/coverage.html#periods)と比較画面の共通条件 `period` は、記事ごとの年表の先頭年で事例を選ぶ。`early` は1500年より前、`1500`、`1800`、`1900` は各開始年から次の区分の前年まで、`2000` は2000年以降、`undated` は年表なし。年表内の出来事に対する絞り込みは別の条件。
 - 世界地図では地域以外の絞り込みに合わせて地図と一覧を変える。数字は地域ごとの掲載事例数。重なる地域をまとめたボタンには地域数を表示し、選択で拡大する。地域別の事例は下の表に出る。地図と同じ絞り込みを、キーボード・リストから操作できる。
 - 関連図では `case` に起点、`pair` に比較先のslugを指定する。上の条件は起点に適用する。比較先はリンク先、参照元、自動推薦の別を示す。分野間の比較には分野表記の最初に一致したグループを使う。
-- 判断の変化では `case` と `pair` に[判断の記録](comparison.md#判断の変化)がある任意の2件を指定できる。`path` に経緯、`relation` に照合の区分、`path=objections` で「本人の転換」と「異論の後に支持」をまとめて指定する。選択した事例を固定し、一覧だけを絞り込める。各事例の `#evidence` からも出典番号をたどれる。
+- 判断の変化では `case` と `pair` に[判断の記録](comparison.md#判断の変化)がある任意の2件を指定できる。`path` に経緯、`intent` に[調査での故意の扱い](comparison.md#調査での故意の扱い)、`relation` に照合の区分、`path=objections` で「本人の転換」と「異論の後に支持」をまとめて指定する。選択した事例を固定し、一覧だけを絞り込める。各事例の `#evidence` からも出典番号をたどれる。
 - 出典と再評価の件数には未検証候補を含めない。全記事を含む出典・履歴はデータのページで公開する。
 - 一覧と比較はブラウザ内で動作する。JavaScriptを無効にしても各記事に年表、出典、履歴、リンクが残る。
 

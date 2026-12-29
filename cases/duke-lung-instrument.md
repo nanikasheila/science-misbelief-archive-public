@@ -121,3 +121,12 @@
 - 30｜2007｜J Immunol｜[Ambient ozone primes pulmonary innate immunity in mice](https://europepmc.org/article/MED/17878331)｜[訂正の書誌](https://doi.org/10.4049/jimmunol.1600003)
 - 31｜2012｜PLoS One｜[Iron supplementation decreases severity of allergic inflammation in murine lung](https://europepmc.org/article/MED/23029172)｜[撤回の告知](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0155387)
 - 32｜2012｜J Allergy Ther｜[Increased Nitric Oxide Production Prevents Airway Hyperresponsiveness in Caveolin-1 Deficient Mice Following Endotoxin Exposure](https://europepmc.org/article/MED/24273688)｜処理未確認
+
+## 判断の変化（Evidence）
+
+- 当初: 一つの研究室で得たとされた肺機能の測定結果が、多数の研究に使われた。[1][3]
+- 転機: 装置の出力と異なるデータや、実測されていないデータが提供されていたと認定された。[1][3]
+- 現在: 共通のデータに問題があっても掲載誌の処理は一律ではない。各論文のどの結論が影響を受けたかを照合する必要がある。[5][6][7]
+- 故意の扱い: 故意を認定｜米研究公正局は、共同研究者らに渡す測定値の改変や架空のデータの作成を、事実を知った上での意図的な不正と認定した。[1][3]
+- 照合: 史料の照合｜2019年の官報と2021年の訂正を照らし、誤っていた誌名や巻を修正した上で対象論文を区別した。[3][4]
+- 照合: 問いの違い｜個人の研究不正に関する米研究公正局の認定と、大学が政府と結んだ民事上の和解は対象も意味も異なる。[1][2]

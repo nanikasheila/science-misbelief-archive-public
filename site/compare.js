@@ -5,8 +5,10 @@ const archiveExplorer = (() => {
   const year=y=>(y<0?'紀元前':'')+Math.abs(y)+'年';
   const searchIndex=articles=>Object.fromEntries(articles.map(a=>{
     const e=a.evidence;
-    const notes=e?[e.path,e.before.note,e.turn.note,e.assessment.note,...e.checks.flatMap(c=>[c.relation,c.note])]:[];
-    return [a.slug,{title:a.title,aliases:a.aliases,meta:a.focus,text:[a.focus,...notes].join(' '),identifiers:a.identifiers}];
+    const notes=e?[e.path,e.before.note,e.turn.note,e.assessment.note,
+      ...(e.findings?.flatMap(r=>[r.intent,r.note])??[]),...e.checks.flatMap(c=>[c.relation,c.note])]:[];
+    return [a.slug,{title:a.title,aliases:a.aliases,meta:[a.focus,...(a.tags??[]),...(a.types??[])].join(' '),
+      text:[a.focus,...notes].join(' '),identifiers:a.identifiers}];
   }));
   // A pinned pair can cross disciplines. Filters change the list used to
   // pick the next case, never the evidence displayed for either pinned case.
@@ -14,12 +16,14 @@ const archiveExplorer = (() => {
     const index=new Map(articles.filter(a=>a.evidence).map(a=>[a.slug,a]));
     const path=state.path==='objections'||Object.hasOwn(definitions.supportPaths,state.path)?state.path:'';
     const relation=Object.hasOwn(definitions.evidenceRelations,state.relation)?state.relation:'';
+    const intent=Object.hasOwn(definitions.intentFindings??{},state.intent)?state.intent:'';
     const filtered=rows.filter(({evidence:e})=>e&&
       (path==='objections'?['本人の転換','異論の後に支持'].includes(e.path):!path||path===e.path)&&
+      (!intent||e.findings?.some(r=>r.intent===intent))&&
       (!relation||e.checks.some(c=>c.relation===relation)));
     const left=index.get(state.case);
     const right=left&&state.case!==state.pair?index.get(state.pair):undefined;
-    return {path,relation,filtered,left,right};
+    return {path,relation,intent,filtered,left,right};
   }
   function select(articles,filters,find) {
     const {subject,category,type,topic,place,period,q}=filters;

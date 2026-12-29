@@ -69,6 +69,7 @@
 .ex-example { font-size:.9rem; font-weight:600; margin-left:.4rem }
 .ex-evidence-tools { margin-bottom:.4rem }
 .ex-evidence-tools .ex-choice { min-width:0 }
+.ex-findings>strong { display:block; margin-top:.65rem; color:var(--muted); font-size:.85rem }
 .ex-rows>li>.ex-evidence-row { gap:.6rem; padding:1.5rem 0 }
 .ex-evidence-row .evidence-steps { margin:.1rem 0; font-size:.95rem }
 .ex-pinned { display:flex; align-items:center; gap:.5em 1em; justify-content:space-between; flex-wrap:wrap }

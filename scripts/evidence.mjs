@@ -20,6 +20,17 @@ export const evidenceRelations={
 };
 export const stages={before:'当初',turn:'転機',assessment:'現在'};
 
+// One inquiry can reach different conclusions for different figures or people.
+// These describe the language of the decision, never a score for an individual.
+export const intentFindings={
+  '故意を認定':'調査機関などが特定の行為について故意や意図的な操作を明記した。動機や、ほかの行為の故意まで示すものではない。',
+  '認識または故意':'問題となる事実を知っていたか、意図して行ったと判断した。どちらか一方に限定していない。',
+  '重大な注意不足':'注意義務を著しく怠ったなどの判断が示された。米国の reckless など、正確な表現と基準は調査ごとに異なる。',
+  '複数の要件を併記':'故意や認識のほか、重大な注意不足なども選択肢に含めて認定した。故意だけに絞れない。',
+  '認定に至らず':'別の行為や関係者について、関与や故意などを認定できなかったと資料に明記されている。',
+  '資料では不明':'不正が認定された行為のうち、故意の扱いを確認できないもの。故意がなかったという判断は含まない。'
+};
+
 export function parseEvidence(comparison,refs,section,fail) {
   if(section===undefined) return null;
   const invalid=what=>{fail('invalid 判断の変化: '+what);return null;};
@@ -42,6 +53,22 @@ export function parseEvidence(comparison,refs,section,fail) {
   for(const [key,label] of Object.entries(stages)) {
     const line=lines.shift(),prefix='- '+label+': ';
     if(!line?.startsWith(prefix)||!(result[key]=claim(line.slice(prefix.length)))) return invalid(label);
+  }
+  const findings=[],seen=new Set();
+  while(lines[0]?.startsWith('- 故意の扱い:')) {
+    if(!comparison.types.includes('研究不正の認定')) return invalid('故意の扱いは研究不正の認定に記録');
+    const [,intent,body]=lines.shift().match(/^- 故意の扱い: ([^｜]+)｜(.+)$/)??[];
+    const entry=claim(body);
+    if(!Object.hasOwn(intentFindings,intent)||!entry||seen.has(entry.note)) return invalid('故意の扱い・対象の説明・出典');
+    if(intent==='故意を認定'&&!refs.some(r=>entry.sources.includes(r.number)&&
+      ['公的調査報告','公的調査概要','調査委員会報告','原資料'].includes(r.scope)))
+      return invalid('故意を認定した機関の原資料か調査結果が必要');
+    seen.add(entry.note);
+    findings.push({intent,...entry});
+  }
+  if(findings.length) {
+    if(findings.every(row=>row.intent==='認定に至らず')) return invalid('不正が認定された行為の故意の扱いも必要');
+    result.findings=findings;
   }
   if(!lines.length) return invalid('照合が必要');
   result.checks=[];

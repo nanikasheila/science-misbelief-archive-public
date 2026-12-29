@@ -8,7 +8,7 @@
   const tabs=Array.from(panel.querySelectorAll('[data-view]'));
   const fields=['q','subject','category','type','topic','place','period'];
   const options={timeline:['band','year','newest'],map:[],network:['case','pair','kind','cross'],
-    intervals:['span','length','asc'],evidence:['path','relation','case','pair'],sources:['scope'],reviews:[]};
+    intervals:['span','length','asc'],evidence:['path','intent','relation','case','pair'],sources:['scope'],reviews:[]};
   const {articles,definitions}=data;
   const find=archiveFinder.prepare(X.searchIndex(articles));
   let state,view,mapObserver;
@@ -249,7 +249,11 @@
     const list=make('dl','evidence-notes',...a.evidence.checks.map(r=>div('',
       make('dt','',r.relation),make('dd','',r.note,citations(a,r.sources)))));
     list.setAttribute('aria-label','出典どうしの関係');
-    return list;
+    if(!a.evidence.findings) return list;
+    const findings=make('dl','evidence-notes evidence-findings',...a.evidence.findings.map(r=>div('',
+      make('dt','',r.intent),make('dd','',r.note,citations(a,r.sources)))));
+    findings.setAttribute('aria-label','調査での故意の扱い');
+    return div('ex-findings',b('調査での故意の扱い'),findings,b('出典の照合'),list);
   }
   function evidenceSteps(a) {
     return make('dl','evidence-steps',...Object.entries(definitions.stages).map(([key,label])=>{
@@ -261,18 +265,25 @@
     return div('ex-item-title',sub(a),a.evidence.path?tag(a.evidence.path):typeTags(a),article(a,'#evidence'));
   }
   function evidence(rows) {
-    const {path,relation,filtered,left,right}=X.evidenceList(rows,articles,state,definitions);
+    const {path,intent,relation,filtered,left,right}=X.evidenceList(rows,articles,state,definitions);
     const paths=definitions.supportPaths,kinds=definitions.evidenceRelations;
     heading('何を根拠に判断が変わったか',filtered.length+' / '+rows.length+'事例',
       small('出典を照合した事例を掲載。番号から各記事の資料へ移れます。',
         link('data.html#evidence','経緯と出典の読み方')));
-    const tools=div('ex-tools ex-evidence-tools',
-      choice('path','後に支持された経緯',[['','すべての経緯'],['objections','異論の記録あり'],
-        ...Object.keys(paths).map(k=>[k,k])],path,(path,id)=>update({path},id)),
-      choice('relation','出典どうしの関係',[['','出典の関係すべて'],...Object.keys(kinds).map(k=>[k,k])],
+    const tools=div('ex-tools ex-evidence-tools');
+    if(path||(!intent&&rows.some(a=>a.evidence?.path))) tools.append(
+      choice('path','後に支持された経緯',[['','支持の経緯で絞る'],['objections','異論の記録あり'],
+        ...Object.keys(paths).map(k=>[k,k])],path,(path,id)=>update({path},id)));
+    if(intent||(!path&&rows.some(a=>a.evidence?.findings))) tools.append(
+      choice('intent','調査での故意の扱い',[['','故意の扱いで絞る'],...Object.keys(definitions.intentFindings).map(k=>[k,k])],
+        intent,(intent,id)=>update({intent},id)));
+    tools.append(choice('relation','出典どうしの関係',[['','出典の関係すべて'],...Object.keys(kinds).map(k=>[k,k])],
         relation,(relation,id)=>update({relation},id)));
     output.append(tools);
     if(path) output.append(small(path==='objections'?'「本人の転換」と「異論の後に支持」の両方を表示します。':paths[path]));
+    if(intent||state.type==='研究不正の認定') output.append(small(
+      intent?definitions.intentFindings[intent]:'一つの調査でも、行為や関係者によって故意の判断が異なることがあります。',
+      ' ',link('data.html#findings','区分の定義と件数')));
     if(relation) output.append(small(kinds[relation]));
     if(!left) {
       const examples=['continental-drift','helicobacter-pylori'];
@@ -567,7 +578,12 @@
   }
   function filter() {
     const keep=view==='evidence'?{...state,p:''}:{};
-    change({...keep,view,...currentFields()},{replace:true});
+    const fields=currentFields();
+    if(fields.type!==state.type&&fields.type) {
+      if(fields.type==='研究不正の認定') delete keep.path;
+      if(fields.type==='後に支持') delete keep.intent;
+    }
+    change({...keep,view,...fields},{replace:true});
   }
   for (const tab of tabs) tab.addEventListener('click',event=>{
     if (event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey) return;

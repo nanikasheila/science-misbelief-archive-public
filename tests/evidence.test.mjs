@@ -56,3 +56,22 @@ test('known shared works cannot be independent even under alternate identifiers,
   }
   check('https://doi.org/10.1234/abc','https://doi.org/10.1234/abcd');
 });
+test('intent is a cited finding about a particular act, with stricter sourcing for intentional misconduct',()=>{
+  const type={types:['研究不正の認定']};
+  const findings=['故意を認定｜図の差し替え。[2][3]','故意を認定｜図の転用。[2]','認定に至らず｜別の図。[1]'];
+  const insert=rows=>original.split('\n').slice(1,-1).concat(rows.map(r=>'- 故意の扱い: '+r),original.split('\n').at(-1)).join('\n');
+  const ok=insert(findings);
+  const {findings:result}=read(ok,type);
+  assert.deepEqual(result[0],{intent:'故意を認定',note:'図の差し替え。',sources:[2,3]});
+  assert.equal(result.length,3);
+  assert.equal(result[2].intent,'認定に至らず');
+  assert.throws(()=>read(ok,{types:['未決着']}),/研究不正の認定/);
+  for(const row of ['constructor｜図。[2]','故意｜図。[2]','資料では不明｜[2]','資料では不明｜説明。','資料では不明｜説明。[9]',
+    '資料では不明｜説明。[4]','資料では不明｜図の転用。[3]',findings[0]]) {
+    assert.throws(()=>read(insert([...findings,row]),type),/故意の扱い/);
+  }
+  for(const src of ['[3]','[1][3]']) {
+    assert.throws(()=>read(insert(['故意を認定｜捏造。'+src]),type),/原資料か調査結果/);
+  }
+  assert.throws(()=>read(insert([findings[2]]),type),/行為の故意/);
+});

@@ -137,3 +137,13 @@
 - 40｜2010｜Chemistry – A European Journal｜[Confinement Effect of Organic Nanotubes Toward Green Fluorescent Protein (GFP) Depending on the Inner Diameter Size](https://doi.org/10.1002/chem.200903413)｜[撤回の書誌](https://doi.org/10.1002/chem.202403110)
 - 41｜2009｜Chemistry of Materials｜[Supramolecular Nanotube Hydrogels: Remarkable Resistance Effect of Confined Proteins to Denaturants](https://doi.org/10.1021/cm903108h)｜[撤回の書誌](https://doi.org/10.1021/acs.chemmater.4c03029)
 - 42｜2007｜Langmuir｜[Self-Assembly and Thermal Phase Transition Behavior of Unsymmetrical Bolaamphiphiles Having Glucose-and Amino-Hydrophilic Headgroups](https://doi.org/10.1021/la063542o)｜[撤回の書誌](https://doi.org/10.1021/acs.langmuir.4c04133)
+
+## 判断の変化（Evidence）
+
+- 当初: 電子顕微鏡写真に付けた目盛りや説明から、写った構造の大きさや試料の種類が分かるはずだった。[1][2]
+- 転機: 産総研が61編を調べ、物差しの長さを変えたり写真の一部を別の構造物として示したりした42編で不正を認定した。[1][2]
+- 現在: 画像に違いが見つかったすべての論文で不正とされたわけではない。取り下げの勧告と掲載誌で実際に行われた処理も分けて追える。[1][2][6]
+- 故意の扱い: 資料では不明｜産総研は42編の不正を認定したが、図ごとの故意に関する判断は公表資料では区別できない。[1][2]
+- 故意の扱い: 認定に至らず｜不正を認定しなかったうちの14編には不注意による可能性もある相違があり、修正の依頼を勧告した。[1][2]
+- 照合: 根拠の重なり｜文部科学省の事案概要と産総研の公表資料は、同じ61編を対象にした調査の記録である。[1][2]
+- 照合: 史料の照合｜産総研の別紙32番と掲載誌の取下げ告知を対応させ、図2cの試料表示とスケールバーの問題を照合した。[2][6]

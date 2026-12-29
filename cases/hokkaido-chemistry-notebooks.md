@@ -78,3 +78,12 @@
 - 3｜2019｜Journal of the American Chemical Society｜[Asymmetric Synthesis of α-Aminoboronates via Rhodium-Catalyzed Enantioselective C(sp³)−H Borylation](https://doi.org/10.1021/jacs.9b12013)｜[撤回の書誌](https://doi.org/10.1021/jacs.2c05464)
 - 4｜2020｜Science｜[Asymmetric remote C–H borylation of aliphatic amides and esters with a modular iridium catalyst](https://doi.org/10.1126/science.abc8320)｜[撤回の書誌](https://doi.org/10.1126/science.abq4856)
 - 5｜2021｜KIMIKA｜[An Introductory Overview of C–H Bond Activation/Functionalization Chemistry with Focus on Catalytic C(sp³)–H Bond Borylation](https://doi.org/10.26534/kimika.v32i1.70-109)｜[撤回の報告](https://www.hokudai.ac.jp/news/pdf/230920_news.pdf)
+
+## 判断の変化（Evidence）
+
+- 当初: 筆頭著者は論文に使った実験結果をノートとは別の紙に記録したと説明した。[1]
+- 転機: 調査では別紙が提出されず、提出された実験記録と論文の比較で値の改変も確認された。[1][2]
+- 現在: 北海道大学が不正を認定した5編は、調査中に著者からの申し出で撤回された。大学が取り下げを勧告したわけではない。[1][2]
+- 故意の扱い: 故意を認定｜大学は、記録したという別紙が提出されなかったことや研究室での指導状況などから、筆頭著者による故意の捏造・改ざんを認定した。[1][2]
+- 故意の扱い: 認定に至らず｜責任著者の不正への関与は認定されなかった。大学は別に、責任著者としての確認と監督に重大な不備があったと判断した。[1]
+- 照合: 根拠の重なり｜文部科学省の概要と北海道大学の報告書は同じ調査を伝える。筆頭著者と責任著者には異なる判断が示された。[1][2]
