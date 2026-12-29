@@ -30,7 +30,10 @@ function inline(text) {
     if (m[1]) result += `<a href="${href(m[2])}"${/^https?:/.test(m[2]) ? ' rel="noreferrer"' : ''}>${esc(m[1])}</a>`;
     else if (m[3]) result += `<strong>${esc(m[3])}</strong>`;
     else if (m[4]) result += `<code>${esc(m[4])}</code>`;
-    else result += `<a class="citation" href="#source-${m[5]}" aria-label="出典 ${m[5]}">[${m[5]}${m[6] ? ': '+esc(m[6].trim()) : ''}]</a>`;
+    else {
+      const label=m[5]+(m[6] ? ': '+esc(m[6].trim()) : '');
+      result += `<a class="citation" href="#source-${m[5]}" aria-label="出典 ${label}">[${label}]</a>`;
+    }
     end = m.index + m[0].length;
   }
   return result + esc(text.slice(end));

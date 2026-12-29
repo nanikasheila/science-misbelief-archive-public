@@ -1,5 +1,5 @@
 import {loadArchive} from './archive.mjs';
-import {matchCandidates,recordKeys} from './identity.mjs';
+import {matchCandidates,recordKeys,sourceKey} from './identity.mjs';
 import {collectOnline,monitor} from './literature.mjs';
 import {monitorReports} from './check-reports.mjs';
 import {reviewQueue} from './review.mjs';
@@ -67,6 +67,49 @@ function parseCandidates(input) {
   return records;
 }
 
+// A single published notice may cover several originals. Keep its complete
+// bibliography, but require a link to the specific original on each row.
+function checkPaperNotices(out,cases) {
+  const papers=new Map(cases.map(c=>[c.slug,c.publications?.items]));
+  const aliases=new Map(out.matched.flatMap(w=>w.identifiers.map(k=>[k,w.identifiers])));
+  const shared=new Map();
+  out.sharedNotices=[];
+  out.versions=out.versions.filter(work=>{
+    const items=work.sources.map(n=>papers.get(work.slug)[n-1]);
+    if(!items.every(p=>work.identifiers.includes(sourceKey(p.noticeUrl))&&
+        !work.identifiers.includes(sourceKey(p.url)))) return true;
+    out.sharedNotices.push(work);
+    for(const key of work.identifiers) shared.set(work.slug+':'+key,items);
+    return false;
+  });
+  for(const row of out.alerts) {
+    const item=papers.get(row.slug)[row.number-1];
+    const expected=item.outcome==='撤回'?/retract|withdraw/i:/correction|corrigendum|erratum/i;
+    const group=shared.get(row.slug+':'+row.identifiers[0]);
+    // A same-DOI withdrawal, or a normal one-to-one notice.
+    if(!group) {
+      if(!item.evidence||row.links.some(l=>!expected.test(l.type)||!l.citedAs.includes(row.number))) row.review=true;
+      continue;
+    }
+    const targets=new Set();
+    for(const link of row.links) {
+      const ids=recordKeys(link);
+      const target=group.find(p=>{
+        const key=sourceKey(p.url);
+        return ids.length&&ids.every(id=>(aliases.get(key)??[key]).includes(id));
+      });
+      if(!target||target.outcome!==item.outcome||link.relation!=='issued'||!expected.test(link.type)) {
+        row.review=true;
+      } else {
+        targets.add(target.number);
+      }
+    }
+    if(!targets.has(row.number)) row.review=true;
+  }
+  out.counts.review=out.alerts.filter(a=>a.review).length;
+  out.counts.sharedNotices=out.sharedNotices.length;
+}
+
 export async function research(root,command,args,{stream=process.stdin,...services}={}) {
   const {options,positionals}=parseArgs(command,args);
   const archive=loadArchive(root);
@@ -107,15 +150,7 @@ export async function research(root,command,args,{stream=process.stdin,...servic
       const list=publicationSources(cases);
       requireValue(list.length,'指定の範囲に論文別の確認記録がありません');
       const out=await monitor(list,{...services,previous});
-      // A link to a different row of this case is not evidence for this pair.
-      // Crossref sometimes points back to the original DOI for a withdrawal.
-      const papers=new Map(cases.map(c=>[c.slug,c.publications?.items]));
-      for(const row of out.alerts) {
-        const item=papers.get(row.slug)[row.number-1];
-        const expected=item.outcome==='撤回'?/retract|withdraw/i:/correction|corrigendum|erratum/i;
-        if(!item.evidence||row.links.some(l=>!expected.test(l.type)||!l.citedAs.includes(row.number))) row.review=true;
-      }
-      out.counts.review=out.alerts.filter(a=>a.review).length;
+      checkPaperNotices(out,cases);
       out.referenceKind='paper';
       out.guidance='number は論文番号です。原報や通知に識別子がある場合だけ照合します。記録した処理や論文番号と通知が合わない場合も review に含めます。別途、掲載誌の告知と調査報告を確認してください。';
       out.unlinkedRows=list.flatMap(c=>c.references.filter(r=>!recordKeys(r).some(k=>/^(doi|pmid|pmcid):/.test(k)))

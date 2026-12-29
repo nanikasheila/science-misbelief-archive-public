@@ -2,17 +2,17 @@
 
 - 年代: 2004–2006年
 - 分野: 幹細胞研究、研究倫理
-- 検索語: ファンウソク, ヒトES細胞, 幹細胞, 論文捏造
+- 検索語: ファンウソク, ヒトES細胞, 幹細胞, 論文捏造, 黄禹錫事件, 黄教授, 研究倫理, 懸念表明
 - カテゴリ: 意図的な捏造・不正, 社会的・政治的圧力
 - 事例区分: 研究不正
 - 類型: 研究不正の認定
 - 比較軸: 記録と原データ
 - 比較の焦点: 一つの研究グループの複数の成果をどう切り分けるか
 - 関連地域: KR[1]
-- 年表: 2004 最初の論文を発表[1] | 2006 対象の二論文を撤回[1]
-- 年差: 1→2 公表から撤回
+- 年表: 2004 最初の論文を発表[1][2] | 2005 2編目を発表[1][3] | 2005 12月に両論文への懸念表明を電子公開[5] | 2006 1月に両論文の撤回通知を電子公開[6]
+- 年差: 1→4 公表から撤回
 - 検証状態: 出典確認済み
-- 最終確認日: 2026-09-30
+- 最終確認日: 2026-12-29
 
 ## 概要（Overview）
 
@@ -28,7 +28,9 @@
 
 ## 反証と終息（Refutation）
 
-2005年に疑義が拡大し、ソウル大学の調査とScienceの撤回へ進んだ。撤回によって当該2論文をヒト核移植ES細胞作製の根拠として利用できなくなった。[1] ただし同じ研究グループの別成果を自動的に否定することはできず、イヌのクローンSnuppyの検証は区別される。
+2005年に疑義が拡大し、ソウル大学が調査した。[1] 両原報の書誌には12月16日号の訂正欄への参照がある。Science編集長による2編への懸念表明は12月22日、撤回通知は翌年1月12日に電子公開された。両方とも冊子では2006年1月号に載るため、巻号だけでは年をまたいだ順序が見えにくい。[2][3][4][5][6]
+
+撤回により、この2編をヒト核移植ES細胞の作製成功の根拠にはできなくなった。イヌのクローンSnuppyについては別に検証された。[1]
 
 ## 社会的影響（Impact）
 
@@ -50,7 +52,23 @@ National Academiesは、内部告発者が受けた圧力や職への影響を�
 ## 出典（Sources）
 
 1. 〔機関解説〕National Academies of Sciences, Engineering, and Medicine（2017）[Fostering Integrity in Research, Appendix D: Case Studies](https://www.nationalacademies.org/read/21896/chapter/21), pp.271–274、Hwang Woo-Sukの項。公的学術機関の事例分析であり、ソウル大学調査報告そのものではない。2論文、捏造認定、撤回、卵子・内部告発・共同著者の問題の本文を確認。
+2. 〔書誌のみ〕[Hwangら、Science 303巻（2004年、撤回済み）](https://europepmc.org/article/MED/14963337)。2004年の原報。訂正欄、懸念表明、撤回への書誌上の参照を確認。
+3. 〔書誌のみ〕[Hwangら、Science 308巻（2005年、撤回済み）](https://europepmc.org/article/MED/15905366)。2005年の原報。両原報の書誌に同じ2005年12月16日付の訂正欄が載る。
+4. 〔書誌のみ〕Science 310巻1769ページ、[Corrections and Clarifications](https://doi.org/10.1126/science.310.5755.1769)。巻号とページを確認。個別の訂正内容は未確認。
+5. 〔書誌のみ〕[Kennedy、Editorial Expression of Concern](https://europepmc.org/article/MED/16373531)。電子公開2005年12月22日、2006年1月6日号。両原報が対象であることを収録書誌とCrossrefで確認。
+6. 〔書誌のみ〕[Kennedy、Editorial Retraction](https://europepmc.org/article/MED/16410485)。電子公開2006年1月12日、2006年1月20日号。2編の原報と1件の通知をPMID、DOIで双方向に照合。
 
 ## 留保・未確認事項（Limitations）
 
-一次調査報告の全添付資料とScience撤回告知の本文は今回未確認。機関による詳細な二次整理を根拠にした記事である。刑事手続、被害額、関係者の心理や動機には結論を出さない。
+ソウル大学の全添付資料、訂正欄と各通知の本文は今回未確認。書誌で照合した対象と公表順を、National Academiesが記述した不正認定の経緯と区別した。訂正欄の内容や刑事手続、被害額、関係者の動機は判定していない。[1][2][3][4][5][6]
+
+## 再評価履歴（Review History）
+
+- 2026-12-29 両原報と懸念表明・撤回の書誌を照合し、電子公開日と冊子の日付を区別した。2編をまとめた撤回を論文ごとに記録した。[2][3][4][5][6]
+
+## 論文別の確認記録（Publication Checks）
+
+2026-12-29 全2編[2][3][6]
+
+- 1｜2004｜Science｜[Evidence of a Pluripotent Human Embryonic Stem Cell Line Derived from a Cloned Blastocyst](https://europepmc.org/article/MED/14963337)｜[撤回の書誌](https://europepmc.org/article/MED/16410485)
+- 2｜2005｜Science｜[Patient-Specific Embryonic Stem Cells Derived from Human SCNT Blastocysts](https://europepmc.org/article/MED/15905366)｜[撤回の書誌](https://europepmc.org/article/MED/16410485)

@@ -367,6 +367,44 @@ test('paper monitoring uses a separate namespace, reports journal-only rows and 
   const result=await research(root,'review',['--stdin'],{stream:Readable.from([JSON.stringify(out)])});
   assert.match(JSON.stringify(result),/論文番号別の関連書誌の確認 \[3\]/);
 });
+test('joint notices are not duplicate originals and must explicitly cover each listed paper',async t=>{
+  const root=describedFixture(t);
+  const shared=withPapers().replace('https://example.invalid/title)｜処理未確認',
+    'https://europepmc.org/article/MED/222)｜[撤回の書誌](https://doi.org/10.1234/note)');
+  write(root,'cases/alpha.md',shared);
+  const run=async (targets,direction='update-to')=>{
+    const request=async url=>{
+      if(url.includes('europepmc')) return {resultList:{result:[
+        {source:'MED',id:'222',doi:'10.1234/second',title:'Another work'}
+      ]}};
+      const DOI=decodeURIComponent(url.split('/works/')[1]);
+      const item={DOI,title:['Example']};
+      if(DOI==='10.1234/note') item[direction]=targets.map(doi=>({type:'retraction',DOI:'10.1234/'+doi}));
+      return {message:item};
+    };
+    return research(root,'monitor',['--papers','alpha'],{request,pause:async()=>{}});
+  };
+  const flagged=out=>out.alerts.filter(a=>a.review).map(a=>a.number).sort();
+  const both=await run(['main','second']);
+  assert.equal(both.counts.sharedNotices,1);
+  assert.deepEqual(both.sharedNotices[0].sources.toSorted(),[1,2]);
+  assert.deepEqual(both.versions,[]);
+  assert.deepEqual(flagged(both),[]);
+  assert.deepEqual(flagged(await run(['main'])),[2]);
+  for(const extra of ['unknown','rep','note']) {
+    assert.deepEqual(flagged(await run(['main','second',extra])),[1,2]);
+  }
+  assert.deepEqual(flagged(await run(['main','second'],'updated-by')),[1,2]);
+  write(root,'cases/alpha.md',shared.replace('｜[撤回の書誌]','｜[訂正の書誌]'));
+  assert.deepEqual(flagged(await run(['main','second'])),[1,2]);
+});
+test('citation names keep page details and safely escape the text in attributes',t=>{
+  const root=describedFixture(t);
+  write(root,'cases/alpha.md',described('alpha').replace('文章。[1]','文章。[1: pp.2–4, "A & B"]'));
+  build(root);
+  const label='1: pp.2–4, &quot;A &amp; B&quot;';
+  assert.ok(read(root,'_site/cases/alpha.html').includes('aria-label="出典 '+label+'">['+label+']</a>'));
+});
 test('one annotated article drives linked events, source scopes, filters, reviews, JSON and CSV',t=>{
   const root=describedFixture(t);
   build(root);
