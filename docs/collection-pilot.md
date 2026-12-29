@@ -4,7 +4,7 @@
 
 調査時点の記録。題名は調べる問いで、分野と比較軸は仮置き。分類番号は調べる出発点を示す。新規候補も記事にする前に[採用基準](../CONTRIBUTING.md)に沿って原報と再検証を照合する。資料の件数には同じ研究の別版や紹介も含む。
 
-初回の判定はそのまま残す。後に独立した記事として収録した22件には掲載先を付けた。現在の調査状況は `node scripts/pilot.mjs --queue` で取得できる。
+初回の判定はそのまま残す。後に独立した記事として収録した30件には掲載先を付けた。現在の調査状況は `node scripts/pilot.mjs --queue` で取得できる。
 
 ## 初回調査で優先した20件
 
@@ -418,6 +418,7 @@ GSM1kは掲載済み。同じ問題から作った派生問題に関する別研
 
 寄進状の英訳とヴァッラの論考を照合。皇帝の文書として不自然な官職名への批判を確認した。1440年以前の異論もあり、ただ一人の発見として描かない。
 
+- 収録先　[コンスタンティヌス帝の寄進状——文書の中の時代に合わない言葉](../cases/donation-of-constantine.md)
 - 比較先　[引用先の所蔵館が使わない資料番号——思想史の論文をどう検証したか](../cases/historical-archive-citations.md)
 - [1 原資料・sourcebooks.fordham.edu](https://sourcebooks.fordham.edu/source/donatconst.asp) ・ [2 原資料・gutenberg.org](https://www.gutenberg.org/cache/epub/70092/pg70092-images.html) ・ [3 二次資料・britannica.com](https://www.britannica.com/topic/Donation-of-Constantine)
 
@@ -549,6 +550,7 @@ GSM1kは掲載済み。同じ問題から作った派生問題に関する別研
 
 艦船の航海と食事を比べた史料研究では食事改善後に発症が減った。たんぱく質に注目した当時の説明と、後に分かった欠乏の原因を区別し、陸軍での経緯も別に検討する。
 
+- 収録先　[高木兼寛と海軍の脚気——食事を変えて何が分かったか](../cases/takaki-navy-beriberi.md)
 - 比較先　[Semmelweisの手指消毒と産褥熱（対照例）](../cases/semmelweis-handwashing.md)
 - [1 総説・論評本文・pmc.ncbi.nlm.nih.gov](https://pmc.ncbi.nlm.nih.gov/articles/PMC3725862/) ・ [2 要旨・europepmc.org](https://europepmc.org/article/MED/36008310) ・ [3 要旨・europepmc.org](https://europepmc.org/article/MED/30549780) ・ [4 要旨・europepmc.org](https://europepmc.org/article/MED/16673750)
 
@@ -873,6 +875,7 @@ ICTを使った授業についての2018年の説明と、教材の提供範囲�
 
 別の物質への応答で乳酸が高く見えた症例と、複数機器での比較を照合した。採取後の混入と体内にある物質による測定干渉を区別する。機種の違いに左右されるため一律に一般化できない。
 
+- 収録先　[血液の乳酸値が測定器によって大きく違った理由](../cases/lactate-gap-assays.md)
 - 比較先　[高いカリウム値が採血管の添加剤に由来した例と、混入のない例](../cases/edta-potassium.md)
 - [1 要旨・europepmc.org](https://europepmc.org/article/MED/17420492) ・ [2 要旨・europepmc.org](https://europepmc.org/article/MED/33568412) ・ [3 要旨・europepmc.org](https://europepmc.org/article/MED/20739730)
 
@@ -891,6 +894,7 @@ ICTを使った授業についての2018年の説明と、教材の提供範囲�
 
 基礎研究を伝える記事でワインがどう紹介されたかを調べた分析と、イタリアの高齢者で尿中代謝物と死亡などの関連を調べた観察研究を比較。報道が飲酒行動を変えたか、飲酒に因果的効果があるかはどちらも決められない。
 
+- 収録先　[赤ワインで長生き？——見出しの「ワイン」と実際に調べたもの](../cases/resveratrol-wine-headlines.md)
 - 比較先　[テレビの薬の広告——いちばん強調した言葉を根拠と照らす](../cases/drug-tv-claims.md)
 - [1 原著本文・europepmc.org](https://europepmc.org/articles/PMC9740773) ・ [2 要旨・europepmc.org](https://europepmc.org/article/MED/24819981)
 
@@ -900,12 +904,13 @@ ICTを使った授業についての2018年の説明と、教材の提供範囲�
 
 米国で勧告更新の前後にPSA検査と大腸内視鏡の報道を比べた研究と、オランダの2010〜2022年の記事5,503本を分類した研究を確認。記事内の利益と害への言及、読者の理解、受診率を別の指標として扱う。
 
+- 収録先　[がん検診の不利益を報じれば、読者の判断も変わるのか](../cases/cancer-screening-news.md)
 - 比較先　[がん検診で生存率が上がれば命を救えたのか——米国医師への調査](../cases/screening-survival.md)
 - [1 要旨・europepmc.org](https://europepmc.org/article/MED/24859436) ・ [2 原著本文・journals.plos.org](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0334121) ・ [3 要旨・europepmc.org](https://europepmc.org/article/MED/28693758)
 
 ### D13
 
-**最初の論文と出版社へ送った訂正原稿で認定範囲が変わった理由**　新規候補　医学・健康 × 記録と原データ　分類8 意図的な捏造・不正
+**最初の論文と出版社へ送った訂正原稿で認定範囲が変わった理由**　新規候補　医学・健康 × 記録と原データ　分類8 研究不正・偽造
 
 文科省の2020-09とその再調査2022-8の公表概要を照合。元の論文で責任著者が負った責任と、訂正原稿の図表で新たに認定された行為を分ける。注意義務についての認定から個人の意図を推測しない。
 
@@ -914,25 +919,27 @@ ICTを使った授業についての2018年の説明と、教材の提供範囲�
 
 ### D14
 
-**測定条件を書き換えた図表を実験の記録とどう照合したか**　新規候補　工学・交通 × 記録と原データ　分類8 意図的な捏造・不正
+**測定条件を書き換えた図表を実験の記録とどう照合したか**　新規候補　工学・交通 × 記録と原データ　分類8 研究不正・偽造
 
 実験ノート、生データ、論文用データを照合した調査で、ある条件の数値を別の条件のものとして記した2編に改ざんを認定。公表された取下げ勧告と実際の撤回状況は分けて追加調査する。
 
+- 収録先　[実験で得た数値でも、別の条件で測ったことにしたらどうなるか](../cases/engineering-condition-labels.md)
 - 比較先　[理論値の範囲内に収まっていた改ざん——研究室で見直した中間ファイル](../cases/engineering-textfiles.md)
 - [1 公的調査概要・mext.go.jp](https://www.mext.go.jp/a_menu/jinzai/fusei/1421622.htm)
 
 ### D15
 
-**面接の発言と書き起こしのずれを教育研究の調査でどう判断したか**　新規候補　法科学・社会 × 記録と原データ　分類8 意図的な捏造・不正
+**面接の発言と書き起こしのずれを教育研究の調査でどう判断したか**　新規候補　法科学・社会 × 記録と原データ　分類8 研究不正・偽造
 
 文科省が掲載した早稲田大学の調査概要で、分析データとの食い違いと表の再利用について異なる認定を確認。複数の成果にわたる判断と注意義務の範囲を分け、大学の公表資料とも照合したい。
 
+- 収録先　[インタビューの発言と書き起こし、論文に再掲した表——二つの認定の違い](../cases/interview-records-education.md)
 - 比較先　[別の教育調査でも同じ結果が出たのか——過去の分析結果への入れ替え](../cases/education-survey-substitution.md)
 - [1 公的調査概要・mext.go.jp](https://www.mext.go.jp/a_menu/jinzai/fusei/1360847_00040.html)
 
 ### D16
 
-**著書に登場する人物とその論文の実在をどう照合したか**　保留　法科学・社会 × 引用と根拠　分類8 意図的な捏造・不正
+**著書に登場する人物とその論文の実在をどう照合したか**　保留　法科学・社会 × 引用と根拠　分類8 研究不正・偽造
 
 文科省の2019-01は著書と論考、既存記事が扱う2026-02は7編の論文を対象とする。史料の実在と、現存する資料が論証を支えるかは別の問題。対象成果間の関係を確認するまで独立した記事に数えない。
 
@@ -982,6 +989,7 @@ ICTを使った授業についての2018年の説明と、教材の提供範囲�
 
 総説は環境特性と人への効果を区別した。558人が参加したオンライン試験は4種類の病室を比べ、風水を取り入れた条件で快適さなどを介した間接効果を報告。画面上の評価と実際の入院中の効果を分ける。
 
+- 収録先　[風水を取り入れた病室で、居心地と不安はどう変わったか](../cases/feng-shui-hospital-rooms.md)
 - 比較先　[幽霊が出る部屋を電磁場や超低周波音で再現できるか](../cases/haunt-project.md)
 - [1 総説・論評本文・europepmc.org](https://europepmc.org/articles/PMC10558748) ・ [2 原著本文・europepmc.org](https://europepmc.org/articles/PMC11152261)
 

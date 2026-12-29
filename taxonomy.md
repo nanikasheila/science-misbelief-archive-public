@@ -32,9 +32,11 @@
 
 科学的な語彙や形式を用いながら、検証結果の扱いなどが疑似科学的と評価された場合。誰がどの根拠でそう評価したかを記事に示す。例: [Radithor](cases/radithor-health-claims.md)は、ORAUの所蔵品解説での評価とFTC年報に記録された表示内容に基づいて分類する。行政措置だけから科学的な反証や故意を認定しない。
 
-## 8. 意図的な捏造・不正（Fraud & Fabrication）
+## 8. 研究不正・偽造（Research Misconduct and Forgery）
 
-調査報告等で根拠が示された捏造・改ざん・虚偽報告、標本の偽造。例: [Schön調査](cases/schon-fabrication.md)、[STAP](cases/stap-cells.md)、[ピルトダウン](cases/piltdown-man.md)。誤差、撤回、再現失敗のみから故意を認定しない。標本偽造の認定と、偽造者や動機の特定も分ける。[GFAJ-1](cases/arsenic-life-gfaj1.md)の撤回にはこのタグを付けない。
+調査報告等で根拠が示された捏造・改ざん・盗用・虚偽報告や、史料・標本の偽造。例として[Schön調査](cases/schon-fabrication.md)、[STAP](cases/stap-cells.md)、[ピルトダウン](cases/piltdown-man.md)がある。調査機関が研究不正を認定した場合と史料や標本が偽物と分かった場合は、類型で区別する。
+
+旧称は「意図的な捏造・不正」。[著しい注意義務違反を根拠にした認定](cases/interview-records-education.md)もあるため、故意については各調査の判断を確認する。誤差、撤回、再現失敗だけでは分類しない。[GFAJ-1](cases/arsenic-life-gfaj1.md)の撤回にはこのタグを付けない。偽造の確認と、行為者や動機の特定も別の問題である。
 
 ## 9. 検証困難・反証不能性（Non-falsifiability）
 

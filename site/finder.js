@@ -1,7 +1,11 @@
 // One search implementation for the static site and the offline editorial CLI.
 'use strict';
 const archiveFinder = (() => {
+  // Keep previously shared URLs and queries valid after renaming classification 8.
+  const categoryRename=['意図的な捏造・不正','研究不正・偽造'];
+  const currentCategory=value=>value===categoryRename[0]?categoryRename[1]:value;
   const groups = [
+    categoryRename,
     ['捏造','ねつ造','ねつぞう'], ['改竄','改ざん','かいざん'],
     ['疑似科学','擬似科学','ニセ科学','偽科学','にせかがく'],
     ['誤認','勘違い','思い違い','ごにん'], ['再現','追試','再検証'],
@@ -173,6 +177,6 @@ const archiveFinder = (() => {
       return results.sort((a,b)=>a.hints.length-b.hints.length || b.score-a.score);
     };
   }
-  return {prepare,normalize,identifier};
+  return {prepare,normalize,identifier,currentCategory};
 })();
 if (typeof module !== 'undefined') module.exports=archiveFinder;

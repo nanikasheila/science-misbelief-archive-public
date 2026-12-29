@@ -32,6 +32,7 @@
   const data = window.archiveSearch;
   if (!data) return;
   const params = new URLSearchParams(location.search);
+  if (params.has('category')) params.set('category',archiveFinder.currentCategory(params.get('category')));
   const fields = {q: form.querySelector('#search'), subject: form.querySelector('#subject'),
     category: form.querySelector('#category'), status: form.querySelector('#status'),
     type:form.querySelector('#type'),topic:form.querySelector('#topic'),place:form.querySelector('#place'),

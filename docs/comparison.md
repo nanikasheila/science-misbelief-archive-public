@@ -53,7 +53,7 @@
 
 ## 論文ごとの処理を調べる
 
-複数の論文について、調査報告の一覧や刊行物の書誌を照合した場合は、確認済みの記事の末尾に次の節を付けられる。例は架空の書誌。実例は[産総研の42編](../cases/aist-scale-bars.md)、[北海道大学の5編](../cases/hokkaido-chemistry-notebooks.md)、[Schönの論文30編](../cases/schon-fabrication.md)を参照。
+複数の論文について、調査報告の一覧や刊行物の書誌を照合した場合は、確認済みの記事の末尾に次の節を付けられる。例は架空の書誌。実例は[産総研の42編](../cases/aist-scale-bars.md)、[北海道大学の5編](../cases/hokkaido-chemistry-notebooks.md)、[Schönの論文35編](../cases/schon-fabrication.md)を参照。
 
 ```md
 ## 論文別の確認記録（Publication Checks）

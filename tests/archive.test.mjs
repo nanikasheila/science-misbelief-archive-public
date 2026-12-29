@@ -561,6 +561,16 @@ test('export handles quotes and newlines and prevents spreadsheet formulas while
   const text=csv(['s','t','n'],[['x, "y"\nz','=123',-44],['+1','  ＠test','-a']]);
   assert.equal(text,'\uFEFF"s","t","n"\r\n"x, ""y""\nz","\'=123","-44"\r\n"\'+1","\'  ＠test","\'-a"\r\n');
 });
+test('shared filters and search for the former name of category 8 keep working',()=>{
+  const old='意図的な捏造・不正', category=finder.currentCategory(old);
+  assert.equal(category,'研究不正・偽造');
+  assert.equal(finder.currentCategory(category),category);
+  assert.equal(finder.currentCategory('__proto__'),'__proto__');
+  const row={title:'記録',text:'',aliases:[]};
+  const find=finder.prepare({a:{...row,meta:category},b:{...row,meta:'別の分類'}});
+  assert.deepEqual(find(old).map(({slug,hints})=>[slug,hints]),[['a',[category]]]);
+});
+
 test('short English searches respect word boundaries without losing Japanese aliases',t=>{
   const root=fixture(t);
   write(root,'cases/alpha.md',article('alpha').replace('検査用の架空資料','生成ＡＩ・医療情報'));

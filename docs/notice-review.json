@@ -498,5 +498,25 @@
     "status": "書誌確認",
     "finding": "記録6222は懸念表明。12巻1539頁の原報を照合し、同じ通知の他の2編の撤回と区別。区切り記号のない参照を含む。",
     "key": "7ed5f77e26ad1c064895e775de263af2cdd916893d3912c07815c16e676ca956"
+  },
+  {
+    "slug": "stap-cells",
+    "kind": "paper",
+    "number": 1,
+    "identifier": "doi:10.1038/nature13598",
+    "checked": "2026-12-29",
+    "status": "書誌確認",
+    "finding": "Crossrefで原報、撤回通知と2014年7月30日の訂正（10.1038/511542a）を照合。訂正先は1番の撤回通知。訂正の本文は未確認。原報は撤回として記録。",
+    "key": "c7028460510a0c616ffa7c88c071ba618195fd02b152d415bd8048d9a106de23"
+  },
+  {
+    "slug": "stap-cells",
+    "kind": "source",
+    "number": 8,
+    "identifier": "doi:10.1038/511542a",
+    "checked": "2026-12-29",
+    "status": "書誌確認",
+    "finding": "訂正先は論文別の記録1番の撤回通知（10.1038/nature13598）。Crossrefで登録の向きと日付を確認。訂正の本文は未確認。",
+    "key": "edb2c9acdc22ad5d6d31a052e58ccda686d83df4e777f91f4d84e63bee31f9f0"
   }
 ]

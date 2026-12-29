@@ -516,6 +516,7 @@
   function render(query) {
     mapObserver?.disconnect();
     state=Object.fromEntries(new URLSearchParams(query));
+    if (state.category) state.category=archiveFinder.currentCategory(state.category);
     view=Object.hasOwn(options,state.view)?state.view:'timeline';
     state.view=view;
     for (const key of fields) {
