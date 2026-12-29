@@ -781,6 +781,30 @@ test('scanned archival publications must actually have a PDF header',async()=>{
   }
 });
 
+test('early astronomy papers and the cited edition of Stellar Atmospheres stay in scope',()=>{
+  const scan='https://archive.org/download/in.ernet.dli.2015.212833/2015.212833.Stellar-Atmospheres.pdf';
+  assert.equal(reportURL(scan),'https://archive.org/metadata/in.ernet.dli.2015.212833');
+  assert.equal(reportURL(scan.replace('/2015.212833','/2015.212834')),'');
+  const host='https://link.springer.com/';
+  for(const id of ['BF01332580','BF01328424','BF01327395']) {
+    const doi='10.1007/'+id;
+    for(const path of ['article/'+doi,'article/'+doi+'/','content/pdf/'+doi+'.pdf']) {
+      assert.equal(sourceKey(host+path),sourceKey('https://doi.org/'+doi));
+      assert.equal(reportURL(host+path),''); // The publisher redirects through a session service.
+    }
+  }
+  for(const path of ['article/10.1007/BF01328424.pdf','article/10.1007/BF01328424/tables/1',
+    'content/pdf/10.1007/BF01332580','content/pdf/10.1007/BF01332580-1.pdf','content/pdf/10.1007/BF013325800.pdf'])
+    assert(sourceKey(host+path).startsWith('url:'));
+  for(const link of ['https://www.harvardmagazine.com/2020/04/feature-vita-cecila-payne-gaposchkin',
+    'https://articles.adsabs.harvard.edu/pdf/1927ASSB...47...49L']) {
+    assert.equal(reportURL(link),link);
+    assert.equal(reportURL(link+'?name=test'),'');
+    assert.equal(reportURL(link+'/test'),'');
+  }
+  assert.equal(reportURL('https://articles.adsabs.harvard.edu/pdf/1927ASSB..47...49L'),'');
+});
+
 test('historical journals, a letter and natural history texts use the cited editions',()=>{
   const darwin='https://darwin-online.org.uk/content/contentblock';
   const opts='?basepage=1&itemID=F800&hitpage=1&viewtype=text';
