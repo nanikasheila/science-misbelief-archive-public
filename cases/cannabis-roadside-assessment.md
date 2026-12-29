@@ -9,10 +9,10 @@
 - 比較軸: 比較対照
 - 比較の焦点: プラセボ群でも同じ判定を受ける人がどれだけいるか
 - 関連地域: US[2]
-- 年表: 2014 薬物の影響の検出に有用とする報告[1] | 2023 プラセボと比較した結果を公表[2]
-- 年差: 1→2 報告から再検討
+- 年表: 2014 薬物の影響の検出に有用とする報告[1] | 2017 サンディエゴで無作為化試験を開始[2] | 2019 試験終了[2] | 2023 プラセボとの比較結果を公表[2] | 2025 アルコールとの類推を論評[3]
+- 年差: 1→4 報告から再検討
 - 検証状態: 出典確認済み
-- 最終確認日: 2026-12-25
+- 最終確認日: 2026-12-29
 
 ## 概要（Overview）
 
@@ -28,15 +28,15 @@
 
 ## 反証と終息（Refutation）
 
-カリフォルニア大学の無作為化試験で、警察官が検査で能力の低下ありと判定したのはTHC群121人中98人、プラセボ群63人中31人だった。運転シミュレーターの成績は警察官に見せていなかった。[2]
+カリフォルニア大学サンディエゴ校の無作為化試験では、警察官に運転シミュレーターの成績を見せず、4回にわたり動作を評価してもらった。初回に能力の低下ありと判定されたのは、THC群121人中98人（81.0％）、プラセボ群63人中31人（49.2％）だった。[2]
 
 ## 社会的影響（Impact）
 
-一部の検査では運転成績との関連も見られたが、プラセボ群の半数近くが該当した。2025年の論評も酒類の検査からの単純な類推を問題にした。[2][3]
+判定された割合には31.8ポイントの差があり、一部の動作と運転成績にも関連が見られた。一方でプラセボ群でも半数近くが該当した。[2] 2025年の論評も酒類の検査からの単純な類推を問題にした。[3]
 
 ## 現在の評価（Current Assessment）
 
-この試験では、他の指標なしにTHCによる能力低下を特定するには不十分な可能性が示された。[2]
+群間に差があっても、特定の人が検査でうまく動けなかった原因を、動作だけからTHCに絞り込むことは難しい。割り付けを当てることと、実際の運転能力を測ることも区別する必要がある。[2]
 
 ## 教訓（Lessons）
 
@@ -49,9 +49,13 @@
 ## 出典（Sources）
 
 1. 〔要旨〕Porath-Waller AJ, Beirness DJ. (2014), An examination of the validity of the standardized field sobriety test in detecting drug impairment using data from the Drug Evaluation and Classification program. [Europe PMC](https://europepmc.org/article/MED/24345013)。収載要旨を確認。
-2. 〔要旨〕Marcotte TD et al. (2023), Evaluation of Field Sobriety Tests for Identifying Drivers Under the Influence of Cannabis: A Randomized Clinical Trial. [Europe PMC](https://europepmc.org/article/MED/37531115)。収載要旨を確認。
+2. 〔原著本文〕Marcotte TD et al. (2023), Evaluation of Field Sobriety Tests for Identifying Drivers Under the Influence of Cannabis: A Randomized Clinical Trial. [公開本文](https://pmc.ncbi.nlm.nih.gov/articles/PMC10398547/) / [書誌・要旨](https://europepmc.org/article/MED/37531115)。実施期間と場所、図2に対応する初回判定の割合と群間差、取締り現場との違いを確認。
 3. 〔要旨〕McNichol WJ. (2025), Pseudoscience and the Detection of Marijuana-Based Impairment: We Can and Must Do Better. [Europe PMC](https://europepmc.org/article/MED/39589826)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 
 試験は大麻の使用経験がある成人が対象で、路上での実際の事故率や、使用しても安全な条件を調べたものではない。[2]
+
+## 再評価履歴（Review History）
+
+- 2026-12-29 4回のうち初回の判定結果であること、群間差と対照群の割合を示し、運転成績との関連と原因の特定を区別した。[2]

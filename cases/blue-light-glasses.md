@@ -10,8 +10,9 @@
 - 比較の焦点: 光を減らす機能が眼精疲労も軽くするか
 - 年表: 2021 眼精疲労への効果を比較[1] | 2023 系統的レビュー[2]
 - 年差: 1→2 報告から再検討
+- 関連地域: AU[2]
 - 検証状態: 出典確認済み
-- 最終確認日: 2026-12-25
+- 最終確認日: 2026-12-29
 
 ## 概要（Overview）
 
@@ -19,7 +20,7 @@
 
 ## 当時信じられていた主張（Claims）
 
-Singhらは症状のあるコンピューター利用者120人を対象に、青色光を抑えるレンズと透明なレンズを比べた。臨床家が製品を勧めるかどうかも映像で変えた。[1]
+オーストラリアでSinghらは、症状のあるコンピューター利用者120人を対象に、青色光を抑えるレンズと透明なレンズを比べた。臨床家が製品を勧めるかどうかも映像で変えた。[1][2]
 
 ## 誤認の原因構造（Cause Analysis）
 
@@ -31,11 +32,11 @@ Singhらは症状のあるコンピューター利用者120人を対象に、青
 
 ## 社会的影響（Impact）
 
-2023年のコクランレビューでは、消費者が関心を持ち得る睡眠の質や黄斑の健康にも評価対象が広がった。[2]
+2023年のコクランレビューはこの試験を含む17試験、計619人を対象とした。追跡期間は1日未満から5週間までと幅があり、対象集団の違いや数値データの不足もあって、効果を一つの値にまとめる解析はしなかった。[2]
 
 ## 現在の評価（Current Assessment）
 
-短期の眼精疲労には明確な軽減効果が示されなかった。睡眠については研究結果が混在し、黄斑の健康については該当する無作為化試験の結果がなかった。[2]
+短期の眼精疲労に対する明確な軽減効果は示されなかった。睡眠の質を評価した6試験（148人）では、3試験が有意な改善を報告し、3試験は群間に有意差を認めなかった。黄斑の健康については該当する無作為化試験の結果がなかった。[2]
 
 ## 教訓（Lessons）
 
@@ -48,8 +49,12 @@ Singhらは症状のあるコンピューター利用者120人を対象に、青
 ## 出典（Sources）
 
 1. 〔要旨〕Singh S et al. (2021), Do Blue-blocking Lenses Reduce Eye Strain From Extended Screen Time? A Double-Masked Randomized Controlled Trial. [Europe PMC](https://europepmc.org/article/MED/33587901)。収載要旨の該当記述を確認。
-2. 〔要旨〕Singh S et al. (2023), Blue-light filtering spectacle lenses for visual performance, sleep, and macular health in adults. [Europe PMC](https://europepmc.org/article/MED/37593770)。収載要旨の該当記述を確認。
+2. 〔総説・論評本文〕Singh S et al. (2023), Blue-light filtering spectacle lenses for visual performance, sleep, and macular health in adults. [公開本文](https://pmc.ncbi.nlm.nih.gov/articles/PMC10436683/) / [書誌・要旨](https://europepmc.org/article/MED/37593770)。17試験の対象、Singhらの試験の実施国、統合解析を見送った理由、睡眠を報告した試験の内訳を確認。
 
 ## 留保・未確認事項（Limitations）
 
 成人用眼鏡の資料に限る。照明全般、端末設定や夜間の光曝露に関する別の介入には適用しない。
+
+## 再評価履歴（Review History）
+
+- 2026-12-29 既出の試験がレビューに含まれることと追跡期間を確認。睡眠の結果が分かれた場合と黄斑の試験結果がない場合を区別した。[1][2]
