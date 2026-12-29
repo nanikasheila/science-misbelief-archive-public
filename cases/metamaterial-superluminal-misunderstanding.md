@@ -29,7 +29,9 @@
 
 Ziolkowskiの2001年論文では著者自身が、設計した媒質で因果律に反せず超光速の情報交換が可能だと主張した。[3] 2003年には同氏らが理論と数値計算でモデルを提示し、実験による確認を提案した。[4] これに対しTretyakovは、瞬時の応答が必要なので線形の受動材料として実現できないと論じた。[5] 著者の応答の書誌もある。[6] 研究者間でモデルの実現可能性が争われたことと、報道機関が実測値の解釈を訂正したことは別の主張である。
 
-実測例もある。2006年、Dollingらは光のパルスをメタマテリアルに通し、干渉縞から位相の遅れを、波形を包む線のずれから群遅延を求めた。ある波長域で位相速度と群速度がともに負になり、出口側に波の山や包絡線のピークが先に現れると報告した。[7] ここで比較されたのは波形の位置と時刻である。新しい情報を読み取れる時刻を測ったという記述は要旨にはなく、この測定を超光速通信と報じた記事とその訂正も特定できていない。
+実測例もある。2006年、Dollingらは光のパルスをメタマテリアルに通し、干渉縞から位相の遅れを、波形を包む線のずれから群遅延を求めた。ある波長域で位相速度と群速度がともに負になり、出口側に波の山や包絡線のピークが先に現れると報告した。[7]
+
+同じ論文は、パルスの形が変化することに注意を促し、負の群速度でも相対論や因果律と矛盾しないと説明している。波形のピークがいつ現れるかを比べた結果だけでは、新しい情報をそれだけ早く送れたとは言えない。この測定を超光速通信と報じた記事とその訂正は特定できていない。[7]
 
 ## 教訓（Lessons）
 
@@ -48,7 +50,7 @@ Ziolkowskiの2001年論文では著者自身が、設計した媒質で因果律
 4. 〔要旨〕Ziolkowski RW, Cheng CY. (2003), Existence and design of trans-vacuum-speed metamaterials. [Europe PMC](https://europepmc.org/article/MED/14525138)。収載要旨で数値計算と今後の実験の区別を確認。
 5. 〔要旨〕Tretyakov SA. (2004), Comment on "Existence and design of trans-vacuum-speed metamaterials". [Europe PMC](https://europepmc.org/article/MED/15697567)。収載要旨と対象論文の書誌を確認。
 6. 〔書誌のみ〕Ziolkowski R. W.（2004年）[Reply to “Comment on ‘Existence and design of trans-vacuum-speed metamaterials’”](https://doi.org/10.1103/PhysRevE.70.068602)。Crossrefの書誌のみ確認。応答内容は未確認。
-7. 〔要旨〕Dolling G ほか（2006年）[Simultaneous Negative Phase and Group Velocity of Light in a Metamaterial](https://doi.org/10.1126/science.1126021)、Science 312巻892〜894頁。Crossref収載要旨で、二つの遅延の測定とピークに関する著者らの記述を確認。
+7. 〔原著本文〕Dolling G ほか（2006年）[Simultaneous Negative Phase and Group Velocity of Light in a Metamaterial](https://doi.org/10.1126/science.1126021)、Science 312巻892〜894頁。[カールスルーエ工科大学公開版](https://publikationen.bibliothek.kit.edu/1000010972/901157)（KITopen 10.5445/IR/1000010972）の892頁の因果律に関する記述と、二つの遅延の測定・図4を確認。
 
 ## 留保・未確認事項（Limitations）
 
@@ -58,3 +60,4 @@ Ziolkowskiの2001年論文では著者自身が、設計した媒質で因果律
 
 - 2026-12-25 類似する研究者自身の主張と、後続の数値モデルをめぐる批判・応答を確認。旧稿のいう測定、報道、訂正の組合せは依然未同定。[3][4][5][6]
 - 2026-12-29 2006年の実測論文を要旨で確認。位相と波形のピークの到着を比べた測定には該当するが、超光速での通信を伝えた報道とその訂正は特定できていない。[7]
+- 2026-12-29 同論文の大学公開版で、著者自身が負の群速度と因果律は両立すると説明していたことを確認した。[7]

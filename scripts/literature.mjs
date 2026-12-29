@@ -5,6 +5,12 @@ import {cleanDoi,recordKeys,sourceIndex,uniq} from './identity.mjs';
 
 const europe='https://www.ebi.ac.uk/europepmc/webservices/rest/search';
 const crossref='https://api.crossref.org/works';
+export const citationRoot='https://api.opencitations.net/index/v2/citations/';
+// Keep the identifier a single, literal OpenCitations query. Exclude lists,
+// filters, encoded slashes and traversal even for invalid publisher metadata.
+export const citationId=value=>typeof value==='string'&&value.length<=220&&
+  /^(?:pmid:[1-9]\d{0,9}|doi:10\.\d{4,9}\/[\w.+():=-]+(?:\/[\w.+():=-]+)*)$/.test(value)&&
+  !value.split('/').some(segment=>segment==='.'||segment==='..');
 const idConverter='https://pmc.ncbi.nlm.nih.gov/tools/idconv/api/v1/articles/';
 const clean=value=>String(value??'').replace(/<[^>]*>/g,' ').replaceAll('&amp;','&')
   .replaceAll('&lt;','<').replaceAll('&gt;','>').replaceAll('&quot;','"').replace(/\s+/g,' ').trim();
@@ -54,6 +60,7 @@ export async function readJSON(url,{request=fetch,pause=delay}={}) {
   const target=new URL(url);
   if (target.protocol!=='https:' || target.username || target.password ||
     !((target.origin===new URL(europe).origin&&target.pathname===new URL(europe).pathname) ||
+      (target.href.startsWith(citationRoot)&&citationId(target.href.slice(citationRoot.length))&&String(url)===target.href) ||
       (target.origin+target.pathname===idConverter&&target.searchParams.getAll('ids').length===1&&
        /^PMC[1-9]\d{0,9}(?:,PMC[1-9]\d{0,9}){0,24}$/.test(target.searchParams.get('ids'))) ||
       (target.origin===new URL(crossref).origin&&/^\/works(?:\/10\.\d{4,9}\/[^?#]+)?$/.test(target.pathname))))

@@ -3,14 +3,16 @@ import {join} from 'node:path';
 import {loadArchive} from './archive.mjs';
 import {matchCandidates,recordKeys,sourceKey} from './identity.mjs';
 import {collectOnline,monitor,noticeCounts} from './literature.mjs';
+import {citations} from './citations.mjs';
 import {monitorReports} from './check-reports.mjs';
 import {reviewQueue} from './review.mjs';
 import {coverage} from './coverage.mjs';
 import {publicationSources,noticeKinds} from './publications.mjs';
 
-export const researchCommands=['collect','gaps','monitor','review'];
+export const researchCommands=['collect','citations','gaps','monitor','review'];
 export const researchHelp=`  collect <語句> [--from=both|europepmc|crossref] [--limit=6]  公開書誌から候補を収集
   collect --stdin                JSONの候補と出典を既存記事と比較（通信なし）
+  citations <DOI|pmid:番号> [--since=年] [--until=年] [--limit=10] [--offset=0] [--baseline]  引用した研究を探す
   gaps --stdin                   候補の分野と比較軸を照合し、未収録の組み合わせを抽出
   monitor [slug...] [--baseline] PubMed・PMC・DOIの関連書誌を照合し、前回と比較
   monitor --papers [slug...] [--baseline]  論文別の確認記録の原報・通知を照合
@@ -35,7 +37,8 @@ async function inputJSON(stream) {
 function parseArgs(command,args) {
   const options={};
   const positionals=[];
-  const keys={collect:['from','limit','stdin'],gaps:['stdin'],monitor:['web','papers','baseline','resume'],review:['stdin','days','limit','as-of']};
+  const keys={collect:['from','limit','stdin'],citations:['since','until','limit','offset','baseline'],
+    gaps:['stdin'],monitor:['web','papers','baseline','resume'],review:['stdin','days','limit','as-of']};
   for (const arg of args) {
     if (!arg.startsWith('--')) {positionals.push(arg);continue;}
     const [name,...rest]=arg.slice(2).split('=');
@@ -116,6 +119,11 @@ function checkPaperNotices(out,cases) {
 export async function research(root,command,args,{stream=process.stdin,...services}={}) {
   const {options,positionals}=parseArgs(command,args);
   const archive=loadArchive(root);
+  if(command==='citations') {
+    requireValue(positionals.length===1,'citations には起点の DOI または pmid:番号 を一つ指定してください');
+    return citations(archive.cases,positionals[0],options,{
+      ...services,previous:options.baseline?await inputJSON(stream):undefined});
+  }
   if(command==='gaps') {
     requireValue(options.stdin&&!positionals.length,'gaps --stdin に JSON を指定してください');
     return coverage(archive.cases,parseCandidates(await inputJSON(stream)));

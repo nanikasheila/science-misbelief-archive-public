@@ -76,6 +76,24 @@ printf '%s\n' '[{"title":"火星運河仮説","topic":"信号と背景"},{"pmid"
 - `compareWith` は共通の別名や比較軸がある記事。本文の比較理由を選ぶ手掛かり。`similarItems` は今回の入力で先に出た同じ題名や識別子の項目番号。
 - PMID・PMCID・DOI・arXiv・通常のURLは表記をそろえて照合する。識別子の種類が異なると書誌データがない限り照合できない。arXivの版は照合用にはまとめ、内容を読む際に版と日付を区別する。同じ資料でも独立した事例を扱うことがある。
 
+### 原報を引用した文献をたどる
+
+`citations` は、表題や用語が変わった追試や批判を探すときに使う。公開できる DOI または `pmid:番号` を一つ指定する。起点の識別子を [OpenCitations](https://api.opencitations.net/index/v2) に送り、選択した文献の DOI を Crossref で調べる。
+
+```sh
+node scripts/manage.mjs citations 10.1126/science.1126021 --until=2007 --limit=6
+node scripts/manage.mjs citations pmid:16690860 --since=2008 --offset=10
+node scripts/manage.mjs citations 10.1103/PhysRevLett.58.1972 > /tmp/chen-before.json
+node scripts/manage.mjs citations 10.1103/PhysRevLett.58.1972 --baseline < /tmp/chen-before.json
+```
+
+- `origin` は起点、`items` は引用した文献。両方の `checkExisting` が既存記事と対応し、`sources` は出典番号、`papers` は論文番号を示す。索引で一つの文献番号（OMID）にまとまった DOI と PMID を併記する。複数の DOI に書誌が返れば `record.otherRecords` にも残す。例えば[メタマテリアルの候補](../cases/metamaterial-superluminal-misunderstanding.md)では、出典7の雑誌掲載版から大学公開版の DOI を見つけ、本文で因果律の説明を確認できた。
+- `--since` と `--until` は指定年を含む。`record.citationYear` は引用索引の年、`record.year` は Crossref の刊行年。前者の新しい順、同年は文献番号順に最大10件を返す。年不明の文献は年の指定があるときは除き、指定がなければ末尾に並ぶ。`--limit` は1〜20件。続きは同じ条件で `--offset` に `nextOffset` を指定する。次がなければ `null` になる。
+- `index` は年やページで絞る前の文献番号の一覧。前回のJSONを保存し、同じ起点で `--baseline` に渡すと、`changes.added` のうち条件に合うものを `items` に表示する。追加分の続きを調べるときは同じ前回ファイルを使う。`changes.notReturned` は前回だけ返った番号で、撤回を意味しない。既存文献の訂正や撤回は `monitor` で調べる。
+- `counts.unknownYear` は全体の年不明数、`counts.withoutTitle` は今回の表示分で題名が未取得の数。Crossrefへの照会は1回、最大30 DOIで、送信する文字数にも上限がある。書誌が返らない場合は識別子から個別に確認する。索引の取得に失敗すると `index` が `null` になる。この出力は次回の比較に使えない。
+
+引用の有無を支持や反証の判定に使わない。索引に含まれない出版物や表記の異なる識別子があり、同じ著作の版同士が常に正しく結び付くとは限らない。書誌の対応を確認し、調査方法と結果を原報・後続研究で比較する。
+
 ## 3　訂正・撤回・資料の変化を調べる
 
 ```sh
