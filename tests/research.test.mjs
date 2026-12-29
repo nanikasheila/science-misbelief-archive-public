@@ -135,6 +135,68 @@ test('institutional checks are restricted to eligible public references and neve
   assert.equal(bad.pages[0].state,'redirect');
   assert.equal(bad.counts.unverified,1);
 });
+test('resuming a web report reuses successful observations and only checks current missing or new sources',async()=>{
+  const b=agency.replace('example','second'),c=agency.replace('example','third'),d=agency.replace('example','fourth');
+  const html=t=>new Response('<p>'+t+'</p>',{headers:{'Content-Type':'text/html'}});
+  const cases=[article('first',[agency,b,c])];
+  const base=await monitorReports(cases,{pause:echo,request:async()=>html('before')});
+  const prior=await monitorReports(cases,{previous:base,pause:echo,request:async url=>
+    url===agency?html('revised'):new Response('busy',{status:503})});
+  assert.equal(prior.counts.requested,2);
+  assert.equal(prior.counts.deferred,1);
+  assert.equal(prior.pages[1].state,'unverified');
+  assert.equal(prior.pages[1].lastRetrieved.sha256,base.pages[1].sha256);
+  assert.equal(prior.pages[2].lastRetrieved.sha256,base.pages[2].sha256);
+  prior.pages[0].checkedAt='2026-01-20T12:34:56.000Z';
+  prior.pages[0].extra='not part of an observation';
+  prior.pages.push({url:'https://example.org/never-contact',state:'unverified'});
+  const calls=[];
+  const current=[article('edited',[d,agency,b,c]),article('second',[agency])];
+  const report=await monitorReports(current,{pause:echo,previous:prior,resume:true,request:async url=>{
+    calls.push(url);
+    return html(url===b?'before':'after');
+  }});
+  assert.deepEqual(calls,[d,b,c]);
+  assert.equal(report.counts.targets,4);
+  assert.equal(report.counts.requested,3);
+  assert.equal(report.counts.reused,1);
+  assert.equal(report.counts.unverified,0);
+  assert.deepEqual(report.pages.map(p=>p.textChanged),[null,true,false,true]);
+  assert.deepEqual(report.pages.map(p=>p.changed),[null,true,false,true]);
+  const saved=report.pages[1];
+  assert.equal(saved.reused,true);
+  assert.equal(saved.checkedAt,'2026-01-20T12:34:56.000Z');
+  assert(!('extra' in saved));
+  assert.deepEqual(saved.references,[{slug:'edited',number:2},{slug:'second',number:1}]);
+  const follow=await monitorReports([article('second',[agency])],{previous:report,pause:echo,request:async()=>html('revised')});
+  assert.equal(follow.pages.length,1);
+  assert.equal(follow.counts.reused,0);
+  assert.equal(follow.pages[0].changed,false);
+});
+test('web resume validates the CLI report and never uses a malformed digest to skip a request',async()=>{
+  const cases=[article('first',[agency])];
+  const previous={checkedAt:'2026-02-10T10:00:00.000Z',pages:[{state:'retrieved',url:agency,sha256:'bad'}]};
+  const report=await monitorReports(cases,{pause:echo,resume:true,previous,request:async()=>new Response('ok')});
+  assert.equal(report.counts.requested,1);
+  assert.equal(report.pages[0].changed,null);
+  const legacy={pages:[{url:agency,sha256:report.pages[0].sha256}]};
+  const retried=await monitorReports(cases,{pause:echo,resume:true,previous:legacy,request:async()=>new Response('ok')});
+  assert.equal(retried.counts.requested,1);
+  assert.equal(retried.pages[0].changed,false);
+  const args=['--web','--resume'];
+  for(const [flags,input] of [[args,{matched:[]}],[args,{pages:[null]}],[['--resume'],previous],
+    [[...args,'--baseline'],previous]]) {
+    await assert.rejects(research(repo,'monitor',flags,stdin(input)),/--resume|monitor --web/);
+  }
+  const initial=await research(repo,'monitor',['--web','amtrak-188-2015'],{pause:echo,
+    request:async url=>url.endsWith('.pdf')?new Response('%PDF-1.3',{headers:{'Content-Type':'application/pdf'}}):new Response('ok')});
+  initial.checkedAt=previous.checkedAt;
+  delete initial.pages[0].checkedAt;
+  const done=await research(repo,'monitor',[...args,'amtrak-188-2015'],stdin(initial));
+  assert.equal(done.counts.requested,0);
+  assert.equal(done.pages[0].checkedAt,previous.checkedAt);
+  assert.equal(done.counts.reused,initial.counts.retrieved);
+});
 test('editor queue accepts monitor reports, keeps candidates separate and leaves the archive intact',()=>{
   const cases=[article('one',[med(1)]),article('two',[med(2),med(3)]),article('three',[med(1)],'未検証候補')];
   const before=JSON.stringify(cases);
@@ -211,6 +273,10 @@ test('trial updates identify changed sections and distinguish derived metadata i
   const changed=await run({protocolSection:{...protocolSection,eligibilityModule:{criteria:'sample text'}},
     resultsSection:{participantFlowModule:{}},hasResults:true},first);
   assert.deepEqual(changed.pages[0].trialChanges,['protocolSection','resultsSection']);
+  const resumed=await monitorReports(cases,{previous:changed,resume:true,...offline});
+  assert.equal(resumed.counts.reused,1);
+  assert.deepEqual(resumed.pages[0].trialChanges,changed.pages[0].trialChanges);
+  assert.deepEqual((await run({hasResults:true},resumed)).pages[0].trialChanges,['protocolSection','resultsSection']);
   assert(!JSON.stringify(changed).includes('sample text'));
   assert.deepEqual((await run({hasResults:true},first)).pages[0].trialChanges,['resultsSection']);
   assert.deepEqual((await run({documentSection:{largeDocumentModule:{}}},first)).pages[0].trialChanges,['documentSection']);
@@ -325,7 +391,7 @@ test('additional agency checks stay on fixed report and investigation pages',asy
     'www.bousai.go.jp/jishin/nankai/yosoku/pdf/20130528yosoku_houkoku1.pdf',
     'www.faa.gov/lessons_learned/transport_airplane/accidents/N963AS',
     'www.gov.uk/raib-reports/example-railway-incident',
-    'www.nobelprize.org/uploads/2020/10/advanced-physicsprize2020.pdf'];
+    'www.nobelprize.org/uploads/2020/10/advanced-physicsprize2020.pdf','www.faa.gov/sites/faa.gov/files/AAR89-03.pdf'];
   for (const path of pages) {
     const url='https://'+path;
     assert.equal(reportURL(url),url);

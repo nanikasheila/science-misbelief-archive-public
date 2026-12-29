@@ -109,12 +109,26 @@ node scripts/manage.mjs review --stdin < .drafts/second.json
 ```
 
 - 書誌の `changes` は両回で照合できた同じ記事・同じ文献の通知を比較する。出典番号を振り直しても文献の識別子で追う。新たに見えた通知は `appeared`、種類や参照の変化は `updated`、今回見えなかった通知は `not-seen`。最後の値だけで訂正が取り消されたとは判断できない。取得エラーに関係する識別子は比較から外す。差分がなくても未解決の `review` は残す。旧版のJSONに `matched[].references` がなければ、まず初回の点検を行う。
-- 公開ページの `changed` は前回と今回の両方で取得できた資料のダイジェストを比較した結果。表示書式の変更でも変化し得る。
+- 公開ページの `changed` は直近の取得成功時と今回の資料のダイジェストを比較した結果。表示書式の変更でも変化し得る。
 - `textChanged` はHTMLでタグ、コメント、script、styleを除き、連続する空白をまとめた文字列の比較。対応する同じ方式の記録が両回にある場合だけ計算する。PDFや旧形式との比較など、判定できない場合は `null`。比較できたページ数は `counts.textCompared`、抽出文字列が変わったページ数は `counts.textChanged`。
 - 画像やリンク先だけが替わっても抽出文字列は同じになり得る。共通のメニューや日付が更新されても差が出る。`review --stdin` は `changed: true` かつ `textChanged: false` の資料を優先度を下げて残す。最終的には引用箇所と資料の版を確認する。
 - `review --stdin` は複数の点検結果をまとめたJSON配列にも対応する。古い結果を使う際は現在のslugと出典番号を照合する。取得に失敗した項目は次回の比較基準を置き換える前に再試行する。
 
 書誌APIのエラーがあると、取得できた項目とエラーをJSONで出し、終了コードを2にする。入力エラーなどは1。公開ページの閲覧可否は `pages[].state` で判別する。プロキシ環境では、対応するNode.jsで `node --use-env-proxy --use-system-ca scripts/manage.mjs ...` と実行できる。
+
+### 途中で取得できなかった資料を点検する
+
+サイトの一時停止やタイムアウトで取り残した資料は、時間をおいてから次のように点検する。前回の出力と別のファイルに書き出す。
+
+```sh
+node scripts/manage.mjs monitor --web --resume < .drafts/second.json > .drafts/resumed.json
+node scripts/manage.mjs review --stdin < .drafts/resumed.json
+```
+
+- 同じ点検を続けるときは `--resume` を使う。現在の記事から対象URLを選び直し、未取得と新規の資料だけに問い合わせる。出典番号が変わってもURLが同じなら、現在の番号に結果を対応させる。入力JSONにしか存在しないURLへの通信は行わない。
+- 以前の成功結果には `reused: true` が付く。元の `checkedAt` と変化の判定も引き継ぐ。古い形式で個別の日時がないときは前回の点検日時を使い、どちらもなければ `null`。出力全体の日時だけで全資料を再取得したとは判断しない。
+- `counts.requested` は今回の問い合わせ数、`reused` は引き継いだ件数、`deferred` は同じサイトからの応答を受けて延期した件数。この合計が `targets` になる。`retrieved` は引き継ぎ分を含み、`unverified` は延期分を含む。
+- 通常の再点検には `--baseline` を使う。すべての対象を改めて取得し、過去の成功時と比較する。取得に失敗しても `lastRetrieved` に直近の比較情報が残るので、次に取得できた時点で変更を確認できる。いずれの方式でも、未取得の資料は確認待ちに残る。
 
 ## 4　記事を更新する
 

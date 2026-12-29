@@ -10,7 +10,7 @@ export const researchHelp=`  collect <語句> [--from=both|europepmc|crossref] [
   collect --stdin                JSONの候補と出典を既存記事と比較（通信なし）
   gaps --stdin                   候補の分野と比較軸を照合し、未収録の組み合わせを抽出
   monitor [slug...] [--baseline] PubMed・PMC・DOIの関連書誌を照合し、前回と比較
-  monitor --web [slug...] [--baseline]  対象の機関資料を取得し前回JSONと比較
+  monitor --web [slug...] [--baseline|--resume]  前回JSONと比較、または未取得・新規の資料だけ点検
   review [--days=180] [--limit=25] [--as-of=YYYY-MM-DD] [--stdin]  再確認の順番を提案`;
 function requireValue(valid,message) {
   if(!valid) throw new Error(message);
@@ -31,11 +31,11 @@ async function inputJSON(stream) {
 function parseArgs(command,args) {
   const options={};
   const positionals=[];
-  const keys={collect:['from','limit','stdin'],gaps:['stdin'],monitor:['web','baseline'],review:['stdin','days','limit','as-of']};
+  const keys={collect:['from','limit','stdin'],gaps:['stdin'],monitor:['web','baseline','resume'],review:['stdin','days','limit','as-of']};
   for (const arg of args) {
     if (!arg.startsWith('--')) {positionals.push(arg);continue;}
     const [name,...rest]=arg.slice(2).split('=');
-    const isFlag=['stdin','web','baseline'].includes(name);
+    const isFlag=['stdin','web','baseline','resume'].includes(name);
     requireValue(keys[command]?.includes(name)&&!Object.hasOwn(options,name)&&
       (isFlag?!rest.length:rest.length===1&&rest[0]),'オプションを確認してください '+arg);
     options[name]=isFlag?true:rest[0];
@@ -90,10 +90,12 @@ export async function research(root,command,args,{stream=process.stdin,...servic
     const slugs=new Set(positionals);
     const cases=slugs.size?archive.cases.filter(c=>slugs.has(c.slug)):archive.cases;
     requireValue(!slugs.size||cases.length===slugs.size,'該当しないslugがあります');
-    const previous=options.baseline?await inputJSON(stream):null;
+    requireValue(!options.resume||(options.web&&!options.baseline),'--resume は monitor --web で --baseline と分けて指定します');
+    const previous=options.baseline||options.resume?await inputJSON(stream):null;
     if(options.web) {
-      if(options.baseline) requireValue(Array.isArray(previous?.pages),'前回の monitor --web のJSONを指定してください');
-      return monitorReports(cases,{...services,previous});
+      if(options.baseline||options.resume) requireValue(Array.isArray(previous?.pages)&&previous.pages.every(p=>typeof p?.url==='string'),
+        '前回の monitor --web のJSONを指定してください');
+      return monitorReports(cases,{...services,previous,resume:options.resume});
     }
     if(options.baseline) requireValue(previous!==null,'前回の monitor のJSONを指定してください');
     return monitor(cases,{...services,previous});

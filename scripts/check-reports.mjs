@@ -48,7 +48,7 @@ const paths=new Map([
   ['www.povertyactionlab.org',/^\/(?:evaluation\/[a-z0-9-]+|sites\/default\/files\/research-paper\/(?:[\w-]|%20)+\.pdf)$/],
   ['www.jameslindlibrary.org',/^\/(?:articles\/[a-z0-9-]+|[a-z-]+-\d{4})\/$/],
   ['www.gutenberg.org',/^\/(?:cache\/epub\/(\d+)\/pg\1\.txt|files\/(\d+)\/\2-h\/\2-h\.htm)$/],
-  ['www.faa.gov',/^\/lessons_learned\/transport_airplane\/accidents\/[A-Z0-9-]+\/?$/],
+  ['www.faa.gov',/^\/(?:lessons_learned\/transport_airplane\/accidents\/[A-Z0-9-]+\/?|sites\/faa\.gov\/files\/[\w-]+\.pdf)$/],
   ['www.hse.gov.uk',/^\/comah\/sragtech\/case\w+\.htm$/],
   ['www.gov.uk',/^\/raib-reports\/[a-z0-9-]+\/?$/],
   ['publications.parliament.uk',/^\/pa\/cm\d{6}\/cmselect\/cmsctech\/(\d+)\/\1\.pdf$/],
@@ -174,7 +174,8 @@ function compareTrial(trial,old) {
   return trialSections.filter(key=>trial.digests[key]!==old.digests[key]);
 }
 async function inspect(url,request) {
-  const r=await request(url,{redirect:'manual',signal:AbortSignal.timeout(25000),
+  // Older scanned reports can take longer to transfer. Keep the byte cap.
+  const r=await request(url,{redirect:'manual',signal:AbortSignal.timeout(/\.pdf$/i.test(url)?90000:25000),
     headers:{'user-agent':'ScienceMisbeliefArchive/1.0 (https://github.com/nanikasheila/science-misbelief-archive-public)'}});
   const status=r.status;
   if(!r.ok||!r.body) {
@@ -222,7 +223,31 @@ async function inspect(url,request) {
   return {status,state:'retrieved',mime,bytes:length,sha256:hash.digest('hex'),...text};
 }
 
-export async function monitorReports(cases,{request=fetch,pause=delay,previous=null}={}) {
+// Reuse only measurement fields. Current archive entries determine all URLs,
+// case names and citation numbers, including when a reference has moved.
+function observation(row,reportDate) {
+  // Legacy baselines contained only the URL and the file digest.
+  if((row?.state!==undefined&&row.state!=='retrieved')||typeof row?.sha256!=='string'||!/^[0-9a-f]{64}$/.test(row.sha256)) return null;
+  const data={state:'retrieved',sha256:row.sha256};
+  const date=Object.hasOwn(row,'checkedAt')?row.checkedAt:reportDate;
+  data.checkedAt=typeof date==='string'&&Number.isFinite(Date.parse(date))?new Date(date).toISOString():null;
+  if(Number.isInteger(row.status)) data.status=row.status;
+  if(Number.isSafeInteger(row.bytes)) data.bytes=row.bytes;
+  if(typeof row.mime==='string') data.mime=row.mime;
+  if(row.textMethod==='html-v1'&&typeof row.textSha256==='string'&&/^[0-9a-f]{64}$/.test(row.textSha256)) {
+    data.textMethod=row.textMethod;
+    data.textSha256=row.textSha256;
+  }
+  const trial=row.trial;
+  if(trial?.method==='ctgov-v2-sections-v1'&&typeof trial.id==='string'&&/^NCT\d{8}$/.test(trial.id)&&
+    trialSections.every(k=>typeof trial.digests?.[k]==='string'&&/^[0-9a-f]{64}$/.test(trial.digests[k]))) {
+    data.trial={id:trial.id,method:trial.method,digests:Object.fromEntries(trialSections.map(k=>[k,trial.digests[k]]))};
+    data.trialChanges=Array.isArray(row.trialChanges)?trialSections.filter(k=>row.trialChanges.includes(k)):null;
+  }
+  for(const k of ['changed','textChanged']) data[k]=typeof row[k]==='boolean'?row[k]:null;
+  return data;
+}
+export async function monitorReports(cases,{request=fetch,pause=delay,previous=null,resume=false}={}) {
   const targets=new Map(),hostTimes=new Map(),blocked=new Set();
   let all=0,covered=0;
   for(const c of cases) for(const r of c.references) {
@@ -234,9 +259,15 @@ export async function monitorReports(cases,{request=fetch,pause=delay,previous=n
       targets.get(url).push({slug:c.slug,number:r.number});
     }
   }
-  const before=new Map((previous?.pages??[]).filter(p=>p.sha256).map(p=>[p.url,p]));
+  const before=new Map((previous?.pages??[]).map(p=>[p.url,p]));
   const pages=[];
   for(const [url,references] of targets) {
+    const prior=before.get(url);
+    const saved=observation(prior,previous?.checkedAt);
+    if(resume&&saved&&prior.state==='retrieved') {
+      pages.push({url,references,...saved,reused:true});
+      continue;
+    }
     const host=new URL(url).hostname;
     const wait=(host==='arxiv.org'?3100:1100)-(Date.now()-(hostTimes.get(host)??0));
     if(wait>0) await pause(wait);
@@ -248,8 +279,10 @@ export async function monitorReports(cases,{request=fetch,pause=delay,previous=n
         check=await inspect(url,request);
         if([429,503].includes(check.status)) blocked.add(host);
       } catch(e) { check={state:'unverified',message:e.name}; }
+      check.checkedAt=new Date().toISOString();
     }
-    const old=before.get(url);
+    const old=saved??observation(prior?.lastRetrieved);
+    if(!check.sha256&&old) check.lastRetrieved=old;
     const changed=check.sha256&&old?check.sha256!==old.sha256:null;
     if(check.trial) check.trialChanges=compareTrial(check.trial,old?.trial);
     const textChanged=check.textSha256&&old?.textSha256&&check.textMethod===old.textMethod
@@ -257,8 +290,11 @@ export async function monitorReports(cases,{request=fetch,pause=delay,previous=n
     pages.push({url,references,...check,changed,textChanged});
   }
   const ok=pages.filter(p=>p.state==='retrieved').length;
-  return {guidance:'arXivは要旨ページ、国会会議録は会議録APIで日付・発言者・発言本文を照合します。ClinicalTrials.govは登録番号を照合し、trialChanges に試験計画・結果・文書情報の差を示します。changed は書式の変更も含みます。textChanged はHTMLから抽出できた文字列の比較で、リンク先や図の変更を見逃します。null は比較不能です。資料の同一性や主張の根拠は別途確認してください。',
+  const reused=pages.filter(p=>p.reused).length;
+  const deferred=pages.filter(p=>p.state==='deferred').length;
+  return {guidance:'arXivは要旨ページ、国会会議録は会議録APIで日付・発言者・発言本文を照合します。ClinicalTrials.govは登録番号を照合し、trialChanges に試験計画・結果・文書情報の差を示します。reused は以前の取得結果です。changed は書式の変更も含みます。textChanged はHTMLから抽出できた文字列の比較で、リンク先や図の変更を見逃します。null は比較不能です。資料の同一性や主張の根拠は別途確認してください。',
     counts:{totalReferences:all,eligibleReferences:covered,targets:pages.length,retrieved:ok,
+      reused,deferred,requested:pages.length-reused-deferred,
       unverified:pages.length-ok,changed:pages.filter(p=>p.changed).length,
       textChanged:pages.filter(p=>p.textChanged).length,textCompared:pages.filter(p=>p.textChanged!==null).length},pages};
 }
