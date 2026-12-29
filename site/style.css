@@ -300,6 +300,23 @@ label .icon { position:absolute; pointer-events:none; color:#455959 }
 .year-gap strong { display:inline-block; padding-left:.45rem; font-weight:700 }
 .year-gap small { display:block; font-size:.79rem; line-height:1.6; color:#6b5941; margin-top:.25rem }
 .prose li[id^=source-] { margin-bottom:1.35rem }
+.prose [tabindex="-1"] { scroll-margin-block:3rem }
+.prose [tabindex="-1"]:target { background:#fff3d1; box-shadow:inset 0 -2px #c98136 }
+.source-uses { font-size:.85rem; margin-top:.35rem; line-height:1.65 }
+.source-uses summary { width:fit-content; padding:.32em .65em; border-radius:.4em; color:var(--accent); background:#ebf3ee; font-weight:700; cursor:pointer }
+.source-uses summary span { font-weight:500; margin-left:.35rem; white-space:nowrap }
+.source-uses summary:hover,.source-uses a:hover b,.source-uses a:focus-visible b { text-decoration:underline; text-underline-offset:.25em }
+.source-uses>div { margin-top:.35rem; border:1px solid var(--rule); background:#fff; border-radius:.6em }
+.source-uses a { display:grid; grid-template-columns:minmax(8em,30%) minmax(0,1fr); gap:.24rem .65rem; padding:.6rem .7rem; text-decoration:none }
+.source-uses a+a { border-top:1px solid var(--rule) }
+.source-uses a span { color:var(--ink) }
+.source-uses a:hover,.source-uses a:focus-visible { background:#f0f7f4 }
+.source-uses a b::after { content:" →"; white-space:nowrap }
+.source-return { display:block; width:fit-content; margin:.35rem 0 0; font-size:.9rem; font-weight:700; line-height:2.3 }
+@media (max-width:590px) {
+  .source-uses a { grid-template-columns:minmax(0,1fr) }
+}
+@media print { .source-uses,.source-return { display:none } }
 .prose .scope-label { font-size:.79rem; vertical-align:.1em }
 .related-suggestions li>span:not(.badge) { display:block; font-size:.87rem; margin:.2em 0 }
 .report-title { padding:2.6rem 0 1.5rem; border-bottom:1px solid var(--rule) }

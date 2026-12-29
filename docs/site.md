@@ -22,7 +22,7 @@
 | `_site/cases/*.html` | 本文、比較の視点、出典と確認範囲、目次、関連記事、再評価履歴 |
 | `_site/search-data.js` | 記事の本文とメタデータから生成する検索データ |
 | `_site/data.html` | データの読み方、類型と出典区分、ダウンロード |
-| `_site/data/` | `archive.json` と `articles`、`events`、`places`、`sources`、`history`、`links`、`publications`、`evidence`、`findings` のCSV |
+| `_site/data/` | `archive.json` と `articles`、`events`、`places`、`sources`、`history`、`links`、`publications`、`evidence`、`findings`、`issues`、`passages` のCSV |
 
 [比較情報と出典の記録方法](comparison.md)と `scripts/public-data.mjs` を参照。データには未検証候補も含む。記事ごとの `status` を照合する。比較情報は確認済みの記事に限る。
 
@@ -81,6 +81,8 @@ node scripts/manage.mjs check
 GitHub一次資料：[Pagesとカスタムワークフロー](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)、[GITHUB_TOKENの権限範囲と有効期間](https://docs.github.com/en/actions/concepts/security/github_token)。
 
 ## 検索と相互リンク
+
+各記事の出典には、その番号へのリンクを含む[参照箇所](research-tools.md#記述と出典を照合する)を表示する。番号から進んだ場合は「読んでいた箇所へ戻る」を補い、直接開いた場合やスクリプトが無効な場合にも一覧からたどれる。`scripts/check-site.mjs` は段落、箇条書き、出来事などの番号と、出典から戻るリンクを双方向に検査する。正しいリンク先であっても、資料の内容との一致は別に確認する。
 
 一覧・比較画面・`node scripts/manage.mjs find` で、出典や論文別の確認記録に載る識別子を検索できる。[同じ通知が複数論文を扱う例](https://nanikasheila.github.io/science-misbelief-archive-public/?q=10.1002%2Fadma.200390130#browse)では出典13と論文31〜33に一致する。一覧の検索結果には各記録へのリンクを表示する。比較画面は確認済みの事例だけが対象。
 

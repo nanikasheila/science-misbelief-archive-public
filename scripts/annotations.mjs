@@ -23,7 +23,7 @@ export function publicationPanel({checked,sources,items}) {
     }).join('');
     return '<details'+(rows.length<=6?' open':'')+'><summary>'+label+'<span>（'+rows.length+'編）</span></summary><ol>'+list+'</ol></details>';
   }).join('');
-  return '<div class="papers"><p>'+esc(checked)+' 確認 · 全'+items.length+'編。照合に使った出典'+cite(sources)+
+  return '<div class="papers"><p id="publication-basis" tabindex="-1">'+esc(checked)+' 確認 · 全'+items.length+'編。照合に使った出典'+cite(sources)+
     '。左の番号はこの記事の論文番号です。題名から掲載記録を、処理のリンクからその根拠を開けます。</p>'+
     (items.some(p=>p.outcome==='懸念表明')?
       '<p>懸念表明は、掲載誌が論文の内容に疑問があると読者に知らせるものです。その後の訂正や撤回は、別の通知が確認できた場合に記載します。</p>':'')+
@@ -44,15 +44,15 @@ export function evidencePanel(c,pairs=[],peers=[]) {
     '<summary>関連する事例と比べる <span>'+other.length+'件</span></summary>'+
     other.map(({a,kind,label,why})=>'<a class="evidence-peer '+kind+'" href="'+url({case:c.slug,pair:a.slug})+'#ex-output">'+
       '<span>'+esc(label)+'</span><strong>'+esc(a.title)+'</strong><small>'+esc(why)+'</small></a>').join('')+'</details>':'';
-  const issue=e.issue?'<span class="evidence-issue"><a href="'+url({issue:e.issue.kind,case:c.slug})+'#ex-output" title="'+
+  const issue=e.issue?'<span class="evidence-issue" id="evidence-issue" tabindex="-1"><a href="'+url({issue:e.issue.kind,case:c.slug})+'#ex-output" title="'+
     esc(issueKinds[e.issue.kind])+'">争点　'+esc(e.issue.kind)+'</a>'+esc(e.issue.note)+cite(e.issue.sources)+'</span>':'';
   const steps=Object.entries(stages).map(([key,label])=>
-    '<div><dt>'+label+'</dt><dd>'+esc(e[key].note)+cite(e[key].sources)+(key==='assessment'?issue:'')+'</dd></div>').join('');
+    '<div id="evidence-'+key+'" tabindex="-1"><dt>'+label+'</dt><dd>'+esc(e[key].note)+cite(e[key].sources)+(key==='assessment'?issue:'')+'</dd></div>').join('');
   const findings=e.findings?'<h3>調査での故意の扱い</h3><dl class="evidence-notes evidence-findings">'+
-    e.findings.map(r=>'<div><dt><a href="'+url({intent:r.intent})+'" title="'+esc(intentFindings[r.intent])+'">'+
+    e.findings.map((r,i)=>'<div id="finding-'+(i+1)+'" tabindex="-1"><dt><a href="'+url({intent:r.intent})+'" title="'+esc(intentFindings[r.intent])+'">'+
       esc(r.intent)+'</a></dt><dd>'+esc(r.note)+cite(r.sources)+'</dd></div>').join('')+
     '</dl><h3>出典の照合</h3>':'';
-  const checks=e.checks.map(row=>'<div><dt><a href="'+url({relation:row.relation})+'" title="'+
+  const checks=e.checks.map((row,i)=>'<div id="check-'+(i+1)+'" tabindex="-1"><dt><a href="'+url({relation:row.relation})+'" title="'+
     esc(evidenceRelations[row.relation])+'">'+esc(row.relation)+'</a></dt><dd>'+esc(row.note)+cite(row.sources)+'</dd></div>').join('');
   return '<section class="evidence-box" aria-labelledby="evidence"><div class="evidence-heading">'+
     '<h2 id="evidence">判断の変化</h2>'+(e.path?'<a href="'+url({path:e.path})+'" title="'+esc(supportPaths[e.path])+'">'+esc(e.path)+'</a>':'')+
@@ -69,10 +69,10 @@ export function comparisonPanel(c) {
   return `<section class="comparison" aria-labelledby="comparison"><h2 id="comparison">比較の視点</h2>
     <div class="compare-question"><span>${esc(d.topic)}</span><p>${esc(d.focus)}？</p></div>
     <div class="outcomes">類型 ${d.types.map(t=>`<a href="${facet('type',t)}">${esc(t)}</a>`).join('')}</div>
-    ${d.events.length?`<ol class="chronology" aria-label="出典付き年表">${d.events.map((e,i)=>`<li id="event-${i+1}"${span && [span.from,span.to].includes(i+1)?' class="endpoint"':''}>
+    ${d.events.length?`<ol class="chronology" aria-label="出典付き年表">${d.events.map((e,i)=>`<li id="event-${i+1}" tabindex="-1"${span && [span.from,span.to].includes(i+1)?' class="endpoint"':''}>
       <b>${yearText(e.year)}</b><span>${esc(e.label)}${cite(e.sources)}</span></li>`).join('')}</ol>`:''}
     ${years}
-    ${d.places.length?`<div class="origins">関連地域 ${d.places.map(p=>`<span><a href="${facet('place',p.code)}">${esc(p.name)}</a>${cite(p.sources)}</span>`).join(' ')}</div>`:''}
+    ${d.places.length?`<div class="origins">関連地域 ${d.places.map(p=>`<span id="place-${p.code}" tabindex="-1"><a href="${facet('place',p.code)}">${esc(p.name)}</a>${cite(p.sources)}</span>`).join(' ')}</div>`:''}
     <div class="compare-links"><a class="topic-link" href="${facet('topic',d.topic)}">「${esc(d.topic)}」を扱う事例を探す →</a>
     <a class="topic-link" href="../explore.html?view=network&amp;case=${esc(c.slug)}">関連図で比べる →</a></div>
   </section>`;
@@ -83,6 +83,17 @@ export function sourceHTML(text,inline) {
   const type=match[1];
   const id=Object.keys(scopes).indexOf(type)+1;
   return `<a class="scope-label" href="../data.html#scope-${id}" title="${esc(scopes[type])}">${esc(type)}</a> ${inline(text.slice(match[0].length))}`;
+}
+
+export function sourceUses(number,passages=[]) {
+  if(!passages.length) return '';
+  const links=passages.map(({anchor,label,text})=>{
+    const chars=Array.from(text.replace(/\[\d+(?::[^\]]+)?\]/g,'').trim());
+    const excerpt=chars.slice(0,36).join('')+(chars.length>36?'…':'');
+    return '<a href="#'+anchor+'"><b>'+esc(label)+'</b><span>'+esc(excerpt)+'</span></a>';
+  });
+  return '<details class="source-uses"><summary>出典 '+number+' の参照箇所 <span>'+links.length+'か所</span></summary>'+
+    '<div>'+links.join('')+'</div></details>';
 }
 const dictionary=(id,definitions,counts,after=()=>'')=>`<dl class="glossary">${Object.entries(definitions).map(([name,desc],i)=>
   `<div id="${id}-${i+1}"><dt>${esc(name)}${counts?` <span>${counts(name).toLocaleString('ja-JP')}</span>`:''}</dt><dd>${esc(desc)}${after(name)}</dd></div>`).join('')}</dl>`;
@@ -184,6 +195,7 @@ export function dataPage(data) {
    <details class="notes"><summary>データ形式・結合方法</summary>
    <p>記事のURLはサイトのトップを基準にした相対パスです。CSVはUTF-8（BOM付き）で、複数の値は <code> | </code> で区切ります。数式と誤認され得る文字列の先頭には安全のためアポストロフィを加えています。元の値はJSONで確認できます。</p>
    <p>年表の <code>event</code> と出典の <code>number</code> は記事ごとの番号です。<code>sourceNumbers</code> は対応する出典番号を空白で区切っています。手動リンクは矢印の方向に1行、自動推薦は双方向の1組を1行にしています。</p>
+   <p><code>passages.csv</code> と JSON の <code>passages</code> では、本文の段落や箇条書き、年表の出来事などと出典番号を対応させています。記事のURLの末尾に <code>#</code> と <code>anchor</code> の値を付けると、その箇所を開けます。番号のない段落も含みます。番号があっても段落内すべての記述をその資料が裏付けるとは限りません。</p>
    <p><code>publications</code> は、複数の論文を調べた一部の事例に付けた確認記録です。<code>number</code> は記事内の論文番号、<code>outcome</code> は確認できた処理、<code>evidence</code> はその根拠の種類です。論文数を事例数には含めません。</p>
    <p>調査や授業で使う際は <code>status</code> が「出典確認済み」の行を選んでください。リンクは両端の記事の状態を確認してください。最終確認日の最新値は ${esc(data.latestReview)} です。</p></details>
   <h2 id="outcomes">評価がどう変わったか</h2>

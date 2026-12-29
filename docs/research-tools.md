@@ -30,6 +30,31 @@ node scripts/manage.mjs info mars-canals
 | 期限到来時に再評価履歴がない | 4 |
 | 基準日より後の確認日 | 1 |
 
+### 記述と出典を照合する
+
+```sh
+node scripts/manage.mjs trace search-citation-coverage --source=3
+node scripts/manage.mjs trace minamata-disease
+node scripts/manage.mjs trace --gaps --kind=abstract --section=反証と終息 --limit=10
+node scripts/manage.mjs trace --gaps --kind=missing --section=現在の評価
+```
+
+`trace` は原稿を読み、出典ごとの `uses` と、記述ごとの `sources` を返す。`line` はその項目が始まる原稿の行番号。`--source` に記事内の番号を指定すると、該当する出典と参照箇所に絞れる。ほかの番号も併記されているときは同じ段落の前後を確認する。`find` で `source-3` が見つかった場合は `--source=3` を使う。`paper-3` は論文別の番号なので区別する。
+
+`trace --gaps` は確認済み記事の概要・当時信じられていた主張・反証と終息・社会的影響・現在の評価・誤認の原因構造を調べる。記事名の代わりにファイルの `slug` を添えるとその記事に絞れる。`--section=教訓` や `--section=留保・未確認事項` も指定できる。`--kind` は書誌の番号しかない `metadata`、番号のない `missing`、要旨までの `abstract`（書誌との併記を含む）の順。`--limit` は1〜100件、初期値は20件。続きは `nextOffset` の値を `--offset` に渡す。同じ版で比較する。
+
+抽出した段落には、編集上の問い、解釈、書誌だけで確認できる刊行日などもある。出典で確かめられる事実と著者の解釈を分け、必要な場合だけ記述や番号を改める。重要な断定は原資料の該当箇所と照合して、番号の付いた段落にも点検漏れがないか確認する。
+
+公開データの `passages.csv` は1行が1項目で、`sourceNumbers` を空白で分け、`slug` と各番号で `sources.csv` の `slug` と `number` に対応させる。JSONでは記事の `passages[].sources` に番号が入る。同じ項目に同じ番号が複数回あっても1回だけ数える。番号のない段落も含む。`anchor` はその版の記事内の移動先で、段落の追加などで変わり得る。
+
+| `kind` | 数える単位 |
+| --- | --- |
+| `body` | 本文の段落、引用段落、箇条書き・番号付きリストの各項目 |
+| `event`・`place` | 年表の出来事・関連地域 |
+| `stage`・`issue`・`finding`・`check` | 判断の各段階・争点・故意の扱い・資料の照合 |
+| `history`・`publications` | 再評価の各回・論文別の確認に使った共通資料を示す箇所 |
+| `sourceNote`・`related` | 別の出典番号を挙げた注記・番号を挙げた関連記事の説明 |
+
 ### 未収録の組み合わせを調べる
 
 ```sh

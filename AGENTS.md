@@ -9,6 +9,7 @@
 - `node scripts/manage.mjs find "DOI: 10.1002/adma.200390130"` のように識別子からも検索できる。`anchors` の `source-N` は出典番号、`paper-N` は論文別の確認記録の番号。通知が複数の論文を扱う場合は、各行で処理の違いを確かめる。
 - `indirect: true` は書誌上の別番号からの一致を含む。公開用の識別子対応表は、全件の照合結果を `node scripts/manage.mjs identifiers --stdin` に渡し、[変更点と保留理由を確認して更新する](docs/research-tools.md#同じ文献の別番号を検索できるようにする)。
 - `node scripts/manage.mjs info mars-canals` で対象のメタデータ、出典URL・確認範囲、比較情報、再評価履歴、参照先、参照元、自動推薦と理由を取得する。改題時も既存のslugを維持する。削除やリンク変更では参照元と手書きの比較理由を点検する。
+- `node scripts/manage.mjs trace search-citation-coverage --source=3` で出典を使った段落、出来事、判断や再評価の行を取得する。`trace --gaps --kind=abstract --section=反証と終息` で要旨までの段落に絞って再読できる。[記述と出典を照合する](docs/research-tools.md#記述と出典を照合する)。同じ段落にある番号を全ての文に適用しない。
 - これらはJSONを標準出力に返す。毎回全原稿や生成済みの検索データを会話に読み込む必要はない。
 
 ## 調査する

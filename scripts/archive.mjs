@@ -118,6 +118,9 @@ export function loadArchive(root) {
       return {number:+ids[i],scope:prefix?.[1]??null,description:raw.slice(prefix?.[0].length??0).trim(),urls};
     });
     const {comparison,history}=parseComparison(meta,references,sections[historyTitle],message=>fail(relative,message));
+    for(const ref of references) for(const n of citations(ref.description)) {
+      if(n===ref.number||!ids.includes(String(n))) fail(relative,'invalid cross-reference in source '+ref.number+': ['+n+']');
+    }
     const publications=parsePublications(meta,sections[publicationTitle],message=>fail(relative,message));
     const evidence=parseEvidence(comparison,references,sections[evidenceTitle],message=>fail(relative,message));
     if(Object.keys(sections).some(h=>h.startsWith('判断の変化')&&h!==evidenceTitle)) fail(relative,'invalid section name: '+evidenceTitle);

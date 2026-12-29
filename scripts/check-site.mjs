@@ -13,6 +13,7 @@ import {checkEvidenceLinks,stages} from './evidence.mjs';
 import {maturity} from './maturity.mjs';
 import {maturityPage} from './maturity-page.mjs';
 import {sourceKey} from './identity.mjs';
+import {bySource} from './passages.mjs';
 const root=path.resolve(process.argv[2]??fileURLToPath(new URL('..',import.meta.url)));
 const out=path.join(root,'_site');
 const archive=loadArchive(root);
@@ -65,6 +66,7 @@ assert.deepEqual(Object.keys(data).sort(),[...slugs].sort());
 assert.deepEqual(data,searchData(archive.cases,table),'Index matches the current articles');
 const network=graph(archive.cases);
 const records=publicRecords(archive,network);
+const passageSets=new Map(records.articles.map(c=>[c.slug,c.passages]));
 const report=maturity(archive);
 assert.deepEqual(JSON.parse(fs.readFileSync(path.join(out,'data/coverage.json'),'utf8')),report,'Coverage data is stale');
 assert(fs.readFileSync(path.join(out,'coverage.html'),'utf8').includes(maturityPage(report,records)),'Coverage page is stale');
@@ -114,6 +116,24 @@ for(const c of archive.cases){
    assert.equal(new Set(links.map(m=>m[2])).size,links.length,c.slug+' duplicate evidence shortcut');
  }
  assert.equal(article.includes('id="review-history"'),Boolean(c.history.length),c.slug+' history');
+ // In the generated markup a new focusable destination starts each
+ // cited passage, including the issue nested in the current assessment.
+ const destinations=new Map(),returns=new Map();
+ let active;
+ for(const m of article.matchAll(/id="([^"]+)" tabindex="-1"|href="#source-(\d+)"|<details class="source-uses">([\s\S]*?)<\/details>/g)){
+   if(m[1]) {
+     active=m[1];
+     destinations.set(active,[]);
+   } else if(m[2]) destinations.get(active)?.push(+m[2]);
+   else returns.set(active,Array.from(m[3].matchAll(/href="#([^"]+)"/g),link=>link[1]));
+ }
+ const passages=passageSets.get(c.slug),uses=bySource(passages);
+ for(const p of passages) {
+   assert(destinations.has(p.anchor),c.slug+' missing passage '+p.anchor);
+   assert.deepEqual([...new Set(destinations.get(p.anchor))],p.sources,c.slug+' citations in '+p.anchor);
+ }
+ for(const ref of c.references)
+   assert.deepEqual(returns.get('source-'+ref.number)??[],(uses.get(ref.number)??[]).map(p=>p.anchor),c.slug+' return links for '+ref.number);
  assert.equal(article.includes('id="publications"'),Boolean(c.publications),c.slug+' publication list');
  assert.equal((article.match(/id="paper-\d+"/g)??[]).length,c.publications?.items.length??0,c.slug+' paper count');
  assert.equal((article.match(/class="scope-label"/g)??[]).length,c.references.filter(r=>r.scope).length,c.slug+' source labels');

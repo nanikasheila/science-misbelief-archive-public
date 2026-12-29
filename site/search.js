@@ -5,6 +5,22 @@
   if (!form) {
     const toc = document.querySelector('.toc details');
     if (toc && matchMedia('(max-width: 800px)').matches) toc.open = false;
+    // Keep fragment links native. Direct visits and JavaScript-free readers
+    // can still use the complete list of passages beside each reference.
+    document.querySelector('article.prose')?.addEventListener('click',event=>{
+      if(event.button||event.altKey||event.ctrlKey||event.metaKey||event.shiftKey) return;
+      const cite=event.target.closest('a.citation');
+      const from=cite?.closest('[id][tabindex="-1"]');
+      if(!from) return;
+      const choices=document.getElementById(cite.hash.slice(1))?.querySelector('.source-uses');
+      if(!choices||![...choices.querySelectorAll('a')].some(a=>a.hash==='#'+from.id)) return;
+      document.querySelector('.source-return')?.remove();
+      const back=document.createElement('a');
+      back.className='source-return';
+      back.href='#'+from.id;
+      back.textContent='← 読んでいた箇所へ戻る';
+      choices.before(back);
+    });
     // Preserve the current filters only when this visit came from our own site.
     const index = new URL('../', location.href);
     if (document.referrer) {

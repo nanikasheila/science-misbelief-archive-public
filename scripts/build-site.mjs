@@ -5,7 +5,8 @@ import {readTable} from './identifier-table.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {escapeHTML as esc,comparisonPanel,sourceHTML,dataPage,publicationPanel,evidencePanel} from './annotations.mjs';
+import {escapeHTML as esc,comparisonPanel,sourceHTML,sourceUses,dataPage,publicationPanel,evidencePanel} from './annotations.mjs';
+import {blocks,articleLayout,bySource,titleLabel,sourceTitle} from './passages.mjs';
 import {evidenceTitle,checkEvidenceLinks} from './evidence.mjs';
 import {readingPairs} from './reading-pairs.mjs';
 import {sourceKey} from './identity.mjs';
@@ -38,7 +39,7 @@ function inline(text) {
   for (const m of text.matchAll(pattern)) {
     result += esc(text.slice(end, m.index));
     if (m[1]) result += `<a href="${href(m[2])}"${/^https?:/.test(m[2]) ? ' rel="noreferrer"' : ''}>${esc(m[1])}</a>`;
-    else if (m[3]) result += `<strong>${esc(m[3])}</strong>`;
+    else if (m[3]) result += `<strong>${inline(m[3])}</strong>`;
     else if (m[4]) result += `<code>${esc(m[4])}</code>`;
     else {
       const label=m[5]+(m[6] ? ': '+esc(m[6].trim()) : '');
@@ -49,31 +50,31 @@ function inline(text) {
   return result + esc(text.slice(end));
 }
 function render(markdown,record=null) {
-  const blocks = markdown.trim().split(/\n\s*\n/);
+  const {rows,passages}=record?articleLayout(record):{rows:blocks(markdown),passages:[]};
+  const uses=bySource(passages);
   const toc = []; let sourceSection = false, papers = false, evidence = false;
-  const html = blocks.map(block => {
-    if (/^## /.test(block)) {
-      const title = block.slice(3).trim();
+  const target=item=>item.anchor?' id="'+item.anchor+'" tabindex="-1"':'';
+  const html = rows.map(({type,title,items}) => {
+    if (type==='heading') {
       evidence = title===evidenceTitle;
       if(evidence) return '';
       papers = title===publicationTitle;
       const id = papers ? 'publications' : title===historyTitle ? 'review-history' : 'section-'+(toc.length+1);
-      sourceSection = title === '出典（Sources）';
-      const label = title.replace(/（[A-Za-z ]+）$/, '');
+      sourceSection = title === sourceTitle;
+      const label = titleLabel(title);
       toc.push({id,label});
       if(papers) return '<h2 id="publications">'+esc(label)+'</h2>'+publicationPanel(record.publications);
       return `<h2 id="${id}">${esc(label)}</h2>`;
     }
     if (papers||evidence) return '';
-    if (/^> /.test(block)) return `<blockquote><p>${inline(block.replace(/^> ?/gm,'').replaceAll('\n',' '))}</p></blockquote>`;
-    if (/^- /.test(block)) return '<ul>'+block.split(/\n(?=- )/).map(l=>`<li>${inline(l.replace(/^- /,'').replaceAll('\n',' '))}</li>`).join('')+'</ul>';
-    if (/^\d+\. /.test(block)) return '<ol>'+block.split(/\n(?=\d+\. )/).map(l=>{
-      const m=l.match(/^(\d+)\. ([\s\S]*)$/);
-      const value=m[2].replaceAll('\n',' ');
-      return `<li${sourceSection ? ` id="source-${m[1]}"` : ''} value="${m[1]}">${sourceSection?sourceHTML(value,inline):inline(value)}</li>`;
-    }).join('')+'</ol>';
-    if (/^(?:#|\||```)/.test(block)) throw new Error('Unsupported public Markdown block: '+block.slice(0,50));
-    return '<p>'+inline(block.replaceAll('\n',' '))+'</p>';
+    if(type==='ul'||type==='ol') return '<'+type+'>'+items.map(item=>{
+      const {text,number}=item;
+      if(sourceSection&&number)
+        return `<li id="source-${number}" tabindex="-1" value="${number}">${sourceHTML(text,inline)}${sourceUses(+number,uses.get(+number))}</li>`;
+      return '<li'+target(item)+(number?' value="'+number+'"':'')+'>'+inline(text)+'</li>';
+    }).join('')+'</'+type+'>';
+    const p='<p'+target(items[0])+'>'+inline(items[0].text)+'</p>';
+    return type==='blockquote'?'<blockquote>'+p+'</blockquote>':p;
   }).join('\n');
   if (record?.comparison) {
     // Keep every existing numbered section anchor intact.

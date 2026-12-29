@@ -5,12 +5,13 @@ import {supportPaths,evidenceRelations,stages,intentFindings,issueKinds} from '.
 import {readingPairs} from './reading-pairs.mjs';
 import {classify} from './presentation.mjs';
 import {plain} from './discovery.mjs';
+import {articleLayout} from './passages.mjs';
 
 export const csvFiles = {
   'articles.csv':'事例一覧', 'events.csv':'出典付き年表', 'sources.csv':'出典と確認範囲',
   'links.csv':'手動リンクと自動推薦', 'history.csv':'再評価履歴', 'places.csv':'関連地域の根拠',
   'publications.csv':'論文別の確認記録', 'evidence.csv':'判断の変化と出典の照合',
-  'findings.csv':'研究不正と故意の扱い','issues.csv':'未決着の争点'
+  'findings.csv':'研究不正と故意の扱い','issues.csv':'未決着の争点','passages.csv':'記述と出典番号の対応'
 };
 export const exportNames=['archive.json',...Object.keys(csvFiles)].map(name=>'data/'+name);
 
@@ -39,6 +40,7 @@ export function publicRecords(archive,network) {
       kind:c.meta['事例区分']??null,categories:c.tags,aliases:c.aliases,
       summary:plain(c.sections['概要（Overview）']),
       comparison:c.comparison,history:c.history,references:c.references,
+      passages:articleLayout(c).passages.map(({anchor,kind,label,text,sources})=>({anchor,kind,label,text,sources})),
       ...(c.evidence?{evidence:c.evidence}:{}),
       ...(c.publications?{publications:c.publications}:{}),
       links:{
@@ -62,6 +64,8 @@ export function publicRecords(archive,network) {
 export function exportData(data) {
   const a=data.articles;
   const files=new Map([['data/archive.json',JSON.stringify(data,null,2)+'\n']]);
+  files.set('data/passages.csv',csv(['slug','status','anchor','kind','label','text','sourceNumbers'],
+    a.flatMap(c=>c.passages.map(p=>[c.slug,c.status,p.anchor,p.kind,p.label,p.text,ids(p.sources)]))));
   files.set('data/articles.csv',csv(
     ['slug','url','title','status','reviewed','era','field','subjects','kind','categories','aliases','summary',
       'types','topic','focus','places','sourceCount','scopes','interval','fromEvent','toEvent','startYear','endYear','yearDifference'],

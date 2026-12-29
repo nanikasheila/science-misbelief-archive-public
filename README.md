@@ -23,7 +23,8 @@ Science Misbelief & Pseudoscience Boundary Archive
 - [産総研の調査対象42編](https://nanikasheila.github.io/science-misbelief-archive-public/cases/aist-scale-bars.html#publications)では、取下げ勧告の後に撤回を確認できた論文と、処理を確認できなかった論文を分けています。
 - [未決着の争点](https://nanikasheila.github.io/science-misbelief-archive-public/data.html#issues)から、[年代と由来](https://nanikasheila.github.io/science-misbelief-archive-public/explore.html?view=evidence&issue=年代と由来)など同じ問いを持つ記事に絞れます。「現在」には分かっていることと残る問いを別々の出典番号付きで表示します。
 - [研究不正の認定と故意](https://nanikasheila.github.io/science-misbelief-archive-public/data.html#findings)から、行為ごとに調査機関が認定した内容や留保をたどれます。
-- [公開データと読み方](https://nanikasheila.github.io/science-misbelief-archive-public/data.html)に、JSONと10種類のCSV、判定の範囲と限界をまとめています。[編集者向けの記入方法](docs/comparison.md)も参照してください。
+- [AI検索を調べた実験の出典](https://nanikasheila.github.io/science-misbelief-archive-public/cases/search-citation-coverage.html#source-3)で「参照箇所」を開くと、その資料を使った年表や本文の段落へ移れます。
+- [公開データと読み方](https://nanikasheila.github.io/science-misbelief-archive-public/data.html)に、JSONと11種類のCSV、判定の範囲と限界をまとめています。[編集者向けの記入方法](docs/comparison.md)も参照してください。
 
 ## 収録方針とこれまでの整備
 

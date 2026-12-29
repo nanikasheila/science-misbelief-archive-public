@@ -8,12 +8,16 @@ import {graph,searchData} from './discovery.mjs';
 import {readTable} from './identifier-table.mjs';
 import finder from '../site/finder.js';
 import {research,researchCommands,researchHelp} from './research.mjs';
+import {trace} from './trace.mjs';
 
 const root=path.resolve(fileURLToPath(new URL('..',import.meta.url)));
 const help=`node scripts/manage.mjs
   audit                         分類別件数・確認待ち・編集上の注意点をJSONで表示
   find <検索語...>              公開原稿を検索（空白区切りでAND）
   info <slug>                   出典URL・参照先・参照元・自動推薦を表示
+  trace <slug> [--source=N]     段落・年表・判断・履歴と出典番号・原稿行を照合
+  trace --gaps [slug] [--kind=missing|metadata|abstract] [--section=節名] [--limit=N] [--offset=N]
+                                番号のない段落や要旨・書誌までの段落を抽出
   new <slug> <記事名>           .drafts/ に未検証の下書きを作成
   link <元slug> <先slug> <理由> [--write]  片側の関連リンクを提案、--write で追記
 ${researchHelp}
@@ -73,6 +77,7 @@ export function manage(directory,command,args) {
     return {file, next:'各節と確認日、出典ごとの確認範囲を記入し、docs/comparison.md に沿って比較情報を設定します。公開できる原稿のみ cases/ に移してください'};
   }
   const archive=loadArchive(directory);
+  if (command==='trace') return trace(archive.cases,args);
   const nodes=graph(archive.cases);
   function get(slug) {
     requireValue(nodes.has(slug),'記事が見つかりません: '+slug);

@@ -309,6 +309,70 @@ function describedFixture(t) {
   for(const name of ['alpha','beta']) write(root,'cases/'+name+'.md',described(name));
   return root;
 }
+test('trace and the reader share passage boundaries and source-specific links in both directions',t=>{
+  const root=describedFixture(t);
+  const input=described('alpha')
+    .replace('これは自動テスト専用の文章。[1]',[
+      '**冒頭[1: 表2]**。続き。[2][1]', '改行も同じ段落。[3](https://example.org/label)', '',
+      '- 一つ目。[2]', '- 二つ目の項目。', 'ここまで。[1]', '',
+      '1. 高さ。[2]', '2. 質量。[1]', '', '> 本文を照合。[2]'
+    ].join('\n'))
+    .replace('外部アクセスはしない。','外部アクセスはしない。注記は[2]。\n\n2. 〔要旨〕[追加](https://example.org/2)');
+  write(root,'cases/alpha.md',input.replaceAll('\n','\r\n'));
+  build(root);
+  const data=manage(root,'trace',['alpha']);
+  const trace=manage(root,'trace',['--source=2','alpha']);
+  const lines=input.split('\n');
+  assert.equal(trace.references.length,1);
+  assert.equal(lines[trace.references[0].line-1].slice(0,2),'2.');
+  assert.deepEqual(trace.passages.map(p=>p.anchor),['part-1-1','part-1-2','part-1-4','part-1-6','source-1']);
+  assert.deepEqual(trace.references[0].uses,trace.passages.map(p=>p.anchor));
+  assert.deepEqual(trace.passages[0].sources,[1,2]);
+  assert.equal(trace.passages[0].text,'冒頭[1: 表2]。続き。[2][1] 改行も同じ段落。3');
+  assert(lines[trace.passages[1].line-1].startsWith('- 一つ目'));
+  for(const p of data.passages) assert(lines[p.line-1]?.trim(),p.anchor);
+  assert.equal(data.passages.find(p=>p.anchor==='place-US').line,lines.findIndex(s=>s.includes('関連地域'))+1);
+  assert.equal(data.passages.find(p=>p.anchor==='review-2').line,lines.findIndex(s=>s.includes('説明を修正'))+1);
+  const json=JSON.parse(read(root,'_site/data/archive.json')).articles[0];
+  assert.deepEqual(json.passages,data.passages.map(({line,...p})=>p));
+  const csv=read(root,'_site/data/passages.csv');
+  assert(csv.includes('"part-1-3","body","概要","二つ目の項目。 ここまで。[1]","1"'));
+  const page=read(root,'_site/cases/alpha.html');
+  assert(page.includes('冒頭<a class="citation" href="#source-1" aria-label="出典 1: 表2"'));
+  assert.equal(page.match(/href="#part-1-1"/g).length,2);
+  assert(page.includes('href="#source-1"><b>出典 1 の注記'));
+  write(root,'_site/cases/alpha.html',page.replace('href="#part-1-2"','href="#part-1-3"'));
+  assert.match(run(root,'check-site.mjs').stderr,/alpha return links for 2/);
+  for(const id of [1,8]) {
+    write(root,'cases/alpha.md',input.replace('注記は[2]','注記は['+id+']'));
+    assert.throws(()=>loadArchive(root),/invalid cross-reference/);
+  }
+});
+
+test('passage review separates absent numbers, metadata and abstract, with an explicit scope for lessons',t=>{
+  const root=describedFixture(t);
+  const input=described('alpha')
+    .replace('これは自動テスト専用の文章。[1]','番号なし。\n\n@書誌。[2]\n\n要旨まで。[3][2]\n\n本文も。[1][3]')
+    .replace('教訓（Lessons）\n\nこれは自動テスト専用の文章。[1]','教訓（Lessons）\n\n一例。')
+    .replace('外部アクセスはしない。','説明。\n2. 〔書誌のみ〕[B](https://example.org/b)\n3. 〔要旨〕[C](https://example.org/c)');
+  write(root,'cases/alpha.md',input);
+  const run=(...args)=>manage(root,'trace',args);
+  const first=run('--gaps','--limit=2');
+  assert.deepEqual(first.counts,{metadata:1,missing:1,abstract:1});
+  assert.equal(first.nextOffset,2);
+  assert.deepEqual(first.items.map(p=>p.flag),['metadata','missing']);
+  const rest=run('--gaps','alpha','--offset=2');
+  assert.deepEqual(rest.items[0].scopes,['要旨','書誌のみ']);
+  assert.equal(rest.nextOffset,null);
+  assert.equal(run('--gaps','--section=教訓','--kind=missing').total,1);
+  assert.equal(run('--gaps','--section=教訓','--kind=abstract').total,0);
+  assert.equal(run('--gaps','beta').total,0);
+  build(root);
+  assert(read(root,'_site/data/passages.csv').includes('"\'@書誌。[2]"'));
+  for(const args of [[],['none'],['--source=2'],['alpha','--source=0'],['alpha','--source=4'],['alpha','beta'],
+    ['--gaps','--kind=all'],['--gaps','--offset=-1'],['--gaps','--source=1'],['--gaps','--section=不明'],
+    ['alpha','--limit=1'],['--gaps','--limit=101'],['--gaps','--gaps'],['--value=1']]) assert.throws(()=>run(...args));
+});
 test('judgement changes link each step, preserve existing anchors and export only editorial evidence',t=>{
   const root=describedFixture(t);
   const withNotes=name=>described(name)
