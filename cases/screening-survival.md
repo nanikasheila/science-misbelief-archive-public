@@ -11,7 +11,7 @@
 - 関連地域: US[1]
 - 年表: 2008 生存率の解釈を検討[2] | 2012 米国の医師への調査を報告[1]
 - 検証状態: 出典確認済み
-- 最終確認日: 2026-12-25
+- 最終確認日: 2026-12-29
 
 ## 概要（Overview）
 
@@ -23,19 +23,21 @@ Wegwarthらの調査では、検診を受けた集団でより多くのがんが
 
 ## 誤認の原因構造（Cause Analysis）
 
-診断時点の前倒しに加え、検診で見つけられる期間が長いがんほど拾われやすい。診断された人だけの比較では対象者の構成も変わる。[2]
+例えば、67歳で肺がんと診断され70歳で亡くなった人を考える。検診で60歳のときに見つかり、同じ70歳で亡くなったとする。診断からの生存期間は3年から10年に変わり、5年生存者に数えられるようになる。これがリードタイム・バイアスである。[3]
+
+ほかにも、検診で見つけられる期間が長いがんほど拾われやすい。生涯症状を起こさずに済んだがんまで見つける過剰診断も、診断された人の生存率を押し上げる。[2][4]
 
 ## 反証と終息（Refutation）
 
-研究者は仮想の検診データを提示し、生存率の上昇と無作為化試験での死亡率低下を区別できるか調べた。多くの回答者が前者も救命の証拠と考えた。[1]
+調査には米国のプライマリケア医412人が参加した。仮想の検診で5年生存率が68％から99％に上がった場合と、がん死亡が1,000人あたり2人から1.6人に減った場合を示した。検診を勧めた人の割合は前者で69％、後者で23％だった。[1]
 
 ## 社会的影響（Impact）
 
-発見数と生存率は検診の広報にも使われるため、結果の伝え方が医師の判断に関わる問題を示した。[1]
+統計の知識を問う別の設問では、5年生存率の改善で救命が証明されたと答えた人が76％いた。検診を勧めた人の割合とは別の集計である。[1][3]
 
 ## 現在の評価（Current Assessment）
 
-救命が目的なら、検診の案内を受けた群と比較群の死亡を、診断されなかった人も含めて追う必要がある。
+救命効果を調べるには、無作為に検診に割り付けた群と比較群で、がんと診断されなかった人も含めて対象のがんによる死亡を追う。[3][4]
 
 ## 教訓（Lessons）
 
@@ -49,7 +51,16 @@ Wegwarthらの調査では、検診を受けた集団でより多くのがんが
 
 1. 〔要旨〕Wegwarth O et al. (2012), Do physicians understand cancer screening statistics? A national survey of primary care physicians in the United States. [Europe PMC](https://europepmc.org/article/MED/22393129)。収載要旨の該当記述を確認。
 2. 〔要旨〕Duffy SW et al. (2008), Correcting for lead time and length bias in estimating the effect of screen detection on cancer survival. [Europe PMC](https://europepmc.org/article/MED/18504245)。収載要旨の該当記述を確認。
+3. 〔機関解説〕[米国立がん研究所（NCI）、What Cancer Screening Statistics Really Tell Us](https://www.cancer.gov/about-cancer/screening/research/what-screening-statistics-mean)。診断年齢を変えた説明図と医師への調査結果を確認。
+4. 〔公的総括資料〕[米国立がん研究所（NCI）、Cancer Screening Overview（医療者向けPDQ）](https://www.cancer.gov/about-cancer/screening/hp-screening-overview-pdq)。生存期間を解釈する節で、診断の前倒しと過剰診断を区別していることを確認。
+5. 〔原資料〕[ClinicalTrials.gov、Doctors’ Understanding of Survival Statistics（NCT00981019、JSON）](https://clinicaltrials.gov/api/v2/studies/NCT00981019)。参加者の内訳、外来専門の医師を誤って除外したとの記録と関連論文を確認。
 
 ## 留保・未確認事項（Limitations）
 
-仮想場面の調査で実診療を観察したものではない。特定の検診の利益と害の収支も扱っていない。
+論文に記された登録番号の結果欄には、調査完了者301人と、外来診療だけを担当する医師を誤って除外したとの記載がある。論文では入院・外来の両方を担当する297人と外来のみの115人を報告している。二つの集計の対応は確認できず、本文は論文とNCIの説明で一致する412人を用いた。[1][3][5]
+
+仮想場面の調査であり、実診療での判断や特定の検診の利益と害の収支は扱っていない。
+
+## 再評価履歴（Review History）
+
+- 2026-12-29 NCIの例で診断を前倒ししたときの変化を示し、検診を勧めた割合と統計に関する回答を分けた。登録と論文の人数の違いを留保した。[1][3][4][5]

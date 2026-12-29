@@ -9,21 +9,21 @@
 - 比較軸: 史料の読み方
 - 比較の焦点: 教材で繰り返される照明実験の筋書きは元の記録に合っているか
 - 関連地域: US[1]
-- 年表: 2011 照明実験の資料を使った再分析[1]
+- 年表: 1924 工場の3部門で照度実験を開始[3] | 1927 照度実験の終了とリレー組立実験の開始[3] | 2011 照度実験の原記録を再分析[1][2]
 - 検証状態: 出典確認済み
-- 最終確認日: 2026-12-25
+- 最終確認日: 2026-12-29
 
 ## 概要（Overview）
 
-ホーソン効果という名の由来となった工場の照明実験で、失われたと思われていた記録が見つかった。2011年に複数の研究が当時のデータを検討した。[1][2]
+ホーソン工場では1924〜1927年、照明が作業効率に与える影響を3部門で調べた。1927年に始まったリレー組立作業の実験とは別に行われた。この照明実験をめぐる有名な逸話を、2011年に二つの研究が当時の記録に戻って検討した。[1][2][3]
 
 ## 当時信じられていた主張（Claims）
 
-照度と生産性に関係がなく、実験者の働きかけ自体に目立った反応があったという語り方が広まった。二次資料による説明には食い違いもあった。[1][2]
+照明を明るくしても暗くしても、そのたびに生産量が増えた。変化をもたらしたのは照度そのものより、実験の対象になったことだ。照明実験はこう語り継がれたが、二次資料の説明には食い違いもあった。[1][2]
 
 ## 誤認の原因構造（Cause Analysis）
 
-グラフを目で追って選んだ区間だけに注目すると、別の時期にもある変動が介入直後の反応に見えかねない。
+照明を変更したのはいつも月曜日だった。金曜や土曜とその翌週の月曜を比べただけでは、普段の週明けにも起きる変化が実験への反応に見えてしまう。[1]
 
 ## 反証と終息（Refutation）
 
@@ -31,11 +31,11 @@ Izawaらは報告書の表やグラフから数値を集めた。最初の実験
 
 ## 社会的影響（Impact）
 
-LevittとListも、際立つ変化があったとする描写はデータに合わないとし、より小さな反応の可能性は残した。[1]
+LevittとListが照明を変えた週と変えなかった週を並べると、どちらも月曜に生産量が増えた。変更当日の生産量に上乗せは見えず、2〜5日後に現れた小さな差も推定の幅が大きかった。[1]
 
 ## 現在の評価（Current Assessment）
 
-実験の設計上の問題も指摘された。原資料は、照明や観察の影響を一つの明快な逸話にまとめられるほど一貫していない。[1][2]
+照明を変えるたびに大幅な増産があったとする説明は支持されない。長い期間でみた実験への反応や、自然光の変化より人工照明の変更に強く反応した可能性は残る。元の実験には設計上の限界がある。[1][2]
 
 ## 教訓（Lessons）
 
@@ -47,9 +47,14 @@ LevittとListも、際立つ変化があったとする描写はデータに合�
 
 ## 出典（Sources）
 
-1. 〔要旨〕Levitt SD・List JA（2011年）、[Was There Really a Hawthorne Effect at the Hawthorne Plant? An Analysis of the Original Illumination Experiments](https://www.aeaweb.org/articles?id=10.1257/app.3.1.224)。米国経済学会の収載要旨で原データの再発見、通説の描写への批判と留保を確認。
+1. 〔原著本文〕Levitt SD・List JA（2011年）、[Was There Really a Hawthorne Effect at the Hawthorne Plant? An Analysis of the Original Illumination Experiments](https://www.aeaweb.org/articles?id=10.1257/app.3.1.224)。[著者公開版（PDF）](https://voices.uchicago.edu/jlist/files/2018/09/15-Was-There-Really-a-Hawthorne-Effect-at-the-Hawthorne-Plant_An-Analysis-of-the-Original-Illumination-Experiments-pjhlhx.pdf)の図3と本文、結論で曜日別の推移と弱い反応についての留保を確認。
 2. 〔要旨〕Izawa MR et al. (2011), Shining new light on the Hawthorne illumination experiments. [Europe PMC](https://europepmc.org/article/MED/22046725)。収載要旨を確認。
+3. 〔機関解説〕[ハーバード・ビジネス・スクール、Baker Library、Illumination Studies and Relay Assembly Test Room](https://www.library.hbs.edu/hc/hawthorne/03.html)。照度実験の期間・部門数とリレー組立実験の開始時期を確認。
 
 ## 留保・未確認事項（Limitations）
 
 ここで再評価したのは工場の照明実験に関する通説である。行動が観察によって変わる可能性一般は検証の範囲外となる。
+
+## 再評価履歴（Review History）
+
+- 2026-12-29 著者公開版の図3で照明を変えない週の月曜と比較した。大学の所蔵資料解説で照度実験を後続の組立実験と区別した。[1][3]
