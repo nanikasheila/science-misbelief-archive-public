@@ -430,6 +430,16 @@
     "key": "5ad65c056758d2579d5aa11d049b55ecb71812ad0d92dffa1b8d45b80650a702"
   },
   {
+    "slug": "smart-drugs-poll",
+    "kind": "source",
+    "number": 2,
+    "identifier": "pmid:15598197",
+    "checked": "2026-12-29",
+    "status": "書誌確認",
+    "finding": "通知に訂正先の識別子がない。2005年のAddiction誌100巻4号573頁を出典8の登録と照合。訂正文の内容と数値への影響は未確認。",
+    "key": "502359bf7bc2822d090d46dc637880227d7fd3ea39fdc1a3c3766a370bc932bf"
+  },
+  {
     "slug": "vertebroplasty",
     "kind": "source",
     "number": 5,

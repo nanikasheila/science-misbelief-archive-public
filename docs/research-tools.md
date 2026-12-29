@@ -449,6 +449,42 @@ for year, bad in enumerate([
 
 どちらの時点も不満足の全12セルで期待度数が小さい。掲載されたp値が再現できても、カイ二乗分布での近似の妥当性は別に検討する。表6の回帰分析や同じ人の満足度がどう変わったかは、この人数表だけでは再現できない。
 
+#### 井戸水の測定値で区間の端を確かめる
+
+[旧果樹園と井戸水](../cases/orchards-well-arsenic.md)の出典8にあるZIPからExcelブックを取り出し、手元で `wells.xlsx` と名付けて確認する。出典6の表1の分類を、同じ論文の図6に対応するシート `Excel Table-S4` と照合した。4行目が見出しで、井戸の種類には末尾の空白とセル内改行がある。値の丸めや変換を先に行わず、単位はppbのままにする。
+
+```python
+from collections import defaultdict
+from openpyxl import load_workbook
+from scipy.stats import mannwhitneyu
+
+book = load_workbook("wells.xlsx", read_only=True, data_only=True)
+groups = defaultdict(list)
+for kind, value in book["Excel Table-S4"].iter_rows(min_row=5, values_only=True):
+    groups[" ".join(kind.split())].append(value)
+book.close()
+total = [x for values in groups.values() for x in values]
+assert len(total) == 3070
+for cutoff in (5, 10):
+    print(cutoff, sum(x < cutoff for x in total),
+          total.count(cutoff), sum(x > cutoff for x in total))
+for kind in ("Drilled", "Dug", "Driven"):
+    values = groups[kind]
+    print(kind, len(values), sum(x > 10 for x in values))
+for kind in ("Dug", "Unknown Other"):
+    print(kind, mannwhitneyu(groups[kind], groups["Drilled"],
+          alternative="two-sided", method="asymptotic", use_continuity=True))
+```
+
+| 境界値 | 未満 | 等しい | 超える |
+| --- | ---: | ---: | ---: |
+| 5 ppb | 2,317 | 1 | 752 |
+| 10 ppb | 2,616 | 1 | 453 |
+
+5 ppbは1792行、10 ppbは1467行にあり、どちらも `Drilled`。5以下、5超10以下、10超で集計すると、表1の合計欄の2,318、299、453と一致する。見出しの「5未満」とは1点ずれるが、著者がどの処理で集計したかは未確認。10超の内訳のうち井戸の種類が分かるものは298、22、3で計323点。水源の不明・その他が130点で、全体の453点と一致する。
+
+表S5の比較では、`Drilled` に対する `Dug` の検定でpは約0.0000583、`Unknown/Other` では約0.2953。二つの比較で表の値を再現できた。「不明・その他」にもさまざまな水源が含まれる。水源間の濃度差から農薬や岩盤が寄与した割合は求められない。点検コマンド `monitor --web` はこの補足資料のZIP自体の変更を追い、中身の展開や実行はしない。
+
 ### 確認と反映
 
 確認できた点と留保を分け、[比較情報と出典](comparison.md)を更新する。再評価履歴には読んだ日、結論や解釈への影響、出典番号を残す。これらのツールは原稿の加筆、検証状態の昇格、記事の統合、コミットを行わない。最後に `node scripts/manage.mjs check` と `git diff --check` を実行する。

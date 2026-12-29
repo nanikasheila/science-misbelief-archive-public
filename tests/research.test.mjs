@@ -876,6 +876,24 @@ test('archived scans check the cited PDF inventory and ignore mirror and traffic
   assert.equal((await run([page])).counts.retrieved,0);
 });
 
+test('conference abstracts and versioned PMC data packages are checked only on supported paths',async()=>{
+  const url='https://pmc-oa-opendata.s3.amazonaws.com/PMC11338042.1/ehp13421.s002.codeanddata.acco.zip';
+  const abstract='https://studio.m-anage.com/gsa/2020AM/webprogram/Paper355533.html';
+  assert.equal(reportURL(abstract),abstract);
+  assert.equal(reportURL('https://archive.varsity.co.uk/693.pdf'),'https://archive.varsity.co.uk/693.pdf');
+  assert.equal(reportURL('https://archive.varsity.co.uk/693.pdf?item=other'),'');
+  assert.equal(reportURL('https://archive.varsity.co.uk/issue/693.pdf'),'');
+  assert.equal(reportURL(url),url);
+  for(const other of [abstract.replace('Paper','Other'),url.replace('.1/','/'),url.replace('ehp','other'),
+    url.replace('.zip','.html'),url+'?version=0',url.replace('pmc-oa-opendata','other')])
+    assert.equal(reportURL(other),'');
+  const run=async (mime,body)=> (await monitorReports([article('wells',[url])],{
+    request:async()=>new Response(body,{headers:{'content-type':mime}})})).pages[0].state;
+  assert.equal(await run('text/html','Download'),'unexpected-type');
+  assert.equal(await run('application/zip','Not an archive'),'unexpected-content');
+  assert.equal(await run('binary/octet-stream','PK\x03\x04sample'),'retrieved');
+});
+
 test('Ontario workbook checks require the data path, a spreadsheet type and a ZIP header',async()=>{
   const url='https://files.ontario.ca/moe_mapping/downloads/2Water/fish_contaminant_data/Fish%20Contaminant%20Data%202005-2018.xlsx';
   const mime='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';

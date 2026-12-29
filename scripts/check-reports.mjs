@@ -5,6 +5,9 @@ import {createHash} from 'node:crypto';
 import {setTimeout as delay} from 'node:timers/promises';
 
 const sources=[
+  ['studio.m-anage.com',/^\/gsa\/20\d{2}(?:AM|NE|SE|NC|SC|CD|RM)\/webprogram\/Paper\d{5,6}\.html$/],
+  ['archive.varsity.co.uk',/^\/[1-9]\d{2,3}\.pdf$/],
+  ['pmc-oa-opendata.s3.amazonaws.com',/^\/PMC[1-9]\d{5,9}\.[1-9]\d?\/ehp\d{4,6}\.s\d{3}\.codeanddata\.acco\.zip$/],
   ['www.nature.com',/^\/articles\/(?:s\d{5}-\d{3}-\d{4,5}-[a-z0-9]|nature\d+|news\d{6}-\d+|\d{8}|\d{6}[a-z]\d?)(?:\.pdf)?$/],
   ['static-content.springer.com',/^\/esm\/art%3A10\.1038%2Fs(\d{5})-0(\d{2})-0([1-9]\d{3})-[a-z0-9]\/MediaObjects\/\1_20\2_\3_MOESM[1-9]\d?_ESM\.pdf$/],
   ['nzmj.org.nz',/^\/media\/pages\/journal\/vol-\d+-no-\d+\/([a-z0-9-]+)\/[a-f0-9]{10}-\d{10}\/\1\.pdf$/],
@@ -323,8 +326,10 @@ async function inspect(url,request,required) {
     'https://www.fsc.go.jp/fsciis/','https://publikationen.bibliothek.kit.edu/',
     'https://edepot.wur.nl/'].some(prefix=>url.startsWith(prefix));
   const sheet=url.startsWith('https://files.ontario.ca/')&&url.endsWith('.xlsx');
+  // Hash the supplementary download as supplied. Never unpack data or run code.
+  const zip=url.startsWith('https://pmc-oa-opendata.s3.amazonaws.com/')&&url.endsWith('.zip');
   const archive=url.startsWith(archiveRoot);
-  const timeout=url.startsWith('https://nvlpubs.nist.gov/')?300000:(pdf||sheet)?90000:25000;
+  const timeout=url.startsWith('https://nvlpubs.nist.gov/')?300000:(pdf||sheet||zip)?90000:25000;
   const r=await request(url,{redirect:'manual',signal:AbortSignal.timeout(timeout),
     headers:{'user-agent':'ScienceMisbeliefArchive/1.0 (https://github.com/nanikasheila/science-misbelief-archive-public)'}});
   const status=r.status;
@@ -337,6 +342,7 @@ async function inspect(url,request,required) {
   const trialId=url.startsWith('https://clinicaltrials.gov/api/v2/studies/')?url.split('/').at(-1):null;
   const documentTypes=['application/pdf','text/html','application/xhtml+xml','text/plain'];
   const valid=trialId||archive?mime==='application/json':sheet?mime===spreadsheetType:
+    zip?['application/zip','application/octet-stream','binary/octet-stream'].includes(mime):
     law?['application/xml','text/xml'].includes(mime):documentTypes.includes(mime);
   if(!ndl&&!valid) {
     await r.body.cancel();
@@ -381,7 +387,7 @@ async function inspect(url,request,required) {
     const content=JSON.stringify([record.date,record.speaker,record.speech]);
     return {status,state:'retrieved',mime,bytes:Buffer.byteLength(content),sha256:createHash('sha256').update(content).digest('hex')};
   }
-  if (!length||(sheet&&!header.startsWith('PK\u0003\u0004'))||((mime==='application/pdf'||pdf)&&!header.startsWith('%PDF-'))||
+  if (!length||((sheet||zip)&&!header.startsWith('PK\u0003\u0004'))||((mime==='application/pdf'||pdf)&&!header.startsWith('%PDF-'))||
       /<title>[^<]*(?:access denied|forbidden|not found|404|just a moment|captcha|crowdsec challenge|ページが見つかりません)/i.test(header)) {
     return {status,state:'unexpected-content',mime};
   }
