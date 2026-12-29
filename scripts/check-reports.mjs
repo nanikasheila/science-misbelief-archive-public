@@ -34,7 +34,7 @@ const sources=[
   ['ndlsearch.ndl.go.jp',/^\/books\/R\d+-I\d+$/],
   ['www.kyoshin.bosai.go.jp',/^\/ja\/knetascii\/$/],
   ['www.pref.toyama.jp',/^\/documents\/\d+\/[a-z_-]+\d{4}\.pdf$/],
-  ['www.jstage.jst.go.jp',/^\/article\/(?:jjpsy|jaesjb|jhs|oleoscience|bunsekikagaku|yukigoseikyokaishi)\/(\d+)\/\d+\/\1_[a-zA-Z0-9_.]+\/(?:_pdf(?:\/-char\/ja)?|_article\/-char\/ja\/)$/],
+  ['www.jstage.jst.go.jp',/^\/article\/(?:jjpsy|jaesjb|jhs|oleoscience|bunsekikagaku|yukigoseikyokaishi|membrane)\/(\d+)\/\d+\/\1_[a-zA-Z0-9_.]+\/(?:_pdf(?:\/-char\/ja)?|_article\/-char\/ja\/)$/],
   ['jtsb.mlit.go.jp',/^\/(?:railway|aircraft|ship|jtsb|kaisetsu|fukuchiyama)\//],
   ['kokkai.ndl.go.jp',/^\/txt\/[A-Z0-9]+\/\d+\/?$/i],
   ['www.bpo.gr.jp',/^\/(?:wordpress\/wp-content\/themes\/codex\/pdf\/kensyo\/determination\/\d{4}\/\d+\/dec\/\d+\.pdf)?$/],

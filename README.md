@@ -52,6 +52,7 @@ Science Misbelief & Pseudoscience Boundary Archive
 - [templates/case.md](templates/case.md): 共通テンプレートの正本。
 - [scripts/validate.mjs](scripts/validate.mjs): 依存パッケージ不要の構造チェック。
 - [調査支援コマンド](docs/research-tools.md)で書誌を探し、原報を引用した研究、既存記事との重複、訂正・撤回を照合して再調査の順番を決められます。
+- [Retraction Watchの照合](docs/research-tools.md#retraction-watch-の記録を照合する)では、公開CSVから原報と通知をたどり、記事の出典番号と論文別の記録を突き合わせます。
 - [今後の調査候補](docs/research-queue.md): 題材の由来、確認状況、正式記事にするための残作業。
 
 ## 編集と確認

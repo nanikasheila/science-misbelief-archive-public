@@ -474,6 +474,7 @@ test('official notices, reports and archival sources use the expected identifier
     'www.data.jma.go.jp/env/ozonehp/report2026/o3assessment2026.pdf',
     'www.jsps.go.jp/j-kousei/sochi/2024-4-2.html',
     'www.jstage.jst.go.jp/article/jhs/56/6/56_6_717/_pdf',
+    'www.jstage.jst.go.jp/article/membrane/35/4/35_160/_article/-char/ja/',
     'www.kyoto-u.ac.jp/uni_int/kitei/reiki_honbun/w002RG00001171.html',
     'www.govinfo.gov/content/pkg/STATUTE-82/pdf/STATUTE-82-Pg815.pdf',
     'www.govinfo.gov/content/pkg/FR-1971-04-27/pdf/FR-1971-04-27.pdf',

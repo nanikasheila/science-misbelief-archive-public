@@ -1,15 +1,16 @@
-import {existsSync,readFileSync} from 'node:fs';
+import {createReadStream,existsSync,readFileSync,statSync} from 'node:fs';
 import {join} from 'node:path';
 import {loadArchive} from './archive.mjs';
 import {matchCandidates,recordKeys,sourceKey} from './identity.mjs';
 import {collectOnline,monitor,noticeCounts} from './literature.mjs';
 import {citations} from './citations.mjs';
+import {retractions} from './retractions.mjs';
 import {monitorReports} from './check-reports.mjs';
 import {reviewQueue} from './review.mjs';
 import {coverage} from './coverage.mjs';
 import {publicationSources,noticeKinds} from './publications.mjs';
 
-export const researchCommands=['collect','citations','gaps','monitor','review'];
+export const researchCommands=['collect','citations','gaps','monitor','retractions','review'];
 export const researchHelp=`  collect <語句> [--from=both|europepmc|crossref] [--limit=6]  公開書誌から候補を収集
   collect --stdin                JSONの候補と出典を既存記事と比較（通信なし）
   citations <DOI|pmid:番号> [--since=年] [--until=年] [--limit=10] [--offset=0] [--baseline]  引用した研究を探す
@@ -17,6 +18,7 @@ export const researchHelp=`  collect <語句> [--from=both|europepmc|crossref] [
   monitor [slug...] [--baseline] PubMed・PMC・DOIの関連書誌を照合し、前回と比較
   monitor --papers [slug...] [--baseline]  論文別の確認記録の原報・通知を照合
   monitor --web [slug...] [--baseline|--resume]  前回JSONと比較、または未取得・新規の資料だけ点検
+  retractions <CSV> [--stdin]   Retraction WatchのCSVを原報・通知の両側から照合（通信なし）
   review [--days=180] [--limit=25] [--as-of=YYYY-MM-DD] [--stdin]  再確認の順番を提案`;
 function requireValue(valid,message) {
   if(!valid) throw new Error(message);
@@ -38,7 +40,7 @@ function parseArgs(command,args) {
   const options={};
   const positionals=[];
   const keys={collect:['from','limit','stdin'],citations:['since','until','limit','offset','baseline'],
-    gaps:['stdin'],monitor:['web','papers','baseline','resume'],review:['stdin','days','limit','as-of']};
+    gaps:['stdin'],monitor:['web','papers','baseline','resume'],retractions:['stdin'],review:['stdin','days','limit','as-of']};
   for (const arg of args) {
     if (!arg.startsWith('--')) {positionals.push(arg);continue;}
     const [name,...rest]=arg.slice(2).split('=');
@@ -123,6 +125,15 @@ export async function research(root,command,args,{stream=process.stdin,...servic
     requireValue(positionals.length===1,'citations には起点の DOI または pmid:番号 を一つ指定してください');
     return citations(archive.cases,positionals[0],options,{
       ...services,previous:options.baseline?await inputJSON(stream):undefined});
+  }
+  if(command==='retractions') {
+    requireValue(positionals.length===1,'retractions <CSV> [--stdin]');
+    const file=positionals[0],stat=statSync(file);
+    requireValue(stat.isFile()&&stat.size<=256*1024*1024,'256MiB以下のCSVファイルを指定してください');
+    const input=options.stdin?await inputJSON(stream):[];
+    const csv=createReadStream(file,{encoding:'utf8'});
+    try {return await retractions(archive.cases,csv,Array.isArray(input)?input:[input]);}
+    finally {csv.destroy();}
   }
   if(command==='gaps') {
     requireValue(options.stdin&&!positionals.length,'gaps --stdin に JSON を指定してください');

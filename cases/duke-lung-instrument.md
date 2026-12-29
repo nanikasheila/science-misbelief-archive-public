@@ -33,6 +33,8 @@
 
 測定値に疑いが生じた後、論文の結論がどれだけ残ったかは研究ごとに違う。7番では主要な結果を再び確かめられず、著者が撤回を求めた。23番では一部の測定結果が変わり、図を差し替えた上で、著者は全体の結論を維持した。13番では同じ図の中にも再現できた条件とできなかった条件があった。[5][6][7]
 
+2番は、現在の書誌で表題が「Retraction」になっている。2013年6月の報道に転載された撤回通知には、オゾンへの曝露を扱った先行公開版の題名と、同じDOIが残っている。通知によれば、計算に使ったデータと機器が出力したデータが一致せず、図2を信頼できなくなった。後の官報は、該当する図を2a・2c・2dまで絞っている。[3][12][14]
+
 ## 社会的影響（Impact）
 
 米連邦官報は、肺機能の測定値を改ざんした箇所を公刊論文32編と原稿2編に分けて列挙した。別の測定項目なども含めると、認定全体は公刊論文39編に及び、研究費申請にも関係した。二つの件数は重なる。[1][3]
@@ -72,21 +74,23 @@
 11. 〔原資料〕American Journal of Physiology – Lung Cellular and Molecular Physiology、[Kelleherらの論文への訂正（2016年）](https://pmc.ncbi.nlm.nih.gov/articles/PMC6586916/)。官報の訂正[4]の第6項に対応する別の論文（2011年301巻L327〜L333）と、訂正の対象となった図3を確認。
 12. 〔書誌のみ〕Journal of Applied Physiology、[2番の撤回記録](https://europepmc.org/article/MED/23558384)と[DOI](https://doi.org/10.1152/japplphysiol.01368.2012)。114巻1762頁。原報として参照されたDOIと撤回記録のDOIが同じであることをEurope PMCとCrossrefで確認。
 13. 〔書誌のみ〕Journal of Immunology、[30番の訂正](https://doi.org/10.4049/jimmunol.1600003)。Crossref収載の訂正先DOIと[原報](https://europepmc.org/article/MED/17878331)の訂正先表示（196巻2425頁）を照合。原報は179巻。
+14. 〔二次資料〕[Retraction Watch（2013年6月27日）、先行公開版の撤回を報じた記事](https://retractionwatch.com/2013/06/27/former-duke-researcher-charged-with-embezzlement-has-a-paper-retracted/)。記事に転載された通知の著者名、題名、DOI、図2への言及を確認。論文別一覧の2番はこの表記による。
 
 ## 留保・未確認事項（Limitations）
 
-6・8・10・27・32番の掲載誌の対応は未確認。2番は先行公開版の原題が確認できず、同じDOIにある撤回記録の表題を示した。[3][12] 一覧は原稿2編や、別の項目だけに出てくる論文を含まない。通知の有無や公示の件数だけから共著者の関与は判断できない。[1][3][4]
+6・8・10・27・32番の掲載誌の対応は未確認。2番の原題は通知の転載に基づく。出版社にある先行公開版の全文は未確認。[3][12][14] 一覧は原稿2編や、別の項目だけに出てくる論文を含まない。通知の有無や公示の件数だけから共著者の関与は判断できない。[1][3][4]
 
 ## 再評価履歴（Review History）
 
 - 2026-12-29 官報の訂正を反映し、肺機能データの改ざんが列挙された32編を掲載記録と照合。訂正後の撤回、一括の懸念表明、官報と通知の記載の違いを追記した。[3][4][5][6][7][8][9][10][11][12][13]
+- 2026-12-29 撤回通知の転載から2番の原題を補った。同じDOIの書誌、官報の巻号・頁と図の指定を照合した。[3][12][14]
 
 ## 論文別の確認記録（Publication Checks）
 
-2026-12-29 全32編[1][3][4][5][6][7][8][9][10][12][13]
+2026-12-29 全32編[1][3][4][5][6][7][8][9][10][12][13][14]
 
 - 1｜2013｜Pediatr Res｜[Intra-amniotic LPS amplifies hyperoxia-induced airway hyperreactivity in neonatal rats](https://europepmc.org/article/MED/23563192)｜[撤回の告知](https://pmc.ncbi.nlm.nih.gov/articles/PMC6848019/)
-- 2｜2013｜J Appl Physiol (1985)｜[Retraction（先行公開版の撤回記録、原題未確認）](https://doi.org/10.1152/japplphysiol.01368.2012)｜[撤回の書誌](https://europepmc.org/article/MED/23558384)
+- 2｜2013｜J Appl Physiol (1985)｜[Early life ozone exposure induces adult murine airway hyperresponsiveness through Effects on airway permeability](https://doi.org/10.1152/japplphysiol.01368.2012)｜[撤回の書誌](https://europepmc.org/article/MED/23558384)
 - 3｜2012｜Environ Health Perspect｜[Hyaluronan activation of the Nlrp3 inflammasome contributes to the development of airway hyperresponsiveness](https://europepmc.org/article/MED/23010656)｜[撤回の告知](https://pmc.ncbi.nlm.nih.gov/articles/PMC4492251/)
 - 4｜2012｜J Allergy Clin Immunol｜[Mast cell TNF receptors regulate responses to Mycoplasma pneumoniae in surfactant protein A (SP-A)-/- mice](https://europepmc.org/article/MED/22502799)｜[訂正の告知](https://pmc.ncbi.nlm.nih.gov/articles/PMC5679132/)
 - 5｜2012｜Free Radic Biol Med｜[NAD(P)H:quinone oxidoreductase 1 protects lungs from oxidant-induced emphysema in mice](https://europepmc.org/article/MED/22198263)｜[撤回の告知](https://pmc.ncbi.nlm.nih.gov/articles/PMC5977981/)

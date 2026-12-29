@@ -151,6 +151,32 @@ node scripts/manage.mjs review --stdin < .drafts/both.json
 
 論文別の点検がない場合や複数回分ある場合、論文別の取得にエラーがある場合はこの集約を行わない。別の訂正、懸念表明、前回からの通知の変化は個別に残る。新しい通知を発見したら、掲載誌の本文で対象や日付、結論への影響を調べる。
 
+### Retraction Watch の記録を照合する
+
+[Crossref が配布するデータ](https://www.crossref.org/documentation/retrieve-metadata/retraction-watch/)で別の経路から通知を探す。例えば、掲載後のコメントと同じ表題でも、データベースでは「懸念表明」に分類されていることがある。Crossrefの書誌にも同じデータが取り込まれる。双方の一致を独立した根拠として数えない。
+
+```sh
+mkdir -p .drafts
+curl --fail --location --output .drafts/retraction_watch.csv https://gitlab.com/crossref/retraction-watch-data/-/raw/main/retraction_watch.csv
+node scripts/manage.mjs retractions .drafts/retraction_watch.csv > .drafts/direct.json
+```
+
+CSVを入手した後は通信しない。元の見出しを保ったUTF-8のCSV（256 MiB以下）を使う。受け取ったデータに含まれるURLは開かない。後で同じ版を特定できるように[配布元の履歴](https://gitlab.com/crossref/retraction-watch-data/-/commits/main)も控えておく。
+
+原稿のURLにPMCIDしかない場合などは、同じ原稿で実行した `monitor` と `monitor --papers` の結果も渡すと、別の識別子を介して探せる。すでにファイルがあれば最後の行だけでよい。
+
+```sh
+node scripts/manage.mjs monitor > .drafts/notices.json
+node scripts/manage.mjs monitor --papers > .drafts/papers.json
+node -e "console.log(JSON.stringify([require('./.drafts/notices.json'),require('./.drafts/papers.json')]))" > .drafts/both.json
+node scripts/manage.mjs retractions .drafts/retraction_watch.csv --stdin < .drafts/both.json > .drafts/matches.json
+```
+
+- `--stdin` には点検結果を一つ、または配列で渡す。現行原稿の同じ記事、同じ種類、同じ番号で識別子が一致する場合に、その文献の別のDOIやPMIDも使う。古い番号などのため使えなかった参照は `counts.staleReferences` に数える。点検自体の取得漏れは元のJSONで確認する。
+- `matches` は原報か通知のDOI・PMIDが一致したデータベースの行。`id` は配布元の Record ID。各行の `checks` で、記事ごとに原報側の `targets` と通知側の `notices` を比べる。`source` の番号は出典番号、`paper` は論文番号。1通の通知が複数の論文を対象とすることもある。
+- `review` と `reasons` は片側だけが一致した場合、原報と通知で識別子を共有する場合、すでに別の処理を記録している場合などを示す。`publicationDate` と `noticeDate` はCSVの日付を年月日順に変換した値。読み取れない日付は `null` となり、通知日が原報と同日かそれ以前の場合とともに点検対象になる。日付は必ず掲載誌と照合する。
+- `unmatchedPapers` は、原報側で一致しなかった論文の一覧。`identifiable: false` は対象の識別子自体が得られなかったもの。`matchedPapers` は原報と一致した論文数で、撤回数を示さない。訂正や懸念表明の収録は特に不完全で、未照合でも掲載誌や調査報告に記載がある場合がある。
+
 ### 前回どこまで確認したか
 
 `review --stdin` は、書誌の点検で `review: true` が付き、`linkedPaperNotices` に集約されなかった行を `noticeChecks` に返す。`kind` が `source` なら記事の出典番号、`paper` なら論文番号。`--limit` は記事の優先順位を表示する件数にだけ適用する。
