@@ -9,8 +9,9 @@
 - 比較軸: 検証可能な予測
 - 比較の焦点: 相関の上限を導く前提のどれを実験で評価できるか
 - 年表: 1935 量子力学の記述の完全性を問う[1] | 1964 ベルの定理[2] | 1972 光子対で不等式の破れを報告[1] | 2015 電子スピンを用いて検証[3]
+- 関連地域: NL[3]
 - 検証状態: 出典確認済み
-- 最終確認日: 2026-12-25
+- 最終確認日: 2026-12-29
 
 ## 概要（Overview）
 
@@ -27,6 +28,8 @@
 ## 反証と終息（Refutation）
 
 1964年のベルの仕事を受け、1972年にフリードマンとクラウザーが光子で不等式の破れを報告した。[1][2] 2015年にはHensenらが1.3キロメートル離れた電子スピンで、局所性と検出に関する二つの抜け道を同時に塞いだ試験を報告した。[3]
+
+2015年の実験場所はオランダのデルフト工科大学の構内だった。計220時間に245回の試行を行い、CHSH不等式で上限が2となる量を2.42と報告した。各試行の独立性、乱数に偏りがないこと、正規分布などを仮定した解析ではp値は0.019だった。装置が過去の試行を記憶する可能性や乱数のわずかな予測可能性まで考慮した解析では0.039となった。[3]
 
 ## 社会的影響（Impact）
 
@@ -48,8 +51,12 @@
 
 1. 〔機関解説〕スウェーデン王立科学アカデミー（2022年）、[How entanglement has become a powerful tool](https://www.nobelprize.org/prizes/physics/2022/popular-information/)。EPRの問題提起とクラウザーら、アスペらの実験史を確認。
 2. 〔二次資料〕Stanford Encyclopedia of Philosophy、[Bell’s Theorem](https://plato.stanford.edu/entries/bell-theorem/)。導入部・第3節の局所性と測定設定の独立性、2015年の実験の位置付けを確認。
-3. 〔要旨〕B. Hensen ほか（2015年）、[Experimental loophole-free violation of a Bell inequality using entangled electron spins separated by 1.3 km](https://arxiv.org/abs/1508.05949)。arXiv公開版の要旨、検出・局所性と試行数を確認。
+3. 〔原著本文〕[B. Hensen ほか（2015年）、Experimental loophole-free violation of a Bell inequality using entangled electron spins separated by 1.3 km](https://arxiv.org/pdf/1508.05949)。arXiv:1508.05949v1。図1eで実験場所、図4と本文で試行数、統計量、二つの解析の前提を確認。
 
 ## 留保・未確認事項（Limitations）
 
-歴史解説、定理の前提に関する事典、実験報告の要旨を参照した。各実験の統計解析は再現していない。
+2015年の実験報告は原報のプレプリントを参照した。p値は各解析で置いた仮説のもとでデータの珍しさを表す。局所実在論が正しい確率には読み替えられない。各実験の統計解析は再現していない。[3]
+
+## 再評価履歴（Review History）
+
+- 2026-12-29 デルフトでの実験の配置、245試行と合計測定時間、前提によって異なる二つのp値を原報の図と本文で照合した。[3]
