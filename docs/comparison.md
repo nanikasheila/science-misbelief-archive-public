@@ -103,6 +103,14 @@
 
 公開JSONの `readingPairs` に類型 `type`、記事の識別子 `left`・`right`、短い呼称 `leftLabel`・`rightLabel`、問い `question` を収録する。比較画面での表示順が逆でも同じ問いを使う。いずれかが未収録か判断の記録を欠く組は公開しない。
 
+### 関連する事例を比較する
+
+両方に「判断の変化」があれば、[記事内のリンクと参照元](site.md)から直接2件を比べられる。例えば[パワーバランスとQ-Ray](https://nanikasheila.github.io/science-misbelief-archive-public/explore.html?view=evidence&case=power-balance&pair=qray-pain-claims#ex-output)では、スポーツと痛みの研究でどう比較相手を選んだかをたどれる。原稿の「関連事件」で、リンクの後に ` — ` に続けて比較する理由を書く。参照元にも反映されるので、逆向きのリンクを重ねて書く必要はない。
+
+編集した問いや相互に参照できる記事がない場合に限り、関連図の自動推薦の中から「判断の変化」がある記事と共通点を示す。自動推薦で同じ原因や結論を推定しない。比較画面で1件目を固定すると、一覧を絞り込んでもその事例からの比較候補は残る。
+
+2件の比較に `stage=before`（当初）、`stage=turn`（転機）、`stage=assessment`（現在）、`stage=checks`（出典の照合と、記録があれば故意の扱い）を付けるとその箇所を並べて読める。[大陸移動説とピロリ菌の転機を比べる](https://nanikasheila.github.io/science-misbelief-archive-public/explore.html?view=evidence&case=continental-drift&pair=helicobacter-pylori&stage=turn#ex-output)。指定を外すと全項目を表示する。
+
 ### 調査での故意の扱い
 
 「研究不正の認定」では、同じ記事に不正を認定された行為と認定に至らなかった行為が並ぶことがある。[STAP細胞](../cases/stap-cells.md)や[Schönの事例](../cases/schon-fabrication.md)を参照。`現在` の後、最初の `照合` の前に一つの判断につき1行を記す。

@@ -42,6 +42,46 @@ test('comparison keeps two different articles when narrowing or emptying the pic
   assert(index.includes(left.evidence.turn.note));
   assert(index.includes(left.evidence.checks[0].note));
 });
+test('a reading stage is selected only for a complete pair and does not change the picking list',()=>{
+  const pick=(stage,pair='helicobacter-pylori')=>X.evidenceList(articles,articles,
+    {case:'continental-drift',pair,stage,path:'objections'},definitions);
+  for(const stage of ['before','turn','assessment','checks']) {
+    assert.equal(pick(stage).stage,stage);
+    assert.deepEqual(pick(stage).filtered,pick('').filtered);
+    assert.equal(pick(stage,'').stage,'');
+    assert.equal(pick(stage,'continental-drift').stage,'');
+  }
+  for(const invalid of ['toString','__proto__','evil']) assert.equal(pick(invalid).stage,'');
+});
+test('evidence shortcuts distinguish explicit references, backlinks, examples and automatic suggestions',async()=>{
+  const {evidencePanel}=await import('../scripts/annotations.mjs');
+  const sample=byId.get('continental-drift');
+  const item=slug=>({...sample,slug,title:slug,editorial:[],automatic:[]});
+  const [a,b,c,d,f]=[...'abcdf'].map(item);
+  const all=[a,b,c,d,f];
+  const guide=[{left:'b',right:'a',question:'何を比較するか',leftLabel:'b',rightLabel:'a'}];
+  a.editorial=[{slug:'b',note:'別名 — 比較の理由 <確認>'},{slug:'f',note:'説明'}];
+  c.editorial=[{slug:'a',note:'逆方向の比較'}];
+  a.automatic=[{slug:'d',reasons:['同じ出典URL']}];
+  f.evidence=null;
+  const manual=X.evidencePeers(all,a);
+  assert.deepEqual(manual.map(p=>[p.kind,p.a.slug,p.why]),[
+    ['out','b','比較の理由 <確認>'],['in','c','逆方向の比較']]);
+  const html=evidencePanel(a,[],manual);
+  assert(html.includes('比較の理由 &lt;確認&gt;'));
+  assert(!html.includes('<確認>'));
+  assert(html.includes('pair=c#ex-output'));
+  const peers=X.evidencePeers(all,a,guide);
+  assert.deepEqual(peers.map(p=>p.kind),['guide','in']);
+  assert.equal(evidencePanel(a,guide,peers).split('pair=b#ex-output').length,2);
+  assert.deepEqual(X.evidencePeers(all,f),[]);
+  b.evidence=null;
+  c.evidence=null;
+  const [fallback]=X.evidencePeers(all,a,guide);
+  assert.deepEqual([fallback.a.slug,fallback.kind,fallback.why],['d','auto','同じ出典URL']);
+  d.evidence=null;
+  assert.deepEqual(X.evidencePeers(all,a,guide),[]);
+});
 test('all comparative views have public routes, no-JS fallback and confirmed cases only',()=>{
   const page=explorerPage(records);
   for (const [view,title] of exploreViews) {

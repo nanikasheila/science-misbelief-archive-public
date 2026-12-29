@@ -368,6 +368,22 @@ label .icon { position:absolute; pointer-events:none; color:#455959 }
 .prose .evidence-box h3 { margin:1em 0 .3em; font-size:1rem }
 .evidence-notes.evidence-findings { padding:0 .65rem; border-left:3px solid #98613a; background:#fbf5ed }
 .evidence-box>a { display:inline-block; font-size:.88rem; font-weight:600; margin-top:.45rem }
+.evidence-peers { margin:.8rem 0 .2rem; border:1px solid #c8d9d3; border-radius:10px; background:white; font-size:.92rem; line-height:1.65 }
+.evidence-peers summary { padding:.65rem .8rem; color:var(--accent); font-weight:600 }
+.evidence-peers summary span { color:var(--muted); font-size:.83rem; font-weight:500 }
+.evidence-peer { display:grid; grid-template-columns:5.5rem minmax(0,1fr); gap:.2rem .5rem; padding:.75rem; border-top:1px solid var(--rule); overflow-wrap:anywhere; text-decoration:none }
+.evidence-peer>span { justify-self:start; align-self:start; font-size:.81rem; padding:.1rem .45rem; border-radius:5px; background:#e3f1eb; color:#165651 }
+.evidence-peer.auto>span { color:#8a4511; background:#f7eedf }
+.evidence-peer strong { position:relative; padding-right:1.35em; text-wrap:pretty }
+.evidence-peer strong::after { position:absolute; top:0; right:0; content:'→' }
+.evidence-peer small { grid-column:2; font-size:.85rem; color:var(--muted) }
+.evidence-peer:last-child { border-radius:0 0 10px 10px }
+.evidence-peer:hover,.evidence-peer:focus-visible { background:#f3f8f6; text-decoration:none }
+.evidence-peer:hover strong,.evidence-peer:focus-visible strong,.evidence-peers summary:hover { text-decoration:underline; text-underline-offset:.22em }
+@media (max-width:580px) {
+  .evidence-peer { grid-template-columns:minmax(0,1fr); gap:.4rem }
+  .evidence-peer small { grid-column:1 }
+}
 .evidence-steps { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:3px; margin:.85rem 0; border-radius:10px; overflow:hidden }
 .evidence-steps>div { padding:1rem; background:#edf0ed }
 .evidence-steps>div:nth-child(2) { background:#f7eedf }

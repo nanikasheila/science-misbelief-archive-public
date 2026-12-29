@@ -1,4 +1,5 @@
-import {explorerScript,explorerPage,exploreShortcuts} from './explore.mjs';
+import {explorerData,explorerScript,explorerPage,exploreShortcuts} from './explore.mjs';
+import explorer from '../site/compare.js';
 import {plain, graph, searchData} from './discovery.mjs';
 import {readTable} from './identifier-table.mjs';
 import fs from 'node:fs';
@@ -80,14 +81,17 @@ function render(markdown,record=null) {
     const marker='<h2 id="'+second.id+'">';
     toc.splice(1,0,{id:'comparison',label:'比較の視点'});
     if(record.evidence) toc.splice(1,0,{id:'evidence',label:'判断の変化'});
-    return {html:html.replace(marker,()=>evidencePanel(record,pairs)+comparisonPanel(record)+marker),toc};
+    return {html:html.replace(marker,()=>evidencePanel(record,pairs,peers.get(record.slug))+comparisonPanel(record)+marker),toc};
   }
   return {html,toc};
 }
-const cases = archive.cases.map(c => ({...c,...classify(c.meta['分野']),summary:plain(c.sections['概要（Overview）']).replace(/\[\d+(?::[^\]]+)?\]/g,''),...render(c.body,c)}));
+const cases = archive.cases.map(c => ({...c,...classify(c.meta['分野']),summary:plain(c.sections['概要（Overview）']).replace(/\[\d+(?::[^\]]+)?\]/g,'')}));
 const title = '科学的誤認アーカイブ';
 const network=graph(cases);
 const records=publicRecords(archive,network);
+const judgments=explorerData(records).articles.filter(a=>a.evidence);
+const peers=new Map(judgments.map(a=>[a.slug,explorer.evidencePeers(judgments,a,pairs)]));
+for (const c of cases) Object.assign(c,render(c.body,c));
 function page(name,content,prefix='',scripts='') {
   const home = name === '事例を探す';
   return `<!doctype html>

@@ -1,4 +1,5 @@
 import {explorerScript,explorerData,exploreViews} from './explore.mjs';
+import compare from '../site/compare.js';
 import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
@@ -75,6 +76,7 @@ assert(payload===explorerScript(records,table),'Comparison data is stale');
 const extra=explorerData(records,table);
 assert.deepEqual(JSON.parse(payload.replace(/^window\.archiveCompare = /,'').replace(/;\s*$/,'')),extra);
 const comparable=new Set(extra.articles.map(a=>a.slug));
+const judgments=extra.articles.filter(a=>a.evidence);
 for (const [key] of exploreViews) assert(explorer.includes('data-view="'+key+'"'));
 for (const a of extra.articles) {
   const ids=anchorIds(path.join(out,'cases',a.slug+'.html'));
@@ -105,6 +107,11 @@ for(const c of archive.cases){
    const rows=[...Object.keys(stages).map(k=>c.evidence[k]),...(c.evidence.findings??[]),...c.evidence.checks];
    assert.deepEqual(cited,rows.flatMap(row=>row.sources),c.slug+' evidence citations');
    assert(block.includes('view=evidence&amp;case='+c.slug+'"'),c.slug+' evidence navigation');
+   const first=judgments.find(a=>a.slug===c.slug);
+   const links=[...block.matchAll(/href="\.\.\/explore\.html\?view=evidence&amp;case=([\w-]+)&amp;pair=([\w-]+)#ex-output"/g)];
+   const peers=compare.evidencePeers(judgments,first,extra.readingPairs);
+   assert.deepEqual(links.map(m=>m.slice(1)),peers.map(p=>[c.slug,p.a.slug]),c.slug+' evidence peers');
+   assert.equal(new Set(links.map(m=>m[2])).size,links.length,c.slug+' duplicate evidence shortcut');
  }
  assert.equal(article.includes('id="review-history"'),Boolean(c.history.length),c.slug+' history');
  assert.equal(article.includes('id="publications"'),Boolean(c.publications),c.slug+' publication list');

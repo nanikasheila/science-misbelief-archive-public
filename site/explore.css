@@ -92,6 +92,12 @@
 .ex-pick,.ex-pinned>a { font-size:.87rem; font-weight:600; white-space:nowrap; color:var(--jade) }
 .ex-pick { min-height:42px; border-color:#8db6ad }
 .ex-chosen { margin:1.25rem 0; padding:1.25rem; border-radius:14px; background:white; border:1px solid var(--line) }
+.ex-stage-bar { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:.4rem .8rem; margin-top:.8rem }
+.ex-stages { display:flex; flex-wrap:wrap; gap:.2rem; padding:.2rem; border-radius:10px; background:var(--tint) }
+.ex-stages button { min-height:40px; padding:.25rem .8rem; font-size:.87rem; font-weight:600; color:var(--jade); border:0; background:transparent; border-radius:8px }
+.ex-stages button:hover { text-decoration:underline; text-underline-offset:.25em }
+.ex-stages button[aria-pressed=true] { background:var(--jade); color:white }
+.ex-stages button:focus-visible { outline-offset:1px }
 .ex-evidence-pair { display:grid; grid-template-columns:minmax(0,1fr); margin-top:.85rem; gap:1.5rem }
 .ex-evidence-card { min-width:0; overflow-wrap:anywhere }
 .ex-evidence-card .ex-tools { margin-top:.55rem }
@@ -106,6 +112,12 @@
 .comparing .evidence-steps>div { display:grid; grid-template-columns:2.5rem minmax(0,1fr); padding:.8rem; gap:.25rem }
 .comparing .evidence-steps dt { line-height:1.9; letter-spacing:.05em }
 .comparing .evidence-notes>div { grid-template-columns:minmax(0,1fr); padding:.4em }
+.one-stage .ex-evidence-card { grid-row:span 2 }
+.one-stage .evidence-steps { grid-row:span 1; grid-template-rows:1fr }
+.one-stage .step-turn { background:#f7eedf }
+.one-stage .step-turn dt { color:#8a4511 }
+.one-stage .step-assessment { background:#e3f1eb }
+.one-stage .step-assessment dt { color:#095e56 }
 .ex-top { margin-top:2.2rem }
 .ex-omitted { margin:2rem 0 .8rem; padding:1em 1.2em; border:1px solid var(--rule); border-radius:10px; font-size:.9rem; background:white }
 .ex-omitted summary { color:var(--muted) }
@@ -327,7 +339,9 @@
   .comparing .evidence-steps { margin:.7rem 0; grid-template-rows:auto }
   .ex-pinned .ex-item-title { flex-basis:100% }
   .ex-example { flex-basis:100%; margin-left:0 }
-  .ex-evidence-tools .ex-choice { flex:1 1 7.8rem }
+  .ex-tools.ex-evidence-tools .ex-choice { flex:1 1 11rem }
+  .ex-stages { width:100% }
+  .ex-stages button { flex:1 0 auto; padding:.25rem .4rem }
   .ex-tabs a { min-height:42px; font-size:.88rem }
   #ex-more summary { display:list-item; font-size:.86rem; font-weight:600; color:var(--accent); padding:.1em }
   #ex-more summary span { color:var(--rust) }
@@ -405,6 +419,8 @@
   .ex-pager .ex-choice select { font-size:.81rem; padding-inline:.32rem }
   .ex-pager button { padding:.55rem; font-size:.8rem; flex:none }
   .ex-tools .ex-choice { flex:1 }
+  .ex-stages { gap:.1rem }
+  .ex-stages button { font-size:.82rem; padding:.25rem .2rem }
   .ex-interval-menu label:first-child { flex:2 }
   .ex-network-menu label:first-child { flex-basis:100% }
   .ex-choice select { padding:0 .4rem; font-size:.81rem }

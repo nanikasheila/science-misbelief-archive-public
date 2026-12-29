@@ -31,14 +31,19 @@ export function publicationPanel({checked,sources,items}) {
     groups+'<a href="../data.html#publications">ほかの事例の論文別記録を見る</a></div>';
 }
 
-export function evidencePanel(c,pairs=[]) {
+export function evidencePanel(c,pairs=[],peers=[]) {
   const e=c.evidence;
   if(!e) return '';
   const url=values=>'../explore.html?'+esc(new URLSearchParams({view:'evidence',...values}));
   const pair=pairs.find(p=>p.left===c.slug||p.right===c.slug);
   const guide=pair?'<div class="pair-guide"><span>'+esc(pair.question)+'？</span><a href="'+
-    url({case:c.slug,pair:pair.left===c.slug?pair.right:pair.left})+'">'+
+    url({case:c.slug,pair:pair.left===c.slug?pair.right:pair.left})+'#ex-output">'+
     esc(pair.left===c.slug?pair.rightLabel:pair.leftLabel)+'と比べる →</a></div>':'';
+  const other=peers.filter(p=>p.kind!=='guide');
+  const shortcuts=other.length?'<details class="evidence-peers"'+(other.length===1&&!guide?' open':'')+'>'+
+    '<summary>関連する事例と比べる <span>'+other.length+'件</span></summary>'+
+    other.map(({a,kind,label,why})=>'<a class="evidence-peer '+kind+'" href="'+url({case:c.slug,pair:a.slug})+'#ex-output">'+
+      '<span>'+esc(label)+'</span><strong>'+esc(a.title)+'</strong><small>'+esc(why)+'</small></a>').join('')+'</details>':'';
   const steps=Object.entries(stages).map(([key,label])=>
     '<div><dt>'+label+'</dt><dd>'+esc(e[key].note)+cite(e[key].sources)+'</dd></div>').join('');
   const findings=e.findings?'<h3>調査での故意の扱い</h3><dl class="evidence-notes evidence-findings">'+
@@ -50,7 +55,7 @@ export function evidencePanel(c,pairs=[]) {
   return '<section class="evidence-box" aria-labelledby="evidence"><div class="evidence-heading">'+
     '<h2 id="evidence">判断の変化</h2>'+(e.path?'<a href="'+url({path:e.path})+'" title="'+esc(supportPaths[e.path])+'">'+esc(e.path)+'</a>':'')+
     '</div><dl class="evidence-steps">'+steps+'</dl>'+findings+'<dl class="evidence-notes" aria-label="出典どうしの関係">'+checks+'</dl>'+
-    guide+'<a href="'+url({case:c.slug})+'">別の記事と判断の根拠を比べる →</a></section>';
+    guide+shortcuts+'<a href="'+url({case:c.slug})+'">別の記事と判断の根拠を比べる →</a></section>';
 }
 
 export function comparisonPanel(c) {

@@ -8,7 +8,7 @@
   const tabs=Array.from(panel.querySelectorAll('[data-view]'));
   const fields=['q','subject','category','type','topic','place','period'];
   const options={timeline:['band','year','newest'],map:[],network:['case','pair','kind','cross'],
-    intervals:['span','length','asc'],evidence:['path','intent','relation','case','pair'],sources:['scope'],reviews:[]};
+    intervals:['span','length','asc'],evidence:['path','intent','relation','case','pair','stage'],sources:['scope'],reviews:[]};
   const {articles,definitions,readingPairs=[]}=data;
   const find=archiveFinder.prepare(X.searchIndex(articles));
   let state,view,mapObserver;
@@ -255,17 +255,18 @@
     findings.setAttribute('aria-label','調査での故意の扱い');
     return div('ex-findings',b('調査での故意の扱い'),findings,b('出典の照合'),list);
   }
-  function evidenceSteps(a) {
+  function evidenceSteps(a,stage='') {
     return make('dl','evidence-steps',...Object.entries(definitions.stages).map(([key,label])=>{
+      if(stage&&key!==stage) return null;
       const part=a.evidence[key];
-      return div('',make('dt','',label),make('dd','',part.note,citations(a,part.sources)));
+      return div('step-'+key,make('dt','',label),make('dd','',part.note,citations(a,part.sources)));
     }));
   }
   function evidenceTitle(a) {
     return div('ex-item-title',sub(a),a.evidence.path?tag(a.evidence.path):typeTags(a),article(a,'#evidence'));
   }
   function evidence(rows) {
-    const {path,intent,relation,filtered,left,right}=X.evidenceList(rows,articles,state,definitions);
+    const {path,intent,relation,filtered,left,right,stage}=X.evidenceList(rows,articles,state,definitions);
     const paths=definitions.supportPaths,kinds=definitions.evidenceRelations;
     heading('何を根拠に判断が変わったか',filtered.length+' / '+rows.length+'事例',
       small('出典を照合した事例を掲載。番号から各記事の資料へ移れます。',
@@ -285,19 +286,19 @@
       intent?definitions.intentFindings[intent]:'一つの調査でも、行為や関係者によって故意の判断が異なることがあります。',
       ' ',link('data.html#findings','区分の定義と件数')));
     if(relation) output.append(small(kinds[relation]));
+    const jump=(p,label,cls)=>{
+      const example={...state,case:p.left,pair:p.right,stage:'',p:''};
+      const shortcut=link(url(example)+'#ex-output',label,cls);
+      shortcut.addEventListener('click',event=>{
+        if(event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey) return;
+        event.preventDefault();
+        change(example,{focus:'#selected-evidence',scroll:true});
+      });
+      return shortcut;
+    };
     if(!left) {
       const available=new Set(filtered.map(a=>a.slug));
       const pairs=readingPairs.filter(p=>available.has(p.left)&&available.has(p.right));
-      const jump=(p,label,cls)=>{
-        const example={...state,case:p.left,pair:p.right,p:''};
-        const shortcut=link(url(example),label,cls);
-        shortcut.addEventListener('click',event=>{
-          if(event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey) return;
-          event.preventDefault();
-          change(example,{focus:'#selected-evidence',scroll:true});
-        });
-        return shortcut;
-      };
       const first=pairs.find(p=>p.type==='後に支持')??pairs[0];
       if(first) tools.append(jump(first,first.leftLabel+'と'+first.rightLabel+'を比べる →','ex-example'));
       if(pairs.length>1) {
@@ -313,18 +314,47 @@
       const chosen=[left,right].filter(Boolean);
       const box=make('section','ex-chosen'),h=make('h3','',pair?pair.question+'？':right?'選んだ2件を比べる':'比較する事例');
       h.id='selected-evidence';h.tabIndex=-1;
-      box.append(div('ex-pinned',h,action('選択を解除',()=>update({case:'',pair:''}),'ex-inline')));
-      if(!right) box.append(small('下の一覧からもう1件選んでください。絞り込み条件を変えてもこの事例は残ります。'));
+      box.append(div('ex-pinned',h,action('選択を解除',()=>update({case:'',pair:'',stage:''}),'ex-inline')));
+      const peers=X.evidencePeers(articles,left,readingPairs);
+      if(right) {
+        const match=peers.find(p=>p.a===right);
+        if(match&&!pair) box.append(small(tag(match.label,match.kind),' ',match.why));
+        const switches=div('ex-stages');
+        switches.setAttribute('role','group');
+        switches.setAttribute('aria-label','2件を見比べる箇所');
+        for(const [key,label] of Object.entries({'':'すべて',...definitions.stages,checks:'照合'})) {
+          const id='stage-'+(key||'all');
+          const button=action(label,()=>change({...state,stage:key},{focus:'#'+id}));
+          button.id=id;
+          button.setAttribute('aria-pressed',String(key===stage));
+          switches.append(button);
+        }
+        box.append(div('ex-stage-bar',switches,action('1件目を残して比較先を選び直す',
+          ()=>update({pair:'',stage:''},'#selected-evidence',true),'ex-inline')));
+      } else {
+        box.append(small('1件目を固定しました。比較先は下の一覧からも選べます。'));
+        if(peers.length) {
+          const shortcuts=make('details','evidence-peers',make('summary','','関連する事例と比べる ',span('',peers.length+'件')));
+          shortcuts.open=peers.length<=2;
+          for(const {a,kind,label,why} of peers) {
+            const pick=jump({left:left.slug,right:a.slug},span('',label),'evidence-peer '+kind);
+            pick.append(b(a.title),make('small','',why));
+            shortcuts.append(pick);
+          }
+          box.append(shortcuts);
+        }
+      }
       if(chosen.some(a=>!filtered.includes(a))) box.append(small('選択中の事例に、現在の一覧の条件に合わないものがあります。'));
-      box.append(div('ex-evidence-pair'+(right?' comparing':''),...chosen.map(a=>
-        div('ex-evidence-card',evidenceTitle(a),evidenceSteps(a),evidenceNotes(a),
-          div('ex-tools',article(a,'#comparison','年表を見る'),link(url({view:'network',case:a.slug}),'関連図で読む'))))));
+      box.append(div('ex-evidence-pair'+(right?' comparing':'')+(stage?' one-stage':''),...chosen.map(a=>
+        div('ex-evidence-card',evidenceTitle(a),stage!=='checks'&&evidenceSteps(a,stage),
+          (!stage||stage==='checks')&&evidenceNotes(a),
+          !stage&&div('ex-tools',article(a,'#comparison','年表を見る'),link(url({view:'network',case:a.slug}),'関連図で読む'))))));
       output.append(box);
     }
     pages(filtered,left?'比較先を選ぶ':'判断の記録を読む',a=>{
       const pinned=left===a||right===a;
       const button=pinned?link('#selected-evidence','選択中 ↑'):action(left?'この事例と比べる':'比較に選ぶ',
-        ()=>change({...state,case:left?.slug??a.slug,pair:left?a.slug:''},{focus:'#selected-evidence',scroll:true}),'ex-pick');
+        ()=>change({...state,case:left?.slug??a.slug,pair:left?a.slug:'',stage},{focus:'#selected-evidence',scroll:true}),'ex-pick');
       return div('ex-evidence-row',div('ex-pinned',evidenceTitle(a),button),
         pinned?null:evidenceSteps(a),pinned?null:evidenceNotes(a));
     },8);

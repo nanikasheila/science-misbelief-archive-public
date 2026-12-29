@@ -23,7 +23,8 @@ const archiveExplorer = (() => {
       (!relation||e.checks.some(c=>c.relation===relation)));
     const left=index.get(state.case);
     const right=left&&state.case!==state.pair?index.get(state.pair):undefined;
-    return {path,relation,intent,filtered,left,right};
+    const stage=right&&(state.stage==='checks'||Object.hasOwn(definitions.stages,state.stage))?state.stage:'';
+    return {path,relation,intent,filtered,left,right,stage};
   }
   function select(articles,filters,find) {
     const {subject,category,type,topic,place,period,q}=filters;
@@ -70,6 +71,30 @@ const archiveExplorer = (() => {
     const order={out:0,auto:1,in:2};
     return all.sort((a,b)=>order[a.kind]-order[b.kind] || Number(b.cross)-Number(a.cross) || bySlug(a.a,b.a));
   }
+  // Both the article and the comparison view start with the same confirmed
+  // cases. Filters only change the list below a pinned comparison.
+  function evidencePeers(articles,center,pairs=[]) {
+    if (!center?.evidence) return [];
+    const available=articles.filter(a=>a.evidence);
+    const guide=pairs.find(p=>p.left===center.slug||p.right===center.slug);
+    const peer=guide&&available.find(a=>a.slug===(guide.left===center.slug?guide.right:guide.left));
+    const edges=neighbors(available,center);
+    const manual=edges.filter(e=>e.kind!=='auto');
+    const choices=manual.length||peer?manual:edges;
+    const result=peer?[{a:peer,kind:'guide',label:'比較の問い',why:guide.question+'？'}]:[];
+    for (const {a,kind,out,back,reasons} of choices) {
+      if (a===peer) continue;
+      if (kind==='auto') {
+        result.push({a,kind,label:'自動推薦',why:reasons.join(' ・ ')});
+        continue;
+      }
+      // The note may use a short link label before the comparison reason.
+      const note=out||back||'';
+      const why=note.includes(' — ')?note.slice(note.indexOf(' — ')+3):note;
+      result.push({a,kind,label:kind==='out'?'記事内の関連':'参照元',why:why||a.focus+'？'});
+    }
+    return result;
+  }
   function regions(articles,definitions) {
     const freq=new Map();
     for (const a of articles) for (const p of a.places) freq.set(p.code,(freq.get(p.code)??0)+1);
@@ -104,6 +129,6 @@ const archiveExplorer = (() => {
     }
     return groups;
   }
-  return {year,searchIndex,select,evidenceList,timeline,bands,decade,lengths,duration,neighbors,regions,markers};
+  return {year,searchIndex,select,evidenceList,evidencePeers,timeline,bands,decade,lengths,duration,neighbors,regions,markers};
 })();
 if (typeof module!=='undefined') module.exports=archiveExplorer;
