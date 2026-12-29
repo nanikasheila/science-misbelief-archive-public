@@ -755,12 +755,27 @@ test('review leaves a notice open when a source, paper, or reciprocal link is mi
 });
 
 test('scanned archival publications must actually have a PDF header',async()=>{
-  const url='https://iiif.wellcomecollection.org/pdf/b22324665';
-  assert.equal(reportURL(url),url);
-  assert.equal(reportURL(url+'?callback=test'),'');
-  const res=await monitorReports([article('report',[url])],{pause:echo,request:async()=>new Response('<html>trial</html>',
-    {headers:{'Content-Type':'text/html'}})});
-  assert.equal(res.pages[0].state,'unexpected-content');
+  for(const url of ['https://iiif.wellcomecollection.org/pdf/b22324665','https://articles.adsabs.harvard.edu/pdf/1925PA.....33..252H']){
+    assert.equal(reportURL(url),url);
+    assert.equal(reportURL(url+'?callback=test'),'');
+    const res=await monitorReports([article('report',[url])],{pause:echo,request:async()=>new Response('<html>trial</html>',
+      {headers:{'Content-Type':'text/html'}})});
+    assert.equal(res.pages[0].state,'unexpected-content');
+  }
+});
+
+test('historical journals, a letter and natural history texts use the cited editions',()=>{
+  const darwin='https://darwin-online.org.uk/content/contentblock';
+  const opts='?basepage=1&itemID=F800&hitpage=1&viewtype=text';
+  for(const url of [darwin+opts,'https://www.darwinproject.ac.uk/view/letters/DCP-LETT-3411',
+    'https://people.wku.edu/charles.smith/wallace/S140.htm','https://www.nasonline.org/wp-content/uploads/2024/06/griffin-donald.pdf',
+    ...['1917PASP...29..206C','1935ApJ....81..336V','1945MNRAS.105..138M','1995PASP..107.1133T'].map(bib=>'https://articles.adsabs.harvard.edu/pdf/'+bib)])
+    assert.equal(reportURL(url),url);
+  for(const url of [darwin,darwin+opts+'&itemID=F801',darwin+opts.replace('text','images'),
+    'https://www.darwinproject.ac.uk/view/letters/DCP-LETT-x','https://people.wku.edu/charles.smith/wallace/test.htm',
+    'https://www.nasonline.org/wp-content/uploads/2024/06/news.pdf',
+    'https://articles.adsabs.harvard.edu/pdf/1917PASP...29..206','https://articles.adsabs.harvard.edu/pdf/1925PA....33..252H'])
+    assert.equal(reportURL(url),'');
 });
 
 test('historical sources and agency publications use bounded, matching paths',()=>{

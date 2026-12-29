@@ -5,6 +5,11 @@ import {createHash} from 'node:crypto';
 import {setTimeout as delay} from 'node:timers/promises';
 
 const sources=[
+  ['www.darwinproject.ac.uk',/^\/view\/letters\/DCP-LETT-\d+$/],
+  ['darwin-online.org.uk',/^\/content\/contentblock$/],
+  ['people.wku.edu',/^\/charles\.smith\/wallace\/S\d+\.htm$/],
+  ['www.nasonline.org',/^\/wp-content\/uploads\/\d{4}\/(?:0[1-9]|1[0-2])\/[a-z]+-[a-z]+\.pdf$/],
+  ['articles.adsabs.harvard.edu',/^\/pdf\/\d{4}(?:ApJ\.\.|PASP\.|PA\.\.\.|MNRAS)(?=[.\d]{9}[A-Z]$)\.{0,3}\d{1,4}\.{1,4}\d{1,4}[A-Z]$/],
   ['birkaportalen.historiska.se',/^\/wp-content\/uploads\/\d{4}\/(?:0[1-9]|1[0-2])\/(?:Stolpe\d{4}|Bok\d+)\.pdf$/],
   ['www.cambridge.org',/^\/core\/services\/aop-cambridge-core\/content\/view\/S\d{7}[\dX]\d{8}$/],
   ['static.cambridge.org',/^\/content\/id\/urn:cambridge\.org:id:article:(S\d{7}[\dX]\d{8})\/resource\/name\/\1sup\d{3}\.pdf$/],
@@ -188,7 +193,9 @@ export function reportURL(raw) {
   let u;
   try { u=new URL(raw); } catch { return ''; }
   if (u.protocol!=='https:'||u.port||u.username||u.password||!paths.get(u.hostname)?.test(u.pathname)) return '';
-  if(u.hostname==='www.fsc.go.jp') {
+  if(u.hostname==='darwin-online.org.uk') {
+    if(!/^\?basepage=1&itemID=F\d+&hitpage=1&viewtype=text$/.test(u.search)) return '';
+  } else if(u.hostname==='www.fsc.go.jp') {
     if(!/^\?fileId=\d\d-\d{3}&retrievalId=cho\d{11}$/.test(u.search)) return '';
   } else if(u.hostname==='escholarship.org'&&u.search) {
     if(!/^\?t=[a-z0-9]{6}$/.test(u.search)) return '';
@@ -304,7 +311,7 @@ async function inspect(url,request,required) {
   const law=url.startsWith('https://laws.e-gov.go.jp/api/1/lawdata/');
   const pdf=/\.pdf(?:$|\?)/i.test(url)||(url.startsWith('https://www.jstage.jst.go.jp/')&&url.includes('/_pdf'))||
     url.startsWith('https://iopscience.iop.org/article/')||url.startsWith('https://www.cambridge.org/core/services/')||
-    ['https://iiif.wellcomecollection.org/pdf/',
+    ['https://iiif.wellcomecollection.org/pdf/','https://articles.adsabs.harvard.edu/pdf/',
     'https://www.fsc.go.jp/fsciis/','https://publikationen.bibliothek.kit.edu/',
     'https://edepot.wur.nl/'].some(prefix=>url.startsWith(prefix));
   const sheet=url.startsWith('https://files.ontario.ca/')&&url.endsWith('.xlsx');
