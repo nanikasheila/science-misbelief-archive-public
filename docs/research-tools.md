@@ -26,7 +26,20 @@ printf '%s\n' '[{"title":"津波警報の更新","subject":"生物・地球","to
 
 - `coveredPairs` は確認済み記事で扱う分野と比較軸の組み合わせ数。既存記事は各分野で一度ずつ数える。`items[].current` は同じ組み合わせの確認済み記事のslug。未検証候補も題名や出典の照合には含む。
 - `uncoveredItems` はその組み合わせをまだ扱っていない候補の件数。`uncovered` は該当する組み合わせごとに入力の項目番号（1始まり）をまとめる。同じ組み合わせが3回出ても `uncoveredPairs` では1通り。題名や出典の重複は自動で除外しない。以下の `checkExisting` などと合わせて点検する。
-- [追加調査のJSON](collection-pilot.json)は2026年12月29日時点の判断を残す。調査を進める際は最新の記事と照合する。`closest` は比較先や反映先、`investigatedCategory` は調査の入口にした分類番号、`rank` と `next` は次の調査順と確認事項。`urls` と `scopes` は同じ順で対応する。記録を訂正した場合は `node scripts/pilot.mjs > docs/collection-pilot.md` で一覧を再生成する。この補助スクリプトだけはMarkdownを出力する。
+- [追加調査のJSON](collection-pilot.json)は2026年12月29日時点の判断を残す。`closest` は比較先や反映先、`investigatedCategory` は調査の入口にした分類番号、`rank` と `next` は再調査の順と確認事項。`urls` と `scopes` は同じ順で対応する。
+
+### 再調査の記録を使う
+
+[優先候補の再調査](priority-review.md)と[初回調査](collection-pilot.md)は候補の `id` で対応する。[再調査のJSON](priority-review.json)の `decision` は執筆に進めるか、`boundary` は結論の限界を示す。確認した事実ごとに `findings[].references` に出典番号を記録する。番号は候補ごとに1から始め、初回の `urls` の後に `additional` の資料を並べる。初回の出典URLの変更・並べ替えは `initialUrls` と照合して検出する。変更時には出典番号の対応を読み直す。
+
+```sh
+node scripts/pilot.mjs --ready | node scripts/manage.mjs gaps --stdin
+node scripts/pilot.mjs --ready | node scripts/manage.mjs collect --stdin
+node scripts/pilot.mjs > docs/collection-pilot.md
+node scripts/pilot.mjs --review > docs/priority-review.md
+```
+
+`--ready` は「執筆に進める」候補の初回分と追加分の出典を統合し、確認内容と留保を含むJSONを出力する。後続の `gaps` と `collect` が使う `decision` は初回判定の「新規候補」。調査後の採用や類似事例の追加は最新の記事と照合して判断する。最後の2コマンドは記録の訂正時にMarkdownを再生成する。
 
 ## 2　論文を探し、重複の可能性を調べる
 

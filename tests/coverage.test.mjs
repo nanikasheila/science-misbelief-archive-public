@@ -6,7 +6,7 @@ import {Readable} from 'node:stream';
 import {coverage} from '../scripts/coverage.mjs';
 import {research} from '../scripts/research.mjs';
 import {loadArchive,readInput} from '../scripts/archive.mjs';
-import {pilotMarkdown} from '../scripts/pilot.mjs';
+import {pilotMarkdown,priorityReview} from '../scripts/pilot.mjs';
 
 const root=path.resolve(fileURLToPath(new URL('..',import.meta.url)));
 const sample={subject:'天文・宇宙',topic:'信号と背景',title:'測光と空の明るさ'};
@@ -58,4 +58,39 @@ test('追加調査の出典と確認範囲、比較先、調査順を検証し�
     assert.throws(()=>pilotMarkdown(archive,[{...row,...bad}]));
   }
   assert.throws(()=>pilotMarkdown(archive,[row,row]));
+});
+
+test('再調査の結果を候補IDで対応させ、執筆可能な候補だけを追加資料とともに照合できる',()=>{
+  const records=JSON.parse(readInput(root,'docs/collection-pilot.json'));
+  const reviews=JSON.parse(readInput(root,'docs/priority-review.json'));
+  const archive=loadArchive(root);
+  const {markdown,ready}=priorityReview(archive,records,reviews.toReversed());
+  assert.ok(markdown===readInput(root,'docs/priority-review.md'),
+    'node scripts/pilot.mjs --review > docs/priority-review.md で再生成してください');
+  assert.deepEqual(ready.map(r=>r.id),reviews.filter(r=>r.decision==='執筆に進める').map(r=>r.id));
+  const first=reviews.find(v=>v.id===ready[0].id);
+  assert.deepEqual(ready[0].urls,[...first.initialUrls,...first.additional.map(a=>a.url)]);
+  assert.equal(ready[0].urls.length,ready[0].scopes.length);
+  assert.equal(coverage(archive.cases,ready).candidates,ready.length);
+});
+
+test('初回資料の順序変更、候補の欠落や重複、範囲外の出典番号、未引用の追加資料を拒む',()=>{
+  const records=JSON.parse(readInput(root,'docs/collection-pilot.json'));
+  const archive=loadArchive(root);
+  const reviews=JSON.parse(readInput(root,'docs/priority-review.json'));
+  const [first,...rest]=reviews;
+  const render=change=>priorityReview(archive,records,[{...first,...change},...rest]);
+  assert.throws(()=>priorityReview(archive,records,rest),/件数/);
+  assert.throws(()=>render({id:rest[0].id}),/判定/);
+  assert.throws(()=>render({initialUrls:first.initialUrls.toReversed()}),/初回調査/);
+  assert.throws(()=>render({decision:'公開済み'}),/判定/);
+  assert.throws(()=>render({boundary:''}),/留保/);
+  const added=first.additional[0];
+  assert.throws(()=>render({additional:[{...added,url:first.initialUrls[0]}]}),/重複/);
+  assert.throws(()=>render({additional:[{...added,scope:'不明'}]}),/確認範囲/);
+  assert.throws(()=>render({additional:[{...added,url:'file:///tmp/doc'}]}),/調査先/);
+  assert.throws(()=>render({additional:[...first.additional,{...added,url:'https://example.org/new'}]}),/未引用/);
+  for(const references of [[],[0],[1,1],[1.5],['2'],[first.initialUrls.length+first.additional.length+1]]) {
+    assert.throws(()=>render({findings:[{...first.findings[0],references}]}),/出典番号/);
+  }
 });

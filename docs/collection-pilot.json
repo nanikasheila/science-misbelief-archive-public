@@ -222,7 +222,7 @@
     "topic": "長期の影響",
     "closest": "hyderabad-microcredit",
     "decision": "新規候補",
-    "note": "既存事業者では帳簿などの実務の改善と利益の増加が一致せず、助成金を加えた短期の増益は2年後まで続かなかった。起業前の層を別に検討する。",
+    "note": "既存事業者では帳簿などの実務の改善と利益の増加が一致せず、助成金を加えた群で見られた短期の増益は2年後には明確でなかった。起業前の層を別に検討する。",
     "urls": [
       "https://www.povertyactionlab.org/evaluation/impact-training-and-cash-grants-female-owned-businesses-sri-lanka",
       "https://openknowledge.worldbank.org/server/api/core/bitstreams/48de1b64-dc1c-533a-9c6e-550b269550b5/content"
@@ -2058,7 +2058,7 @@
   {
     "id": "D01",
     "group": "少ない分類からの調査",
-    "title": "汚泥をまかなくなって34年後の農地に残るプラスチック",
+    "title": "汚泥の施用をやめて約34年後の農地に残るプラスチック",
     "aliases": [
       "下水汚泥",
       "農地",
@@ -2068,7 +2068,7 @@
     "topic": "長期の影響",
     "closest": "hindon-pesticide-mixtures",
     "decision": "新規候補",
-    "note": "ドイツの農地2か所で最後の施用から34年後に調べた分布と、別の農地で耕作層より深くまで測った研究を比較。横への広がり、深さ方向の移動、表面だけを調べたときの過小評価を分ける。作物や人体への影響は別途検証が必要。",
+    "note": "ドイツの農地2か所で最後の施用から約34年後に調べた分布と、別の農地で耕作層より深くまで測った研究を比較。横への広がり、深さ方向の移動、表面だけを調べたときの過小評価を分ける。作物や人体への影響は別途検証が必要。",
     "urls": [
       "https://europepmc.org/articles/PMC9013367",
       "https://europepmc.org/article/MED/38852659",

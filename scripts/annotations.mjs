@@ -66,7 +66,7 @@ export function dataPage(data) {
   <p><a href="explore.html?view=timeline">年表</a> ・ <a href="explore.html?view=intervals">年差</a> ・ <a href="explore.html?view=map">世界地図</a> で、該当する記事と根拠を確認できます。</p>
   <h2 id="reviews">再評価履歴</h2>
   <p>出典や内容を再確認し、根拠を明記した ${histories.length} 件の見直しを掲載しています。書式の変更は含みません。記録を始める前の改稿には履歴がない場合があります。<a href="explore.html?view=reviews">確認済み事例の再評価履歴を読む</a></p>
-  <p><a href="https://github.com/nanikasheila/science-misbelief-archive-public/blob/main/docs/after-500.md">500件の次に何を集めるか</a>では、収録の偏りや、追加調査から既存の事例を見直した例を紹介します。</p>
+  <p><a href="https://github.com/nanikasheila/science-misbelief-archive-public/blob/main/docs/after-500.md">500件の次に何を集めるか</a>では、収録の偏りや既存の事例を見直した例を紹介します。<a href="https://github.com/nanikasheila/science-misbelief-archive-public/blob/main/docs/priority-review.md">優先候補20件の再調査</a>に、原資料で分かったことと残る疑問をまとめました。候補は記事数に含みません。</p>
   <h2 id="reuse">利用について</h2>
   <p>本文のライセンスは未決定です。公開データの提供による新たなライセンスの付与はありません。引用先の資料の権利は各提供元に従います。</p>
   </article><aside class="toc" aria-label="このページの目次"><details open><summary>このページの目次</summary>
