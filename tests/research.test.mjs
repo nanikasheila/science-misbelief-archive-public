@@ -466,3 +466,51 @@ test('additional archive and research URLs follow tightly scoped path and query 
     assert.equal(reportURL('https://'+path),'');
   }
 });
+
+test('official notices, reports and archival sources use the expected identifiers',()=>{
+  const valid=[
+    'www.data.jma.go.jp/env/ozonehp/report2026/o3assessment2026.pdf',
+    'www.jsps.go.jp/j-kousei/sochi/2024-4-2.html',
+    'www.jstage.jst.go.jp/article/jhs/56/6/56_6_717/_pdf',
+    'www.kyoto-u.ac.jp/uni_int/kitei/reiki_honbun/w002RG00001171.html',
+    'www.govinfo.gov/content/pkg/STATUTE-82/pdf/STATUTE-82-Pg815.pdf',
+    'www.govinfo.gov/content/pkg/FR-1971-04-27/pdf/FR-1971-04-27.pdf',
+    'www.govinfo.gov/content/pkg/FR-2009-08-04/html/E9-18619.htm',
+    'www.ftc.gov/sites/default/files/documents/reports_annual/annual-report-1932/ar1932_0.pdf',
+    'www.legislation.gov.uk/eudr/2012/18/pdfs/eudr_20120018_adopted_en.pdf',
+    'www.griffith.ox.ac.uk/discoveringTut/journals-and-diaries/season-4/journal.html',
+    'www.accc.gov.au/system/files/public-registers/undertaking/964065-1-Undertaking.pdf',
+    'consumeraffairs.gov.in/public/upload/files/CP%20Act%202019_1732700731.pdf'
+  ];
+  for(const path of valid) {
+    const url='https://'+path;
+    assert.equal(reportURL(url+'#page=2'),url);
+    for(const bad of [url+'?next=1',url+'/extra','http://'+path]) assert.equal(reportURL(bad),'');
+  }
+  for(const path of ['www.data.jma.go.jp/env/ozonehp/report2026/o3assessment2025.pdf',
+    'www.jsps.go.jp/j-kousei/sochi/other.html','www.jstage.jst.go.jp/article/jhs/56/6/55_6_717/_pdf',
+    'www.ftc.gov/sites/default/files/documents/reports_annual/annual-report-1932/ar1933_0.pdf',
+    'www.legislation.gov.uk/eudr/2012/18/pdfs/eudr_201119_adopted_en.pdf',
+    'ntrs.nasa.gov/api/citations/100/downloads/101.pdf','www.govinfo.gov/content/pkg/STATUTE-82/pdf/STATUTE-81-Pg815.pdf',
+    'www.govinfo.gov/content/pkg/FR-1971-04-27/pdf/FR-1971-04-28.pdf',
+    'consumeraffairs.gov.in/public/upload/files/test%2Fother.pdf']) assert.equal(reportURL('https://'+path),'');
+});
+
+test('downloads with temporary redirects use one stable citation per repository record',async()=>{
+  const nasa='https://ntrs.nasa.gov',nipr='https://nipr.repo.nii.ac.jp';
+  const links=[nasa+'/api/citations/123/downloads/123.pdf',nipr+'/record/1666/files/KJ00000012298.pdf'];
+  const expected=[nasa+'/citations/123',nipr+'/records/1666'];
+  for(const [i,url] of links.entries()) {
+    assert.equal(reportURL(url+'#page=3'),expected[i]);
+    assert.equal(reportURL(url+'?id=7'),'');
+  }
+  const called=[];
+  const result=await monitorReports([article('test',[...links,...expected])],{pause:echo,request:async(url,options)=>{
+    assert.equal(options.redirect,'manual');
+    called.push(url);
+    return new Response('ok');
+  }});
+  assert.deepEqual(called,expected);
+  assert.equal(result.counts.eligibleReferences,4);
+  assert.equal(result.counts.targets,2);
+});

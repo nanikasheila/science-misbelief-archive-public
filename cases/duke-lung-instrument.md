@@ -48,7 +48,7 @@
 ## 出典（Sources）
 
 1. 〔公的調査概要〕米研究公正局（ORI）、[Case Summary: Potts Kant, Erin N.](https://ori.hhs.gov/content/case-summary-potts-kant-erin-n)。認定対象の規模、測定機器出力に関する認定、研究者への提供と助成申請、合意の記載を確認。
-2. 〔原資料〕米司法省（2019年3月25日）、[Duke University Agrees to Pay U.S. $112.5 Million to Settle False Claims Act Allegations Related to Scientific Research Misconduct](https://www.justice.gov/opa/pr/duke-university-agrees-pay-us-1125-million-settle-false-claims-act-allegations-related)。大学との民事和解、対象の研究室と助成申請、責任についての留保を確認。
+2. 〔原資料〕米司法省（2019年3月25日）、[Duke University Agrees to Pay U.S. $112.5 Million to Settle False Claims Act Allegations Related to Scientific Research Misconduct](https://www.justice.gov/archives/opa/pr/duke-university-agrees-pay-us-1125-million-settle-false-claims-act-allegations-related)。大学との民事和解、対象の研究室と助成申請、責任についての留保を確認。
 
 ## 留保・未確認事項（Limitations）
 

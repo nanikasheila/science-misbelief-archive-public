@@ -5,10 +5,10 @@ import {createHash} from 'node:crypto';
 import {setTimeout as delay} from 'node:timers/promises';
 
 const paths=new Map([
-  ['www.mext.go.jp',/^\/a_menu\/jinzai\/fusei\//],
+  ['www.mext.go.jp',/^(?:\/a_menu\/jinzai\/fusei\/|\/b_menu\/houdou\/\d\d\/\d\d\/__icsFiles\/afieldfile\/\d{4}\/\d\d\/\d\d\/[\d_]+\.pdf$)/],
   ['www.caa.go.jp',/^\/(?:notice|policies)\//],
   ['www.jma.go.jp',/^\/jma\//],
-  ['www.data.jma.go.jp',/^\/eqev\/data\/gaikyo\/monthly\/\d{6}\/\d{6}monthly\.pdf$/],
+  ['www.data.jma.go.jp',/^\/(?:eqev\/data\/gaikyo\/monthly\/\d{6}\/\d{6}monthly\.pdf|env\/ozonehp\/(?:diag_o3hole_\d{4}\.html|report(\d{4})\/o3assessment\1\.pdf))$/],
   ['www.isas.jaxa.jp',/^\/topics\/\d{6}\.html$/],
   ['www.env.go.jp',/^\/(?:policy\/hakusyo\/[a-z]\d+\/\d+\.html|en\/focus\/docs\/files\/[\d-]+\.pdf)$/],
   ['nimd.env.go.jp',/^\/english\/qa\/$/],
@@ -17,8 +17,21 @@ const paths=new Map([
   ['www.nihs.go.jp',/^\/tox\/history\.html$/],
   ['www.riken.jp',/^\/en\/news_pubs\/research_news\/pr\/(\d{4})\/\1\d{4}_\d+\/$/],
   ['www.jspaci.jp',/^\/uploads\/\d{4}\/\d\d\/kenkai_[a-zA-Z0-9]+\.pdf$/],
-  ['www.pref.toyama.jp',/^\/documents\/\d+\/[a-z_]+\d{4}\.pdf$/],
-  ['www.jstage.jst.go.jp',/^\/article\/jjpsy\/(\d+)\/\d+\/\1_\d+\.\d+\/_pdf\/-char\/ja$/],
+  ['www.aec.go.jp',/^\/kettei\/hakusho\/\d{4}\/pdf\/\d+\.pdf$/],
+  ['www.aist.go.jp',/^\/Portals\/0\/resource_images\/aist_j\/information\/\d{6}_anken\d+\.pdf$/],
+  ['www.jsps.go.jp',/^\/(?:j-kousei\/sochi\/\d{4}-\d+-\d+\.html|file\/storage\/j-kousei\/data\/rinri\.pdf)$/],
+  ['www.scj.go.jp',/^\/ja\/info\/kohyo\/pdf\/kohyo-\d+-[a-z]\d{6}\.pdf$/],
+  ['www.hokudai.ac.jp',/^\/news\/pdf\/\d{6}_news\.pdf$/],
+  ['www.kyoto-u.ac.jp',/^\/(?:sites\/default\/files\/embed\/[a-z_]+\d{6}\.pdf|uni_int\/kitei\/reiki_honbun\/\w+\.html)$/],
+  ['www.kmu.ac.jp',/^\/research\/discipline\/organization\/\w+-att\/report\d{8}\.pdf$/],
+  ['www.seigakuin-univ.ac.jp',/^\/uploads\/\d{4}\/\d{2}\/surveyresultsreport\d{6}\.pdf$/],
+  ['ds0n.cc.yamaguchi-u.ac.jp',/^\/~ken-san\/fuseiboushi\/kisoku\.pdf$/],
+  ['catalog.lib.kyushu-u.ac.jp',/^\/opac_download_md\/\d+\/p\d+\.pdf$/],
+  ['nipr.repo.nii.ac.jp',/^\/(?:record\/\d+\/files\/KJ\d+\.pdf|records\/\d+)$/],
+  ['ndlsearch.ndl.go.jp',/^\/books\/R\d+-I\d+$/],
+  ['www.kyoshin.bosai.go.jp',/^\/ja\/knetascii\/$/],
+  ['www.pref.toyama.jp',/^\/documents\/\d+\/[a-z_-]+\d{4}\.pdf$/],
+  ['www.jstage.jst.go.jp',/^\/article\/(?:jjpsy|jaesjb|jhs|oleoscience|bunsekikagaku|yukigoseikyokaishi)\/(\d+)\/\d+\/\1_[a-zA-Z0-9_.]+\/(?:_pdf(?:\/-char\/ja)?|_article\/-char\/ja\/)$/],
   ['jtsb.mlit.go.jp',/^\/(?:railway|aircraft|ship|jtsb|kaisetsu|fukuchiyama)\//],
   ['kokkai.ndl.go.jp',/^\/txt\/[A-Z0-9]+\/\d+\/?$/i],
   ['www.bpo.gr.jp',/^\/(?:wordpress\/wp-content\/themes\/codex\/pdf\/kensyo\/determination\/\d{4}\/\d+\/dec\/\d+\.pdf)?$/],
@@ -27,7 +40,21 @@ const paths=new Map([
   ['www.osti.gov',/^\/(?:biblio|servlets\/purl)\/\d+$/],
   ['www.nist.gov',/^\/pml\/[a-z-]+$/],
   ['www.grassley.senate.gov',/^\/news\/news-releases\/[a-z0-9-]+$/],
+  ['www.energy.gov',/^\/science\/doe-explains[a-z-]+$/],
+  ['tile.loc.gov',/^\/storage-services\/master\/gdc\/gdcebookspublic\/(?:\d\d\/){5}(\d{10})\/\1\.pdf$/],
   ['www.fbi.gov',/^\/(?:news\/press-releases|how-we-can-help-you)\/[a-z0-9-]+$/],
+  ['www.hhs.gov',/^\/about\/agencies\/dab\/decisions\/alj-decisions\/\d{4}\/alj-cr\d+\/index\.html$/],
+  ['www.justice.gov',/^\/(?:archives\/)?opa\/pr\/[a-z0-9-]+$/],
+  ['oig.justice.gov',/^\/sites\/default\/files\/archive\/special\/s\d+\/exec\.pdf$/],
+  ['nij.ojp.gov',/^\/topics\/articles\/[a-z-]+$/],
+  ['wwwnc.cdc.gov',/^\/eid\/article\/\d+\/\d+\/pdfs\/\d+-\d+\.pdf$/],
+  ['www.calbar.ca.gov',/^\/(?:Portals|sites\/default\/files\/portals)\/0\/documents\/ethics\/[a-zA-Z-]+\.pdf$/],
+  ['www.waterboards.ca.gov',/^\/losangeles\/water_issues\/programs\/ust\/$/],
+  ['wsdot.wa.gov',/^\/TNBhistory\/[a-z-]+\.htm$/],
+  ['founders.archives.gov',/^\/documents\/[a-zA-Z]+\/[\d-]+$/],
+  ['csl.noaa.gov',/^\/assessments\/ozone\/\d{4}\/(?:twentyquestions|executivesummary)\/$/],
+  ['pwg.gsfc.nasa.gov',/^\/stargaze\/\w+\.htm$/],
+  ['journals.aps.org',/^\/reports\/(?:lucentrep\.pdf|lucentreport\.html)$/],
   ['www.nationalacademies.org',/^\/(?:read\/\d+\/chapter\/\d+|news\/[a-z0-9-]+)$/],
   ['pubs.usgs.gov',/^\/gip\/dynamic\/[a-z]+\.html$/],
   ['www.osha.gov',/^\/(?:laws-regs\/federalregister\/\d{4}-\d\d-\d\d|publications\/hib\d+)$/],
@@ -42,30 +69,48 @@ const paths=new Map([
   ['www.asha.org',/^\/policy\/ps\d{4}-\d{5}\/$/],
   ['www.endocrine.org',/^\/patient-engagement\/endocrine-library\/[a-z-]+$/],
   ['www.psychologicalscience.org',/^\/news\/releases\/[a-z0-9-]+\.html$/],
-  ['www.fda.gov',/^\/(?:files\/about%20fda\/published\/[\w-]+\.pdf|about-fda\/fda-history-exhibits\/[a-z-]+|cosmetics\/cosmetic-ingredients\/[a-z-]+)$/],
+  ['www.fda.gov',/^\/(?:files\/about%20fda\/published\/[\w-]+\.pdf|about-fda\/fda-history-exhibits\/[a-z-]+|cosmetics\/cosmetic-ingredients\/[a-z-]+|media\/\d+\/download)$/],
   ['www-pub.iaea.org',/^\/MTCD\/[Pp]ublications\/PDF\/[\w-]+\.pdf$/],
+  ['pub.iaea.org',/^\/MTCD\/Publications\/PDF\/(?:[\w-]|%20)+\.pdf$/],
+  ['www.imo.org',/^\/en\/(?:OurWork\/Environment\/Pages|ourwork\/environment\/pages)\/[a-zA-Z-]+\.aspx$/],
+  ['wwwcdn.imo.org',/^\/localresources\/en\/KnowledgeCentre\/IndexofIMOResolutions\/MEPCDocuments\/MEPC\.\d+%28\d+%29\.pdf$/],
+  ['iris.who.int',/^\/server\/api\/core\/bitstreams\/[a-f0-9-]{36}\/content$/],
+  ['environment.ec.europa.eu',/^\/topics\/[a-z-]+\/[a-z-]+_en$/],
+  ['servizio-nazionale.protezionecivile.gov.it',/^\/it\/pagina-base\/[a-z-]+\/$/],
+  ['www.accc.gov.au',/^\/(?:media-release\/[a-z0-9-]+|system\/files\/public-registers\/undertaking\/[\w-]+\.pdf)$/],
+  ['chemicals.gov.in',/^\/bhopal-gas-leak-disaster$/],
+  ['consumeraffairs.gov.in',/^\/public\/upload\/files\/(?:[a-zA-Z0-9_]|%20)+\.pdf$/],
+  ['data.ontario.ca',/^\/dataset\/fish-contaminants$/],
+  ['files.ontario.ca',/^\/moe_mapping\/downloads\/metadata\/opendata\/[\w-]+\.pdf$/],
   ['www.bankofengland.co.uk',/^\/(?:quarterly-bulletin\/\d{4}\/q[1-4]\/[a-z-]+|-\/media\/boe\/files\/quarterly-bulletin\/\d{4}\/[a-z-]+\.pdf)$/],
   ['www.povertyactionlab.org',/^\/(?:evaluation\/[a-z0-9-]+|sites\/default\/files\/research-paper\/(?:[\w-]|%20)+\.pdf)$/],
   ['www.jameslindlibrary.org',/^\/(?:articles\/[a-z0-9-]+|[a-z-]+-\d{4})\/$/],
-  ['www.gutenberg.org',/^\/(?:cache\/epub\/(\d+)\/pg\1\.txt|files\/(\d+)\/\2-h\/\2-h\.htm)$/],
+  ['www.gutenberg.org',/^\/(?:cache\/epub\/(\d+)\/pg\1(?:\.txt|-images\.html)|files\/(\d+)\/\2-h\/\2-h\.htm)$/],
   ['www.faa.gov',/^\/(?:lessons_learned\/transport_airplane\/accidents\/[A-Z0-9-]+\/?|sites\/faa\.gov\/files\/[\w-]+\.pdf)$/],
+  ['www.imf.org',/^\/en\/Publications\/WP\/Issues\/\d{4}\/\d\d\/\d\d\/[a-zA-Z0-9-]+$/],
   ['www.hse.gov.uk',/^\/comah\/sragtech\/case\w+\.htm$/],
-  ['www.gov.uk',/^\/raib-reports\/[a-z0-9-]+\/?$/],
+  ['weather.metoffice.gov.uk',/^\/learn-about\/weather\/case-studies\/[a-z-]+$/],
+  ['www.nice.org.uk',/^\/guidance\/ta\d+$/],
+  ['www.griffith.ox.ac.uk',/^\/discoveringTut\/journals-and-diaries\/season-\d+\/(?:diary|mace|journal)\.html$/],
+  ['www.newtonproject.ox.ac.uk',/^\/view\/texts\/normalized\/NATP\d+$/],
+  ['www.icheme.org',/^\/media\/\d+\/[a-z-]+\.pdf$/],
+  ['www.nhm.ac.uk',/^\/discover\/(?:news\/\d{4}\/[a-z]+\/)?[a-z-]+\.html$/],
+  ['www.gov.uk',/^\/(?:raib-reports\/[a-z0-9-]+\/?|government\/publications\/([a-z0-9-]+)\/\1)$/],
   ['publications.parliament.uk',/^\/pa\/cm\d{6}\/cmselect\/cmsctech\/(\d+)\/\1\.pdf$/],
-  ['www.legislation.gov.uk',/^\/(?:uksi|wsi)\/\d{4}\/\d+\/made$/],
+  ['www.legislation.gov.uk',/^\/(?:(?:uksi|wsi)\/\d{4}\/\d+\/made|eudr\/(\d{4})\/(\d\d)\/pdfs\/eudr_(?:\1)00\2_adopted_en\.pdf)$/],
   ['www.inrae.fr',/^\/actualites\/[a-z0-9-]+$/],
   ['www.cirad.fr',/^\/dans-le-monde\/nos-directions-regionales\/[a-z-]+\/actualites\/[a-z0-9-]+$/],
   ['assets.publishing.service.gov.uk',/^\/media\/[a-f0-9]{24}\/R[\w-]+\.pdf$/],
   ['evostc.state.ak.us',/^\/(?:status-of-restoration\/[a-z-]+\/|media\/\d+\/[\w.-]+\.pdf)$/],
-  ['ori.hhs.gov',/^\/(?:content\/)?case-summary-/],
-  ['www.govinfo.gov',/^\/content\/pkg\/FR-\d{4}-\d{2}-\d{2}\/(?:pdf\/\d{4}-\d+\.pdf|html\/\d{4}-\d+\.htm)$/],
-  ['www.ftc.gov',/^\/(?:(?:news-events|legal-library)\/|system\/files\/ftc_gov\/pdf\/[\w.-]+\.pdf$)/],
+  ['ori.hhs.gov',/^(?:\/(?:content\/)?case-summary-|\/(?:[a-z]+_notice|education\/products\/RIandImages\/guidelines\/guideline_\d+\.html)$)/],
+  ['www.govinfo.gov',/^\/content\/pkg\/(?:(FR-\d{4}-\d\d-\d\d)\/(?:pdf\/(?:\d{4}-\d+|\1)\.pdf|html\/(?:\d{4}|[A-Z0-9]{2})-\d+\.htm)|(STATUTE-\d+)\/pdf\/\2-Pg\d+\.pdf)$/],
+  ['www.ftc.gov',/^\/(?:(?:news-events|legal-library)\/|system\/files\/ftc_gov\/pdf\/[\w.-]+\.pdf$|sites\/default\/files\/documents\/(?:cases\/\d{4}\/\d\d\/[a-z0-9]+|reports_annual\/annual-report-(\d{4})\/ar\1_\d+)\.pdf$)/],
   ['www.cancer.gov',/^\/about-cancer\/(?:treatment\/cam\/hp|causes-prevention\/risk\/hormones|screening(?:\/research)?)\/[a-z-]+$/],
   ['www.nccih.nih.gov',/^\/health\/[a-z-]+$/],
   ['www.who.int',/^\/news-room\/fact-sheets\/detail\/[a-z-]+$/],
   ['www.nobelprize.org',/^\/(?:prizes\/|uploads\/\d{4}\/\d{2}\/[\w.-]+\.pdf$)/],
-  ['www.nasa.gov',/^\/(?:history\/[\w/-]+\.html?|history\/[a-z0-9-]+\/|science-research\/heliophysics\/[a-z0-9-]+\/|wp-content\/uploads\/static\/history\/[\w/-]+\.pdf)$/],
-  ['ntrs.nasa.gov',/^\/citations\/\d+$/],
+  ['www.nasa.gov',/^\/(?:history\/[\w\/-]+\.html?|history\/[a-z0-9-]+\/|science-research\/heliophysics\/[a-z0-9-]+\/|wp-content\/uploads\/static\/history\/[\w\/-]+\.pdf|mission\/sts-\d+\/)$/],
+  ['ntrs.nasa.gov',/^\/(?:citations\/\d+|api\/citations\/(\d+)\/downloads\/\1\.pdf)$/],
   ['discovery.larc.nasa.gov',/^\/(?:pdf_files|discovery\/PDF_FILES)\/\w+\.pdf$/],
   ['astrobiology.nasa.gov',/^\/news\/[a-z0-9-]+\/$/],
   ['curator.jsc.nasa.gov',/^\/antmet\/mmc\/[a-z0-9]+\.pdf$/],
@@ -98,6 +143,10 @@ export function reportURL(raw) {
     const [,session,speech]=u.pathname.match(/^\/txt\/([A-Z0-9]+)\/(\d+)\/?$/i);
     return 'https://kokkai.ndl.go.jp/api/speech?speechID='+session+'_'+speech.padStart(3,'0')+'&recordPacking=json';
   }
+  // Repository downloads lead to temporary storage URLs. Check the stable
+  // record, not a signed redirect. The listing can change independently of the PDF.
+  if(u.hostname==='ntrs.nasa.gov') u.pathname=u.pathname.replace(/^\/api\/citations\/(\d+)\/downloads\/\1\.pdf$/,'/citations/$1');
+  if(u.hostname==='nipr.repo.nii.ac.jp') u.pathname=u.pathname.replace(/^\/record\/(\d+)\/files\/KJ\d+\.pdf$/,'/records/$1');
   // Check the arXiv version history page once, even if both PDF and HTML are cited.
   if(u.hostname==='arxiv.org') u.pathname=u.pathname.replace(/^\/(pdf|html)\//,'/abs/').replace(/\.pdf$/,'');
   u.hash='';
@@ -175,7 +224,8 @@ function compareTrial(trial,old) {
 }
 async function inspect(url,request) {
   // Older scanned reports can take longer to transfer. Keep the byte cap.
-  const r=await request(url,{redirect:'manual',signal:AbortSignal.timeout(/\.pdf$/i.test(url)?90000:25000),
+  const timeout=url.startsWith('https://nvlpubs.nist.gov/')?300000:/\.pdf$/i.test(url)?90000:25000;
+  const r=await request(url,{redirect:'manual',signal:AbortSignal.timeout(timeout),
     headers:{'user-agent':'ScienceMisbeliefArchive/1.0 (https://github.com/nanikasheila/science-misbelief-archive-public)'}});
   const status=r.status;
   if(!r.ok||!r.body) {
@@ -292,7 +342,7 @@ export async function monitorReports(cases,{request=fetch,pause=delay,previous=n
   const ok=pages.filter(p=>p.state==='retrieved').length;
   const reused=pages.filter(p=>p.reused).length;
   const deferred=pages.filter(p=>p.state==='deferred').length;
-  return {guidance:'arXivは要旨ページ、国会会議録は会議録APIで日付・発言者・発言本文を照合します。ClinicalTrials.govは登録番号を照合し、trialChanges に試験計画・結果・文書情報の差を示します。reused は以前の取得結果です。changed は書式の変更も含みます。textChanged はHTMLから抽出できた文字列の比較で、リンク先や図の変更を見逃します。null は比較不能です。資料の同一性や主張の根拠は別途確認してください。',
+  return {guidance:'arXivは要旨ページ、NASA技術報告書と国立極地研究所は書誌ページ、国会会議録は会議録APIで日付・発言者・発言本文を照合します。ClinicalTrials.govは登録番号を照合し、trialChanges に試験計画・結果・文書情報の差を示します。reused は以前の取得結果です。changed は書式の変更も含みます。textChanged はHTMLから抽出できた文字列の比較で、リンク先や図の変更を見逃します。null は比較不能です。資料の同一性や主張の根拠は別途確認してください。',
     counts:{totalReferences:all,eligibleReferences:covered,targets:pages.length,retrieved:ok,
       reused,deferred,requested:pages.length-reused-deferred,
       unverified:pages.length-ok,changed:pages.filter(p=>p.changed).length,

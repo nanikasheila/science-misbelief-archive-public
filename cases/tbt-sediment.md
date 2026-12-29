@@ -49,7 +49,7 @@
 
 1. 〔公的総括資料〕欧州環境庁（EEA、2002年公開）、[Late lessons from early warnings: the precautionary principle 1896–2000](https://www.eea.europa.eu/en/analysis/publications/environmental_issue_report_2001_22)。掲載PDFの第13章、底質と水の残留の比較、表13.1を確認。
 2. 〔要旨〕Viglino L et al. (2004), Highly persistent butyltins in northern marine sediments: a long-term threat for the Saguenay Fjord (Canada). [Europe PMC](https://europepmc.org/article/MED/15559283)。カナダのフィヨルドで深い堆積物中の半減期を推定した研究。推定値と標準誤差を確認。
-3. 〔機関解説〕[国際海事機関（IMO）、Anti-fouling systems](https://www.imo.org/en/OurWork/Environment/Pages/Anti-fouling.aspx)。有機スズ化合物を規制する条約の採択日と発効日を確認。
+3. 〔機関解説〕[国際海事機関（IMO）、Anti-fouling systems](https://www.imo.org/en/ourwork/environment/pages/anti-fouling.aspx)。有機スズ化合物を規制する条約の採択日と発効日を確認。
 4. 〔要旨〕Ruiz JM et al. (1996), Three decades of tributyltin in the coastal environment with emphasis on Arcachon Bay, France. [Europe PMC](https://europepmc.org/article/MED/15091358)。アルカション湾の海水中の濃度と稚貝の採取状況を再検討した総説の要旨。
 
 ## 留保・未確認事項（Limitations）

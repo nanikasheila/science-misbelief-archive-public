@@ -53,7 +53,7 @@
 ## 出典（Sources）
 
 1. 〔公的総括資料〕欧州環境庁（EEA、2002年公開）、[Late lessons from early warnings: the precautionary principle 1896–2000](https://www.eea.europa.eu/en/analysis/publications/environmental_issue_report_2001_22)。掲載PDFの第7章、冷媒の選択と大気中の挙動、表7.1を確認。
-2. 〔原著本文〕[Shigeru Chubachi（1984）、Preliminary result of ozone observations at Syowa Station from February 1982 to January 1983](https://nipr.repo.nii.ac.jp/record/1666/files/KJ00000012298.pdf)。国立極地研究所の公開本文、図1と16頁、18–19頁のまとめを確認。
+2. 〔原著本文〕[Shigeru Chubachi（1984）、Preliminary result of ozone observations at Syowa Station from February 1982 to January 1983](https://nipr.repo.nii.ac.jp/record/1666/files/KJ00000012298.pdf) / [国立極地研究所の書誌とダウンロード](https://nipr.repo.nii.ac.jp/records/1666)。国立極地研究所の公開本文、図1と16頁、18–19頁のまとめを確認。
 3. 〔公的総括資料〕[WMOほか、Scientific Assessment of Ozone Depletion: 2022、Twenty Questions and Answers About the Ozone Layer](https://csl.noaa.gov/assessments/ozone/2022/twentyquestions/)。南極オゾンホールの発見を扱う解説と極域成層圏雲の項。日本・英国の地上観測、衛星観測の役割を確認。
 4. 〔機関解説〕[気象庁「南極オゾンホールの状況（2026年）」](https://www.data.jma.go.jp/env/ozonehp/diag_o3hole_2026.html)。12月19日までの衛星観測、年最大面積とその年の季節変化を確認。
 5. 〔公的総括資料〕[WMO・UNEP「オゾン層破壊の科学アセスメント 2026」総括要旨 概要（気象庁訳、2026年12月8日）](https://www.data.jma.go.jp/env/ozonehp/report2026/o3assessment2026.pdf)。第A節。規制物質に由来する塩素・臭素の動向と排出シナリオの条件を確認。

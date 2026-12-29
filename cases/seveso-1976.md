@@ -9,10 +9,10 @@
 - 比較軸: 複数の要因の連鎖
 - 比較の焦点: 工場での異常検知と周囲の防護はどうつながるか
 - 関連地域: IT[1]
-- 年表: 1976 セベソの工場事故[1] | 1982 欧州で重大事故を扱う指令[2]
+- 年表: 1976 セベソの工場事故[1] | 1982 欧州で重大事故を扱う指令[2] | 1996 セベソII指令[2] | 2012 セベソIII指令[2][3]
 - 年差: 1→2 発生から調査・対策
 - 検証状態: 出典確認済み
-- 最終確認日: 2026-10-01
+- 最終確認日: 2026-12-29
 
 ## 概要（Overview）
 
@@ -30,7 +30,9 @@ HSEの解説によれば、主要な発熱反応の危険は認識されてい�
 
 ## 反証と終息（Refutation）
 
-HSEは事故経過を、手順、測定・制御、熱安定性の評価、放出物の回収、緊急対応という複数の観点で検討する。[1] 後の欧州の事故防止制度では、技術的対策だけでなく安全管理・緊急計画・公衆への情報も対象となった。[2][3]
+HSEは事故経過を、手順、測定・制御、熱安定性の評価、放出物の回収、緊急対応という複数の観点で検討する。[1]
+
+2012年のセベソIII指令は、対象となる事業所に応じて義務を定めた。危険物の量などから上位区分に当たる事業所では、事業者が敷地内の緊急計画を作り、事業者から情報を得た当局が敷地外の計画を作る。住民への情報提供や、安全管理に携わる人の訓練も扱っている。[2][3]
 
 ## 社会的影響（Impact）
 
@@ -54,11 +56,15 @@ HSEはTCDDに帰属する人の死亡は報告していない一方、健康被�
 ## 出典（Sources）
 
 1. 〔機関解説〕UK Health and Safety Executive. *Icmesa chemical company, Seveso, Italy. 10th July 1976*. [事故解説](https://www.hse.gov.uk/comah/sragtech/caseseveso76.htm)。事故概要・技術的対策の不備を確認。Leesの技術書を参照した後年の公的解説で、原調査報告そのものではない。
-2. 〔機関解説〕European Commission, Joint Research Centre. *The Seveso Directive*. [制度の公式解説](https://minerva.jrc.ec.europa.eu/en/content/minerva/ff6958de-16ad-455e-94f6-764e56668f58/the_seveso_directive)。1982年の成立、事業者・当局の役割の説明を確認。
-3. 〔機関解説〕European Commission. *Industrial accidents*. [欧州委員会の政策ページ](https://environment.ec.europa.eu/topics/industrial-emissions-and-safety/industrial-accidents_en)。重大事故の予防と影響低減、緊急計画・公衆への情報に関する制度概要を確認。各国の運用全体を検証したものではない。
+2. 〔機関解説〕[欧州委員会、Industrial safety](https://environment.ec.europa.eu/topics/industrial-emissions-and-safety/industrial-safety_en)。1982年の最初の指令、1996年と2012年の改訂、現行制度の目的と適用範囲を確認。
+3. 〔原資料〕[欧州議会・理事会、指令2012/18/EU（セベソIII指令、採択時の本文）](https://www.legislation.gov.uk/eudr/2012/18/pdfs/eudr_20120018_adopted_en.pdf)。英国国立公文書館の法令サイトに収録されたEU官報で第12条、第14条と附属書IIIを確認。
 
 ## 留保・未確認事項（Limitations）
 
 - 動物の自然死亡と汚染拡大防止のための処分は別である。
 - 放出混合物の質量をTCDDそのものの質量として転記しない。本稿では放出量を確定しない。
 - 長期の発がん・生殖等の影響を網羅する記事ではない。HSEの死亡に関する記述を、全期間の健康影響の否定へ広げない。
+
+## 再評価履歴（Review History）
+
+- 2026-12-29 旧解説の移転に伴い、欧州委員会で指令の成立と改訂をたどり、官報に掲載された2012年の指令で緊急計画と情報提供の条文を確認した。[2][3]

@@ -50,7 +50,7 @@
 
 1. 〔要旨〕Poehlman ET et al. (1995), Changes in energy balance and body composition at menopause: a controlled longitudinal study. [Europe PMC](https://europepmc.org/article/MED/7574222)。収載要旨を確認。
 2. 〔書誌のみ〕Sox HC（2003年）、[Notice of retraction](https://europepmc.org/article/MED/14568863)。Europe PMCで撤回告知の書誌と1995年の原報への対応を確認。
-3. 〔公的調査概要〕米研究公正局（ORI）、[Case Summary – Eric T. Poehlman](https://ori.hhs.gov/poehlman_notice)。調査と本人の認めた事実、Group 3 の項目6・7で1995年の報告と研究費申請への引用を確認。
+3. 〔公的調査概要〕米研究公正局（ORI）、[Case Summary – Eric T. Poehlman](https://ori.hhs.gov/case-summary-eric-t-poehlman)。調査と本人の認めた事実、Group 3 の項目6・7で1995年の報告と研究費申請への引用を確認。
 
 ## 留保・未確認事項（Limitations）
 

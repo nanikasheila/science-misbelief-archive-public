@@ -50,7 +50,7 @@
 
 1. 〔要旨〕Nagy B et al. (1970), Organic compounds in lunar samples: pyrolysis products, hydrocarbons, amino acids. [Europe PMC](https://europepmc.org/article/MED/5410553)。収載要旨を確認。
 2. 〔要旨〕Johnson RD, Davis CC. (1970), Pyrolysis-hydrogen flame ionization detection of organic carbon in a lunar sample. [Europe PMC](https://europepmc.org/article/MED/17781582)。収載要旨を確認。
-3. 〔原著本文〕Brinton KL, Bada JL. (1996), A reexamination of amino acids in lunar soils: implications for the survival of exogenous organic material during impact delivery. [公開本文](https://ntrs.nasa.gov/api/citations/19980036341/downloads/19980036341.pdf) / [書誌・要旨](https://europepmc.org/article/MED/11541128)。NASAが公開する掲載誌の複製で、試料番号、表の注と図1、処理中に鏡像の型が生じる可能性の点検を確認。
+3. 〔原著本文〕Brinton KL, Bada JL. (1996), A reexamination of amino acids in lunar soils: implications for the survival of exogenous organic material during impact delivery. [公開本文](https://ntrs.nasa.gov/api/citations/19980036341/downloads/19980036341.pdf) / [NASAの書誌とダウンロード](https://ntrs.nasa.gov/citations/19980036341) / [書誌・要旨](https://europepmc.org/article/MED/11541128)。NASAが公開する掲載誌の複製で、試料番号、表の注と図1、処理中に鏡像の型が生じる可能性の点検を確認。
 4. 〔要旨〕NASA Technical Reports Server（2016年）、[The Origin of Amino Acids in Lunar Regolith Samples](https://ntrs.nasa.gov/citations/20160000364)。NASA収載要旨でアポロ16・17号試料の数とアミノ酸の立体構造別の分布を確認。
 
 ## 留保・未確認事項（Limitations）

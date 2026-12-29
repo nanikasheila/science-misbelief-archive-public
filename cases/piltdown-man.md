@@ -9,14 +9,16 @@
 - 比較軸: 資料の真正性
 - 比較の焦点: 骨の由来と加工を別の方法で確かめられるか
 - 関連地域: GB[2]
-- 年表: 1912 標本を公表[2] | 1953 加工の証拠を公表[1][2] | 1955 追加の調査[1] | 2016 遺伝情報と形態を再分析[1]
-- 年差: 1→2 報告から修正
+- 年表: 1912 標本を公表[2] | 1913 ドーソンとウッドワードが論文を発表[2][4] | 1953 加工の証拠を公表[1][2] | 1955 追加の調査[1] | 2016 遺伝情報と形態を再分析[1]
+- 年差: 1→3 報告から修正
 - 検証状態: 出典確認済み
-- 最終確認日: 2026-09-30
+- 最終確認日: 2026-12-29
 
 ## 概要（Overview）
 
 1912年にCharles DawsonとArthur Smith Woodwardが公表した「ピルトダウン人」は、人類の祖先の化石として論じられた。しかし1953年以降の検査は、ヒトの頭骨と類人猿の顎などを加工して組み合わせた偽造であることを示した。2016年の分析は偽造手法とDawsonの関与をさらに絞り込んだが、単独犯や動機の確定とは区別する。[1][2]
+
+英国自然史博物館の年表によると、ウッドワードが発見を地質学会で発表したのは1912年12月18日。2人の名で論文が刊行されたのは翌年3月である。[2][4]
 
 ## 当時信じられていた主張（Claims）
 
@@ -50,9 +52,14 @@
 ## 出典（Sources）
 
 1. 〔原著本文〕De Groote, I. et al.（2016）[New genetic and morphological evidence suggests a single hoaxer created ‘Piltdown man’](https://pmc.ncbi.nlm.nih.gov/articles/PMC5108962/), Royal Society Open Science 3, 160328. DOI: 10.1098/rsos.160328。原研究の要旨、Introduction、標本分析と結論の公開本文を確認。
-2. 〔機関解説〕Pavid, K. / Natural History Museum（2016-08-10）[Piltdown Man hoax findings: Charles Dawson the likely fraudster](https://www.nhm.ac.uk/discover/news/2016/august/piltdown-man-charles-dawson-likely-fraudster.html)。当事博物館の解説本文。初期の疑義、標本アクセス、2016年研究者の評価を確認。
+2. 〔機関解説〕[Emily Osterloff、英国自然史博物館、Piltdown Man hoax: How fake fossils fooled the world](https://www.nhm.ac.uk/discover/piltdown-man-hoax.html)。1912年12月18日の発表、1913年の共著論文、原標本へのアクセス制限、1953年と2016年の調査に関する解説と年表を確認。
 3. 〔原資料〕De Groote, I. et al.（2016）[Correction](https://pmc.ncbi.nlm.nih.gov/articles/PMC5099009/), Royal Society Open Science 3, 160679. DOI: 10.1098/rsos.160679。訂正本文を確認。共著者Lucia Burgioの氏名の誤植を直すもの。
+4. 〔書誌のみ〕C. Dawson、A. S. Woodward、[On the Discovery of a Palæolithic Human Skull and Mandible…](https://doi.org/10.1144/gsl.jgs.1913.069.01-04.10)。Crossrefで著者、刊行年月（1913年3月）、69巻117〜123頁を確認。
 
 ## 留保・未確認事項（Limitations）
 
-1912年原報、1953・1955年報告の全文は今回未確認。2016年論文の訂正は氏名の誤植についてであり、偽造分析の撤回ではない。[3] 動機は断定せず、刑事的な責任認定も行わない。
+1913年の論文、1953・1955年報告の全文は今回未確認。2016年論文の訂正は氏名の誤植についてであり、偽造分析の撤回ではない。[3] 動機は断定せず、刑事的な責任認定も行わない。
+
+## 再評価履歴（Review History）
+
+- 2026-12-29 博物館の旧記事が別の解説へ移転したため、現行の年表と論文書誌を照合し、学会発表と論文刊行の年を分けた。[2][4]

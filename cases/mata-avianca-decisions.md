@@ -51,7 +51,7 @@
 ## 出典（Sources）
 
 1. 〔原資料〕米連邦地裁ニューヨーク南部地区（2023年6月22日）、[Mata v. Avianca, Inc., Opinion and Order on Sanctions, Doc. 54（Justia掲載）](https://law.justia.com/cases/federal/district-courts/new-york/nysdce/1:2022cv01461/575368/54/)。提出経緯、弁護士の証言、警告後の対応と裁判所の判断、制裁額を確認。
-2. 〔原資料〕[カリフォルニア州弁護士会、Practical Guidance for the Use of Generative Artificial Intelligence in the Practice of Law](https://www.calbar.ca.gov/Portals/0/documents/ethics/Generative-AI-Practical-Guidance.pdf)。2026年5月14日承認版。冒頭の改訂経緯と9ページ、規則3.1・3.3に関する助言を確認。
+2. 〔原資料〕[カリフォルニア州弁護士会、Practical Guidance for the Use of Generative Artificial Intelligence in the Practice of Law](https://www.calbar.ca.gov/sites/default/files/portals/0/documents/ethics/Generative-AI-Practical-Guidance.pdf)。2026年5月14日承認版。冒頭の改訂経緯と9ページ、規則3.1・3.3に関する助言を確認。
 
 ## 留保・未確認事項（Limitations）
 
