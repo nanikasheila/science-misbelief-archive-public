@@ -52,6 +52,26 @@ test('duplicate leads and topical suggestions stay distinct and preserve every i
   assert.equal(results[2].checkExisting.length,2);
   assert.equal(first.references.length,1);
 });
+test('older Wiley DOI delimiters survive URL decoding and a single encoding in each lookup',async()=>{
+  const raw='10.1002/1521-4095(200010)12:20<1539::aid-adma1539>3.0.co;2-s';
+  const encoded=raw.replace('<','%3c').replace('>','%3e');
+  const url='https://doi.org/'+encoded.replace('(','%28').replace(')','%29');
+  assert.equal(cleanDoi(raw.toUpperCase()),encoded);
+  assert.equal(sourceKey(url),'doi:'+encoded);
+  assert.equal(cleanDoi('10.1002/x<unsafe>'),'');
+  assert.notEqual(cleanDoi(raw.replace(/[<>]/g,'')),encoded);
+  assert.equal(cleanDoi('10.1002/(SICI)1521-3951(200105)225:1<209::AID-PSSB209>3.3.CO;2-K'),
+    '10.1002/(sici)1521-3951(200105)225:1%3c209::aid-pssb209%3e3.3.co;2-k');
+  const queries=[];
+  const result=await monitor([article('a',[url])],{pause:async()=>{},request:async endpoint=>{
+    queries.push(endpoint);
+    if(endpoint.includes('europepmc')) return {resultList:{result:[]}};
+    return {message:{DOI:raw,title:['Archived paper']}};
+  }});
+  assert.equal(result.counts.matchedIdentifiers,1);
+  assert.ok(new URL(queries[0]).searchParams.get('query').includes(raw));
+  assert.equal(decodeURIComponent(new URL(queries[1]).pathname),'/works/'+raw);
+});
 test('collection reports partial API errors without losing healthy results',async()=>{
   const result=await collectOnline('ice & light',['europepmc','crossref'],3,async raw=>{
     const u=new URL(raw);
@@ -475,6 +495,7 @@ test('official notices, reports and archival sources use the expected identifier
     'www.jsps.go.jp/j-kousei/sochi/2024-4-2.html',
     'www.jstage.jst.go.jp/article/jhs/56/6/56_6_717/_pdf',
     'www.jstage.jst.go.jp/article/membrane/35/4/35_160/_article/-char/ja/',
+    'www.chem.ucla.edu/~craigim/pdfmanuals/misc/Lucent_researchreview.pdf',
     'www.kyoto-u.ac.jp/uni_int/kitei/reiki_honbun/w002RG00001171.html',
     'www.govinfo.gov/content/pkg/STATUTE-82/pdf/STATUTE-82-Pg815.pdf',
     'www.govinfo.gov/content/pkg/FR-1971-04-27/pdf/FR-1971-04-27.pdf',

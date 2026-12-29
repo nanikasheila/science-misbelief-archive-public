@@ -5,6 +5,7 @@ import {createHash} from 'node:crypto';
 import {setTimeout as delay} from 'node:timers/promises';
 
 const sources=[
+  ['www.chem.ucla.edu',/^\/~craigim\/pdfmanuals\/misc\/Lucent_researchreview\.pdf$/],
   ['jahis.law.nagoya-u.ac.jp',/^\/lawdb\/l\/\d{3}a\d{4}$/],
   ['www.fsc.go.jp',/^\/fsciis\/attachedFile\/download$/],
   ['www.srf.or.jp',/^\/about\/about\.html$/],

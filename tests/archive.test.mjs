@@ -379,7 +379,8 @@ test('joint notices are not duplicate originals and must explicitly cover each l
       ]}};
       const DOI=decodeURIComponent(url.split('/works/')[1]);
       const item={DOI,title:['Example']};
-      if(DOI==='10.1234/note') item[direction]=targets.map(doi=>({type:'retraction',DOI:'10.1234/'+doi}));
+      if(DOI==='10.1234/note') item[direction]=targets.map(target=>typeof target==='string'?
+        {type:'retraction',DOI:'10.1234/'+target}:target);
       return {message:item};
     };
     return research(root,'monitor',['--papers','alpha'],{request,pause:async()=>{}});
@@ -397,6 +398,10 @@ test('joint notices are not duplicate originals and must explicitly cover each l
   assert.deepEqual(flagged(await run(['main','second'],'updated-by')),[1,2]);
   write(root,'cases/alpha.md',shared.replace('｜[撤回の書誌]','｜[訂正の書誌]'));
   assert.deepEqual(flagged(await run(['main','second'])),[1,2]);
+  write(root,'cases/alpha.md',shared.replace('｜[撤回の書誌]','｜[懸念表明の書誌]'));
+  const warning={type:'expression_of_concern',DOI:'10.1234/main'};
+  assert.deepEqual(flagged(await run([warning,'second'])),[]);
+  assert.deepEqual(flagged(await run(['main',{...warning,DOI:'10.1234/second'}])),[1,2]);
 });
 test('a journal warning has its own label, evidence and export value',t=>{
   const root=describedFixture(t);

@@ -177,6 +177,8 @@ node scripts/manage.mjs retractions .drafts/retraction_watch.csv --stdin < .draf
 - `review` と `reasons` は片側だけが一致した場合、原報と通知で識別子を共有する場合、すでに別の処理を記録している場合などを示す。`publicationDate` と `noticeDate` はCSVの日付を年月日順に変換した値。読み取れない日付は `null` となり、通知日が原報と同日かそれ以前の場合とともに点検対象になる。日付は必ず掲載誌と照合する。
 - `unmatchedPapers` は、原報側で一致しなかった論文の一覧。`identifiable: false` は対象の識別子自体が得られなかったもの。`matchedPapers` は原報と一致した論文数で、撤回数を示さない。訂正や懸念表明の収録は特に不完全で、未照合でも掲載誌や調査報告に記載がある場合がある。
 
+古いWileyのDOIには、誌名・巻・号・頁などの情報を組み込んだSICI形式のものがある。`collect`、`monitor`、`retractions` はこの形式について、山括弧とURL表記（`%3C` と `%3E`）を同じ識別子として照合する。括弧自体が失われた文字列は別の識別子として残す。[Schön事件](../cases/schon-fabrication.md)の31〜33番のように複数の表記がある場合、記録番号、表題、掲載頁、著者を読んで照合する。通知の表題だけで全対象の処理を決めない。
+
 ### 前回どこまで確認したか
 
 `review --stdin` は、書誌の点検で `review: true` が付き、`linkedPaperNotices` に集約されなかった行を `noticeChecks` に返す。`kind` が `source` なら記事の出典番号、`paper` なら論文番号。`--limit` は記事の優先順位を表示する件数にだけ適用する。

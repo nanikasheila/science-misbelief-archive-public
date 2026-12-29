@@ -106,7 +106,9 @@ function checkPaperNotices(out,cases) {
         const key=sourceKey(p.url);
         return ids.length&&ids.every(id=>(aliases.get(key)??[key]).includes(id));
       });
-      if(!target||target.outcome!==item.outcome||link.relation!=='issued'||!expected.test(link.type)) {
+      // A single notice can retract one paper and warn about another.
+      // Verify each link against the outcome of its own target.
+      if(!target||link.relation!=='issued'||!noticeKinds.get(target.outcome)?.relation.test(link.type)) {
         row.review=true;
       } else {
         targets.add(target.number);

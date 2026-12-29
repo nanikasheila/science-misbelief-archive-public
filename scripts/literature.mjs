@@ -1,7 +1,7 @@
 // Optional, on-demand bibliographic lookups. No requests from site builds,
 // tests or the public site. Results are metadata, never a verification verdict.
 import {setTimeout as delay} from 'node:timers/promises';
-import {cleanDoi,recordKeys,sourceIndex,uniq} from './identity.mjs';
+import {cleanDoi,doiLiteral,recordKeys,sourceIndex,uniq} from './identity.mjs';
 
 const europe='https://www.ebi.ac.uk/europepmc/webservices/rest/search';
 const crossref='https://api.crossref.org/works';
@@ -245,7 +245,7 @@ export async function monitor(cases,{request=readJSON,pause=delay,previous=null}
   for (let i=0;i<ids.length;i+=25) {
     const batch=ids.slice(i,i+25);
     const query=batch.map(k=>k.startsWith('pmid:')?'(SRC:MED AND EXT_ID:'+k.slice(5)+')':
-      k.startsWith('pmcid:')?'PMCID:'+k.slice(6):'DOI:"'+k.slice(4)+'"').join(' OR ');
+      k.startsWith('pmcid:')?'PMCID:'+k.slice(6):'DOI:"'+doiLiteral(k.slice(4))+'"').join(' OR ');
     try {
       if(i) await pause(400);
       rows.push(...await searchEurope(request,query,batch.length*2));
@@ -259,7 +259,7 @@ export async function monitor(cases,{request=readJSON,pause=delay,previous=null}
     try {
       await pause(1800);
       const doi=id.slice(4);
-      const path=doi.split('/').map(encodeURIComponent).join('/');
+      const path=doiLiteral(doi).split('/').map(encodeURIComponent).join('/');
       const d=await request(crossref+'/'+path);
       if (!d?.message?.DOI||cleanDoi(d.message.DOI)!==doi) throw new Error('DOI mismatch');
       rows.push(crossrefRecord(d.message));

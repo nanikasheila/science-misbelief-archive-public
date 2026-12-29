@@ -10,8 +10,8 @@ export const noticeKinds=new Map([
     type:/^(?:Retraction of Publication|retraction|withdrawal)$/i}],
   ['訂正',{relation:/^(?:correction|corrigendum|erratum(?: for| in)?)$/i,
     type:/^(?:Published Erratum|correction|corrigendum)$/i}],
-  ['懸念表明',{relation:/^expression[- ]of[- ]concern(?: for| in)?$/i,
-    type:/^expression[- ]of[- ]concern$/i}]
+  ['懸念表明',{relation:/^expression[-_ ]of[-_ ]concern(?: for| in)?$/i,
+    type:/^expression[-_ ]of[-_ ]concern$/i}]
 ]);
 const labels=new Map([...noticeKinds.keys()].flatMap(kind=>
   ['書誌','告知','報告'].map(source=>[kind+'の'+source,kind])));

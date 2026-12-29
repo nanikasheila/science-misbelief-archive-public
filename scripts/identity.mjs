@@ -4,8 +4,17 @@ import finder from '../site/finder.js';
 import {plain} from './discovery.mjs';
 import {publicationSources} from './publications.mjs';
 
+// Some Wiley DOIs include a Serial Item and Contribution Identifier.
+// The delimiters are literal in Crossref work records and escaped in URLs
+// and Retraction Watch. A version with missing delimiters is not equivalent.
+const wiley=/^10\.1002\/(?:\(sici\))?\d{4}-\d{3}[\dx]\(\d{6,8}\)\d+:\d+<\d+::aid-[a-z\d-]+>3\.\d\.co;2-[a-z\d]$/;
+export function doiLiteral(doi) {
+  const decoded=doi.replaceAll('%3c','<').replaceAll('%3e','>');
+  return wiley.test(decoded)?decoded:doi;
+}
 export function cleanDoi(value='') {
   const text=String(value).trim().replace(/^(?:doi:\s*|https?:\/\/(?:dx\.)?doi\.org\/)/i,'').toLowerCase();
+  if(wiley.test(text)) return text.replace('<','%3c').replace('>','%3e');
   if (/^10\.\d{4,9}\/[^\s<>"?#]+$/u.test(text)) return text;
   return '';
 }

@@ -458,5 +458,45 @@
     "status": "書誌確認",
     "finding": "1988年8月4日号368頁の訂正を参照しているのは訪問報告。修正箇所は未確認。",
     "key": "3e91bbb2cd04f5e5b4bbd4cc37186655d0fe36a06385842efa11c45b34813beb"
+  },
+  {
+    "slug": "schon-fabrication",
+    "kind": "source",
+    "number": 13,
+    "identifier": "doi:10.1002/adma.200390130",
+    "checked": "2026-12-29",
+    "status": "書誌確認",
+    "finding": "Advanced Materials 15巻478頁。通知の表題だけでは対象3編の違いが分からない。Retraction Watchの記録番号ごとに区切り記号付きの原報DOIと照合。通知本文は未確認。",
+    "key": "4341cbe97b86914623d8d76d25d040cadefa4b1e9e40976ac6a3d40b7a8fd82e"
+  },
+  {
+    "slug": "schon-fabrication",
+    "kind": "paper",
+    "number": 31,
+    "identifier": "doi:10.1002/adma.200390130",
+    "checked": "2026-12-29",
+    "status": "書誌確認",
+    "finding": "記録16630は撤回。通知にある区切り記号付きのDOIは14巻323頁の原報に対応し、記号の抜けた関連先と記録番号が同じ。",
+    "key": "5ab9518f6b6ff000dd03588dc1cc481d4e652a75b0ac8c71707c43ace6afcb5a"
+  },
+  {
+    "slug": "schon-fabrication",
+    "kind": "paper",
+    "number": 32,
+    "identifier": "doi:10.1002/adma.200390130",
+    "checked": "2026-12-29",
+    "status": "書誌確認",
+    "finding": "記録6223は撤回。通知にある区切り記号付きのDOIと13巻1273頁の原報を照合。記号の抜けた関連先も併記。",
+    "key": "3933889436d16cffee644e277adf137e548f445e86cbd53b28caa210130dfeab"
+  },
+  {
+    "slug": "schon-fabrication",
+    "kind": "paper",
+    "number": 33,
+    "identifier": "doi:10.1002/adma.200390130",
+    "checked": "2026-12-29",
+    "status": "書誌確認",
+    "finding": "記録6222は懸念表明。12巻1539頁の原報を照合し、同じ通知の他の2編の撤回と区別。区切り記号のない参照を含む。",
+    "key": "7ed5f77e26ad1c064895e775de263af2cdd916893d3912c07815c16e676ca956"
   }
 ]

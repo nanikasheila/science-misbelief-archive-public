@@ -1,6 +1,6 @@
 # Schönの固体物理データ捏造調査
 
-- 年代: 1998〜2002年の論文、2002年の調査、2002〜2004年の撤回通知
+- 年代: 1998〜2002年の論文、2002年の調査、2002〜2004年の撤回と措置
 - 分野: 固体物理学、電子デバイス
 - 検索語: シェーン事件, シェーン, データ捏造, 論文捏造, ベル研究所, Jan Hendrik Schön, Schon, 有機半導体, 超伝導, データ流用, 論文撤回
 - カテゴリ: 意図的な捏造・不正
@@ -8,8 +8,8 @@
 - 類型: 研究不正の認定
 - 比較軸: 記録と原データ
 - 比較の焦点: 異なる条件の曲線が細かな揺らぎまで同じなのはなぜか
-- 関連地域: US[1]
-- 年表: 2002 6月にグラフの類似をめぐる疑義を報道[9] | 2002 9月に調査結果を報道[1][10] | 2002 Scienceが8編の撤回を一括掲載[5] | 2002 Physical Reviewの2誌に撤回通知6件[4] | 2003 物理学誌2誌とNature、Scienceに撤回通知[2][3][6] | 2004 Thin Solid Filmsに撤回通知[8] | 2025 学術誌が著者や査読に求める役割の変化を分析[11]
+- 関連地域: US[1], DE[12]
+- 年表: 2002 6月にグラフの類似をめぐる疑義を報道[9] | 2002 6月20日までに25編への疑義が集まる[1] | 2002 9月に調査結果を報道[1][10] | 2002 Scienceが8編の撤回を一括掲載[5] | 2002 Physical Reviewの2誌に撤回通知6件[4] | 2003 3月、Advanced Materialsが3編に関わる通知を掲載[13] | 2003 物理学誌2誌とNature、Scienceに撤回通知[2][3][6] | 2004 Thin Solid Filmsに撤回通知[8] | 2004 10月14日、ドイツ研究振興協会が措置を決定[12] | 2025 学術誌が著者や査読に求める役割の変化を分析[11]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-29
 
@@ -33,17 +33,23 @@ Bell LabsのHendrik Schönらによる多数のデバイス・物性報告では
 
 一つの疑義、一つの論文、一通の通知はそれぞれ数える単位が異なる。たとえばScienceの2002年11月の撤回通知は、このページの論文番号19〜26番の8編をまとめて扱った。2003年5月には、27番と28番に別々の撤回通知が出た。[5][6]
 
+調査委員会の付録Fにある25編は、雑誌論文24編とプレプリント1編だ。これらに対する疑義も24件あるが、同じ番号が同じ対象を指すとは限らない。例えば付録Eの疑義Xは、付録Fの論文XIX（このページの10番）を扱う。付録FのXIXの欄には疑義Xの記載がないが、付録Eの図32で対象が分かる。[1: E-27〜28、F-3] [疑義24件と論文25編の対応表](https://github.com/nanikasheila/science-misbelief-archive-public/blob/main/docs/schon-report.md)に、個々の判断と参照頁を記した。
+
 ## 社会的影響（Impact）
 
 委員会は共同著者による不正を認定しなかった。一方で、共同著者がどこまで結果を確かめるべきか、当時十分に共有されていなかった規範を論じた。[1: pp.16–19][10]
 
 ScienceとNatureで交わされた議論をたどった研究は、Schönと黄禹錫の両事件を、雑誌側が著者の要件や査読の指針を厳しくしていった時期の例としている。この分析から、個々の新しい指針で不正をどれだけ防げたかまでは分からない。[11]
 
+ドイツ研究振興協会（DFG）は、博士研究員向けの助成を受けていたSchönの報告に記載された2編を調べた。このページの14番と19番で、米国の委員会の論文IとIIに当たる。DFGはデータの捏造・操作と元データの保存・記録の問題を挙げ、2004年10月14日に戒告と、資金申請、査読、委員会参加、選挙での投票を8年間認めない措置を決めた。[1: F-1][12]
+
 ## 現在の評価（Current Assessment）
 
 認定されたデータ操作は、不正事例として扱う。一方、報告書自身が、主張された物理現象のすべてを原理的に不可能と判断したのではないと明記する。将来似た現象が独立に発見されても、過去のデータ操作が正当化されるわけではない。[1: pp.15–16]
 
-Schönを筆頭著者とする論文のうち、書誌に撤回の記録を確認できた8誌30編を下にまとめた。29編は22通の撤回通知と結び付く。残りの1編は原報の書誌自体に撤回と表示され、参照先も原報自身だった。[2][3][4][5][6][7][8]
+下の一覧は、Schönを筆頭著者とする雑誌論文35編を扱う。内訳は撤回32編、懸念表明1編、処理未確認2編。撤回のうち31編は23通の通知と対応し、29番の1編は原報の書誌自体に撤回と表示されている。[2][3][4][5][6][7][8][13][14]
+
+同じ通知でも扱いが異なる例がある。Advanced Materialsの2003年3月号にある通知の題は「Retraction」。Retraction Watchの記録で対象を分けると、31・32番は撤回、33番は懸念表明に分類されている。33番を撤回の数には含めなかった。ここで確認したのは通知と3編の書誌上の対応までで、通知本文は未確認。[13]
 
 ## 教訓（Lessons）
 
@@ -56,7 +62,7 @@ Schönを筆頭著者とする論文のうち、書誌に撤回の記録を確�
 
 ## 出典（Sources）
 
-1. 〔調査委員会報告〕Beasley, M. R. et al.（2002）[Report of the Investigation Committee on the Possibility of Scientific Misconduct in the Work of Hendrik Schön and Coauthors](https://journals.aps.org/reports/lucentrep.pdf)。調査報告一次資料、APS所蔵。129ページのPDFを取得し、Executive Summary（印刷pp.2–4）、Conclusions（pp.14–19）を確認。所在とDOIは[APS案内](https://journals.aps.org/reports/lucentreport.html)、DOI: 10.1103/APS.Reports.Lucent。
+1. 〔調査委員会報告〕Beasley, M. R. et al.（2002年9月）、[Report of the Investigation Committee on the Possibility of Scientific Misconduct in the Work of Hendrik Schön and Coauthors（UCLAで公開されている写し）](https://www.chem.ucla.edu/~craigim/pdfmanuals/misc/Lucent_researchreview.pdf)。本文2〜4、14〜19頁と、付録Eの疑義別の結論、付録Fの対象一覧を確認した。米国物理学会の[報告書](https://journals.aps.org/reports/lucentrep.pdf)と[案内](https://journals.aps.org/reports/lucentreport.html)も参照。DOI 10.1103/APS.Reports.Lucent。
 2. 〔書誌のみ〕Applied Physics LettersとJournal of Applied Physics（2003年）、撤回通知 [1番](https://doi.org/10.1063/1.1553995)、[2番](https://doi.org/10.1063/1.1556138)、[3番](https://doi.org/10.1063/1.1556139)、[4番](https://doi.org/10.1063/1.1556140)、[5番](https://doi.org/10.1063/1.1537470)。各通知と原報の対をCrossrefで照合。
 3. 〔書誌のみ〕Nature（2003年3月）、撤回通知 [6番](https://europepmc.org/article/MED/12621438)、[7番](https://europepmc.org/article/MED/12621439)、[8番](https://europepmc.org/article/MED/12621440)、[9番](https://europepmc.org/article/MED/12621441)、[10番](https://europepmc.org/article/MED/12621442)、[11番](https://europepmc.org/article/MED/12621443)、[12番](https://europepmc.org/article/MED/12621444)。原報と通知をPMIDとDOIで照合。8番の原報には2001年の訂正欄への参照もある。
 4. 〔書誌のみ〕Physical Review BとPhysical Review Letters（2002年12月）、撤回通知 [13番](https://doi.org/10.1103/physrevb.66.249903)、[14番](https://doi.org/10.1103/physrevb.66.249904)、[15番](https://doi.org/10.1103/physrevb.66.249905)、[16番](https://doi.org/10.1103/physrevb.66.249906)、[17番](https://doi.org/10.1103/physrevb.66.249907)、[18番](https://doi.org/10.1103/physrevlett.89.289902)。各通知と原報をCrossrefで照合。18番はPMIDでも確認。
@@ -67,23 +73,27 @@ Schönを筆頭著者とする論文のうち、書誌に撤回の記録を確�
 9. 〔二次資料〕[Physics World、Bell Labs in the spotlight（2002年6月5日）](https://physicsworld.com/a/bell-labs-in-the-spotlight/)。公表時点ではグラフの類似について疑義を呈していたことを公開部分で確認。
 10. 〔二次資料〕[Physics World、Bell Labs physicist fired for misconduct（2002年9月25日）](https://physicsworld.com/a/bell-labs-physicist-fired-for-misconduct/)。当時の報道の冒頭で疑義と認定の数、共同著者に関する委員会の結論を確認。
 11. 〔原著本文〕[U. Felt、F. Frantz、The Shifting ‘Self’ of Science’s Self-Governing Capacity（2025年先行公開、2026年巻）](https://pmc.ncbi.nlm.nih.gov/articles/PMC13050399/)。ScienceとNatureの40年にわたる議論を分析した研究。2000年代初頭のSchön、黄禹錫両事件と学術誌の対応についての考察を確認。
+12. 〔原資料〕[ドイツ研究振興協会、DFG Imposes Sanctions Against Jan Hendrik Schön（保存版）](https://web.archive.org/web/20160416180237/http://www.dfg.de/download/pdf/dfg_im_profil/reden_stellungnahmen/2004/ha_jhschoen_1004_en.pdf)。決定日、措置の種類と期間、対象となった2編の表題と巻頁を照合。
+13. 〔書誌のみ〕Bao ほか（2003）、[Retraction Adv. Mater. 6/2003、15巻478頁](https://api.crossref.org/works/10.1002/adma.200390130)。Crossrefの関連先と[Retraction Watchの2026年12月28日版](https://gitlab.com/crossref/retraction-watch-data/-/tree/8dba7893f97ff393b4920bb56395bc2cc54d3306)の記録16630、6223、6222を原報の登録情報と照合。Crossrefの更新関係も同じデータに由来する。区切り記号が抜けた参照との重複は記録番号で区別した。
+14. 〔書誌のみ〕physica status solidi (b)、[226巻257〜270頁](https://api.crossref.org/works/10.1002/1521-3951%28200108%29226%3A2%3C257%3A%3Aaid-pssb257%3E3.0.co%3B2-c) と [225巻209〜213頁](https://api.crossref.org/works/10.1002/%28sici%291521-3951%28200105%29225%3A1%3C209%3A%3Aaid-pssb209%3E3.0.co%3B2-t)。付録FのXとXXの表題、巻、開始頁を照合した。後者には[別のDOI](https://api.crossref.org/works/10.1002/%28sici%291521-3951%28200105%29225%3A1%3C209%3A%3Aaid-pssb209%3E3.3.co%3B2-k)もあり、同一の表題、著者、巻、頁に対応するため1編と数えた。
 
 ## 留保・未確認事項（Limitations）
 
 全24疑義の図表を個別に再解析したものではない。職歴・学位・裁判などの後年の処遇は本稿の範囲外。不正認定数を撤回論文数に読み替えない。
 
-一覧はCrossrefとEurope PMCで確認した範囲を誌名順に並べた。調査報告の疑義番号との一対一の対応や、全撤回数を示すものではない。29番では刊行年を撤回年として使っていない。各通知の本文、個別の撤回理由や共著者の責任は書誌から推定しない。[2][3][4][5][6][7][8]
+一覧の1〜30番は当初、撤回の書誌を確認したものを誌名順に並べた。31〜33番は同じ通知の対象を、34・35番は調査対象のうち補足した論文を表す。付録Fの雑誌論文24編をすべて含むが、残り11編を付録Fの対象として扱わない。29番では刊行年を撤回年に使わない。34・35番は書誌で原報を特定できたが、掲載後の処理は未確認。[1][2][3][4][5][6][7][8][13][14]
 
-今回の機械点検では[1]のAPS掲載先へ接続できなかった。報告書を読んだ際の記録は残し、疑義と認定の数は当時の報道でも照合した。[10]
+米国物理学会の掲載先は今回再取得できなかった。UCLAの写し（PDF全127頁）で本文と付録を確認し、疑義と認定の数は当時の報道でも照合した。版をまたいで参照できるよう、報告書の印刷頁と付録番号を使った。[1][10]
 
 ## 再評価履歴（Review History）
 
 - 2026-12-29 8誌の原報と撤回記録を照合。8編の一括撤回、原報と同じ識別子を指す記録、調査で不正認定を受けた疑義の数を区別した。[1][2][3][4][5][6][7][8]
 - 2026-12-29 調査前と調査後の報道を比べ、グラフの類似が指摘された段階と不正認定の区別、学術誌側の対応を補足した。[9][10][11]
+- 2026-12-29 付録Eの24件と付録Fの25編を突き合わせ、DFGの対象2編と照合した。1通の通知で扱いが異なる3編と、掲載後の処理を確認できなかった2編を一覧に補った。[1][12][13][14]
 
 ## 論文別の確認記録（Publication Checks）
 
-2026-12-29 全30編[2][3][4][5][6][7][8]
+2026-12-29 全35編[1][2][3][4][5][6][7][8][12][13][14]
 
 - 1｜2002｜Applied Physics Letters｜[Nanoscale organic transistors based on self-assembled monolayers](https://doi.org/10.1063/1.1445804)｜[撤回の書誌](https://doi.org/10.1063/1.1553995)
 - 2｜2001｜Applied Physics Letters｜[Fast organic electronic circuits based on ambipolar pentacene field-effect transistors](https://doi.org/10.1063/1.1426684)｜[撤回の書誌](https://doi.org/10.1063/1.1556138)
@@ -115,3 +125,8 @@ Schönを筆頭著者とする論文のうち、書誌に撤回の記録を確�
 - 28｜2001｜Science｜[Field-Induced Superconductivity in a Spin-Ladder Cuprate](https://europepmc.org/article/MED/11577230)｜[撤回の書誌](https://europepmc.org/article/MED/12730577)
 - 29｜2001｜Synthetic Metals｜[Ambipolar organic devices for complementary logic](https://doi.org/10.1016/s0379-6779%2800%2901353-9)｜[撤回の書誌](https://api.crossref.org/works/10.1016/s0379-6779%2800%2901353-9)
 - 30｜2001｜Thin Solid Films｜[Solution processed CdS thin film transistors](https://doi.org/10.1016/s0040-6090%2800%2901908-8)｜[撤回の書誌](https://doi.org/10.1016/j.tsf.2004.05.106)
+- 31｜2002｜Advanced Materials｜[Self-Assembled Monolayer Transistors](https://api.crossref.org/works/10.1002/1521-4095%2820020219%2914%3A4%3C323%3A%3Aaid-adma323%3E3.0.co%3B2-5)｜[撤回の書誌](https://api.crossref.org/works/10.1002/adma.200390130)
+- 32｜2001｜Advanced Materials｜[Gate-Induced Superconductivity in Oligophenylenevinylene Single Crystals](https://api.crossref.org/works/10.1002/1521-4095%28200108%2913%3A16%3C1273%3A%3Aaid-adma1273%3E3.0.co%3B2-p)｜[撤回の書誌](https://api.crossref.org/works/10.1002/adma.200390130)
+- 33｜2000｜Advanced Materials｜[Electron Transport in Fluorinated Copper-Phthalocyanine](https://api.crossref.org/works/10.1002/1521-4095%28200010%2912%3A20%3C1539%3A%3Aaid-adma1539%3E3.0.co%3B2-s)｜[懸念表明の書誌](https://api.crossref.org/works/10.1002/adma.200390130)
+- 34｜2001｜physica status solidi (b)｜[New Phenomena in High Mobility Organic Semiconductors](https://api.crossref.org/works/10.1002/1521-3951%28200108%29226%3A2%3C257%3A%3Aaid-pssb257%3E3.0.co%3B2-c)｜処理未確認
+- 35｜2001｜physica status solidi (b)｜[Band-Like Charge Transport in C60 Single Crystals](https://api.crossref.org/works/10.1002/%28sici%291521-3951%28200105%29225%3A1%3C209%3A%3Aaid-pssb209%3E3.0.co%3B2-t)｜処理未確認

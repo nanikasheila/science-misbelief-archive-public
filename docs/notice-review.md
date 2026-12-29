@@ -108,3 +108,11 @@ Europe PMCで両方向の改訂関係とレビュー番号を照合した。同�
 ### 再取得の追補
 
 [大陸移動説](../cases/continental-drift.md)で挙げた米国地質調査所の2章について、配信元では引き続き取得できなかったが、[ウェブ版の保存PDF](https://archive.org/download/ost-earth-sciences-dynamic/dynamic.pdf#page=6)で両章の本文を再確認できた。保存版のPDFの頁番号を記事の出典に記した。
+
+## 追補　同じ通知でも論文ごとに扱いが違う
+
+[Schönの調査報告書](https://www.chem.ucla.edu/~craigim/pdfmanuals/misc/Lucent_researchreview.pdf)はUCLAで公開されている写しを再確認した。[疑義と論文の対応表](schon-report.md)では、疑義ごとの結論から原報と通知を参照できる。
+
+2026年12月29日、[この記事の論文別記録](https://nanikasheila.github.io/science-misbelief-archive-public/cases/schon-fabrication.html#publications)に5編を追加した。調査報告の論文一覧と比較して2編を補い、著者名と表題からさらに3編を見つけた。後者の3編は同じ通知につながるが、Retraction Watchの対象別の書誌では2編が撤回、1編が懸念表明だった。通知本文は未確認。
+
+上記と同じCSVで再度照合すると、論文別記録の全135編のうち105編は原報の識別子で一致した。通常の出典を含めると、19記事と123行で原報か通知の識別子が一致した。論文別記録での処理の内訳は撤回102編、訂正14編、懸念表明3編、処理未確認16編。処理未確認の論文も、書誌や調査対象との関係までたどれたものは記録している。
