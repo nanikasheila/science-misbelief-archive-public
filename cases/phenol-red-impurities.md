@@ -11,7 +11,7 @@
 - 年表: 1986 色素の作用を報告[1] | 1988 不純物との対応を報告[2]
 - 年差: 1→2 報告から修正
 - 検証状態: 出典確認済み
-- 最終確認日: 2026-12-25
+- 最終確認日: 2026-12-29
 
 ## 概要（Overview）
 
@@ -19,11 +19,11 @@
 
 ## 当時信じられていた主張（Claims）
 
-1986年、Berthoisらはフェノールレッドが受容体に結合し、受容体を持つ乳がん細胞の増殖を促したと報告した。[1]
+1986年、Berthoisらはフェノールレッドが受容体に結合し、受容体を持つ乳がん細胞の増殖を促したと報告した。[1] この論文は2社の計3ロットを挙げ、分離して調べたときに全体の75〜95％を占める主な成分の光の吸収が、この色素の特徴に合うと記していた。[1]
 
 ## 誤認の原因構造（Cause Analysis）
 
-製品名で試薬を一つの物質とみなすと、少量の不純物に強い作用がある場合にも主成分の効果に見えてしまう。
+試料に何が最も多く含まれるかを確かめても、どの成分が細胞の反応を引き起こしたかは決まらない。少量の不純物に強い作用があれば、製品全体で見たときに主成分の効果に見えてしまう。
 
 ## 反証と終息（Refutation）
 
@@ -47,9 +47,13 @@
 
 ## 出典（Sources）
 
-1. 〔要旨〕Berthois Y et al. (1986), Phenol red in tissue culture media is a weak estrogen: implications concerning the study of estrogen-responsive cells in culture. [Europe PMC](https://europepmc.org/article/MED/3458212)。収載要旨の該当記述を確認。
+1. 〔原著本文〕Berthois Y et al. (1986), Phenol red in tissue culture media is a weak estrogen: implications concerning the study of estrogen-responsive cells in culture. [公開本文](https://europepmc.org/articles/PMC323325?pdf=render) / [書誌・要旨](https://europepmc.org/article/MED/3458212)。2496〜2497頁の使用製品と主成分の確認、2499〜2500頁の考察を確認。
 2. 〔要旨〕Bindal RD et al. (1988), Lipophilic impurities, not phenolsulfonphthalein, account for the estrogenic activity in commercial preparations of phenol red. [Europe PMC](https://europepmc.org/article/MED/3419159)。収載要旨の該当記述を確認。
 
 ## 留保・未確認事項（Limitations）
 
-両論文の要旨を照合した。当時の製品で得た結果を現在の全製品や全ての細胞に広げない。
+1986年の論文は本文、1988年の報告は要旨を確認した。当時の製品で得た結果を現在の全製品や全ての細胞に広げない。[1][2]
+
+## 再評価履歴（Review History）
+
+- 2026-12-29 原報が製品の主成分を調べたことを確認し、後の研究で活性を示す成分を切り分けたこととの違いを記した。[1][2]

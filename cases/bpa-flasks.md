@@ -10,7 +10,7 @@
 - 比較の焦点: 反応を起こした物質は酵母と容器のどちらに由来するか
 - 年表: 1993 フラスコ由来のビスフェノールAを特定[1] | 2003 別の研究で動物用ケージから水への移行を検討[2]
 - 検証状態: 出典確認済み
-- 最終確認日: 2026-12-25
+- 最終確認日: 2026-12-29
 
 ## 概要（Overview）
 
@@ -30,7 +30,9 @@
 
 ## 社会的影響（Impact）
 
-ガラス容器を経た水との比較でも細胞の反応に違いが出た。[1] 別の研究では動物の飼育に使うポリカーボネート製ケージを調べ、新品と使用済みのどちらからも水へのBPAの移行を確認した。使用済みのケージで高い値が報告された。[2]
+ガラス容器を経た水との比較でも細胞の反応に違いが出た。[1] 別の研究では動物の飼育に使うポリカーボネート製ケージの新品と使用済みのどちらからも水へのBPAの移行を確認した。使用済みのケージで高い値が報告された。[2]
+
+同じ研究の動物の比較では、使用済みのポリカーボネート製ケージと同材質の給水瓶を使った群と、ポリプロピレン製ケージとガラス瓶を使った群を比べた。各群57匹で、マウスの子宮の湿重量に統計的に有意な差は認められなかった（表2、p＝0.31）。[2]
 
 ## 現在の評価（Current Assessment）
 
@@ -47,12 +49,13 @@
 ## 出典（Sources）
 
 1. 〔要旨〕Krishnan AV et al. (1993), Bisphenol-A: an estrogenic substance is released from polycarbonate flasks during autoclaving. [Europe PMC](https://europepmc.org/article/MED/8504731)。収載要旨の該当記述を確認。
-2. 〔要旨〕Howdeshell KL et al. (2003), Bisphenol A is released from used polycarbonate animal cages into water at room temperature. [Europe PMC](https://europepmc.org/article/MED/12842771)。収載要旨を確認。
+2. 〔原著本文〕Howdeshell KL et al. (2003), Bisphenol A is released from used polycarbonate animal cages into water at room temperature. [公開本文](https://europepmc.org/articles/PMC1241572?pdf=render) / [書誌・要旨](https://europepmc.org/article/MED/12842771)。溶出の比較、表2の群分け・子宮重量、考察での評価指標の限界を確認。
 
 ## 留保・未確認事項（Limitations）
 
-フラスコとケージでは対象も使用条件も異なる。ケージの比較で報告された動物の臓器重量の差は統計的に有意ではなかった。これらの報告から日用品全般の曝露量や健康影響は推定しない。[1][2]
+ケージと給水瓶の組み合わせが異なるので、動物での比較からケージ単独の効果は分からない。著者らは子宮の湿重量では捉えにくい変化がある可能性も指摘する。溶出の検出やこの指標の結果を、日用品全般の曝露量や健康影響に広げない。[1][2]
 
 ## 再評価履歴（Review History）
 
 - 2026-12-25 フラスコでの発見に、別の器具での溶出を調べた報告を加えた。物質を検出した結果と、動物の変化に関する留保を分けた。[1][2]
+- 2026-12-29 動物を比較した表2で給水瓶も異なることを確認し、水への溶出と動物で測った指標の結果を分けた。[2]

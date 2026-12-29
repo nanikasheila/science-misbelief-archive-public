@@ -8,10 +8,10 @@
 - 類型: 範囲・解釈の修正, 未決着
 - 比較軸: 一般化の範囲
 - 比較の焦点: 一つの予測の検証は研究分野全体について何を教えるか
-- 年表: 2014 複数の特徴をまとめた解析[1] | 2018 顔の好みを同じ人で繰り返し調査[2]
+- 年表: 2014 複数の特徴をまとめた解析[1] | 2018 顔の好みを同じ人で繰り返し調査[2] | 2026 個別の仮説を反証できることの意味を議論[3][4][5]
 - 年差: 1→2 報告から再検討
 - 検証状態: 出典確認済み
-- 最終確認日: 2026-12-25
+- 最終確認日: 2026-12-29
 
 ## 概要（Overview）
 
@@ -27,7 +27,7 @@
 
 ## 反証と終息（Refutation）
 
-2018年に584人を追跡した研究では、男性的な特徴を強めた顔が全般に好まれる傾向はあったが、ホルモンの変化に連動するという有力な根拠は得られなかった。[2]
+2018年の調査には女性584人が参加し、このうち519人は5回以上評価した。男性的な特徴を強めた顔は全般に好まれる傾向があった。一方、検査時にホルモン避妊法を使っていなかった351人について、同じ人のホルモンの変化と、その特徴への好みの変化とが連動する有力な根拠は得られなかった。[2]
 
 ## 社会的影響（Impact）
 
@@ -48,11 +48,15 @@
 ## 出典（Sources）
 
 1. 〔要旨〕Gildersleeve K et al. (2014), Do women's mate preferences change across the ovulatory cycle? A meta-analytic review. [Europe PMC](https://europepmc.org/article/MED/24564172)。収載要旨を確認。
-2. 〔要旨〕Jones BC et al. (2018), No Compelling Evidence that Preferences for Facial Masculinity Track Changes in Women's Hormonal Status. [Europe PMC](https://europepmc.org/article/MED/29708849)。収載要旨を確認。
+2. 〔原著本文〕Jones BC et al. (2018), No Compelling Evidence that Preferences for Facial Masculinity Track Changes in Women's Hormonal Status. [公開本文](https://europepmc.org/articles/PMC6099988?pdf=render) / [書誌・要旨](https://europepmc.org/article/MED/29708849)。参加回数、ホルモンの変化と好みを比較した解析の対象者、他の顔の特徴についての探索的な所見を確認。
 3. 〔要旨〕Costello W et al. (2026), Evolutionary psychology hypotheses are testable and falsifiable. [Europe PMC](https://europepmc.org/article/MED/41609601)。収載要旨を確認。
 4. 〔要旨〕Moore DS. (2026), Components of evolutionary psychology are falsifiable, but does that make it a good theory? Commentary on Costello et al. (2026). [Europe PMC](https://europepmc.org/article/MED/41609603)。収載要旨を確認。
 5. 〔要旨〕Costello W et al. (2026), Beyond falsifiability: Evolutionary psychology's many theoretical strengths-Reply to Geary (2026) and Moore (2026). [Europe PMC](https://europepmc.org/article/MED/41609604)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 
-[1]は複数の特徴を含み、[2]は顔を対象とする。異なる対象の結果をそのまま直接の追試とは扱わない。
+[1]は複数の特徴を含み、[2]は顔を対象とするため、両者は検証範囲が異なる。[2]には顔の左右対称性や平均的な形への好みと、一部のホルモンとの関連もあった。著者らは事前に予測しなかった結果として、確認の必要な所見にとどめている。
+
+## 再評価履歴（Review History）
+
+- 2026-12-29 参加者全体、5回以上の参加者、ホルモンの変化を分析した対象を区別し、事前予測になかった結果への留保を補った。[2]

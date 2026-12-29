@@ -8,10 +8,10 @@
 - 類型: 未決着
 - 比較軸: 検証可能な予測
 - 比較の焦点: 同じ反応をする回路を作れるという批判はどの条件で成立するか
-- 年表: 2019 回路の展開に基づく批判[1] | 2026 素早く変化する結合の条件を検討[5]
+- 年表: 2019 回路の展開に基づく批判[1] | 2020 脳の状態を検査に使うことをめぐる反論[2] | 2021 時間変化や介入後の応答に関する反論[3] | 2022 体験報告の位置付けをめぐる再反論[4] | 2026 素早く変化する結合の条件を検討[5]
 - 年差: 1→2 報告から再検討
 - 検証状態: 出典確認済み
-- 最終確認日: 2026-12-25
+- 最終確認日: 2026-12-29
 
 ## 概要（Overview）
 
@@ -35,7 +35,7 @@
 
 ## 現在の評価（Current Assessment）
 
-2026年の検討は、経験に応じて結合が素早く変わる場合には固定された一方向の回路との同等性に限界があるとした。[5]
+2026年の検討は、経験に応じて結合が素早く変わる回路を考えた。ある時点までの入力と答えが一致しても、途中で小さな変化を加えたとき、その影響がいつまで残るかは違い得る。学習のたびに別の一方向の回路へ取り替えるなら、単一の固定した回路との比較ではなくなる。[5]
 
 ## 教訓（Lessons）
 
@@ -51,8 +51,12 @@
 2. 〔要旨〕Kleiner J. (2020), Brain states matter. A reply to the unfolding argument. [Europe PMC](https://europepmc.org/article/MED/32980665)。収載要旨を確認。
 3. 〔要旨〕Usher M. (2021), Refuting the unfolding-argument on the irrelevance of causal structure to consciousness. [Europe PMC](https://europepmc.org/article/MED/34627098)。収載要旨を確認。
 4. 〔要旨〕Herzog MH et al. (2022), First-person experience cannot rescue causal structure theories from the unfolding argument. [Europe PMC](https://europepmc.org/article/MED/35032833)。収載要旨を確認。
-5. 〔要旨〕O'Reilly-Shah VN et al. (2026), A caveat regarding the unfolding argument: implications of plasticity. [Europe PMC](https://europepmc.org/article/MED/42311779)。収載要旨を確認。
+5. 〔原著本文〕O'Reilly-Shah VN et al. (2026), A caveat regarding the unfolding argument: implications of plasticity. [公開本文](https://europepmc.org/articles/PMC13271385) / [書誌・要旨](https://europepmc.org/article/MED/42311779)。一定の時点での入出力と外から変化を加えた後の応答を区別する議論、時間尺度に関する限界を確認。
 
 ## 留保・未確認事項（Limitations）
 
-[5]も意識に戻り道や結合の変化が必須だと証明したわけではない。機械に意識があるという事実認定も含まない。
+意識的な体験が生じる短い時間に、議論で仮定したような結合の変化が実際に起きるかは未決着である。[5]は意識に戻り道や結合の変化が必須だと証明したわけではない。機械に意識があるという事実認定も含まない。
+
+## 再評価履歴（Review History）
+
+- 2026-12-29 2020〜2022年の反論を年表に追加し、2026年の理論的な検討で同じとみなす応答と、脳への適用に残る条件を分けた。[2][3][4][5]

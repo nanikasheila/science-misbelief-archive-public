@@ -8,10 +8,10 @@
 - 類型: 未決着
 - 比較軸: 混入と由来
 - 比較の焦点: 恐竜のものとされた配列は現生鳥類にも見られるか
-- 年表: 2007 恐竜由来の配列を報告[1] | 2017 現生鳥類との識別を再検討[5]
+- 年表: 2007 恐竜由来の配列を報告[1] | 2008 由来を裏付ける証拠を批判[2][3] | 2009 元の測定データを再解析[4] | 2017 現生鳥類との識別を再検討[5]
 - 年差: 1→2 報告から再検討
 - 検証状態: 出典確認済み
-- 最終確認日: 2026-12-25
+- 最終確認日: 2026-12-29
 
 ## 概要（Overview）
 
@@ -27,7 +27,7 @@
 
 ## 反証と終息（Refutation）
 
-2008年に古代由来とする裏付けと統計処理に批判が出た。翌年の再解析では実験室由来の混入物などとともに鳥に似たコラーゲンの信号が報告された。[2][3][4]
+2008年に古代由来とする裏付けと統計処理に批判が出た。[2][3] 2009年に元のデータを再解析した研究者らは、実験室で混入しやすい物質や土壌細菌に加え、鳥に似たコラーゲンの信号を報告した。古い骨に由来する可能性を残しつつ、この試料への混入の有無は決めにくいと述べた。[4]
 
 ## 社会的影響（Impact）
 
@@ -35,7 +35,7 @@
 
 ## 現在の評価（Current Assessment）
 
-交差汚染を除外できないという結果であり、元の試料に実際にダチョウの成分が入ったと確定したわけではない。[5]
+骨からだけ信号が出て周囲の堆積物から出なかったとしても、採取やその後の扱いが違えば、骨だけに混じる可能性は残る。現生鳥類と識別できないことから、元の試料に実際にダチョウの成分が入ったとまでは確定できない。[5]
 
 ## 教訓（Lessons）
 
@@ -48,11 +48,15 @@
 ## 出典（Sources）
 
 1. 〔要旨〕Asara JM et al. (2007), Protein sequences from mastodon and Tyrannosaurus rex revealed by mass spectrometry. [Europe PMC](https://europepmc.org/article/MED/17431180)。収載要旨を確認。
-2. 〔要旨〕Buckley M et al. (2008), Comment on "Protein sequences from mastodon and Tyrannosaurus rex revealed by mass spectrometry". [Europe PMC](https://europepmc.org/article/MED/18174420)。収載要旨を確認。
+2. 〔総説・論評本文〕Buckley M et al. (2008), Comment on "Protein sequences from mastodon and Tyrannosaurus rex revealed by mass spectrometry". [公開本文](https://europepmc.org/articles/PMC2694913?pdf=render) / [書誌・要旨](https://europepmc.org/article/MED/18174420)。両化石の保存状態と真正性の評価、図2の比較と表の判定を確認。
 3. 〔要旨〕Pevzner PA et al. (2008), Comment on "Protein sequences from mastodon and Tyrannosaurus rex revealed by mass spectrometry". [Europe PMC](https://europepmc.org/article/MED/18719266)。収載要旨を確認。
-4. 〔要旨〕Bern M et al. (2009), Reanalysis of Tyrannosaurus rex Mass Spectra. [Europe PMC](https://europepmc.org/article/MED/19603827)。収載要旨を確認。
-5. 〔要旨〕Buckley M et al. (2017), A fossil protein chimera; difficulties in discriminating dinosaur peptide sequences from modern cross-contamination. [Europe PMC](https://europepmc.org/article/MED/28566488)。収載要旨を確認。
+4. 〔原著本文〕Bern M et al. (2009), Reanalysis of Tyrannosaurus rex Mass Spectra. [公開本文](https://pmc.ncbi.nlm.nih.gov/articles/PMC2738754/) / [書誌・要旨](https://europepmc.org/article/MED/19603827)。表1〜2の信号、試料の由来に関する結論と留保を確認。
+5. 〔原著本文〕Buckley M et al. (2017), A fossil protein chimera; difficulties in discriminating dinosaur peptide sequences from modern cross-contamination. [公開本文](https://pmc.ncbi.nlm.nih.gov/articles/PMC5454271/) / [書誌・要旨](https://europepmc.org/article/MED/28566488)。現生鳥類との照合結果、周囲の堆積物だけでは除けない混入経路の考察を確認。
 
 ## 留保・未確認事項（Limitations）
 
 原報に含まれるマストドンとティラノサウルスでは真正性への評価も異なる。[2] あらゆる恐竜化石でタンパク質が残るかを論じた記事ではない。
+
+## 再評価履歴（Review History）
+
+- 2026-12-29 2008年の批判、2009年の再解析と2017年の比較を本文で照合し、年差の基点と終点を最初の報告と批判にそろえた。[2][4][5]
