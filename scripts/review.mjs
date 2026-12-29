@@ -1,6 +1,7 @@
 import {validDate} from './comparison.mjs';
 import {classify} from './presentation.mjs';
 import {sourceKey,recordKeys} from './identity.mjs';
+import {noticeKinds} from './publications.mjs';
 
 function counts(list) {
   const values=new Map();
@@ -39,10 +40,10 @@ function matchPublicationNotices(cases,reports) {
     const papers=[],allLinks=[...row.links];
     for(const paper of article.publications.items) {
       if(!paper.noticeUrl||!row.identifiers.includes(sourceKey(paper.noticeUrl))) continue;
-      const expected=paper.outcome==='撤回'?/^(?:retraction(?: of| in)?|withdrawal)$/i:
-        paper.outcome==='訂正'?/^(?:correction|corrigendum|erratum(?: for| in)?)$/i:null;
-      const type=paper.outcome==='撤回'?/^(?:Retraction of Publication|retraction|withdrawal)$/i:/^(?:Published Erratum|correction|corrigendum)$/i;
-      if(!expected||row.types?.some(t=>!type.test(t))) return null;
+      const match=noticeKinds.get(paper.outcome);
+      if(!match) return null;
+      const {relation:expected,type}=match;
+      if(row.types?.some(t=>!type.test(t))) return null;
       const records=checked.get(row.slug+':'+paper.number)??[];
       const original=records.filter(a=>a.identifiers.includes(sourceKey(paper.url)));
       const issued=records.filter(a=>a.identifiers.includes(sourceKey(paper.noticeUrl)));

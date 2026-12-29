@@ -3,11 +3,20 @@
 import {validDate,citations} from './comparison.mjs';
 
 export const publicationTitle='論文別の確認記録（Publication Checks）';
-const labels=new Map([
-  ['撤回の書誌','撤回'],['撤回の告知','撤回'],['撤回の報告','撤回'],
-  ['訂正の書誌','訂正'],['訂正の告知','訂正'],['訂正の報告','訂正']
+// A journal's warning may precede a correction or retraction. Never infer
+// either of those later outcomes from the warning itself.
+export const noticeKinds=new Map([
+  ['撤回',{relation:/^(?:retraction(?: of| in)?|withdrawal)$/i,
+    type:/^(?:Retraction of Publication|retraction|withdrawal)$/i}],
+  ['訂正',{relation:/^(?:correction|corrigendum|erratum(?: for| in)?)$/i,
+    type:/^(?:Published Erratum|correction|corrigendum)$/i}],
+  ['懸念表明',{relation:/^expression[- ]of[- ]concern(?: for| in)?$/i,
+    type:/^expression[- ]of[- ]concern$/i}]
 ]);
+const labels=new Map([...noticeKinds.keys()].flatMap(kind=>
+  ['書誌','告知','報告'].map(source=>[kind+'の'+source,kind])));
 const pending='処理未確認';
+export const publicationOutcomes=[pending,...noticeKinds.keys()];
 function entryLink(text) {
   const m=text?.match(/^\[([^\[\]<>\n]+)\]\((https:\/\/[^\s<>"]+)\)$/);
   if(!m||!m[1].trim()) return null;

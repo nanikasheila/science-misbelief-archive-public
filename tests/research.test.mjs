@@ -563,6 +563,21 @@ test('review joins both directions of a shared notice and preserves unrelated al
   assert.deepEqual(reports,original);
 });
 
+test('review only groups warnings that match the recorded stage on each paper',()=>{
+  const {target,ordinary,papers}=jointReports();
+  for(const row of [...ordinary.alerts,...papers.alerts]) {
+    const issued=row.links[0].relation==='issued';
+    row.types=issued?['Expression of Concern']:[];
+    for(const l of row.links) l.type=issued?'Expression of concern for':'Expression of concern in';
+  }
+  const matches=()=>reviewQueue([target],{reports:[ordinary,papers]}).linkedPaperNotices;
+  assert.deepEqual(matches(),[]);
+  for(const item of target.publications.items) item.outcome='懸念表明';
+  assert.deepEqual(matches()[0].papers,[1,2]);
+  papers.alerts[0].links[0].type='Erratum in';
+  assert.deepEqual(matches(),[]);
+});
+
 test('review leaves a notice open when a source, paper, or reciprocal link is missing or conflicting',()=>{
   for(const change of [
     data=>data.papers=null,

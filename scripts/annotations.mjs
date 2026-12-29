@@ -1,5 +1,6 @@
 import {csvFiles} from './public-data.mjs';
 import {scopes} from './comparison.mjs';
+import {publicationOutcomes} from './publications.mjs';
 
 export const escapeHTML = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const esc=escapeHTML;
@@ -8,7 +9,7 @@ const cite=ids=>ids.map(i=>`<a class="citation" aria-label="出典 ${i}" href="#
 const facet=(key,value)=>'../index.html?'+new URLSearchParams({[key]:value})+'#browse';
 
 export function publicationPanel({checked,sources,items}) {
-  const groups=['処理未確認','撤回','訂正'].map(outcome=>{
+  const groups=publicationOutcomes.map(outcome=>{
     const rows=items.filter(p=>p.outcome===outcome);
     if(!rows.length) return '';
     const label=outcome==='処理未確認'?'処理未確認の論文':outcome+'を確認した論文';
@@ -22,7 +23,9 @@ export function publicationPanel({checked,sources,items}) {
     return '<details'+(rows.length<=6?' open':'')+'><summary>'+label+'<span>（'+rows.length+'編）</span></summary><ol>'+list+'</ol></details>';
   }).join('');
   return '<div class="papers"><p>'+esc(checked)+' 確認 · 全'+items.length+'編。照合に使った出典'+cite(sources)+
-    '。左の番号はこの記事の論文番号です。題名から掲載記録を、撤回や訂正のリンクから処理の根拠を開けます。</p>'+
+    '。左の番号はこの記事の論文番号です。題名から掲載記録を、右のリンクから処理の根拠を開けます。</p>'+
+    (items.some(p=>p.outcome==='懸念表明')?
+      '<p>懸念表明は、掲載誌が論文の内容に疑問があると読者に知らせるものです。その後の訂正や撤回は、別の通知が確認できた場合に記載します。</p>':'')+
     '<p>「書誌」は原報や通知の書誌情報、「告知」は掲載誌などの説明、「報告」は調査機関の記載を確認したものです。処理未確認の場合、撤回や訂正の有無は分かりません。</p>'+
     groups+'</div>';
 }

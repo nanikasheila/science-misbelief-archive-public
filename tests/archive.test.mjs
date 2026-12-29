@@ -398,6 +398,18 @@ test('joint notices are not duplicate originals and must explicitly cover each l
   write(root,'cases/alpha.md',shared.replace('｜[撤回の書誌]','｜[訂正の書誌]'));
   assert.deepEqual(flagged(await run(['main','second'])),[1,2]);
 });
+test('a journal warning has its own label, evidence and export value',t=>{
+  const root=describedFixture(t);
+  write(root,'cases/alpha.md',withPapers().replace('撤回の書誌','懸念表明の告知'));
+  build(root);
+  const html=read(root,'_site/cases/alpha.html');
+  assert.match(html,/懸念表明を確認した論文<span>（1編）/);
+  assert.match(html,/懸念表明は、掲載誌/);
+  assert.doesNotMatch(html,/撤回を確認した論文/);
+  const {articles}=JSON.parse(read(root,'_site/data/archive.json'));
+  assert.equal(articles[0].publications.items[0].outcome,'懸念表明');
+  assert.match(read(root,'_site/data/publications.csv'),/"懸念表明","懸念表明の告知"/);
+});
 test('citation names keep page details and safely escape the text in attributes',t=>{
   const root=describedFixture(t);
   write(root,'cases/alpha.md',described('alpha').replace('文章。[1]','文章。[1: pp.2–4, "A & B"]'));

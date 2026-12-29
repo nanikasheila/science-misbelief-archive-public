@@ -4,7 +4,7 @@ import {collectOnline,monitor,noticeCounts} from './literature.mjs';
 import {monitorReports} from './check-reports.mjs';
 import {reviewQueue} from './review.mjs';
 import {coverage} from './coverage.mjs';
-import {publicationSources} from './publications.mjs';
+import {publicationSources,noticeKinds} from './publications.mjs';
 
 export const researchCommands=['collect','gaps','monitor','review'];
 export const researchHelp=`  collect <語句> [--from=both|europepmc|crossref] [--limit=6]  公開書誌から候補を収集
@@ -84,7 +84,8 @@ function checkPaperNotices(out,cases) {
   });
   for(const row of out.alerts) {
     const item=papers.get(row.slug)[row.number-1];
-    const expected=item.outcome==='撤回'?/retract|withdraw/i:/correction|corrigendum|erratum/i;
+    const expected=noticeKinds.get(item.outcome)?.relation;
+    if(!expected) {row.review=true;continue;}
     const group=shared.get(row.slug+':'+row.identifiers[0]);
     // A same-DOI withdrawal, or a normal one-to-one notice.
     if(!group) {
