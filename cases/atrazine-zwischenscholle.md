@@ -1,6 +1,6 @@
 # 禁止から20年、平均が隠した井戸ごとの違い——ドイツ西部のアトラジン
 
-- 年代: 1991年の使用禁止、2014年の長期観測報告
+- 年代: ドイツで1991年に使用禁止、2014年と2022年の観測報告
 - 分野: 水文地質学、環境分析
 - 検索語: トリアジン系除草剤, 地下水, 農薬残留, 観測井, Zwischenscholle
 - カテゴリ: 長期残留物質に対する誤評価, 解析ミス・統計錯誤
@@ -8,10 +8,10 @@
 - 類型: 範囲・解釈の修正
 - 比較軸: 長期の影響
 - 比較の焦点: 地域平均の低下で高濃度のままの地点が見えなくならないか
-- 関連地域: DE[1]
-- 年表: 1991 使用禁止と監視の開始[1] | 2014 長期観測結果を発表[1]
+- 関連地域: DE[1], GR[3]
+- 年表: 1991 使用禁止と監視の開始[1] | 2014 長期観測結果を発表[1] | 2018 ギリシャ北部の11地点で採水[3] | 2022 ギリシャでの検出状況を公表[3]
 - 検証状態: 出典確認済み
-- 最終確認日: 2026-12-25
+- 最終確認日: 2026-12-29
 
 ## 概要（Overview）
 
@@ -37,6 +37,8 @@
 
 別の岩盤を想定したモデル研究では、岩石に取り込まれた物質がゆっくり戻ることで、使用終了後も長く濃度が下がらない場合が示された。[2]
 
+使用禁止後に何を数えたかにも注意がいる。ギリシャ北部では2018年に調査用の掘削孔4地点、飲料水用の井戸5地点、灌漑用の井戸2地点で計5回採水した。アトラジンが定量できた試料は87.3％だった。[3]
+
 ## 教訓（Lessons）
 
 規制後の評価には、全体の時系列と、同じ地点を追った時系列を並べる。
@@ -49,7 +51,12 @@
 
 1. 〔要旨〕Vonberg D et al. (2014), 20 years of long-term atrazine monitoring in a shallow aquifer in western Germany. [Europe PMC](https://europepmc.org/article/MED/24188580)。収載要旨を確認。
 2. 〔要旨〕Petrova E et al. (2023), Legacy pollutants in fractured aquifers: Analytical approximations for back diffusion to predict atrazine concentrations under uncertainty. [Europe PMC](https://europepmc.org/article/MED/36870120)。収載要旨を確認。
+3. 〔原著本文〕Parlakidis P et al. (2022), Occurrence of Banned and Currently Used Herbicides, in Groundwater of Northern Greece: A Human Health Risk Assessment Approach. [公開本文](https://europepmc.org/articles/PMC9323306) / [書誌・要旨](https://europepmc.org/article/MED/35886730)。採水地点と時期、結果の3.1節、表4の陽性の定義を確認。
 
 ## 留保・未確認事項（Limitations）
 
-[2]は別の地質条件に関する計算で、[1]の各井戸の残留機構や回復年を確定したものではない。
+[2]は別の地質条件に関する計算で、[1]の各井戸の残留機構や回復年を確定したものではない。 ギリシャの87.3％を、基準を超えた井戸の割合や、禁止前からの濃度の変化率と読み替えることはできない。[3]
+
+## 再評価履歴（Review History）
+
+- 2026-12-29 別の地域の調査で、検出率の分母となる試料と、濃度の基準を超えたかどうかの区別を補った。[3]

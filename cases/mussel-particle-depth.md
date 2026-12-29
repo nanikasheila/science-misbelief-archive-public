@@ -8,9 +8,10 @@
 - 類型: 範囲・解釈の修正
 - 比較軸: 混入と由来
 - 比較の焦点: 体の内部に見える粒子は標本を作る前からそこにあったか
-- 年表: 2019 器官ごとの小粒子の数の推移を報告[2] | 2023 同じ粒子の深さ方向の検証を報告[1]
+- 年表: 2019 器官ごとの小粒子の数の推移を報告[2] | 2023 同じ粒子の深さ方向の検証を報告[1] | 2023 別の実験で貝の軟体部1グラム当たりの粒子数を比較[3]
+- 関連地域: IT[3]
 - 検証状態: 出典確認済み
-- 最終確認日: 2026-12-25
+- 最終確認日: 2026-12-29
 
 ## 概要（Overview）
 
@@ -36,6 +37,8 @@ Benito-Kaesbachらは、ムラサキイガイの消化管を調べた。直径1�
 
 この観察で見つかった粒子について、上皮細胞の内部への移行という読み方は退けられた。[1]
 
+位置を調べず、残った量を問う方法もある。イタリアの養殖場の貝を使った別の実験では、複数種の粒子にさらした後、軟体部1グラム当たりの平均粒子数は浄化開始時の群で2.17個、7日後の群で0.27個だった。軟体部を分解して数えるため、残った粒子が細胞の中にあったかはこの数からは分からない。[3]
+
 ## 教訓（Lessons）
 
 物質を見分けた精度と、位置を見分けた精度の両方を確認する。
@@ -48,11 +51,13 @@ Benito-Kaesbachらは、ムラサキイガイの消化管を調べた。直径1�
 
 1. 〔要旨〕Benito-Kaesbach A et al. (2023), Misinterpretation in microplastic detection in biological tissues: When 2D imaging is not enough. [Europe PMC](https://europepmc.org/article/MED/36921855)。収載要旨を確認。
 2. 〔要旨〕Fernández B, Albentosa M (2019), Dynamic of small polyethylene microplastics (≤10 μm) in mussel's tissues. [Europe PMC](https://europepmc.org/article/MED/31426185)。収載要旨を確認。
+3. 〔原著本文〕Pizzurro F et al. (2023), Exposure of Mytilus galloprovincialis to Microplastics: Accumulation, Depuration and Evaluation of the Expression Levels of a Selection of Molecular Biomarkers. [公開本文](https://europepmc.org/articles/PMC10778302) / [書誌・要旨](https://europepmc.org/article/MED/38200735)。貝の採取地、軟体部の処理と図3・表3の集計単位を確認。
 
 ## 留保・未確認事項（Limitations）
 
-二つの研究では粒子の材質も、位置を判定した単位も違う。2023年の観察だけで他の粒子や動物の組織への移行を一律に否定したり、2019年に観察された数の変化を説明したりはできない。[1][2]
+最初の二つの研究では粒子の材質も、位置を判定した単位も違う。三次元での観察だけで他の粒子や動物の組織への移行を一律に否定したり、器官ごとの数の変化や浄化後に残った粒子の位置を説明したりはできない。[1][2][3]
 
 ## 再評価履歴（Review History）
 
 - 2026-12-25 器官ごとの粒子数から移動を推測した論文を加え、個々の細胞内にあるかを判定する画像の問題との違いを明記した。[1][2]
+- 2026-12-29 軟体部に残る粒子数を比較した別実験を照合し、細胞内の位置を問う観察と区別した。[1][3]
