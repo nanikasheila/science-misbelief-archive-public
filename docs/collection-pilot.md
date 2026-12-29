@@ -4,7 +4,7 @@
 
 調査時点の記録。題名は調べる問いで、分野と比較軸は仮置き。分類番号は調べる出発点を示す。新規候補も記事にする前に[採用基準](../CONTRIBUTING.md)に沿って原報と再検証を照合する。資料の件数には同じ研究の別版や紹介も含む。
 
-初回の判定はそのまま残す。後に独立した記事として収録した76件には掲載先を付けた。現在の調査状況は `node scripts/pilot.mjs --queue` で取得できる。
+初回の判定はそのまま残す。後に独立した記事として収録した77件には掲載先を付けた。現在の調査状況は `node scripts/pilot.mjs --queue` で取得できる。
 
 ## 初回調査で優先した20件
 
@@ -684,6 +684,7 @@ ICTを使った授業についての2018年の説明と、教材の提供範囲�
 
 港の火災と防災体制の記録を1953年の米連邦最高裁判決に照らした。警告に関する争点と法的な裁量の判断を分ける。現場に伝わった情報は当時の調査記録で追加照合する。
 
+- 収録先　[サイレンは何を知らせたか——1947年のテキサスシティー港](../cases/texas-city-warning.md)
 - 比較先　[イーストパレスチナの脱線——現場指揮者に届かなかった異論](../cases/east-palestine-2023.md)
 - [1 機関解説・texascitytx.gov](https://www.texascitytx.gov/461/Fire-on-the-Grandcamp) ・ [2 二次資料・tshaonline.org](https://www.tshaonline.org/handbook/entries/texas-city-disaster) ・ [3 原資料・tile.loc.gov](https://tile.loc.gov/storage-services/service/ll/usrep/usrep346/usrep346015/usrep346015.pdf)
 

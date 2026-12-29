@@ -886,6 +886,46 @@ test('archived scans check the cited PDF inventory and ignore mirror and traffic
   assert.equal((await run([page])).counts.retrieved,0);
 });
 
+test('court records require the cited volume or opinion, including on partial retries',async()=>{
+  const id='micro_IA40386407_0207';
+  const viewer='https://archive.org/details/'+id+'/'+id+'%2003.%20Volume%20XII%20/page/11768/mode/1up';
+  const listing='https://archive.org/metadata/'+id;
+  const decision='https://static.case.law/f2d/197/cases/0771-01.json';
+  const official='https://tile.loc.gov/storage-services/service/ll/usrep/usrep346/usrep346015/usrep346015.pdf';
+  assert.equal(reportURL(viewer),listing);
+  assert.equal(reportURL(official),official);
+  assert.equal(reportURL(decision),decision);
+  for(const invalid of [viewer.replace('0207%20','0208%20'),viewer.replace('XII%20','%2F'),
+    official.replace('346015.pdf','346016.pdf'),official.replace('usrep346/','usrep345/'),
+    decision.replace('0771','unrelated'),decision+'?page=3']) assert.equal(reportURL(invalid),'');
+  const volume=id+' 03. Volume XII .pdf';
+  const files=[{name:volume},{name:'catalog.pdf'}];
+  const metadata={identifier:id};
+  const record={file_name:'0771-01',citations:[{cite:'197 F.2d 771'}],casebody:{opinions:[{text:'Opinion of the court'}]}};
+  const request=async url=>{
+    if(url===decision) return Response.json(record);
+    assert.equal(url,listing);
+    return Response.json({metadata,files});
+  };
+  const run=(refs,previous)=>monitorReports([article('appeal',refs)],{request,pause:echo,previous,resume:!!previous});
+  const first=await run([viewer,decision]);
+  assert.equal(first.counts.retrieved,2);
+  assert.equal((await run([viewer],first)).counts.reused,1);
+  const next=viewer.replace('XII','XXVII');
+  assert.equal((await run([next],first)).pages[0].state,'unexpected-content');
+  metadata['access-restricted-item']='true';
+  const limited=await run([viewer]);
+  assert.equal(limited.pages[0].state,'restricted-item');
+  assert.equal(limited.counts.retrieved,0);
+  assert.equal((await run([viewer],limited)).counts.reused,0);
+  files[0].private='true';
+  assert.equal((await run([viewer])).pages[0].state,'unexpected-content');
+  for(const other of [decision.replace('197','198'),decision.replace('0771','0772'),decision.replace('-01','-02')])
+    assert.equal((await monitorReports([article('appeal',[other])],{request:async()=>Response.json(record)})).pages[0].state,'unexpected-content');
+  record.casebody.opinions=[];
+  assert.equal((await run([decision])).counts.retrieved,0);
+});
+
 test('conference abstracts and versioned PMC data packages are checked only on supported paths',async()=>{
   const url='https://pmc-oa-opendata.s3.amazonaws.com/PMC11338042.1/ehp13421.s002.codeanddata.acco.zip';
   const abstract='https://studio.m-anage.com/gsa/2020AM/webprogram/Paper355533.html';

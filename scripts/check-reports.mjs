@@ -5,6 +5,9 @@ import {createHash} from 'node:crypto';
 import {setTimeout as delay} from 'node:timers/promises';
 
 const sources=[
+  ['www.texascitytx.gov',/^\/(?:461\/Fire-on-the-Grandcamp|460\/The-Grandcamp-Arrives)$/],
+  ['www.tshaonline.org',/^\/handbook\/entries\/[a-z0-9-]+$/],
+  ['static.case.law',/^\/f2d\/[1-9]\d{0,2}\/cases\/\d{4}-\d{2}\.json$/],
   ['studio.m-anage.com',/^\/gsa\/20\d{2}(?:AM|NE|SE|NC|SC|CD|RM)\/webprogram\/Paper\d{5,6}\.html$/],
   ['archive.varsity.co.uk',/^\/[1-9]\d{2,3}\.pdf$/],
   ['pmc-oa-opendata.s3.amazonaws.com',/^\/PMC[1-9]\d{5,9}\.[1-9]\d?\/ehp\d{4,6}\.s\d{3}\.codeanddata\.acco\.zip$/],
@@ -67,7 +70,7 @@ const sources=[
   ['www.nist.gov',/^\/pml\/[a-z-]+$/],
   ['www.grassley.senate.gov',/^\/news\/news-releases\/[a-z0-9-]+$/],
   ['www.energy.gov',/^\/science\/doe-explains[a-z-]+$/],
-  ['tile.loc.gov',/^\/storage-services\/master\/gdc\/gdcebookspublic\/(?:\d\d\/){5}(\d{10})\/\1\.pdf$/],
+  ['tile.loc.gov',/^\/storage-services\/(?:master\/gdc\/gdcebookspublic\/(?:\d\d\/){5}(\d{10})\/\1|service\/ll\/usrep\/(usrep\d{3})\/(\2\d{3})\/\3)\.pdf$/],
   ['www.fbi.gov',/^\/(?:news\/press-releases|how-we-can-help-you)\/[a-z0-9-]+$/],
   ['www.hhs.gov',/^\/about\/agencies\/dab\/decisions\/alj-decisions\/\d{4}\/alj-cr\d+\/index\.html$/],
   ['www.justice.gov',/^\/(?:archives\/)?opa\/pr\/[a-z0-9-]+$/],
@@ -162,7 +165,7 @@ const sources=[
   ['evolution.berkeley.edu',/^\/the-history-of-evolutionary-thought\/[a-z0-9-]+\/[a-z-]+\/$/],
   ['undsci.berkeley.edu',/^\/wp-content\/uploads\/\d{4}\/\d\d\/[a-z_]+\.pdf$/],
   ['davidcard.berkeley.edu',/^\/papers\/[a-z-]+\.pdf$/],
-  ['archive.org',/^\/(?:details\/[\w-]+(?:\/page\/n?\d+\/mode\/[12]up)?|download\/(?:[\w-]+\/[\w-]+|(\d{9})\.nlm\.nih\.gov\/\1|jbc\.bj\.uj\.edu\.pl\.(NDIGSTDR\d{6})\/\2(?:_text)?)\.pdf)$/],
+  ['archive.org',/^\/(?:details\/[\w-]+(?:\/page\/n?\d+\/mode\/[12]up)?|download\/(?:[\w-]+\/[\w-]+|(\d{9})\.nlm\.nih\.gov\/\1|jbc\.bj\.uj\.edu\.pl\.(NDIGSTDR\d{6})\/\2(?:_text)?)\.pdf|details\/(micro_IA\d{8}_\d{4})\/\3%20\d{2}\.%20Volume%20[IVX]{1,7}(?:%20)?\/page\/n?\d{1,6}\/mode\/[12]up)$/],
   ['journals.openedition.org',/^\/bibnum\/\d+$/],
   ['eprints.gla.ac.uk',/^\/(\d+)\/\d+\/\1\.pdf$/],
   ['research-information.bris.ac.uk',/^\/ws\/files\/\d+\/[\w-]+\.pdf$/],
@@ -303,21 +306,32 @@ function compareTrial(trial,old) {
 }
 const archiveRoot='https://archive.org/metadata/';
 const spreadsheetType='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
-const pdfName=name=>typeof name==='string'&&/^[\w.-]{1,250}\.pdf$/.test(name);
+const pdfName=name=>typeof name==='string'&&/^(?:[\w.-]{1,250}|micro_IA\d{8}_\d{4} \d{2}\. Volume [IVX]{1,7} ?)\.pdf$/.test(name);
 function archiveListing(bytes,id,required) {
   let value;
   try {value=JSON.parse(bytes.toString('utf8'));} catch {return null;}
   const meta=value?.metadata;
-  if(meta?.identifier!==id||!Array.isArray(value.files)||value.is_dark||
-    String(meta['access-restricted-item'])==='true') return null;
+  if(meta?.identifier!==id||!Array.isArray(value.files)||value.is_dark) return null;
   // Compare bibliographic data and the PDF inventory. Download counts,
   // mirrors and temporary storage paths can change between requests.
   const files=value.files.filter(f=>pdfName(f?.name)&&String(f.private)!=='true')
     .map(f=>[f.name,f.size,f.sha1]).sort(([a],[b])=>a.localeCompare(b));
   const indexedPDFs=files.map(([name])=>name);
   if(!indexedPDFs.length||required.some(name=>!indexedPDFs.includes(name))) return null;
+  // A public catalogue may list individual files even when access varies.
+  // Never turn that listing into a successful or reusable download check.
+  if(String(meta['access-restricted-item'])==='true') return {manual:true};
   const data=JSON.stringify([id,meta.title,meta.creator,meta.date,meta.publisher,files]);
   return {indexedPDFs,sha256:createHash('sha256').update(data).digest('hex')};
+}
+function opinionMatches(bytes,url) {
+  const [,volume,filename]=url.match(/\/f2d\/(\d+)\/cases\/(\d+-\d+)\.json$/);
+  const citation=volume+' F.2d '+Number(filename.split('-')[0]);
+  try {
+    const record=JSON.parse(bytes.toString('utf8'));
+    return record.file_name===filename&&record.citations.some(c=>c.cite===citation)&&
+      record.casebody.opinions.some(o=>typeof o.text==='string'&&o.text.trim());
+  } catch {return false;}
 }
 async function inspect(url,request,required) {
   // Older scanned reports can take longer to transfer. Keep the byte cap.
@@ -331,6 +345,7 @@ async function inspect(url,request,required) {
   // Hash the supplementary download as supplied. Never unpack data or run code.
   const zip=url.startsWith('https://pmc-oa-opendata.s3.amazonaws.com/')&&url.endsWith('.zip');
   const archive=url.startsWith(archiveRoot);
+  const opinion=url.startsWith('https://static.case.law/');
   const timeout=url.startsWith('https://nvlpubs.nist.gov/')?300000:(pdf||sheet||zip)?90000:25000;
   const r=await request(url,{redirect:'manual',signal:AbortSignal.timeout(timeout),
     headers:{'user-agent':'ScienceMisbeliefArchive/1.0 (https://github.com/nanikasheila/science-misbelief-archive-public)'}});
@@ -343,7 +358,7 @@ async function inspect(url,request,required) {
   const ndl=url.startsWith('https://kokkai.ndl.go.jp/api/speech?');
   const trialId=url.startsWith('https://clinicaltrials.gov/api/v2/studies/')?url.split('/').at(-1):null;
   const documentTypes=['application/pdf','text/html','application/xhtml+xml','text/plain'];
-  const valid=trialId||archive?mime==='application/json':sheet?mime===spreadsheetType:
+  const valid=trialId||archive||opinion?mime==='application/json':sheet?mime===spreadsheetType:
     zip?['application/zip','application/octet-stream','binary/octet-stream'].includes(mime):
     law?['application/xml','text/xml'].includes(mime):documentTypes.includes(mime);
   if(!ndl&&!valid) {
@@ -359,16 +374,18 @@ async function inspect(url,request,required) {
   const hash=createHash('sha256');
   const sample=[];
   for await(const chunk of r.body) {
-    if(ndl||trialId||html||archive) sample.push(chunk);
+    if(ndl||trialId||html||archive||opinion) sample.push(chunk);
     else if(length<16000) sample.push(chunk.subarray(0,16000-length));
     length+=chunk.byteLength;
     if(length>limit) return {status,state:'oversize',mime};
     hash.update(chunk);
   }
   const bytes=Buffer.concat(sample);
+  if(opinion&&!opinionMatches(bytes,url)) return {status,state:'unexpected-content',mime};
   if(archive) {
     const listing=archiveListing(bytes,url.slice(archiveRoot.length),required);
     if(!listing) return {status,state:'unexpected-content',mime};
+    if(listing.manual) return {status,state:'restricted-item',mime};
     return {status,state:'retrieved',mime,bytes:length,...listing};
   }
   if(trialId) {
@@ -433,9 +450,15 @@ export async function monitorReports(cases,{request=fetch,pause=delay,previous=n
       const url=reportURL(link);
       if(!url) continue;
       urls.add(url);
-      if(url.startsWith(archiveRoot)&&new URL(link).pathname.startsWith('/download/')) {
-        if(!pdfs.has(url)) pdfs.set(url,new Set());
-        pdfs.get(url).add(new URL(link).pathname.split('/').at(-1));
+      if(url.startsWith(archiveRoot)) {
+        // A multi-volume viewer URL selects one PDF. A different volume
+        // in the same catalogue record cannot take its place.
+        const [,action,,file]=new URL(link).pathname.split('/');
+        const name=action==='download'?file:file?.startsWith('micro_IA')?decodeURIComponent(file)+'.pdf':null;
+        if(name) {
+          if(!pdfs.has(url)) pdfs.set(url,new Set());
+          pdfs.get(url).add(name);
+        }
       }
     }
     if(urls.size) covered++;

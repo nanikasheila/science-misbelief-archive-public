@@ -50,11 +50,12 @@
 - [米国開拓局のリスク資料](https://www.usbr.gov/ssle/damsafety/risk/BestPractices/Chapters/E4-RiskAnalysisForConcreteArchDams.pdf)（2019年、E-4-16〜17頁）は、亀裂や漏水が当時どう受け止められたかと、左岸側の片岩の滑りから始まったとする後年の再分析を紹介する。[州ダム安全担当者協会の事例解説](https://damfailures.org/case-study/st-francis-dam-california-1928/)では当日の点検と後の検討に関する記述を確認。
 - 再解析と委員会報告を照合し、両岸の地質、破片の元の位置の不確かさ、洪水による運ばれ方を比較した。後の調査で分かったことを、事故前に担当者が知り得たことと混同しない。
 
-### Q05　テキサスシティー港の災害と警告　記事化候補
+### Q05　テキサスシティー港の災害と警告　[収録済み](../cases/texas-city-warning.md)
 
 - 1947年の港湾災害を対象に、[テキサスシティー市の火災史料解説](https://www.texascitytx.gov/461/Fire-on-the-Grandcamp)と[テキサス州歴史協会の事典](https://www.tshaonline.org/handbook/entries/texas-city-disaster)で初動、周辺への被害、防災体制を確認。2005年の製油所事故とは別。
 - [Dalehite v. United States, 346 U.S. 15](https://tile.loc.gov/storage-services/service/ll/usrep/usrep346/usrep346015/usrep346015.pdf)（米連邦最高裁、1953年）の判決要旨、表示や警告に関する多数意見と反対意見を確認。連邦法上の裁量に関する判断だけでは、危険が現場に伝わっていたかは決まらない。
-- 次は当時の調査記録から、各組織の持っていた情報と関係者への伝達範囲を確かめる。発火原因の断定や危険物の取扱手順は扱わない。
+- 追加調査では[裁判記録の尋問](https://archive.org/details/micro_IA40386407_0207/micro_IA40386407_0207%2003.%20Volume%20XII%20/page/11768/mode/1up)で、事故前の危険の認識（11768頁）、消防団を招集するサイレン（11911〜11912頁）、本人が警告を受けたか（12052頁）を区別できた。証言を港全体に広げず、発火原因の断定や危険物の取扱手順は扱わない。
+- [市立図書館の所蔵資料一覧](https://texascitylibrary-archive.org/files/show/1170)に1947年9月の沿岸警備隊調査記録の記載がある。ここで閲覧できたのは目録だけなので、調査結果の根拠に含めていない。
 
 ## 既に公開済みの未同定候補3件
 
