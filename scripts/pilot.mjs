@@ -1,4 +1,5 @@
 import {fileURLToPath} from 'node:url';
+import fs from 'node:fs';
 import path from 'node:path';
 import {loadArchive,readInput} from './archive.mjs';
 import {scopes,topics} from './comparison.mjs';
@@ -124,6 +125,54 @@ export function priorityReview(archive,records,reviews) {
   return {markdown:lines.join('\n'),ready,reviewed};
 }
 
+// A shell redirect truncates a tracked report before the input is validated.
+// Render both first, stage changes beside the originals, and only then rename.
+export function writePilotReports(directory,archive,records,reviews) {
+  const reports=[
+    ['collection-pilot.md',pilotMarkdown(archive,records)],
+    ['priority-review.md',priorityReview(archive,records,reviews).markdown]
+  ];
+  const docs=path.join(directory,'docs');
+  if(!fs.lstatSync(docs).isDirectory()) throw new Error('docs は通常のディレクトリを指定してください');
+  const pending=[];
+  for(const [name,body] of reports) {
+    const target=path.join(docs,name);
+    const info=fs.lstatSync(target,{throwIfNoEntry:false});
+    if(info&&!info.isFile()) throw new Error('調査記録の出力先が通常のファイルではありません '+name);
+    if(info&&readInput(directory,'docs/'+name)===body) continue;
+    pending.push({name,target,body,info});
+  }
+  if(!pending.length) return [];
+  const folder=fs.mkdtempSync(path.join(docs,'.pilot-'));
+  const replaced=[];
+  let restoreFailed=false;
+  try {
+    for(const item of pending) {
+      item.temp=path.join(folder,item.name);
+      fs.writeFileSync(item.temp,item.body,{flag:'wx',mode:item.info?.mode??0o644});
+      if(item.info) fs.copyFileSync(item.target,item.temp+'.previous');
+    }
+    for(const item of pending) {
+      fs.renameSync(item.temp,item.target);
+      replaced.push(item);
+    }
+  } catch(error) {
+    try {
+      for(const item of replaced.reverse()) {
+        if(item.info) fs.renameSync(item.temp+'.previous',item.target);
+        else fs.unlinkSync(item.target);
+      }
+    } catch(restoreError) {
+      restoreFailed=true;
+      throw new AggregateError([error,restoreError],'調査記録の復元に失敗しました。退避先 '+folder);
+    }
+    throw error;
+  } finally {
+    if(!restoreFailed) fs.rmSync(folder,{recursive:true,force:true});
+  }
+  return pending.map(item=>'docs/'+item.name);
+}
+
 // Historical findings and the current queue serve different purposes. A
 // confirmed link is explicit even when the title or the main source changed.
 export function pilotQueue(archive,records,reviews,table) {
@@ -162,15 +211,16 @@ export function pilotQueue(archive,records,reviews,table) {
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)) {
   const args=process.argv.slice(2);
   const [flag]=args;
-  if(args.length>1||(flag&&!['--review','--ready','--reviewed','--queue'].includes(flag)&&!/^--id=[A-Z]\d{2}$/.test(flag)))
-    throw new Error('pilot.mjs [--review|--ready|--reviewed|--queue|--id=R01]');
+  if(args.length>1||(flag&&!['--review','--ready','--reviewed','--queue','--write'].includes(flag)&&!/^--id=[A-Z]\d{2}$/.test(flag)))
+    throw new Error('pilot.mjs [--review|--ready|--reviewed|--queue|--id=R01|--write]');
   const archive=loadArchive(root);
   const records=JSON.parse(readInput(root,'docs/collection-pilot.json'));
   if(!args.length) process.stdout.write(pilotMarkdown(archive,records));
   else {
     const reviews=JSON.parse(readInput(root,'docs/priority-review.json'));
     const json=value=>process.stdout.write(JSON.stringify(value,null,2)+'\n');
-    if(flag==='--queue') json(pilotQueue(archive,records,reviews,readTable(root)));
+    if(flag==='--write') json({updated:writePilotReports(root,archive,records,reviews)});
+    else if(flag==='--queue') json(pilotQueue(archive,records,reviews,readTable(root)));
     else if(flag.startsWith('--id=')) {
       const id=flag.slice(5),record=records.find(r=>r.id===id);
       if(!record) throw new Error('該当する候補がありません '+id);

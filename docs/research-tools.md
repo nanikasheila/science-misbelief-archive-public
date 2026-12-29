@@ -77,9 +77,10 @@ node scripts/pilot.mjs --queue
 node scripts/pilot.mjs --id=R01
 node scripts/pilot.mjs --ready | node scripts/manage.mjs gaps --stdin
 node scripts/pilot.mjs --reviewed | node scripts/manage.mjs collect --stdin
-node scripts/pilot.mjs > docs/collection-pilot.md
-node scripts/pilot.mjs --review > docs/priority-review.md
+node scripts/pilot.mjs --write
 ```
+
+`--write` は記事と調査記録を検証し、初回調査と再調査の一覧を両方とも生成できた段階で、差分のあるMarkdownだけを置き換える。変更したパスを `updated` に返す。内容だけを確認する場合は引数なしで初回調査、`--review` で再調査を表示する。検証前にファイルが空になるのを防ぐため、既存の一覧に標準出力を直接書き込まない。
 
 - `--queue` は再調査して執筆に進める未収録分（`ready`）、未再調査の新規候補（`unreviewed`）、再調査で追加確認となった候補（`needsEvidence`）、初回保留（`held`）、新規収録（`published`）、既存記事の補強（`revised`）を分ける。`pairCount` は現時点の同じ分野と比較軸の記事数。`categoryCount` は初回に調査の起点とした分類がある場合の現在の件数で、採用時の分類は本文の根拠から選ぶ。
 - `--id=R01` は候補1件の初回調査・再調査・反映先・重複確認の手掛かりを返す。実際の収録先は記事で指定する。検索結果や似た題名からは自動確定しない。

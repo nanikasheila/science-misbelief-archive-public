@@ -1,12 +1,14 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import path from 'node:path';
+import fs from 'node:fs';
+import {tmpdir} from 'node:os';
 import {fileURLToPath} from 'node:url';
 import {Readable} from 'node:stream';
 import {coverage} from '../scripts/coverage.mjs';
 import {research} from '../scripts/research.mjs';
 import {loadArchive,readInput} from '../scripts/archive.mjs';
-import {pilotMarkdown,priorityReview,pilotQueue} from '../scripts/pilot.mjs';
+import {pilotMarkdown,priorityReview,pilotQueue,writePilotReports} from '../scripts/pilot.mjs';
 import {parseIntake,checkIntakes} from '../scripts/intake.mjs';
 import {searchData} from '../scripts/discovery.mjs';
 
@@ -58,7 +60,7 @@ test('追加調査の出典と確認範囲、比較先、調査順を検証し�
   const archive=loadArchive(root);
   const actual=pilotMarkdown(archive,records);
   const committed=readInput(root,'docs/collection-pilot.md');
-  assert.ok(actual===committed,'node scripts/pilot.mjs > docs/collection-pilot.md で再生成してください');
+  assert.ok(actual===committed,'node scripts/pilot.mjs --write で再生成してください');
   const row=records.find(r=>r.rank===1);
   for(const bad of [{scopes:[]},{scopes:row.urls.map(()=> '未定')},{closest:'unknown'},{rank:2},
     {urls:row.urls.map((_,i)=>'file:///'+i)},{subject:'未分類'}]) {
@@ -73,7 +75,7 @@ test('再調査の結果を候補IDで対応させ、執筆可能な候補だけ
   const archive=loadArchive(root);
   const {markdown,ready,reviewed}=priorityReview(archive,records,reviews.toReversed());
   assert.ok(markdown===readInput(root,'docs/priority-review.md'),
-    'node scripts/pilot.mjs --review > docs/priority-review.md で再生成してください');
+    'node scripts/pilot.mjs --write で再生成してください');
   assert.deepEqual(reviewed.map(r=>r.id),reviews.filter(r=>r.decision==='執筆に進める').map(r=>r.id));
   const first=reviews.find(v=>v.id===reviewed[0].id);
   assert.deepEqual(reviewed[0].urls,[...first.initialUrls,...first.additional.map(a=>a.url)]);
@@ -81,6 +83,40 @@ test('再調査の結果を候補IDで対応させ、執筆可能な候補だけ
   const published=new Set(archive.cases.map(c=>c.intake?.candidate));
   assert.deepEqual(ready,reviewed.filter(r=>!published.has(r.id)));
   assert.equal(coverage(archive.cases,ready).candidates,ready.length);
+});
+
+test('調査一覧は両方の検証と出力先の確認が済むまで変更せず、変更分だけを書き込む',t=>{
+  const dir=fs.mkdtempSync(path.join(tmpdir(),'pilot-'));
+  t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
+  const docs=path.join(dir,'docs');
+  fs.mkdirSync(docs);
+  const archive=loadArchive(root);
+  const records=JSON.parse(readInput(root,'docs/collection-pilot.json'));
+  const reviews=JSON.parse(readInput(root,'docs/priority-review.json'));
+  const write=()=>writePilotReports(dir,archive,records,reviews);
+  const one='docs/collection-pilot.md',two='docs/priority-review.md';
+  fs.writeFileSync(path.join(dir,one),'保持');
+  assert.throws(()=>writePilotReports(dir,archive,records,[]),/優先候補/);
+  assert.equal(readInput(dir,one),'保持');
+  fs.symlinkSync(path.join(dir,one),path.join(dir,two));
+  assert.throws(write,/通常のファイル/);
+  assert.equal(readInput(dir,one),'保持');
+  fs.unlinkSync(path.join(dir,two));
+  const rename=fs.renameSync;
+  const failure=t.mock.method(fs,'renameSync',(source,target)=>{
+    if(target===path.join(dir,two)) throw new Error('2件目の書き込み失敗');
+    rename(source,target);
+  });
+  assert.throws(write,/2件目/);
+  failure.mock.restore();
+  assert.equal(readInput(dir,one),'保持');
+  assert.equal(fs.existsSync(path.join(dir,two)),false);
+  assert.deepEqual(write(),[one,two]);
+  for(const file of [one,two]) assert.equal(readInput(dir,file),readInput(root,file));
+  assert.deepEqual(write(),[]);
+  fs.writeFileSync(path.join(dir,two),'更新前');
+  assert.deepEqual(write(),[two]);
+  assert.deepEqual(fs.readdirSync(docs).sort(),['collection-pilot.md','priority-review.md']);
 });
 
 test('候補の調査時点の判定と収録後の状態を分け、記事の改題や主題の重複で採否を決めない',()=>{

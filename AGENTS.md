@@ -7,6 +7,7 @@
 - `node scripts/manage.mjs audit` で確認済みの少ない分類、未検証候補、検索語や手動リンクのない記事、正規化後に題名が重複する記事、未引用の出典番号を調べる。注意点は調査の手掛かり。件数合わせで分類を増やさない。
 - `node scripts/manage.mjs find "火星 運河"` で題名・別名・本文を横断し、同一事例を別名で追加しない。著者名、対象、年代でも照合する。結果の `hints` は近い語で一致した場合の候補語。
 - `node scripts/manage.mjs find "DOI: 10.1002/adma.200390130"` のように識別子からも検索できる。`anchors` の `source-N` は出典番号、`paper-N` は論文別の確認記録の番号。通知が複数の論文を扱う場合は、各行で処理の違いを確かめる。
+- `node scripts/manage.mjs find "https://www.atsdr.cdc.gov/toxfaqs/tfacts2.pdf"` のように出典URLでも検索できる。`urlMatch: true` は、番号に変換できなかったURLを[共通の規則](docs/site.md#検索と相互リンク)で照合した結果。
 - `indirect: true` は書誌上の別番号からの一致を含む。公開用の識別子対応表は、全件の照合結果を `node scripts/manage.mjs identifiers --stdin` に渡し、[変更点と保留理由を確認して更新する](docs/research-tools.md#同じ文献の別番号を検索できるようにする)。
 - `node scripts/manage.mjs info mars-canals` で対象のメタデータ、出典URL・確認範囲、比較情報、再評価履歴、参照先、参照元、自動推薦と理由を取得する。改題時も既存のslugを維持する。削除やリンク変更では参照元と手書きの比較理由を点検する。
 - `node scripts/manage.mjs trace search-citation-coverage --source=3` で出典を使った段落、出来事、判断や再評価の行を取得する。`trace --gaps --kind=abstract --section=反証と終息` で要旨までの段落に絞って再読できる。[記述と出典を照合する](docs/research-tools.md#記述と出典を照合する)。同じ段落にある番号を全ての文に適用しない。
@@ -40,6 +41,6 @@
 5. 具体的な比較理由を「関連事件」に片側だけ書く。逆リンクと自動推薦はビルドに任せる。自動候補をそのまま根拠にしない。`node scripts/manage.mjs link 元slug 先slug "比較理由"` はプレビュー。内容を確認して末尾に `--write` を付けると元の記事に追記する。手作業の編集も可能。
 6. `node scripts/manage.mjs check` と `git diff --check` を実行し、原稿と出典の差分を読む。新規ファイルも確認する。`_site/` と生成索引を手で編集・コミットしない。公開の範囲は依頼に従う。
 
-500件以降の新規記事を一群として調べたときは[収録回と日付](docs/research-tools.md#再調査の記録を使う)を付ける。既存記事を改稿しても収録回は変えない。初回調査から採用した記事は候補IDも記録し、`node scripts/pilot.mjs > docs/collection-pilot.md` と `node scripts/pilot.mjs --review > docs/priority-review.md` で掲載先を更新する。
+500件以降の新規記事を一群として調べたときは[収録回と日付](docs/research-tools.md#再調査の記録を使う)を付ける。既存記事を改稿しても収録回は変えない。初回調査から採用した記事は候補IDも記録し、`node scripts/pilot.mjs --write` で2つの調査記録の掲載先を更新する。
 
 検索・関連付けの仕様と公開境界は [サイト更新手順](docs/site.md) を参照。
