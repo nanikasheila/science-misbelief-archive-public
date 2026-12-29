@@ -2,6 +2,7 @@
 // tests or the public site. Results are metadata, never a verification verdict.
 import {setTimeout as delay} from 'node:timers/promises';
 import {cleanDoi,doiLiteral,recordKeys,sourceIndex,uniq} from './identity.mjs';
+import {japanEndpoint,searchJapan} from './japan.mjs';
 
 const europe='https://www.ebi.ac.uk/europepmc/webservices/rest/search';
 const crossref='https://api.crossref.org/works';
@@ -85,10 +86,12 @@ function retryWait(value,attempt) {
   const ms=/^\d+$/.test(raw)?Number(raw)*1000:Date.parse(raw)-Date.now();
   return Number.isNaN(ms)?3000*2**attempt:Math.max(1000,ms);
 }
-export async function readJSON(url,{request=fetch,pause=delay}={}) {
+export const readJSON=(url,options)=>readMetadata(url,options,false);
+export async function readMetadata(url,{request=fetch,pause=delay}={},search=true) {
   const target=new URL(url);
+  const catalogue=search&&japanEndpoint(target);
   if (target.protocol!=='https:' || target.username || target.password ||
-    !((target.origin===new URL(europe).origin&&target.pathname===new URL(europe).pathname) ||
+    !(catalogue||(target.origin===new URL(europe).origin&&target.pathname===new URL(europe).pathname) ||
       (target.href.startsWith(citationRoot)&&citationId(target.href.slice(citationRoot.length))&&String(url)===target.href) ||
       (target.href.startsWith(pubmedSummary)&&String(url)===target.href&&
        /^[1-9]\d{0,9}(?:,[1-9]\d{0,9}){0,79}$/.test(target.href.slice(pubmedSummary.length))) ||
@@ -98,10 +101,11 @@ export async function readJSON(url,{request=fetch,pause=delay}={}) {
     throw new Error('unexpected bibliography endpoint');
   for(let attempt=0;attempt<3;attempt++) {
     const r=await request(target,{redirect:'error',signal:AbortSignal.timeout(20000),
-      headers:{accept:'application/json','user-agent':'ScienceMisbeliefArchive/1.0 (https://github.com/nanikasheila/science-misbelief-archive-public)'}});
+      headers:{accept:catalogue==='jstage'?'application/atom+xml, application/xml, text/xml':'application/json',
+        'user-agent':'ScienceMisbeliefArchive/1.0 (https://github.com/nanikasheila/science-misbelief-archive-public)'}});
     if(attempt<2 && (r.status===429||r.status===503)) {
       await r.body?.cancel();
-      const wait=retryWait(r.headers.get('retry-after'),attempt);
+      const wait=Math.max(catalogue?3100:0,retryWait(r.headers.get('retry-after'),attempt));
       if (wait>20000) throw new Error('HTTP '+r.status+' (retry later)');
       await pause(wait);
       continue;
@@ -117,7 +121,8 @@ export async function readJSON(url,{request=fetch,pause=delay}={}) {
       if (length>12*1024*1024) throw new Error('metadata response too large');
       parts.push(part);
     }
-    return JSON.parse(Buffer.concat(parts).toString('utf8'));
+    const data=Buffer.concat(parts).toString('utf8');
+    return catalogue==='jstage'?data:JSON.parse(data);
   }
 }
 const epUrl=(query,n)=>europe+'?'+new URLSearchParams({query,
@@ -128,7 +133,7 @@ async function searchEurope(request,query,limit) {
   return d.resultList.result.map(europeRecord);
 }
 const errorText=e=>e.message+(e.cause?.code?' ('+e.cause.code+')':'');
-export async function collectOnline(query,providers,limit,request=readJSON) {
+export async function collectOnline(query,providers,limit,request=readMetadata) {
   if (typeof query!=='string'||!query.trim()||query.length>450||/[\u0000-\u001f]/.test(query)||
       !Number.isInteger(limit)||limit<1||limit>30) throw new Error('検索語または取得件数を確認してください');
   const records=[],errors=[];
@@ -139,6 +144,8 @@ export async function collectOnline(query,providers,limit,request=readJSON) {
         const d=await request(crossref+'?'+new URLSearchParams({'query.bibliographic':query,rows:String(limit)}));
         if(!Array.isArray(d.message?.items)) throw new Error('invalid Crossref response');
         records.push(...d.message.items.map(crossrefRecord));
+      } else if(provider==='jstage'||provider==='kokkai') {
+        records.push(...await searchJapan(request,provider,query,limit));
       } else throw new Error('unknown provider');
     } catch(e) { errors.push({provider,message:errorText(e)}); }
   }

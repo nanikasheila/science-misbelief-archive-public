@@ -93,7 +93,25 @@ node scripts/manage.mjs collect --from=europepmc "TITLE:(marshmallow test)"
 node scripts/manage.mjs collect --from=crossref "planetary canals"
 ```
 
-検索語は指定した書誌サービスに送る。公開可能な検索語を使う。既定は両方を検索し、各サービスから最大6件を取得する。`--limit` は各1〜30件。Europe PMCはPubMed由来の書誌、Crossrefは登録書誌を検索する。取得結果の `hasAbstract` は要旨データがあるかを表す。概要や本文を実際に読んだ範囲は編集時に記録する。
+検索語は指定したサービスに送る。公開可能な検索語を使う。既定の `both` はEurope PMCとCrossrefを検索し、各サービスから最大6件を取得する。`--limit` は各1〜30件。Europe PMCはPubMed由来の書誌、Crossrefは登録書誌を検索する。取得結果の `hasAbstract` は要旨データがあるかを表す。概要や本文を実際に読んだ範囲は編集時に記録する。
+
+### 日本語の論文と国会会議録
+
+どちらも明示したときだけ、一度に1サービスに問い合わせる。サイトのビルド・閲覧・テストでは問い合わせない。結果は端末に表示し、記事も確認状態も変更しない。
+
+| コマンド | 検索対象と照合範囲 |
+| --- | --- |
+| `node scripts/manage.mjs collect --from=jstage "四日市公害を顧みて"` | 論文題名の部分一致。J-STAGEで雑誌・巻・号・記事IDが同じなら、表示言語や書誌・PDFの違いをまたいで既存の出典を探す。DOIは取得できた場合に限り使う |
+| `node scripts/manage.mjs collect --from=kokkai "上野駅 地下水位"` | 発言中の語。半角スペースで区切ると両方を含む発言を新しい順に取得。発言番号・発言者・日付・会議名と、空白を整えた短い手掛かり `excerpt` を返す。隣の発言は別の資料として扱う |
+
+出力の `attribution` に提供元と利用条件へのリンクが入る。`items[].checkExisting` の `sources` が既存記事の出典番号。同じ資料で別の問いを調べる場合もある。発言者が質問側か答弁側か、原論文か回顧か、訂正の有無と本文を別途確かめる。取得できなかったときは `errors` に理由が入る。該当なしと区別する。
+
+`出典の記述に同じ識別子` は、出典欄に書かれたDOIなどとの一致。撤回通知に記載された原論文のDOIのように、リンク先と別の資料のことがある。重複確認の手掛かりにだけ使い、リンク先の別番号として出典監視に渡さない。
+
+- [Powered by J-STAGE](https://www.jstage.jst.go.jp/)　[J-STAGE WebAPI利用規約](https://www.jstage.jst.go.jp/static/pages/WebAPI/-char/ja)を確認する。営利利用には事前申請と承認が必要。検索結果を機械可読な状態でサーバーやクラウドに24時間以上保存・キャッシュできない。結果のJSONを保存・コミットせず、掲載する情報はリンク先の資料を直接読んで記述する。
+- [国立国会図書館 国会会議録検索システム](https://kokkai.ndl.go.jp/)の[検索用API・利用条件](https://kokkai.ndl.go.jp/api.html)を確認する。同時照会を避け、応答後に数秒空ける。`monitor --web` は記事が参照した発言だけを発言IDで再確認する。
+
+### 手元の候補を照合する
 
 手元にある資料を調べる場合は、標準入力でJSONオブジェクトまたは配列を渡す。通信は発生しない。題名または有効な識別子を少なくとも一つ記す。`aliases`、`topic`、`urls` を追加できる。
 

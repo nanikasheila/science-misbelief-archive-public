@@ -51,7 +51,7 @@
 
 1. 〔総説・論評本文〕Y. Sugiyama、A. Seita（2013年）、[Kanehiro Takaki and the control of beriberi in the Japanese Navy](https://pmc.ncbi.nlm.nih.gov/articles/PMC3725862/)。両艦の航海、食事と発症者・死者、ビタミンB1についての記述。
 2. 〔原資料〕高木兼寛（1906年）、[On the preservation of health amongst the personnel of the Japanese Navy and Army, Lecture II](https://www.jameslindlibrary.org/wp-data/uploads/2014/07/Takaki_K_1906.pdf)。『Lancet』掲載の本人の講演。1452〜1453頁で海軍内の反応、報告の文言、食事の変更を確認。
-3. 〔総説・論評本文〕山崎洋次（2008年）、[明治を駆けた麦飯男爵](https://www.jstage.jst.go.jp/article/jaem/28/7/28_7_873/_pdf/-char/ja)。876〜877頁の表1と本文で実数と延べ数、食事の内容、麦の採用を照合。
+3. 〔総説・論評本文〕山崎洋次（2008年）、[明治を駆けた麦飯男爵](https://www.jstage.jst.go.jp/article/jaem/28/7/28_7_873/_pdf/-char/ja)。DOI 10.11231/jaem.28.873。876〜877頁の表1と本文で実数と延べ数、食事の内容、麦の採用を照合。
 4. 〔要旨〕A. Hawk（2006年）、[The great disease enemy, Kak’ke (beriberi) and the Imperial Japanese Army](https://europepmc.org/article/MED/16673750)。陸軍と日露戦争について要旨の範囲で参照。
 5. 〔総説・論評本文〕J. P. Vandenbroucke（2012年）、[Adolphe Vorderman’s 1897 study on beriberi](https://www.jameslindlibrary.org/articles/adolphe-vordermans-1897-study-on-beriberi-an-example-of-scrupulous-efforts-to-avoid-bias/)。1897年の報告からの訳出箇所、米の分類と発症記録を照合した順序、別の病因をめぐる議論。
 

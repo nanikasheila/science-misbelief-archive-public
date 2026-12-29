@@ -12,11 +12,14 @@ const sources=[
   ['www.mext.go.jp',/^(?:\/a_menu\/jinzai\/fusei\/|\/b_menu\/houdou\/\d\d\/\d\d\/__icsFiles\/afieldfile\/\d{4}\/\d\d\/\d\d\/[\d_]+\.pdf$)/],
   ['www.caa.go.jp',/^\/(?:notice|policies)\//],
   ['www.jma.go.jp',/^\/jma\//],
-  ['www.data.jma.go.jp',/^\/(?:eqev\/data\/gaikyo\/monthly\/\d{6}\/\d{6}monthly\.pdf|env\/ozonehp\/(?:diag_o3hole_\d{4}\.html|report(\d{4})\/o3assessment\1\.pdf))$/],
+  ['www.data.jma.go.jp',/^\/(?:eqev\/data\/gaikyo\/monthly\/\d{6}\/\d{6}monthly\.pdf|eqev\/data\/study-panel\/eew-hyoka\/t\d\d\/\d{8}_siryou\d+\.pdf|env\/ozonehp\/(?:diag_o3hole_\d{4}\.html|report(\d{4})\/o3assessment\1\.pdf))$/],
   ['www.isas.jaxa.jp',/^\/topics\/\d{6}\.html$/],
   ['www.env.go.jp',/^\/(?:policy\/hakusyo\/[a-z]\d+\/\d+\.html|en\/focus\/docs\/files\/[\d-]+\.pdf)$/],
   ['nimd.env.go.jp',/^\/english\/qa\/$/],
-  ['www.mhlw.go.jp',/^\/(?:toukei\/saikin\/hw\/jinkou|file\/\d+-[a-zA-Z0-9-]+)\/[\w/-]+\.pdf$/],
+  ['www.mhlw.go.jp',/^\/(?:toukei\/saikin\/hw\/jinkou|toukei\/itiran\/roudou\/monthly\/\d\d\/\d{4}p\/dl|file\/\d+-[a-zA-Z0-9-]+)\/[\w/-]+\.pdf$/],
+  ['www.mlit.go.jp',/^\/(?:(?:mizukokudo\/mizsei|policy\/shingikai)\/content\/\d{9}|road\/ir\/ir-council\/tunnel\/pdf\/\d{6}_houkoku)\.pdf$/],
+  ['www.shugiin.go.jp',/^\/internet\/itdb_housei\.nsf\/html\/housei\/\d{14}\.htm$/],
+  ['laws.e-gov.go.jp',/^\/api\/1\/lawdata\/\d{3}AC\d{10}$/],
   ['www.bousai.go.jp',/^\/jishin\/nankai\/yosoku\/pdf\/[\w-]+\.pdf$/],
   ['www.nihs.go.jp',/^\/tox\/history\.html$/],
   ['www.riken.jp',/^\/en\/news_pubs\/research_news\/pr\/(\d{4})\/\1\d{4}_\d+\/$/],
@@ -35,7 +38,7 @@ const sources=[
   ['ndlsearch.ndl.go.jp',/^\/books\/R\d+-I\d+$/],
   ['www.kyoshin.bosai.go.jp',/^\/ja\/knetascii\/$/],
   ['www.pref.toyama.jp',/^\/documents\/\d+\/[a-z_-]+\d{4}\.pdf$/],
-  ['www.jstage.jst.go.jp',/^\/article\/(?:jjpsy|jaesjb|jhs|oleoscience|bunsekikagaku|yukigoseikyokaishi|membrane)\/(\d+)\/\d+\/\1_[a-zA-Z0-9_.]+\/(?:_pdf(?:\/-char\/ja)?|_article\/-char\/ja\/)$/],
+  ['www.jstage.jst.go.jp',/^\/article\/(?:jjpsy|jaesjb|jaem|jjseg1960|jriet1972|seikatsueisei1957|jhs|oleoscience|bunsekikagaku|yukigoseikyokaishi|membrane)\/(\d+)\/\d+\/\1_[a-zA-Z0-9_.]+\/(?:_pdf(?:\/-char\/ja)?|_article\/-char\/ja\/)$/],
   ['jtsb.mlit.go.jp',/^\/(?:railway|aircraft|ship|jtsb|kaisetsu|fukuchiyama)\//],
   ['kokkai.ndl.go.jp',/^\/txt\/[A-Z0-9]+\/\d+\/?$/i],
   ['www.bpo.gr.jp',/^\/(?:wordpress\/wp-content\/themes\/codex\/pdf\/kensyo\/determination\/\d{4}\/\d+\/dec\/\d+\.pdf)?$/],
@@ -284,7 +287,9 @@ function archiveListing(bytes,id,required) {
 }
 async function inspect(url,request,required) {
   // Older scanned reports can take longer to transfer. Keep the byte cap.
-  const pdf=/\.pdf(?:$|\?)/i.test(url)||['https://iiif.wellcomecollection.org/pdf/',
+  const law=url.startsWith('https://laws.e-gov.go.jp/api/1/lawdata/');
+  const pdf=/\.pdf(?:$|\?)/i.test(url)||(url.startsWith('https://www.jstage.jst.go.jp/')&&url.includes('/_pdf'))||
+    ['https://iiif.wellcomecollection.org/pdf/',
     'https://www.fsc.go.jp/fsciis/','https://publikationen.bibliothek.kit.edu/',
     'https://edepot.wur.nl/'].some(prefix=>url.startsWith(prefix));
   const sheet=url.startsWith('https://files.ontario.ca/')&&url.endsWith('.xlsx');
@@ -301,7 +306,8 @@ async function inspect(url,request,required) {
   const ndl=url.startsWith('https://kokkai.ndl.go.jp/api/speech?');
   const trialId=url.startsWith('https://clinicaltrials.gov/api/v2/studies/')?url.split('/').at(-1):null;
   const documentTypes=['application/pdf','text/html','application/xhtml+xml','text/plain'];
-  const valid=trialId||archive?mime==='application/json':sheet?mime===spreadsheetType:documentTypes.includes(mime);
+  const valid=trialId||archive?mime==='application/json':sheet?mime===spreadsheetType:
+    law?['application/xml','text/xml'].includes(mime):documentTypes.includes(mime);
   if(!ndl&&!valid) {
     await r.body.cancel();
     return {status,state:'unexpected-type',mime};
@@ -330,6 +336,11 @@ async function inspect(url,request,required) {
     return {status,state:'retrieved',mime,bytes:length,sha256:hash.digest('hex'),trial};
   }
   const header=bytes.subarray(0,ndl?bytes.length:16000).toString('utf8');
+  // The legal text API also returns XML and HTTP 200 for some lookup errors.
+  if(law&&(!header.includes('<Code>0</Code>')||!header.includes('<LawFullText>')||
+      !header.includes('<LawId>'+url.split('/').pop()+'</LawId>'))) {
+    return {status,state:'unexpected-content',mime};
+  }
   if (ndl) {
     const record=JSON.parse(header)?.speechRecord?.[0];
     if (!record?.speech || record.speechID!==new URL(url).searchParams.get('speechID')) return {status,state:'unexpected-content',mime};
@@ -404,16 +415,17 @@ export async function monitorReports(cases,{request=fetch,pause=delay,previous=n
       continue;
     }
     const host=new URL(url).hostname;
-    const wait=(host==='arxiv.org'?3100:1100)-(Date.now()-(hostTimes.get(host)??0));
+    const spacing=['arxiv.org','kokkai.ndl.go.jp'].includes(host)?3100:1100;
+    const wait=spacing-(Date.now()-(hostTimes.get(host)??0));
     if(wait>0) await pause(wait);
     let check;
     if(blocked.has(host)) check={state:'deferred'};
     else {
-      hostTimes.set(host,Date.now());
       try {
         check=await inspect(url,request,required);
         if([429,503].includes(check.status)) blocked.add(host);
       } catch(e) { check={state:'unverified',message:e.name}; }
+      hostTimes.set(host,Date.now());
       check.checkedAt=new Date().toISOString();
     }
     const old=saved??observation(prior?.lastRetrieved);

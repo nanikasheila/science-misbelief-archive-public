@@ -1,7 +1,7 @@
 // Bibliographic identifiers and local duplicate suggestions. These are review
 // leads. One source can cover several cases, and several URLs can be one work.
 import finder from '../site/finder.js';
-import {plain} from './archive.mjs';
+import {markdownLink,plain} from './archive.mjs';
 import {publicationSources} from './publications.mjs';
 
 // Some Wiley DOIs include a Serial Item and Contribution Identifier.
@@ -65,6 +65,12 @@ export function sourceKey(raw) {
   }
   u.hash='';
   for (const key of [...u.searchParams.keys()]) if (/^(utm_.*|gclid|fbclid)$/i.test(key)) u.searchParams.delete(key);
+  // The language of the J-STAGE interface and the PDF/abstract view can
+  // differ for one work. Keep the journal, volume, issue and article ID.
+  if (host==='www.jstage.jst.go.jp'&&!u.port&&!u.search) {
+    const item=u.pathname.match(/^(\/article\/[\w.-]+\/[\w.-]+\/[\w.-]+\/[\w.-]+)\/_(?:article|pdf|html)(?:\/-char\/(?:en|ja))?\/?$/);
+    if(item) return 'url:https://www.jstage.jst.go.jp'+item[1]+'/_article';
+  }
   u.searchParams.sort();
   return 'url:'+u.href;
 }
@@ -77,6 +83,23 @@ const publisherPaths=new Map([
   ['www.frontiersin.org',[/^\/journals\/[\w-]+\/articles\/(10\.3389\/[^/]+)(?:\/full)?\/?$/i]],
   ['onlinelibrary.wiley.com',[/^\/doi\/(?:pdf\/|full\/|abs\/)?(10\.1111\/[^/]+)\/?$/i]]
 ]);
+export function printedIdentifiers(description) {
+  const out=[];
+  // A PubMed link can be accompanied by an explicitly printed DOI. Preserve
+  // both angle brackets in older Wiley records and skip URL destinations.
+  const text=description.replace(markdownLink,'$1').normalize('NFKC');
+  const doi=/\b10\.\d{4,9}\/[\w./():;+%<>-]+/gi;
+  const other=/\b(?:PMID\s*:?\s*\d+|PMC\d+|NCT\d{8}|arxiv\s*:?\s*(?:\d{4}\.\d{4,5}|[a-z.-]+\/\d{7})(?:v\d+)?)\b/gi;
+  for(const [id] of text.matchAll(other)) out.push(id);
+  for(const [id] of text.matchAll(doi)) {
+    let value=id.replace(/[.;]+$/,'');
+    if(value.endsWith(')')&&value.split(')').length>value.split('(').length) value=value.slice(0,-1);
+    if(value.endsWith('>')&&!value.includes('<')) value=value.slice(0,-1);
+    out.push(value);
+  }
+  return out;
+}
+
 export function recordKeys(row) {
   const doi=cleanDoi(row.doi);
   const urls=Array.isArray(row.urls)?row.urls:[];
@@ -108,6 +131,17 @@ const longEnough=s=>s.length>=(/^[a-z0-9]+$/.test(s)?8:4);
 export function matchCandidates(cases,records,table) {
   const index=sourceIndex(cases);
   const papers=sourceIndex(publicationSources(cases));
+  // A notice can name a different article in its description. A printed
+  // identifier is a lead, never an alias for a URL or a monitoring target.
+  const printed=new Map();
+  for(const c of cases) for(const ref of c.references) {
+    const direct=new Set(ref.urls.map(finder.identifier));
+    for(const id of uniq(printedIdentifiers(ref.description).map(finder.identifier))) {
+      if(direct.has(id)) continue;
+      if(!printed.has(id)) printed.set(id,[]);
+      printed.get(id).push({slug:c.slug,number:ref.number});
+    }
+  }
   const byId=new Map(cases.map(c=>[c.slug,c]));
   const prepared=cases.map(c=>{
     const title=key(c.title),aliases=c.aliases.map(key);
@@ -133,6 +167,9 @@ export function matchCandidates(cases,records,table) {
     }
     for(const id of keys) for(const {slug,number} of index.get(id)??[]) add(slug,'同一出典の識別子',100,number);
     for(const id of keys) for(const {slug,number} of papers.get(id)??[]) add(slug,'論文別の記録と識別子が一致',100,null,number);
+    for(const id of uniq(keys.map(k=>finder.identifier(k.startsWith('url:')?k.slice(4):k)))) {
+      for(const {slug,number} of printed.get(id)??[]) add(slug,'出典の記述に同じ識別子',89,number);
+    }
     const alternate=uniq(keys.flatMap(k=>table?.get(k)??[])).filter(id=>!keys.includes(id));
     for(const id of alternate) {
       for(const {slug,number} of index.get(id)??[]) add(slug,'出典の書誌上の別番号が一致',98,number);

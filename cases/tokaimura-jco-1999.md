@@ -58,7 +58,7 @@
 1. 〔公的調査報告〕IAEA (1999). *Report on the Preliminary Fact Finding Mission Following the Accident at the Nuclear Fuel Processing Facility in Tokaimura, Japan*. IAEA-TOAC. [公式PDF](https://www-pub.iaea.org/MTCD/publications/PDF/TOAC_web.pdf)。施設・規制の説明と、認可工程／社内手順／実作業の相違、初期対応を確認。暫定調査である。
 2. 〔公的総括資料〕[原子力委員会「平成15年版 原子力白書」第1章2「国民の信頼回復を目指して」](https://www.aec.go.jp/kettei/hakusho/2003/pdf/12.pdf)。19〜20頁。事故時の状況把握の遅れ、防災体制の見直し、保安検査、教育と申告制度に関する記述を確認。
 3. 〔公的総括資料〕IAEA (2012). *Lessons Learned from the Response to Radiation Emergencies (1945–2010)*. [公式PDF](https://pub.iaea.org/MTCD/Publications/PDF/EPR-Lessons%20learned%202012_web.pdf)。Tokaimura事例の医療転帰、印刷頁64（PDF 76ページ）を確認。全事故・全頁の確認ではない。
-4. 〔総説・論評本文〕[住田健二「IAEA版JCO臨界事故調査報告」（日本原子力学会誌、2009年）](https://www.jstage.jst.go.jp/article/jaesjb/51/11/51_834/_pdf/-char/ja)。834〜835頁。後年の報告書が公開されるまでの経緯、当時の掲載先と章構成を確認。
+4. 〔総説・論評本文〕[住田健二「IAEA版JCO臨界事故調査報告」（日本原子力学会誌、2009年）](https://www.jstage.jst.go.jp/article/jaesjb/51/11/51_834/_pdf/-char/ja)。DOI 10.3327/jaesjb.51.11_834。834〜835頁。後年の報告書が公開されるまでの経緯、当時の掲載先と章構成を確認。
 
 ## 留保・未確認事項（Limitations）
 

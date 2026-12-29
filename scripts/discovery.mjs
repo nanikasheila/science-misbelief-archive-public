@@ -1,6 +1,6 @@
 import {classify} from './presentation.mjs';
-import {links,markdownLink,plain} from './archive.mjs';
-import {sourceKey} from './identity.mjs';
+import {links,plain} from './archive.mjs';
+import {printedIdentifiers,sourceKey} from './identity.mjs';
 import finder from '../site/finder.js';
 
 export {plain};
@@ -25,18 +25,7 @@ export function identifierLinks(article,table,indirect=new Set()) {
   for(const r of article.references) {
     const target='source-'+r.number;
     for(const href of r.urls) url(href,target);
-    // A PubMed link can be accompanied by an explicitly printed DOI. Preserve
-    // both angle brackets in older Wiley records and skip URL destinations.
-    const text=r.description.replace(markdownLink,'$1').normalize('NFKC');
-    const doi=/\b10\.\d{4,9}\/[\w./():;+%<>-]+/gi;
-    const other=/\b(?:PMID\s*:?\s*\d+|PMC\d+|NCT\d{8}|arxiv\s*:?\s*(?:\d{4}\.\d{4,5}|[a-z.-]+\/\d{7})(?:v\d+)?)\b/gi;
-    for(const [id] of text.matchAll(other)) index(id,target);
-    for(const [id] of text.matchAll(doi)) {
-      let value=id.replace(/[.;]+$/,'');
-      if(value.endsWith(')')&&value.split(')').length>value.split('(').length) value=value.slice(0,-1);
-      if(value.endsWith('>')&&!value.includes('<')) value=value.slice(0,-1);
-      index(value,target);
-    }
+    for(const id of printedIdentifiers(r.description)) index(id,target);
   }
   for(const p of article.publications?.items??[]) {
     url(p.url,'paper-'+p.number);

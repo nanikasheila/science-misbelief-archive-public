@@ -53,8 +53,8 @@
 
 1. 〔原資料〕島本虎三（1967年10月11日）[衆議院産業公害対策特別委員会での派遣報告](https://kokkai.ndl.go.jp/txt/105604381X00419671011/2)。三重県での調査と高濃度の頻度。
 2. 〔原資料〕吉田克巳（1974年5月10日）[参議院公害対策及び環境保全特別委員会での参考人陳述](https://kokkai.ndl.go.jp/txt/107214205X01019740510/2)。面積比、K値規制の限界と総量規制の考え方。
-3. 〔原著本文〕中島忠雄（1976年）[四日市地域における大気拡散計算法について―硫黄酸化物―](https://www.jstage.jst.go.jp/article/jriet1972/5/4/5_4_307/_pdf/-char/ja)。307頁の磯津地区の年平均値、総量規制の時期と対象。
-4. 〔総説・論評本文〕吉田克己（1997年）[四日市公害を顧みて](https://www.jstage.jst.go.jp/article/seikatsueisei1957/41/3/41_3_83/_pdf/-char/ja)。89頁、総量規制の実施に携わった立場からの回顧。
+3. 〔原著本文〕中島忠雄（1976年）[四日市地域における大気拡散計算法について―硫黄酸化物―](https://www.jstage.jst.go.jp/article/jriet1972/5/4/5_4_307/_pdf/-char/ja)。DOI 10.5956/jriet.5.4_307。307頁の磯津地区の年平均値、総量規制の時期と対象。
+4. 〔総説・論評本文〕吉田克己（1997年）[四日市公害を顧みて](https://www.jstage.jst.go.jp/article/seikatsueisei1957/41/3/41_3_83/_pdf/-char/ja)。DOI 10.11468/seikatsueisei1957.41.83。89頁、総量規制の実施に携わった立場からの回顧。
 5. 〔原著本文〕Guoら（2008年）[Mortality and life expectancy of Yokkaichi Asthma patients, Japan](https://pmc.ncbi.nlm.nih.gov/articles/PMC2311286/)。登録患者と三重県全体の比較、追跡期間。
 
 ## 留保・未確認事項（Limitations）

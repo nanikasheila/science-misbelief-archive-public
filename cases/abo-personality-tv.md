@@ -48,7 +48,7 @@
 ## 出典（Sources）
 
 1. 〔原資料〕放送倫理・番組向上機構（BPO）放送と青少年に関する委員会（2004年12月8日）、[「血液型を扱う番組」に対する要望](https://www.bpo.gr.jp/?p=5125)。要望本文と委員会の検討経緯を確認。
-2. 〔原著本文〕縄田健悟（2014年）、[血液型と性格の無関連性――日本と米国の大規模社会調査を用いた実証的論拠――（PDF）](https://www.jstage.jst.go.jp/article/jjpsy/85/2/85_85.13016/_pdf/-char/ja)。『心理学研究』85巻148〜156頁の集計、効果量と繰り返し検定の検討を確認。
+2. 〔原著本文〕縄田健悟（2014年）、[血液型と性格の無関連性――日本と米国の大規模社会調査を用いた実証的論拠――（PDF）](https://www.jstage.jst.go.jp/article/jjpsy/85/2/85_85.13016/_pdf/-char/ja)。DOI 10.4992/jjpsy.85.13016。『心理学研究』85巻148〜156頁の集計、効果量と繰り返し検定の検討を確認。
 3. 〔要旨〕Tsuchimine S et al. (2015), ABO Blood Type and Personality Traits in Healthy Japanese Subjects. [Europe PMC](https://europepmc.org/article/MED/25978647)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）

@@ -51,7 +51,7 @@
 
 1. 〔総説・論評本文〕T. W. LeBaron ほか（2022年）、[Electrolyzed–Reduced Water: Review I. Molecular Hydrogen Is the Exclusive Agent Responsible for the Therapeutic Effects](https://pmc.ncbi.nlm.nih.gov/articles/PMC9738607/)。PMC公開版で要旨、電解水の呼び名、第4.2節の核磁気共鳴と茶の実演に関する議論を確認。
 2. 〔原著本文〕[内野敏剛ほか「電場水の物理的性質」（九州大學農學部學藝雜誌、1999年、61〜67頁）](https://catalog.lib.kyushu-u.ac.jp/opac_download_md/23633/p061.pdf)。原水や処理の違いと、酸素17の核磁気共鳴信号の半値幅をpH別に検討した結果と要約を確認。
-3. 〔原著本文〕[A. Hiraoka ほか、Studies on the Physicochemical Properties and Existence of Water Products (as Drinks) Advertised as Having Smaller Cluster Sizes of H₂O Molecules than Those of Regular Water（2010年）](https://www.jstage.jst.go.jp/article/jhs/56/6/56_6_717/_pdf)。717〜720頁で日本国内の入手先、試料と対照、比較した物性、気圧や基準試料についての留保を確認。
+3. 〔原著本文〕[A. Hiraoka ほか、Studies on the Physicochemical Properties and Existence of Water Products (as Drinks) Advertised as Having Smaller Cluster Sizes of H₂O Molecules than Those of Regular Water（2010年）](https://www.jstage.jst.go.jp/article/jhs/56/6/56_6_717/_pdf)。DOI 10.1248/jhs.56.717。717〜720頁で日本国内の入手先、試料と対照、比較した物性、気圧や基準試料についての留保を確認。
 
 ## 留保・未確認事項（Limitations）
 

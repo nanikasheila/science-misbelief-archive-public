@@ -3,6 +3,7 @@ import {join} from 'node:path';
 import {loadArchive} from './archive.mjs';
 import {matchCandidates,recordKeys,sourceKey} from './identity.mjs';
 import {collectOnline,monitor,noticeCounts} from './literature.mjs';
+import {credits} from './japan.mjs';
 import {citations} from './citations.mjs';
 import {retractions} from './retractions.mjs';
 import {monitorReports} from './check-reports.mjs';
@@ -14,7 +15,9 @@ import {verifyIdentifiers} from './verify-identifiers.mjs';
 import {maturity} from './maturity.mjs';
 
 export const researchCommands=['collect','citations','gaps','monitor','identifiers','retractions','review','maturity'];
-export const researchHelp=`  collect <語句> [--from=both|europepmc|crossref] [--limit=6]  公開書誌から候補を収集
+export const researchHelp=`  collect <語句> [--from=both|europepmc|crossref|jstage|kokkai] [--limit=6]  公開資料から候補を収集
+  collect --from=jstage <題名の一部>  J-STAGEの論文（営利利用は要事前承認、利用条件は docs/research-tools.md）
+  collect --from=kokkai <発言中の語句>  国会会議録の発言（連続照会は数秒空ける）
   collect --stdin                JSONの候補と出典を既存記事と比較（通信なし）
   citations <DOI|pmid:番号> [--since=年] [--until=年] [--limit=10] [--offset=0] [--baseline]  引用した研究を探す
   gaps --stdin                   候補の分野と比較軸を照合し、未収録の組み合わせを抽出
@@ -163,11 +166,12 @@ export async function research(root,command,args,{stream=process.stdin,...servic
       result={records:parseCandidates(await inputJSON(stream)),errors:[]};
     } else {
       const source=options.from??'both';
-      requireValue(['both','crossref','europepmc'].includes(source)&&positionals.length,researchHelp);
+      requireValue(['both','crossref','europepmc','jstage','kokkai'].includes(source)&&positionals.length,researchHelp);
       result=await collectOnline(positionals.join(' '),source==='both'?['europepmc','crossref']:[source],options.limit??6,services.request);
     }
     const items=matchCandidates(archive.cases,result.records,readTable(root));
     return {guidance:'書誌の一致は重複の手掛かりです。各記事が扱う主張・年代・対象を確認してください。原稿や状態は変更しません。',
+      ...(Object.hasOwn(credits,options.from)?{attribution:credits[options.from]}:{}),
       count:items.length,errors:result.errors,conflicts:result.conflicts??[],items};
   }
   if(command==='monitor') {
