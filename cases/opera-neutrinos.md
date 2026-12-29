@@ -45,6 +45,7 @@ OPERAは2011年、CERNから約730 km離れたGran Sassoへ届くニュートリ
 ## 関連事件（Related Cases）
 
 - [BICEP2](bicep2-dust.md): 信号の検出と、その原因の帰属を分ける。
+- [波の山と情報の到着](fast-light-information.md) — 受信機が記号を区別できる時刻を測り、山の到着時刻と比べた。
 - [メタマテリアル超光速の未検証候補](metamaterial-superluminal-misunderstanding.md): 名称が似ても別事件であり、候補をOPERAで置換しない。
 
 ## 出典（Sources）

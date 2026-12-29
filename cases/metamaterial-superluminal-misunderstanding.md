@@ -25,7 +25,7 @@
 
 本候補の反証・訂正・報道の収束は未確認。負の屈折率、異常分散、トンネル効果を用いる異なる研究を一つの事件にまとめない。
 
-時期と材料が近いLuoらの2006年論文[2]を照合した。異方性メタマテリアル内での群速度を理論的に調べ、波束のピークは情報を運ばないと明記し、結晶を使う測定を提案している。実測による超光速通信の発表でも、その報道を訂正した文書でもない。
+Luoらの2006年論文[2]に出てくる「光速の1.424倍」は、異方性メタマテリアル内を進む波の山についての計算値だ。図3で0.094ナノ秒の間に山が移る様子から速さを求め、式（7）の群速度と比べている。著者らはこの山が情報を運ぶわけではないと記し、結晶で確かめる実験を提案した。通信の速さを測った数値としては使えない。
 
 Ziolkowskiの2001年論文では著者自身が、設計した媒質で因果律に反せず超光速の情報交換が可能だと主張した。[3] 2003年には同氏らが理論と数値計算でモデルを提示し、実験による確認を提案した。[4] これに対しTretyakovは、瞬時の応答が必要なので線形の受動材料として実現できないと論じた。[5] 著者の応答の書誌もある。[6] 研究者間でモデルの実現可能性が争われたことと、報道機関が実測値の解釈を訂正したことは別の主張である。
 
@@ -39,13 +39,14 @@ Ziolkowskiの2001年論文では著者自身が、設計した媒質で因果律
 
 ## 関連事件（Related Cases）
 
+- [波の山と情報の到着](fast-light-information.md) — 別の媒質で、受信者が0と1を判別できる時刻を直接比べた実験。
 - [エーテル仮説](ether-luminiferous.md) — 理論で定義する物理量と測定。
 - [火星運河仮説](mars-canals.md) — 観察結果と解釈の切り分け。
 
 ## 出典（Sources）
 
 1. 〔要旨〕Yang, Z. et al. (2013). *Physical mechanism and information velocity of fast light*. Physical Review A 87, 023801. [DOI・公開要旨](https://doi.org/10.1103/PhysRevA.87.023801)。背景となる一次資料。波形のピークと信号速度に関する公開要旨を確認。本候補の時期・材料・報道を同定する資料ではない。
-2. 〔要旨〕Luo, H. et al. (2006), [Superluminal group velocity in an anisotropic metamaterial](https://iopscience.iop.org/article/10.1209/epl/i2006-10046-4), Europhysics Letters 74, 1081。出版社の公開要旨で計算の対象と実験の提案を確認。
+2. 〔原著本文〕Luo, H. et al. (2006), [Superluminal group velocity in an anisotropic metamaterial](https://arxiv.org/pdf/physics/0601035v2), Europhysics Letters 74, 1081。著者公開版第2版の第III節、図3と式（7）、第IV節。[掲載誌](https://iopscience.iop.org/article/10.1209/epl/i2006-10046-4)。
 3. 〔要旨〕Ziolkowski RW. (2001), Superluminal transmission of information through an electromagnetic metamaterial. [Europe PMC](https://europepmc.org/article/MED/11308965)。収載要旨で著者自身の主張を確認。
 4. 〔要旨〕Ziolkowski RW, Cheng CY. (2003), Existence and design of trans-vacuum-speed metamaterials. [Europe PMC](https://europepmc.org/article/MED/14525138)。収載要旨で数値計算と今後の実験の区別を確認。
 5. 〔要旨〕Tretyakov SA. (2004), Comment on "Existence and design of trans-vacuum-speed metamaterials". [Europe PMC](https://europepmc.org/article/MED/15697567)。収載要旨と対象論文の書誌を確認。
@@ -61,3 +62,4 @@ Ziolkowskiの2001年論文では著者自身が、設計した媒質で因果律
 - 2026-12-25 類似する研究者自身の主張と、後続の数値モデルをめぐる批判・応答を確認。旧稿のいう測定、報道、訂正の組合せは依然未同定。[3][4][5][6]
 - 2026-12-29 2006年の実測論文を要旨で確認。位相と波形のピークの到着を比べた測定には該当するが、超光速での通信を伝えた報道とその訂正は特定できていない。[7]
 - 2026-12-29 同論文の大学公開版で、著者自身が負の群速度と因果律は両立すると説明していたことを確認した。[7]
+- 2026-12-29 Luoらの公開原稿で図と式を確認。1.424倍は理論上の群速度であり、通信の実測値とする根拠はなかった。[2]
