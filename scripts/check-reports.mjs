@@ -5,6 +5,10 @@ import {createHash} from 'node:crypto';
 import {setTimeout as delay} from 'node:timers/promises';
 
 const sources=[
+  ['www.nature.com',/^\/articles\/(?:s\d{5}-\d{3}-\d{4,5}-[a-z0-9]|nature\d+|news\d{6}-\d+|\d{8}|\d{6}[a-z]\d?)(?:\.pdf)?$/],
+  ['static-content.springer.com',/^\/esm\/art%3A10\.1038%2Fs(\d{5})-0(\d{2})-0([1-9]\d{3})-[a-z0-9]\/MediaObjects\/\1_20\2_\3_MOESM[1-9]\d?_ESM\.pdf$/],
+  ['nzmj.org.nz',/^\/media\/pages\/journal\/vol-\d+-no-\d+\/([a-z0-9-]+)\/[a-f0-9]{10}-\d{10}\/\1\.pdf$/],
+  ['www.ices.on.ca',/^\/publications\/journal-articles\/[a-z0-9-]+\/$/],
   ['www.darwinproject.ac.uk',/^\/view\/letters\/DCP-LETT-\d+$/],
   ['darwin-online.org.uk',/^\/content\/contentblock$/],
   ['people.wku.edu',/^\/charles\.smith\/wallace\/S\d+\.htm$/],
@@ -79,7 +83,7 @@ const sources=[
   ['www.osha.gov',/^\/(?:laws-regs\/federalregister\/\d{4}-\d\d-\d\d|publications\/hib\d+)$/],
   ['www.cdc.gov',/^\/(?:mmwr\/preview\/mmwrhtml\/\d+\.htm|mmwr\/PDF\/wk\/mm\d{4}\.pdf|vaccine-safety\/historical-concerns\/index\.html|niosh\/bulletin\/\d{4}\/[a-z-]+\.html)$/],
   ['acmelab.yale.edu',/^\/sites\/default\/files\/1996_automaticity_of_social_behavior\.pdf$/],
-  ['www.atsdr.cdc.gov',/^\/toxprofiles\/tp\d+(?:-c\d+)?\.pdf$/],
+  ['www.atsdr.cdc.gov',/^\/(?:toxprofiles\/tp\d+(?:-c\d+)?|toxfaqs\/tfacts\d+)\.pdf$/],
   ['www.accessdata.fda.gov',/^\/cdrh_docs\/pdf(\d\d)\/P\1\d{4}B\.pdf$/],
   ['clinicaltrials.gov',/^\/api\/v2\/studies\/NCT\d{8}$/],
   ['biolincc.nhlbi.nih.gov',/^\/studies\/[a-z0-9_]+\/$/],
@@ -153,7 +157,7 @@ const sources=[
   ['evolution.berkeley.edu',/^\/the-history-of-evolutionary-thought\/[a-z0-9-]+\/[a-z-]+\/$/],
   ['undsci.berkeley.edu',/^\/wp-content\/uploads\/\d{4}\/\d\d\/[a-z_]+\.pdf$/],
   ['davidcard.berkeley.edu',/^\/papers\/[a-z-]+\.pdf$/],
-  ['archive.org',/^\/(?:details\/[\w-]+(?:\/page\/n?\d+\/mode\/[12]up)?|download\/[\w-]+\/[\w-]+\.pdf)$/],
+  ['archive.org',/^\/(?:details\/[\w-]+(?:\/page\/n?\d+\/mode\/[12]up)?|download\/(?:[\w-]+\/[\w-]+|(\d{9})\.nlm\.nih\.gov\/\1)\.pdf)$/],
   ['journals.openedition.org',/^\/bibnum\/\d+$/],
   ['eprints.gla.ac.uk',/^\/(\d+)\/\d+\/\1\.pdf$/],
   ['research-information.bris.ac.uk',/^\/ws\/files\/\d+\/[\w-]+\.pdf$/],
@@ -199,6 +203,10 @@ export function reportURL(raw) {
     if(!/^\?fileId=\d\d-\d{3}&retrievalId=cho\d{11}$/.test(u.search)) return '';
   } else if(u.hostname==='escholarship.org'&&u.search) {
     if(!/^\?t=[a-z0-9]{6}$/.test(u.search)) return '';
+  } else if(u.hostname==='www.nature.com') {
+    // Use the publisher's cookie-free URL. Never follow session redirects or store a temporary code.
+    if(u.search && u.search!=='?error=cookies_not_supported') return '';
+    u.search='?error=cookies_not_supported';
   } else if (u.hostname==='www.bpo.gr.jp'&&u.pathname==='/') {
     if(!/^\?p=\d+(?:&meta_key=\d{4})?$/.test(u.search)) return '';
   } else if(u.hostname==='jtsb.mlit.go.jp' && /^\/jtsb\/(?:railway|aircraft|ship)\/detail\.php$/.test(u.pathname)) {

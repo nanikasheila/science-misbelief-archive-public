@@ -347,6 +347,9 @@ test('journal article URLs resolve only their own DOI on a supported publisher p
     ['www.bmj.com/content/362/bmj.k2937','10.1136/bmj.k2937'],
     ['www.nature.com/articles/35069145?error=cookies_not_supported','10.1038/35069145'],
     ['www.nature.com/articles/s41586-019-1256-6','10.1038/s41586-019-1256-6'],
+    ['www.nature.com/articles/s41591-025-04046-2.pdf','10.1038/s41591-025-04046-2'],
+    ['www.nature.com/articles/423688a.pdf','10.1038/423688a'],
+    ['www.nature.com/articles/news030609-11','10.1038/news030609-11'],
     ['journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0201424','10.1371/journal.pone.0201424'],
     ['www.aeaweb.org/articles?id=10.1257/aer.100.2.573','10.1257/aer.100.2.573'],
     ['api.crossref.org/works/10.1103/PhysRevLett.22.1320','10.1103/physrevlett.22.1320'],
@@ -354,6 +357,7 @@ test('journal article URLs resolve only their own DOI on a supported publisher p
     ['www.frontiersin.org/journals/abc/articles/10.3389/test.1234/full','10.3389/test.1234']
   ]) assert.equal(sourceKey('https://'+url),'doi:'+id);
   for(const url of ['www.bmj.com/content/362/bmj.k2937/reply','www.nature.com/articles/news',
+    'www.nature.com/articles/s41591-025-04046-2/supplementary','www.nature.com/articles/423688a.pdf/other',
     'journals.plos.org/plosone/article?id=10.1371/a&id=10.1371/b','www.aeaweb.org/search?id=10.1257/a',
     'example.org/articles?id=10.1257/a','www.aeaweb.org/articles?id=10.1111/b'])
     assert(sourceKey('https://'+url).startsWith('url:'));
@@ -776,6 +780,29 @@ test('historical journals, a letter and natural history texts use the cited edit
     'https://www.nasonline.org/wp-content/uploads/2024/06/news.pdf',
     'https://articles.adsabs.harvard.edu/pdf/1917PASP...29..206','https://articles.adsabs.harvard.edu/pdf/1925PA....33..252H'])
     assert.equal(reportURL(url),'');
+});
+
+test('supplementary files and scans require consistent identifiers and filenames',()=>{
+  const supplement='https://static-content.springer.com/esm/art%3A10.1038%2Fs41591-025-03675-x/MediaObjects/41591_2025_3675_MOESM1_ESM.pdf';
+  const journal='https://nzmj.org.nz/media/pages/journal/vol-136-no-1572/stars/3ecc6790ea-1696473280/stars.pdf';
+  const archive='https://archive.org/download/101770367.nlm.nih.gov/101770367.pdf';
+  assert.equal(reportURL(archive),'https://archive.org/metadata/101770367.nlm.nih.gov');
+  assert.equal(sourceKey(supplement),'url:'+supplement);
+  for(const id of ['news030609-11','423688a.pdf','s41591-025-04045-3.pdf','35069145']) {
+    const link='https://www.nature.com/articles/'+id;
+    const stable=link+'?error=cookies_not_supported';
+    assert.equal(reportURL(link),stable);
+    assert.equal(reportURL(stable),stable);
+    assert.equal(reportURL(stable+'&code=unused'),'');
+    assert.equal(reportURL(link+'?other=value'),'');
+  }
+  for(const link of [supplement,journal,
+    'https://www.atsdr.cdc.gov/toxfaqs/tfacts2.pdf','https://www.ices.on.ca/publications/journal-articles/test/'])
+    assert.equal(reportURL(link),link);
+  for(const link of [supplement.replace('_2025','_2024'),supplement.replace('41591_','41592_'),
+    supplement.replace('_3675_','_3676_'),journal.replace('stars.pdf','other.pdf'),
+    'https://www.nature.com/articles/123456a.pdf/test',archive.replace('367.pdf','368.pdf')])
+    assert.equal(reportURL(link),'');
 });
 
 test('historical sources and agency publications use bounded, matching paths',()=>{

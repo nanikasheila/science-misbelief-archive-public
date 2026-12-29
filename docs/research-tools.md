@@ -192,6 +192,8 @@ node scripts/manage.mjs monitor --papers --checkpoint=dec29-papers
 
 ### Web資料を点検する
 
+Nature の記事とPDFは、Cookieを使わない閲覧用の `?error=cookies_not_supported` を付けて照合する。一時的な転送コードは使わない。論文ページとPDFは同じDOIの文献でも、補足資料や訂正文はそれぞれ別に変更を確認する。
+
 `monitor --web` は [対象ホスト・パス](../scripts/check-reports.mjs) と一致する既存記事の公開URLだけを取得する。自動で転送先やページ内リンクを開かず、同じホストへの連続アクセスには間隔を置く。国会会議録は発言IDから国立国会図書館の会議録APIを引いて日付・発言者・発言本文を、arXivは要旨ページを照合する。容量制限、接続エラー、転送、取得保留は「未確認」に残す。HTTPの成功だけでは引用内容を検証できない。
 
 例えば `node scripts/manage.mjs monitor --web aist-scale-bars` では、文部科学省の概要、産業技術総合研究所の調査結果の概要、日本学術振興会の措置記録などを出典番号に対応させられる。後から公表された措置と、論文ごとの撤回は判断主体も日付も異なるため、それぞれの資料で確認する。
@@ -420,6 +422,31 @@ print(pd.crosstab([a.cohort_txt, a.fda_pos_neg], a.jo_otcm_w_unpub))
 | 旧薬 | positive | 0 | 36 | 1 |
 
 新薬の `negative` のうち肯定的に公表された2件は、一つの論文にまとめられた2試験。旧薬の `negative` は4＋11＋22の37試験で、更新研究の本文と合う。旧報との差の理由を確定するには、旧報の試験別判定や更新時の変更記録が必要になる。試験の肯定・否定と、個々の患者の改善の有無は区別する。
+
+#### 術後満足度の表を再計算する
+
+[星座と人工膝関節の手術](../cases/zodiac-knee-outcomes.md)の出典2、43頁の表5を使う。原表の行順（Aquarius〜Virgo）に各星座の人数と、1年後と2年後に不満足と答えた人数を並べる。割合を丸めた値から人数を復元すると誤差が生じ得る。
+
+```python
+from scipy.stats import chi2_contingency
+
+size = [37, 39, 36, 48, 46, 56, 42, 50, 38, 41, 44, 32]
+for year, bad in enumerate([
+    [2, 1, 1, 2, 6, 2, 2, 5, 3, 3, 0, 4],
+    [3, 2, 3, 4, 5, 0, 2, 8, 4, 4, 4, 2],
+], 1):
+    table = [[n - d, d] for n, d in zip(size, bad, strict=True)]
+    x, p, df, expected = chi2_contingency(table, correction=False)
+    print(year, sum(size) - sum(bad), sum(bad), round(x, 3),
+          df, round(p, 3), (expected < 5).sum())
+```
+
+| 術後 | 満足 | 不満足 | χ² | 自由度 | p値 | 期待度数5未満 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1年 | 478 | 31 | 13.331 | 11 | 0.272 | 12／24 |
+| 2年 | 468 | 41 | 11.413 | 11 | 0.409 | 12／24 |
+
+どちらの時点も不満足の全12セルで期待度数が小さい。掲載されたp値が再現できても、カイ二乗分布での近似の妥当性は別に検討する。表6の回帰分析や同じ人の満足度がどう変わったかは、この人数表だけでは再現できない。
 
 ### 確認と反映
 

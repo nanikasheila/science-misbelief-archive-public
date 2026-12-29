@@ -76,7 +76,7 @@ export function sourceKey(raw) {
 }
 const publisherPaths=new Map([
   ['www.bmj.com',[/^\/content\/\d+\/(bmj\.[a-z]\d+)\/?$/i,'10.1136/']],
-  ['www.nature.com',[/^\/articles\/(s\d{5}-\d{3}-\d{4,5}-[a-z0-9]|nature\d+|\d{8}|\d{6}[a-z]\d)\/?$/i,'10.1038/']],
+  ['www.nature.com',[/^\/articles\/(s\d{5}-\d{3}-\d{4,5}-[a-z0-9]|nature\d+|news\d{6}-\d+|\d{8}|\d{6}[a-z]\d?)(?:\.pdf|\/)?$/i,'10.1038/']],
   ['api.crossref.org',[/^\/works\/(10\.\d{4,9}\/.+)$/i]],
   ['iopscience.iop.org',[/^\/article\/(10\.\d{4,9}\/.+?)(?:\/(?:meta|pdf))?\/?$/i]],
   ['www.annualreviews.org',[/^\/content\/journals\/(10\.1146\/[^/]+)\/?$/i]],

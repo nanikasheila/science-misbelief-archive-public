@@ -4,7 +4,7 @@
 
 調査時点の記録。題名は調べる問いで、分野と比較軸は仮置き。分類番号は調べる出発点を示す。新規候補も記事にする前に[採用基準](../CONTRIBUTING.md)に沿って原報と再検証を照合する。資料の件数には同じ研究の別版や紹介も含む。
 
-初回の判定はそのまま残す。後に独立した記事として収録した67件には掲載先を付けた。現在の調査状況は `node scripts/pilot.mjs --queue` で取得できる。
+初回の判定はそのまま残す。後に独立した記事として収録した70件には掲載先を付けた。現在の調査状況は `node scripts/pilot.mjs --queue` で取得できる。
 
 ## 初回調査で優先した20件
 
@@ -645,6 +645,7 @@ ICTを使った授業についての2018年の説明と、教材の提供範囲�
 
 壁紙見本を添えた手紙の目録、1859年の室内のほこりの報告、1875年の揮発をめぐる主張、1883年の医師への照会を含む資料を照合。個々の顔料の同定と症状の因果を再評価する資料が必要。
 
+- 収録先　[緑の壁紙をはがした後、本のほこりに残ったヒ素](../cases/arsenic-wallpaper-dust.md)
 - 比較先　[粉じんの多い工程を規制すれば石綿の被害は抑えられるか——英国の職歴調査](../cases/uk-asbestos-regulations.md)
 - [1 機関解説・collection.sciencemuseumgroup.org.uk](https://collection.sciencemuseumgroup.org.uk/objects/co8639656/a-letter-from-dr-blair-to-henry-carr-1817-1888) ・ [2 原著本文・europepmc.org](https://europepmc.org/articles/PMC8821209?pdf=render) ・ [3 原著本文・europepmc.org](https://europepmc.org/articles/PMC5883799?pdf=render) ・ [4 原著本文・europepmc.org](https://europepmc.org/articles/PMC2372625?pdf=render)
 
@@ -891,6 +892,7 @@ ICTを使った授業についての2018年の説明と、教材の提供範囲�
 
 2025年の報告と補足図の重複・縮尺に関する訂正文を確認。2026年の別の研究は脂質に由来する信号の識別を検討した。画像の訂正と検出法の論争を分け、批判と応答の本文、試料と測定法の対応関係を確認するまで保留。
 
+- 収録先　[脳の試料から出た信号はどこまでプラスチックか](../cases/brain-plastics-lipid-signal.md)
 - 比較先　[貝の細胞の中か、標本の表面か——平面画像では重なった微粒子](../cases/mussel-particle-depth.md)
 - [1 原著本文・europepmc.org](https://europepmc.org/articles/PMC12003191) ・ [2 原資料・pmc.ncbi.nlm.nih.gov](https://pmc.ncbi.nlm.nih.gov/articles/PMC12003150/) ・ [3 原著本文・europepmc.org](https://europepmc.org/articles/PMC13811168) ・ [4 書誌のみ・europepmc.org](https://europepmc.org/article/MED/41233597) ・ [5 書誌のみ・europepmc.org](https://europepmc.org/article/MED/41233598)
 
@@ -1036,6 +1038,7 @@ ICTを使った授業についての2018年の説明と、教材の提供範囲�
 
 著者自身が多重検定と事後探索の問題を指摘。星座と別の疾患を扱った研究は同じ問いへの追試にならない。研究の意図、比較の数、事前に指定した予測で再検討されたかを確認する。
 
+- 収録先　[うお座だと膝の手術後の改善が小さい？——12星座を比べた509人の記録](../cases/zodiac-knee-outcomes.md)
 - 比較先　[占星術の予測が外れたら——ポパーとクーンの異なる問い](../cases/astrology-tests.md)
 - [1 要旨・europepmc.org](https://europepmc.org/article/MED/36958320) ・ [2 原著本文・europepmc.org](https://europepmc.org/articles/PMC11015897)
 
