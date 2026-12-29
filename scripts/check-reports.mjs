@@ -85,6 +85,10 @@ const paths=new Map([
   ['www.bankofengland.co.uk',/^\/(?:quarterly-bulletin\/\d{4}\/q[1-4]\/[a-z-]+|-\/media\/boe\/files\/quarterly-bulletin\/\d{4}\/[a-z-]+\.pdf)$/],
   ['www.povertyactionlab.org',/^\/(?:evaluation\/[a-z0-9-]+|sites\/default\/files\/research-paper\/(?:[\w-]|%20)+\.pdf)$/],
   ['www.jameslindlibrary.org',/^\/(?:articles\/[a-z0-9-]+|[a-z-]+-\d{4})\/$/],
+  ['jameslindlibrary.org',/^\/wp-data\/uploads\/\d{4}\/\d\d\/[a-zA-Z0-9-]+\.pdf$/],
+  ['iiif.wellcomecollection.org',/^\/pdf\/b\d{7}[\dx]$/],
+  ['www.rcpe.ac.uk',/^\/heritage\/heritage-blog\/[a-z-]+$/],
+  ['www.publichealth.columbia.edu',/^\/news\/[a-z0-9-]+$/],
   ['www.gutenberg.org',/^\/(?:cache\/epub\/(\d+)\/pg\1(?:\.txt|-images\.html)|files\/(\d+)\/\2-h\/\2-h\.htm)$/],
   ['www.faa.gov',/^\/(?:lessons_learned\/transport_airplane\/accidents\/[A-Z0-9-]+\/?|sites\/faa\.gov\/files\/[\w-]+\.pdf)$/],
   ['www.imf.org',/^\/en\/Publications\/WP\/Issues\/\d{4}\/\d\d\/\d\d\/[a-zA-Z0-9-]+$/],
@@ -224,7 +228,8 @@ function compareTrial(trial,old) {
 }
 async function inspect(url,request) {
   // Older scanned reports can take longer to transfer. Keep the byte cap.
-  const timeout=url.startsWith('https://nvlpubs.nist.gov/')?300000:/\.pdf$/i.test(url)?90000:25000;
+  const pdf=/\.pdf$/i.test(url)||url.startsWith('https://iiif.wellcomecollection.org/pdf/');
+  const timeout=url.startsWith('https://nvlpubs.nist.gov/')?300000:pdf?90000:25000;
   const r=await request(url,{redirect:'manual',signal:AbortSignal.timeout(timeout),
     headers:{'user-agent':'ScienceMisbeliefArchive/1.0 (https://github.com/nanikasheila/science-misbelief-archive-public)'}});
   const status=r.status;
@@ -265,7 +270,7 @@ async function inspect(url,request) {
     const content=JSON.stringify([record.date,record.speaker,record.speech]);
     return {status,state:'retrieved',mime,bytes:Buffer.byteLength(content),sha256:createHash('sha256').update(content).digest('hex')};
   }
-  if (!length||((mime==='application/pdf'||/\.pdf$/i.test(url))&&!header.startsWith('%PDF-'))||
+  if (!length||((mime==='application/pdf'||pdf)&&!header.startsWith('%PDF-'))||
       /<title>[^<]*(?:access denied|forbidden|not found|404|just a moment|captcha|crowdsec challenge|ページが見つかりません)/i.test(header)) {
     return {status,state:'unexpected-content',mime};
   }

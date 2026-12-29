@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {fileURLToPath} from 'node:url';
 import {Readable} from 'node:stream';
 import {cleanDoi,sourceKey,recordKeys,matchCandidates} from '../scripts/identity.mjs';
-import {readJSON,collectOnline,monitor,crossrefRecord,europeRecord} from '../scripts/literature.mjs';
+import {readJSON,collectOnline,monitor,crossrefRecord,europeRecord,noticeCounts} from '../scripts/literature.mjs';
 import {monitorReports,reportURL} from '../scripts/check-reports.mjs';
 import {reviewQueue} from '../scripts/review.mjs';
 import {research} from '../scripts/research.mjs';
@@ -513,4 +513,85 @@ test('downloads with temporary redirects use one stable citation per repository 
   assert.deepEqual(called,expected);
   assert.equal(result.counts.eligibleReferences,4);
   assert.equal(result.counts.targets,2);
+});
+
+test('one numbered reference can carry several notices, in different articles',()=>{
+  const rows=[{slug:'a',number:1,review:true},{slug:'a',number:1,review:true},
+    {slug:'a',number:2,review:false},{slug:'b',number:1,review:false}];
+  assert.deepEqual(noticeCounts(rows),{noticeReferences:4,noticeSources:3,noticeArticles:2,
+    review:2,reviewSources:1,reviewArticles:1});
+});
+
+test('review distinguishes one non-abstract source from a set of abstracts or several texts',()=>{
+  const cases=['one','none','two'].map(s=>article(s,[med(1),med(2)]));
+  cases[0].references[0].scope='原著本文';
+  cases[0].references[1].scope='書誌のみ';
+  for(const r of cases[2].references) r.scope='原資料';
+  const result=reviewQueue(cases);
+  assert.equal(result.counts.oneSource,0);
+  assert.equal(result.counts.oneBeyondAbstract,1);
+  assert.equal(result.counts.abstractOrBibliographyOnly,1);
+  assert.deepEqual(result.queue.filter(c=>c.reasons.some(s=>s.includes('要旨・書誌以外'))).map(c=>c.slug),['one']);
+});
+
+function jointReports() {
+  const slug='paper-check';
+  const target=article(slug,[med(50),med(60)]);
+  target.publications={items:[1,2].map(number=>({number,url:med(number),outcome:'撤回',noticeUrl:med(60)}))};
+  const issue={slug,number:2,identifiers:['pmid:60'],types:['Retraction of Publication'],review:true,
+    links:['1','2'].map(pmid=>({pmid,type:'Retraction of',relation:'issued',citedAs:[]}))};
+  const alerts=target.publications.items.flatMap(({number})=>[
+    {slug,number,identifiers:['pmid:'+number],types:['Retracted Publication'],review:false,
+      links:[{pmid:'60',type:'Retraction in',relation:'received',citedAs:[number]}]},
+    {...structuredClone(issue),number,review:false}]);
+  return {target,ordinary:{alerts:[issue]},papers:{referenceKind:'paper',alerts,errors:[]}};
+}
+
+test('review joins both directions of a shared notice and preserves unrelated alerts and changes',()=>{
+  const {target,ordinary,papers}=jointReports();
+  papers.alerts[0].review=true;
+  papers.alerts[0].links.push({type:'Erratum in',relation:'received',pmid:'72'});
+  ordinary.changes=[{slug:target.slug,number:2,change:'appeared'}];
+  const reports=[papers,ordinary];
+  const original=structuredClone(reports);
+  const result=reviewQueue([target],{reports});
+  assert.deepEqual(result.linkedPaperNotices,[{slug:target.slug,number:2,identifiers:['pmid:60'],papers:[1,2]}]);
+  const why=result.queue[0].reasons;
+  assert.ok(why.includes('論文番号別の関連書誌の確認 [1]'));
+  assert.ok(why.includes('訂正・撤回などの通知に変化 [2]'));
+  assert.ok(!why.includes('関連書誌の確認 [2]'));
+  assert.deepEqual(reports,original);
+});
+
+test('review leaves a notice open when a source, paper, or reciprocal link is missing or conflicting',()=>{
+  for(const change of [
+    data=>data.papers=null,
+    data=>data.papers.errors.push({ids:[]}),
+    data=>data.target.publications.items[1].outcome='訂正',
+    data=>data.target.publications.items[1].noticeUrl=null,
+    data=>data.target.references[1].urls=[med(61)],
+    data=>data.ordinary.alerts[0].links.pop(),
+    data=>data.ordinary.alerts[0].links[0].relation='received',
+    data=>data.ordinary.alerts[0].links[0].doi='10.1234/conflict',
+    data=>data.ordinary.alerts[0].types.push('Expression of Concern'),
+    data=>data.papers.alerts[0].slug='other',
+    data=>data.papers.alerts[2].links=[],
+    data=>data.papers.alerts[1].review=true,
+    data=>data.papers.alerts[1].links.push({type:'Retraction of',relation:'issued',pmid:'66'})
+  ]) {
+    const data=jointReports();
+    change(data);
+    const result=reviewQueue([data.target],{reports:[data.ordinary,data.papers].filter(Boolean)});
+    assert.equal(result.counts.linkedPaperNotices,0);
+    assert.ok(result.queue[0].reasons.includes('関連書誌の確認 [2]'));
+  }
+});
+
+test('scanned archival publications must actually have a PDF header',async()=>{
+  const url='https://iiif.wellcomecollection.org/pdf/b22324665';
+  assert.equal(reportURL(url),url);
+  assert.equal(reportURL(url+'?callback=test'),'');
+  const res=await monitorReports([article('report',[url])],{pause:echo,request:async()=>new Response('<html>trial</html>',
+    {headers:{'Content-Type':'text/html'}})});
+  assert.equal(res.pages[0].state,'unexpected-content');
 });

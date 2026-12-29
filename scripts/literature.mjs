@@ -220,6 +220,16 @@ function compareNotices(current,previous) {
   return changes;
 }
 
+// Rows, citation numbers and articles are different units. A numbered
+// reference can list several works and a single notice can cover many works.
+export function noticeCounts(alerts) {
+  const pending=alerts.filter(row=>row.review);
+  const sources=rows=>new Set(rows.map(row=>row.slug+':'+row.number)).size;
+  const articles=rows=>new Set(rows.map(row=>row.slug)).size;
+  return {noticeReferences:alerts.length,noticeSources:sources(alerts),noticeArticles:articles(alerts),
+    review:pending.length,reviewSources:sources(pending),reviewArticles:articles(pending)};
+}
+
 export async function monitor(cases,{request=readJSON,pause=delay,previous=null}={}) {
   if(previous!==null) validatePrevious(previous);
   const index=sourceIndex(cases);
@@ -283,7 +293,7 @@ export async function monitor(cases,{request=readJSON,pause=delay,previous=null}
   const matchedReferences=new Set([...matches.keys()].flatMap(k=>index.get(k).map(r=>r.slug+':'+r.number)));
   const result={counts:{identifiers:ids.length,matchedIdentifiers:matches.size,totalReferences,
     linkedReferences:matchedReferences.size,unmatchedIdentifiers:noMatch.length,
-    noticeReferences:alerts.length,review:alerts.filter(a=>a.review).length,requestErrors:errors.length},
+    ...noticeCounts(alerts),requestErrors:errors.length},
     guidance:'訂正・撤回などの関連書誌が記事内に見当たらない場合は review が true です。通知の方向と本文への影響は各資料で確認してください。未照合には対象外の資料も含まれます。',
     alerts,versions,noMatch,errors,resolvedPMC,matched:[...new Set(matches.values())]};
   if (previous) {

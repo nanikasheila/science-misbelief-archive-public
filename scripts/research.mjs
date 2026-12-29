@@ -1,6 +1,6 @@
 import {loadArchive} from './archive.mjs';
 import {matchCandidates,recordKeys,sourceKey} from './identity.mjs';
-import {collectOnline,monitor} from './literature.mjs';
+import {collectOnline,monitor,noticeCounts} from './literature.mjs';
 import {monitorReports} from './check-reports.mjs';
 import {reviewQueue} from './review.mjs';
 import {coverage} from './coverage.mjs';
@@ -106,7 +106,7 @@ function checkPaperNotices(out,cases) {
     }
     if(!targets.has(row.number)) row.review=true;
   }
-  out.counts.review=out.alerts.filter(a=>a.review).length;
+  Object.assign(out.counts,noticeCounts(out.alerts));
   out.counts.sharedNotices=out.sharedNotices.length;
 }
 
