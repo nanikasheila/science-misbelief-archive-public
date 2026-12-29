@@ -455,6 +455,29 @@ test('additional agency checks stay on fixed report and investigation pages',asy
   assert.deepEqual(got.pages.map(p=>p.state),['retrieved','unexpected-content']);
 });
 
+test('accident reports include only approved documents and reject partial replies or sign-in pages',async()=>{
+  const links=['https://damfailures.org/case-study/st-francis-dam-california-1928',
+    'https://damfailures.org/sites/default/files/wp-pdf/IR_St.-Francis.pdf',
+    'https://damfailures.org/sites/default/files/wp-pdf/120_Reassessment-of-the-St.-Francis-Dam-Failure.pdf',
+    'https://www.usbr.gov/ssle/damsafety/risk/BestPractices/Chapters/E4-RiskAnalysisForConcreteArchDams.pdf',
+    'https://assets.publishing.service.gov.uk/media/5a7f70ed40f0b6230268f83c/COMARE_17th_Report.pdf',
+    'https://iopscience.iop.org/article/10.1088/1361-6498/aa7788/pdf'];
+  for(const url of links) {
+    assert.equal(reportURL(url+'#page=2'),url);
+    assert.equal(reportURL(url+'?next=1'),'');
+    assert.equal(reportURL(url+'/extra'),'');
+  }
+  for(const url of [links[1].replace('IR_St.-Francis','other'),links[3].replace('Chapters','other'),
+    links[4].replace('COMARE_17th_Report','other'),links[5].replace('pdf','preview')]) assert.equal(reportURL(url),'');
+  const feed=async(status,headers)=>monitorReports([article('partial',[links.at(-1)])],{pause:echo,
+    request:async()=>new Response(status===206||headers['content-range']?'%PDF-1.4':'<p>Sign in</p>',{status,headers})});
+  for(const [status,extra] of [[206,{}],[200,{'content-range':'bytes 0-7/85'}]]) {
+    const partial=await feed(status,{'content-type':'application/pdf',...extra});
+    assert.equal(partial.pages[0].state,'unverified');
+    assert.equal(partial.counts.retrieved,0);
+  }
+  assert.equal((await feed(200,{'content-type':'text/html'})).pages[0].state,'unexpected-content');
+});
 test('non-text changes remain in review behind changed HTML text',async()=>{
   const cases=[article('style',[agency]),article('words',[agency.replace('example','changed')])];
   const check=(pass,previous)=>monitorReports(cases,{pause:echo,previous,request:async url=>{

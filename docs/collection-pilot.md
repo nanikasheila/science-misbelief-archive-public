@@ -4,7 +4,7 @@
 
 調査時点の記録。題名は調べる問いで、分野と比較軸は仮置き。分類番号は調べる出発点を示す。新規候補も記事にする前に[採用基準](../CONTRIBUTING.md)に沿って原報と再検証を照合する。資料の件数には同じ研究の別版や紹介も含む。
 
-初回の判定はそのまま残す。後に独立した記事として収録した49件には掲載先を付けた。現在の調査状況は `node scripts/pilot.mjs --queue` で取得できる。
+初回の判定はそのまま残す。後に独立した記事として収録した54件には掲載先を付けた。現在の調査状況は `node scripts/pilot.mjs --queue` で取得できる。
 
 ## 初回調査で優先した20件
 
@@ -641,6 +641,7 @@ ICTを使った授業についての2018年の説明と、教材の提供範囲�
 
 1957年の委員会報告の再録で責任分担と牛乳の流通制限の経緯を確認。地域別の検討と出生集団の追跡は別の問いに答える。後者での増加の不検出を、事故による全被害の不在に広げない。
 
+- 収録先　[どの牛乳をいつ止めるか——ウィンズケール火災の判断と甲状腺がんの追跡](../cases/windscale-milk.md)
 - 比較先　[甲状腺がんの発見数はそのまま発症の増加を示すか——福島の超音波検査](../cases/fukushima-thyroid-screening.md)
 - [1 公的調査報告・iopscience.iop.org](https://iopscience.iop.org/article/10.1088/1361-6498/aa7788/pdf) ・ [2 公的調査報告・assets.publishing.service.gov.uk](https://assets.publishing.service.gov.uk/media/5a7f70ed40f0b6230268f83c/COMARE_17th_Report.pdf) ・ [3 原著本文・pmc.ncbi.nlm.nih.gov](https://pmc.ncbi.nlm.nih.gov/articles/PMC11588877/) ・ [4 要旨・europepmc.org](https://europepmc.org/article/MED/20798473)
 
@@ -659,6 +660,7 @@ ICTを使った授業についての2018年の説明と、教材の提供範囲�
 
 1928年の州調査は基礎の問題を指摘し、順序に留保しつつ西端からの破壊を推定。開拓局の2019年資料は左岸側の片岩からの滑りを紹介。事故前の亀裂や漏水に対する判断と、発端をめぐる再構成を区別する。
 
+- 収録先　[セントフランシスダムはどちらの岸から壊れたか——漏水の通報と破片の行方](../cases/st-francis-dam.md)
 - 比較先　[フロリダ国際大学の歩道橋——崩落前の亀裂をどう評価したか](../cases/fiu-bridge-2018.md)
 - [1 公的調査報告・damfailures.org](https://damfailures.org/sites/default/files/wp-pdf/IR_St.-Francis.pdf) ・ [2 公的総括資料・usbr.gov](https://www.usbr.gov/ssle/damsafety/risk/BestPractices/Chapters/E4-RiskAnalysisForConcreteArchDams.pdf) ・ [3 機関解説・damfailures.org](https://damfailures.org/case-study/st-francis-dam-california-1928/)
 
@@ -866,6 +868,7 @@ ICTを使った授業についての2018年の説明と、教材の提供範囲�
 
 排水の追跡に使われた甘味料の除去率が施設や季節により変わること、季節変動も利用できるとした検討を照合。残留性を過大に見積もった対照例。危険の過小評価を伴う分類12にそのまま入れない。
 
+- 収録先　[排水を追う目印が処理場で消える——人工甘味料アセスルファムの季節変動](../cases/acesulfame-wastewater.md)
 - 比較先　[ワインに残るトリフルオロ酢酸——食事からの曝露をどう数えるか](../cases/wine-tfa.md)
 - [1 原著本文・europepmc.org](https://europepmc.org/articles/PMC5292994) ・ [2 要旨・europepmc.org](https://europepmc.org/article/MED/25359282) ・ [3 要旨・europepmc.org](https://europepmc.org/article/MED/29461049) ・ [4 要旨・europepmc.org](https://europepmc.org/article/MED/36731204)
 
@@ -933,6 +936,7 @@ ICTを使った授業についての2018年の説明と、教材の提供範囲�
 
 文科省の2020-09とその再調査2022-8の公表概要を照合。元の論文で責任著者が負った責任と、訂正原稿の図表で新たに認定された行為を分ける。注意義務についての認定から個人の意図を推測しない。
 
+- 収録先　[論文の訂正原稿も調査対象になった——責任著者の監督と図表への関与](../cases/neuroscience-correction-review.md)
 - 比較先　[出版後の指摘で再び開いた調査——生物学論文7編の全図を照合する](../cases/kyoto-image-reinvestigation.md)
 - [1 公的調査概要・mext.go.jp](https://www.mext.go.jp/a_menu/jinzai/fusei/1421630.htm) ・ [2 公的調査概要・mext.go.jp](https://www.mext.go.jp/a_menu/jinzai/fusei/1360847_00021.html)
 
@@ -981,6 +985,7 @@ ICTを使った授業についての2018年の説明と、教材の提供範囲�
 
 提案者の回顧では顔の各特徴の選択肢が増えると復元精度が低下した。類似する選択肢をまとめる修正が導く新しい予測を、当初の実験と修正後の実験の原報で比較したい。
 
+- 収録先　[記憶した顔をどこまで復元できたか——鼻の形を当てることと、似た形を選ぶこと](../cases/catch-face-reconstruction.md)
 - 比較先　[どんな反応時間にも合うのか——意思決定モデルから制約を外した論争](../cases/choice-latency-models.md)
 - [1 総説・論評本文・europepmc.org](https://europepmc.org/articles/PMC13615154)
 

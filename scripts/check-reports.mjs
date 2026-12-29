@@ -5,6 +5,9 @@ import {createHash} from 'node:crypto';
 import {setTimeout as delay} from 'node:timers/promises';
 
 const sources=[
+  ['damfailures.org',/^\/(?:case-study\/[a-z0-9-]+|sites\/default\/files\/wp-pdf\/(?:IR_St\.-Francis|120_Reassessment-of-the-St\.-Francis-Dam-Failure)\.pdf)$/],
+  ['www.usbr.gov',/^\/ssle\/damsafety\/risk\/BestPractices\/Chapters\/[A-Z]\d+-[a-zA-Z0-9-]+\.pdf$/],
+  ['iopscience.iop.org',/^\/article\/10\.1088\/1361-6498\/[a-z0-9]+\/pdf$/],
   ['www.chem.ucla.edu',/^\/~craigim\/pdfmanuals\/misc\/Lucent_researchreview\.pdf$/],
   ['jahis.law.nagoya-u.ac.jp',/^\/lawdb\/l\/\d{3}a\d{4}$/],
   ['www.fsc.go.jp',/^\/fsciis\/attachedFile\/download$/],
@@ -114,7 +117,7 @@ const sources=[
   ['www.legislation.gov.uk',/^\/(?:(?:uksi|wsi)\/\d{4}\/\d+\/made|eudr\/(\d{4})\/(\d\d)\/pdfs\/eudr_(?:\1)00\2_adopted_en\.pdf|ukpga\/Edw7\/8\/(\d\d)\/pdfs\/ukpga_190800\3_en\.pdf)$/],
   ['www.inrae.fr',/^\/actualites\/[a-z0-9-]+$/],
   ['www.cirad.fr',/^\/dans-le-monde\/nos-directions-regionales\/[a-z-]+\/actualites\/[a-z0-9-]+$/],
-  ['assets.publishing.service.gov.uk',/^\/media\/[a-f0-9]{24}\/R[\w-]+\.pdf$/],
+  ['assets.publishing.service.gov.uk',/^\/media\/[a-f0-9]{24}\/(?:R[\w-]+|COMARE_17th_Report)\.pdf$/],
   ['evostc.state.ak.us',/^\/(?:status-of-restoration\/[a-z-]+\/|media\/\d+\/[\w.-]+\.pdf)$/],
   ['ori.hhs.gov',/^(?:\/(?:content\/)?case-summary-|\/(?:[a-z]+_notice|education\/products\/RIandImages\/guidelines\/guideline_\d+\.html)$)/],
   ['www.govinfo.gov',/^\/content\/pkg\/(?:(FR-\d{4}-\d\d-\d\d)\/(?:pdf\/(?:\d{4}-\d+|\1)\.pdf|html\/(?:\d{4}|[A-Z0-9]{2})-\d+\.htm)|(STATUTE-\d+)\/pdf\/\2-Pg\d+\.pdf)$/],
@@ -289,6 +292,7 @@ async function inspect(url,request,required) {
   // Older scanned reports can take longer to transfer. Keep the byte cap.
   const law=url.startsWith('https://laws.e-gov.go.jp/api/1/lawdata/');
   const pdf=/\.pdf(?:$|\?)/i.test(url)||(url.startsWith('https://www.jstage.jst.go.jp/')&&url.includes('/_pdf'))||
+    url.startsWith('https://iopscience.iop.org/article/')||
     ['https://iiif.wellcomecollection.org/pdf/',
     'https://www.fsc.go.jp/fsciis/','https://publikationen.bibliothek.kit.edu/',
     'https://edepot.wur.nl/'].some(prefix=>url.startsWith(prefix));
@@ -298,7 +302,7 @@ async function inspect(url,request,required) {
   const r=await request(url,{redirect:'manual',signal:AbortSignal.timeout(timeout),
     headers:{'user-agent':'ScienceMisbeliefArchive/1.0 (https://github.com/nanikasheila/science-misbelief-archive-public)'}});
   const status=r.status;
-  if(!r.ok||!r.body) {
+  if(!r.ok||!r.body||status===206||r.headers.has('content-range')) {
     await r.body?.cancel();
     return {status,state:status>=300&&status<400?'redirect':'unverified'};
   }
@@ -314,13 +318,17 @@ async function inspect(url,request,required) {
   }
   let length=0;
   const html=mime==='text/html'||mime==='application/xhtml+xml';
+  // This 1928 report is a 50 MiB scan. Hash only the stream, keeping the
+  // header for type checks. Don't enlarge the allowance for HTML or JSON.
+  const largeScan=url==='https://damfailures.org/sites/default/files/wp-pdf/IR_St.-Francis.pdf';
+  const limit=(largeScan&&mime==='application/pdf'?64:(mime==='application/pdf'||sheet)?32:12)*MB;
   const hash=createHash('sha256');
   const sample=[];
   for await(const chunk of r.body) {
     if(ndl||trialId||html||archive) sample.push(chunk);
     else if(length<16000) sample.push(chunk.subarray(0,16000-length));
     length+=chunk.byteLength;
-    if(length>((mime==='application/pdf'||sheet)?32:12)*MB) return {status,state:'oversize',mime};
+    if(length>limit) return {status,state:'oversize',mime};
     hash.update(chunk);
   }
   const bytes=Buffer.concat(sample);
