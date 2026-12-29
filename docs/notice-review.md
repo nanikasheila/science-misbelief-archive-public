@@ -131,3 +131,9 @@ Europe PMCで両方向の改訂関係とレビュー番号を照合した。同�
 残り3組も一律には補完しなかった。頭骨の論文（[PubMed](https://pubmed.ncbi.nlm.nih.gov/2651556/) / [Crossref](https://api.crossref.org/works/10.1520/JFS12663J)）と血中鉛の論文（[PubMed](https://pubmed.ncbi.nlm.nih.gov/8028141/) / [Crossref](https://api.crossref.org/works/10.1001/jama.1994.03520040046039)）は、著者・題名・掲載箇所を個別に照合し、記事の出典にDOIを記載した。[ヒ素を含む培地で育つ細菌の編集者注](../cases/arsenic-life-gfaj1.md)では、同じDOIを持つ二つのPMIDを区別して残している。
 
 心理学の2編には別の揺れがあった。[筆跡学](../cases/graphology-big-five.md)と[歩行時間の実験](../cases/elderly-walking-prime.md)は、[PubMedの書誌](https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=11218342,8765481&retmode=xml)では `10.1037//` で始まる。[筆跡学の照会](https://api.crossref.org/works/10.1037%2F%2F1076-898x.6.4.336)と[歩行実験の照会](https://api.crossref.org/works/10.1037%2F%2F0022-3514.71.2.230)で、Crossrefは同じ論文について `10.1037/` で始まるDOIを返した。両方の形で検索できるようにして、ほかのDOIの区切りはそのまま維持した。
+
+### 分けた後の再点検
+
+通常の出典にある照合対象の識別子1,117件、論文別の記録の233件をそれぞれ照合した。未検証候補の出典も対象に含む。一致したDOIでもISSN・巻・開始頁がすべて異なる書誌を分けると、上記の2組だけに該当した。通知の対応に変化はなく、PubMedで再確認した検索用の964組にも追加・削除はなかった。識別子の一致から本文の内容や独立した追試の有無は判断できない。
+
+機関資料などは取得済みの記録を引き継ぎ、新規と未取得のURLを点検した。607件のうち602件に取得記録がある。先に挙げた3記事の5件は引き続き直接取得できなかった。[動物磁気](../cases/animal-magnetism.md)には、1784年のフランス語刊本に加え、1785年の英訳、別の委員会と署名を見送った委員の報告も載せた。

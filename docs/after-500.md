@@ -4,7 +4,22 @@
 
 **500件を超えても、選んで収集を続ける価値がある。** 優先した20件を再調査すると、16件は資料から問いと結論の範囲を絞れた。うち7件は、今の500件でまだ取り上げていない分野と比較軸の組み合わせをそれぞれ一つ増やせる。次の総数目標は置かず、この7件、少ない分類、日本語の一次資料、後に支持された説を優先する。
 
-## 500件から分かる偏り
+## 12月29日の点検結果
+
+追加調査後に、同じ500件の出典、出来事、比較の根拠を見直した。未検証の3件は[調べた資料と不足する証拠](research-queue.md#既に公開済みの未同定候補3件)を分けて記録し、集計から外している。
+
+| 確認したこと | 結果 |
+| --- | --- |
+| [出典](https://nanikasheila.github.io/science-misbelief-archive-public/explore.html?view=sources) | 延べ1,596項目。全500件に2項目以上。要旨・書誌を除くと1項目だけになる記事が170件あり、次の再調査では独立した資料を優先する |
+| [年表](https://nanikasheila.github.io/science-misbelief-archive-public/explore.html?view=timeline)と[地図](https://nanikasheila.github.io/science-misbelief-archive-public/explore.html?view=map) | 全500件に計1,518件の出来事。259記事で年差を比較でき、404記事に計65の国・地域が付いた。地域の根拠を付けていない記事が96件ある |
+| [関連図](https://nanikasheila.github.io/science-misbelief-archive-public/explore.html?view=network)と[再評価](https://nanikasheila.github.io/science-misbelief-archive-public/explore.html?view=reviews) | 相互の自動推薦733組。うち322組は登録した分野が一つも重ならない。305記事に計370件の再評価を記録 |
+| [論文別の処理](https://nanikasheila.github.io/science-misbelief-archive-public/data.html#publications) | 8記事135編で、撤回102編、訂正14編、懸念表明3編、処理未確認16編。研究機関による撤回勧告だけでは掲載誌が撤回したと判定しない |
+
+たとえば[歩行時間の研究](../cases/elderly-walking-prime.md)では、初報と追試で実験者に条件を知らせない手順の説明が異なった。[血中鉛の調査](../cases/us-leaded-petrol.md)では、調査値の再集計と対象人数の訂正を区別した。[動物磁気](../cases/animal-magnetism.md)では比較試験の提案と実験の記録を分け、別の見解を出した委員がどこで他の委員と一致していたかも確認した。いずれも既存記事で比較できる。
+
+検索用に照合した[同じ文献の別番号](site.md#検索と相互リンク)も使って執筆候補16件を再点検した。収録済みと判定すべき重複候補は検出されず、未収録の組み合わせを埋めるものは引き続き7件だった。ここでは新しい記事数に加えていない。
+
+## 追加調査の基準点で見た500件の偏り
 
 基準点の後に[出典と訂正・撤回を点検した](notice-review.md)。出典が1項目の記事85件と、要旨・書誌しかなかった記事107件は、いずれも0件になった。個々の論文には要旨だけで確認したものが残る。下表は追加調査の方針を決めた時点の数字を残している。
 
@@ -19,7 +34,7 @@
 | 地域 | 350件に計53の国・地域を付与。日本を含む記事は62件 | 未記録の150件は出典が示す場所を確認して補う。地域別の収録数を発生率に使わない |
 | 根拠 | 出典は延べ1,281項目。出典1項目の記事85件、要旨か書誌の範囲にとどまる記事107件、要旨1項目だけの記事0件 | 標本、脱落、比較条件と訂正の範囲を本文で照合する。出典項目の数と独立した検証の数は区別する |
 
-### 評価の変化を比べる仕組み
+### 基準点での比較機能と内訳
 
 - [後に支持された説](https://nanikasheila.github.io/science-misbelief-archive-public/index.html?type=後に支持#browse)と、反証、再現、対応の遅れ、研究不正の認定などを区別した。[大陸移動説とピロリ菌](https://nanikasheila.github.io/science-misbelief-archive-public/explore.html?view=network&case=continental-drift&pair=helicobacter-pylori)は、異なる方法で証拠が増えた過程を比較できる。
 - 32の比較軸に沿って記事ごとの問いを設けた。自動推薦735組のうち先頭の分野が異なる組は486組、登録分野が全く重ならない組は324組。手書きの比較理由と自動候補は別に表示する。
