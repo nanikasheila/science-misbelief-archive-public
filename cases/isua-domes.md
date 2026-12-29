@@ -1,6 +1,6 @@
 # 37億年前のストロマトライトか——グリーンランドの岩を立体で見直す
 
-- 年代: 2016年の報告、2018年の再評価と2019年の訂正
+- 年代: 2016年の報告、2018年の再評価、調査地点の訂正と2025年の総説
 - 分野: 地質学、初期生命史
 - 検索語: イスア, イスア表成岩帯, 生命の起源, 縞状構造, 微生物マット, ストロマトライト
 - カテゴリ: 観測誤認, 原因帰属・モデルの不完全さ
@@ -9,10 +9,10 @@
 - 比較軸: 競合する説明
 - 比較の焦点: 平面で見た形は岩の変形でも生じるか
 - 関連地域: GL[1]
-- 年表: 2016 微生物による堆積構造を報告[1] | 2018 変形による説明を報告[2]
+- 年表: 2016 微生物による堆積構造を報告[1] | 2018 変形による説明を報告[2] | 2019 調査地点の地図に関する訂正を掲載[3] | 2025 二つの解釈の断面を総説で比較[4]
 - 年差: 1→2 報告から再検討
 - 検証状態: 出典確認済み
-- 最終確認日: 2026-12-25
+- 最終確認日: 2026-12-29
 
 ## 概要（Overview）
 
@@ -36,7 +36,7 @@
 
 ## 現在の評価（Current Assessment）
 
-この構造を生物の痕跡とする読み方には、地質学的な代替説明が残る。岩の年代と、問題の形ができた時期は同じとは限らない。[2]
+2025年の総説の図3では、露頭で円錐に見える形のほか、ひずみの痕跡と解釈された切断面と、微生物の膜が起伏に沿って重なったと解釈された切断面を並べている。強い変形や変成を受けているので、岩石自体が古いことだけでは、形ができた時期も、生物が作ったかどうかも決められない。[2][4]
 
 ## 教訓（Lessons）
 
@@ -51,7 +51,12 @@
 1. 〔要旨〕Nutman AP et al. (2016), Rapid emergence of life shown by discovery of 3,700-million-year-old microbial structures. [Europe PMC](https://europepmc.org/article/MED/27580034)。収載要旨を確認。
 2. 〔要旨〕Allwood AC et al. (2018), Reassessing evidence of life in 3,700-million-year-old rocks of Greenland. [Europe PMC](https://europepmc.org/article/MED/30333621)。収載要旨を確認。
 3. 〔要旨〕Allwood AC et al. (2019), Author Correction: Reassessing evidence of life in 3,700-million-year-old rocks of Greenland. [Europe PMC](https://europepmc.org/article/MED/30498252)。収載要旨を確認。
+4. 〔総説・論評本文〕Westall F. (2025), What the earliest evidence for life tells us about the early evolution of the biosphere. [公開本文](https://pmc.ncbi.nlm.nih.gov/articles/PMC12329462/) / [書誌・要旨](https://europepmc.org/article/MED/40770978)。図3の切断面と露頭の写真の説明、変形・変成の影響と微生物による解釈を並べた箇所を確認。
 
 ## 留保・未確認事項（Limitations）
 
-2019年に再検討論文の拡張データ図1にある調査地点の地図の誤りが訂正された。[3] 37億年前に生命が存在しなかったとする結論ではない。
+再検討論文の訂正が指すのは拡張データ図1にある調査地点の地図である。[3] また、ここの形が後からできたと仮定しても、37億年前の生命の存在一般を否定することにはならない。
+
+## 再評価履歴（Review History）
+
+- 2026-12-29 2025年の総説が並べた断面の解釈を確認し、調査地点の地図に関する訂正と構造の成因を分けた。[3][4]
