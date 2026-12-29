@@ -1,6 +1,6 @@
 # 胎盤の細菌DNA——常在する集団と出産時の混入をどう分けたか
 
-- 年代: 2019年
+- 年代: 2014〜2019年
 - 分野: 産科学、微生物学
 - 検索語: 胎盤マイクロバイオーム, 細菌叢, 試薬汚染
 - カテゴリ: 実験汚染
@@ -8,9 +8,9 @@
 - 類型: 裏付け不足
 - 比較軸: 混入と由来
 - 比較の焦点: 信号が見つかったことから常在性を推定できるか
-- 年表: 2014 微量試料での混入の問題を報告[2] | 2019 胎盤の信号の由来を検討[1]
+- 年表: 2014 微量試料での混入の問題を報告[2] | 2019 7月、胎盤の信号の由来を検討した論文を公表[1] | 2019 10月、著者訂正を公表[3]
 - 検証状態: 出典確認済み
-- 最終確認日: 2026-12-25
+- 最終確認日: 2026-12-29
 
 ## 概要（Overview）
 
@@ -48,7 +48,12 @@
 
 1. 〔要旨〕de Goffau MC et al. (2019), Human placenta has no microbiome but can contain potential pathogens. [Europe PMC](https://europepmc.org/article/MED/31367035)。収載要旨の該当記述を確認。
 2. 〔要旨〕Salter SJ et al. (2014), Reagent and laboratory contamination can critically impact sequence-based microbiome analyses. [Europe PMC](https://europepmc.org/article/MED/25387460)。収載要旨の該当記述を確認。
+3. 〔書誌のみ〕de Goffau MC ほか（2019年10月）、[Natureの著者訂正](https://europepmc.org/article/MED/31570886)。574巻E15。Europe PMCの書誌とCrossrefの対象DOI、オンライン公表月を確認。
 
 ## 留保・未確認事項（Limitations）
 
-一研究の要旨に基づく。訂正告知（PMID 31570886）は書誌のみ確認。あらゆる妊娠で細菌が存在しないという結論には広げない。
+胎盤についての数値は研究報告の要旨に基づく。[1] 著者訂正は書誌と対象論文を照合したが、訂正箇所は確認できていない。[3] あらゆる妊娠で細菌が存在しないという結論には広げない。
+
+## 再評価履歴（Review History）
+
+- 2026-12-29 2019年の論文と著者訂正を対象DOIで照合。公表の順序と、訂正について確認できた範囲を明記した。[1][3]

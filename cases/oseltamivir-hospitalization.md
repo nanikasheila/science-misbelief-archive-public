@@ -8,10 +8,10 @@
 - 類型: 範囲・解釈の修正
 - 比較軸: 代理指標
 - 比較の焦点: 症状の続く時間が短くなれば入院も防げるか
-- 年表: 2013 試験報告書へのアクセス[1] | 2014 症状と入院を別々に評価[1] | 2023 外来患者の入院について再検討[2]
+- 年表: 2013 試験報告書へのアクセス[1] | 2014 症状と入院を別々に評価[1] | 2023 6月、外来患者の入院について再検討[2][3] | 2023 11月、対象者数を訂正[3]
 - 年差: 2→3 報告から再検討
 - 検証状態: 出典確認済み
-- 最終確認日: 2026-12-25
+- 最終確認日: 2026-12-29
 
 ## 概要（Overview）
 
@@ -35,7 +35,7 @@
 
 ## 現在の評価（Current Assessment）
 
-15試験の該当者6166人で入院のリスク比は0.79、95％信頼区間は0.48〜1.29で、低下を確認できなかった。これは差がないと確定できる精度でもない。[2]
+訂正後の15試験、計6,166人では、入院のリスク比は0.79で、95％信頼区間は0.48〜1.29だった。入院が減ったと結論するには不確かさが大きく、効果がないと断定することもできない。[2][3]
 
 ## 教訓（Lessons）
 
@@ -50,7 +50,12 @@
 1. 〔総説・論評本文〕Jefferson T ほか（2014年）、[Oseltamivir for influenza in adults and children: systematic review of clinical study reports and summary of regulatory comments](https://pmc.ncbi.nlm.nih.gov/articles/PMC3981975/)。PMC公開版の冒頭で備蓄をめぐる期待、試験報告書の取得経緯、成人での症状と入院に関する結果を確認。
 2. 〔総説・論評本文〕Hanula R ほか（2023年オンライン、2024年掲載）、[Evaluation of Oseltamivir Used to Prevent Hospitalization in Outpatients With Influenza](https://pmc.ncbi.nlm.nih.gov/articles/PMC10262060/)。PMC訂正後の公開版で対象、組入れ、入院リスクと推定の幅、訂正に関する注を確認。
 3. 〔原資料〕JAMA Internal Medicine（2023年11月オンライン）、[Error in Size of Total Population](https://pmc.ncbi.nlm.nih.gov/articles/PMC10660238/)。訂正文で対象人数の修正と解析値への影響を確認。
+4. 〔書誌のみ〕Lee TC（2024年1月号）、[Corrections to a Meta-Analysis of Oseltamivir Use in Preventing Hospitalization for Influenza](https://europepmc.org/article/MED/37983045)。同じ研究を参照する115〜116頁の文献。121頁の訂正文とは別に収載。
 
 ## 留保・未確認事項（Limitations）
 
-対象者数は訂正後の値。2023年の訂正に伴い一部の解析値も変わったが結論は変わらなかった。[2][3] 重症の入院患者の治療判断は対象外である。
+訂正文によると、総数を6,295人から6,166人に修正し、要旨や図の数値も一部変わったが、論文の結論は変わらなかった。[3] 同じ号に載ったLeeの文献は書誌のみ確認した。[4] 重症の入院患者の治療判断は対象外である。
+
+## 再評価履歴（Review History）
+
+- 2026-12-29 総数の訂正前後を明記した。同じ研究に関連付けられた2件をページ番号で照合し、修正内容の根拠を訂正文に限定した。[2][3][4]

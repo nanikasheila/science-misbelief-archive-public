@@ -1,6 +1,6 @@
 # 安定狭心症とORBITA——運動時間と症状で変わる問い
 
-- 年代: 2018–2023年
+- 年代: 2017〜2023年
 - 分野: 循環器医学、臨床試験
 - 検索語: 狭心症, ステント, 偽手術
 - カテゴリ: 原因帰属・モデルの不完全さ
@@ -9,10 +9,10 @@
 - 比較軸: 比較対照
 - 比較の焦点: 服薬と評価項目を変えても同じ問いに答えたことになるか
 - 関連地域: GB[1]
-- 年表: 2018 ORBITAが運動時間を評価[1] | 2023 ORBITA-2が症状を評価[2]
-- 年差: 1→2 報告から再検討
+- 年表: 2017 ORBITAをオンライン公表[1] | 2018 試験と訂正が同じ号に掲載[1][3] | 2023 ORBITA-2が症状を評価[2]
+- 年差: 1→3 報告から再検討
 - 検証状態: 出典確認済み
-- 最終確認日: 2026-12-25
+- 最終確認日: 2026-12-29
 
 ## 概要（Overview）
 
@@ -28,7 +28,9 @@ Al-Lameeらは、PCI後にしばしば経験される症状改善のうち、模
 
 ## 反証と終息（Refutation）
 
-英国のORBITAは重い単枝狭窄の患者で薬物療法を調整し、運動時間の改善に模擬処置を上回る効果を示せなかった。ORBITA-2では虚血の証拠があり薬をほぼ使わない条件で、症状スコアがPCI群2.9、対照群5.6とPCI群で良好だった。[1][2]
+ORBITAでは、薬物療法を調整した後に200人を無作為に割り付けた。6週後に運動時間がどれだけ延びたかを比べると、PCI群と模擬処置群の差は16.6秒で、95％信頼区間は−8.9〜42.0秒と、差がない場合を含んだ。[1]
+
+ORBITA-2は抗狭心症薬を中止してから症状を評価し、301人を無作為に割り付けた。12週後の症状スコアはPCI群2.9、模擬処置群5.6だった。発作数や薬の処方数などを含む指標で、低いほど状態が良い。[2]
 
 ## 社会的影響（Impact）
 
@@ -48,9 +50,14 @@ Al-Lameeらは、PCI後にしばしば経験される症状改善のうち、模
 
 ## 出典（Sources）
 
-1. 〔要旨〕Al-Lamee R et al. (2018), Percutaneous coronary intervention in stable angina (ORBITA): a double-blind, randomised controlled trial. [Europe PMC](https://europepmc.org/article/MED/29103656)。収載要旨の該当記述を確認。
+1. 〔要旨〕Al-Lamee R et al.（2017年11月2日オンライン、2018年1月号）, Percutaneous coronary intervention in stable angina (ORBITA): a double-blind, randomised controlled trial. [Europe PMC](https://europepmc.org/article/MED/29103656)。収載要旨の該当記述を確認。
 2. 〔要旨〕Rajkumar CA et al. (2023), A Placebo-Controlled Trial of Percutaneous Coronary Intervention for Stable Angina. [Europe PMC](https://europepmc.org/article/MED/38015442)。収載要旨の該当記述を確認。
+3. 〔書誌のみ〕The Lancet（2018年1月号）、[Department of Error](https://europepmc.org/article/MED/29323656)。391巻30頁。31〜40頁のORBITAへの参照を確認。
 
 ## 留保・未確認事項（Limitations）
 
-[1]の2018年の訂正は書誌のみ確認。急性心筋梗塞の処置や長期生存への影響は論じない。
+ORBITAの訂正は書誌で対象論文を確認した。訂正箇所は本文で確認できていない。[3] 各試験の数値は現在収載されている要旨に基づく。[1][2] 急性心筋梗塞の処置や長期生存への影響は論じない。
+
+## 再評価履歴（Review History）
+
+- 2026-12-29 二つの試験について割付人数、評価した時点と指標を照合。ORBITAの訂正の確認範囲を示し、年差の起点を掲載号からオンライン公表に変更した。[1][2][3]

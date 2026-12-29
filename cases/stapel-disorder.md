@@ -9,10 +9,10 @@
 - 比較軸: 独立した証拠
 - 比較の焦点: 共著者がデータを集めた経緯に独立してアクセスできたか
 - 関連地域: NL[3]
-- 年表: 2011 論文を発表[1] | 2012 三委員会の最終報告[3]
-- 年差: 1→2 公表から不正認定
+- 年表: 2011 4月、論文を発表[1] | 2011 11月号、編集部の懸念表明[4] | 2011 12月号、論文撤回[2] | 2012 三委員会の最終報告[3]
+- 年差: 1→4 公表から不正認定
 - 検証状態: 出典確認済み
-- 最終確認日: 2026-12-25
+- 最終確認日: 2026-12-29
 
 ## 概要（Overview）
 
@@ -32,7 +32,7 @@
 
 ## 社会的影響（Impact）
 
-論文は撤回され、政策提言をこの結果だけで支えることはできなくなった。[1][2]
+『Science』の2011年11月11日号に編集部の懸念表明が、12月2日号に撤回が載った。[4][2] 研究の結論に依存した政策提言は、この論文だけでは支えられなくなった。[1]
 
 ## 現在の評価（Current Assessment）
 
@@ -51,7 +51,12 @@
 1. 〔要旨〕Stapel DA, Lindenberg S. (2011), RETRACTED: Coping with chaos: how disordered contexts promote stereotyping and discrimination. [Europe PMC](https://europepmc.org/article/MED/21474762)。収載要旨を確認。
 2. 〔書誌のみ〕Stapel DA・Lindenberg S（2011年）、[Retraction](https://europepmc.org/article/MED/22144595)。Europe PMCで撤回の書誌と原著への対応を確認。
 3. 〔調査委員会報告〕Levelt・Noort・Drenth各委員会（2012年）、[Flawed science: The fraudulent research practices of social psychologist Diederik Stapel（英訳、PDF）](https://www.tilburguniversity.edu/sites/default/files/download/Final%20report%20Flawed%20Science_2.pdf)。不正の判定単位、第3.1節の論文リスト、第3.4節の共著者評価、駅の研究を挙げたデータ収集に関する記述を確認。
+4. 〔書誌のみ〕Alberts B（2011年）、[Editorial expression of concern](https://europepmc.org/article/MED/22045832)。Science 334巻760頁。対象論文との対応と掲載号を確認。
 
 ## 留保・未確認事項（Limitations）
 
 5件の具体的な問題を一律に認定しない。環境が偏見に与える影響一般の有無は別に検討する必要がある。
+
+## 再評価履歴（Review History）
+
+- 2026-12-29 編集部の懸念表明と撤回の掲載号を照合し、翌年の委員会による最終報告と分けた。[2][3][4]

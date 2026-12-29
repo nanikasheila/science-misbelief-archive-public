@@ -1,6 +1,6 @@
 # 術後の吐き気止めの効果は、誰の試験を含めるかでどれほど変わったか
 
-- 年代: 2007年の試験報告、2012年の再解析、2017年号の撤回告知
+- 年代: 2007年の試験報告、2012年の再解析、2016年の懸念表明と撤回
 - 分野: 麻酔科学、メタ解析
 - 検索語: 藤井善隆, Yoshitaka Fujii, PONV, 制吐薬, デキサメタゾン, グラニセトロン, ラモセトロン, 術後悪心嘔吐
 - カテゴリ: 意図的な捏造・不正
@@ -9,10 +9,10 @@
 - 比較軸: 独立した証拠
 - 比較の焦点: 統合した結論が一つの研究グループの結果にどれだけ依存したか
 - 関連地域: JP[2]
-- 年表: 2007 乳房切除術の試験報告[1] | 2012 試験群の選択による影響を検討[3] | 2017 同報の撤回告知掲載号[2]
-- 年差: 1→3 公表から撤回
+- 年表: 2007 乳房切除術の試験報告[1] | 2012 試験群の選択による影響を検討[3] | 2016 4月、掲載誌が懸念を表明[4] | 2016 12月31日、撤回をオンライン公表[2] | 2017 撤回告知を掲載した号が刊行[2]
+- 年差: 1→4 公表から撤回
 - 検証状態: 出典確認済み
-- 最終確認日: 2026-12-25
+- 最終確認日: 2026-12-29
 
 ## 概要（Overview）
 
@@ -28,7 +28,7 @@
 
 ## 反証と終息（Refutation）
 
-『The Breast Journal』は筑波大学などによる調査を挙げ、捏造を示す強い統計的証拠を理由に、この論文を撤回した。[2]
+『The Breast Journal』は2016年4月に懸念を表明した。[4] その後、筑波大学などの調査で捏造を示す強い統計的証拠が得られたとして同年12月31日に撤回をオンラインで公表した。掲載号は2017年1月号である。[2]
 
 ## 社会的影響（Impact）
 
@@ -49,9 +49,14 @@
 ## 出典（Sources）
 
 1. 〔要旨〕Fujii Y, Nakayama M. (2007), Reduction of postoperative nausea and vomiting and analgesic requirement with dexamethasone in women undergoing general anesthesia for mastectomy. [Europe PMC](https://europepmc.org/article/MED/17983396)。収載要旨を確認。
-2. 〔原資料〕The Breast Journal（2017年）、[Retraction: Reduction of Postoperative Nausea and Vomiting and Analgesic Requirement with Dexamethasone…](https://europepmc.org/article/MED/28052613)。Europe PMCに収載された撤回理由、調査機関、原報と懸念表明への参照を確認。
+2. 〔原資料〕The Breast Journal（2016年12月31日オンライン、2017年1月号）、[Retraction: Reduction of Postoperative Nausea and Vomiting and Analgesic Requirement with Dexamethasone…](https://europepmc.org/article/MED/28052613)。Europe PMCに収載された撤回理由、調査機関、原報と懸念表明への参照、Crossrefに登録された対象DOIと公表日を確認。
 3. 〔要旨〕Carlisle JB. (2012), A meta-analysis of prevention of postoperative nausea and vomiting: randomised controlled trials by Fujii et al. compared with other authors. [Europe PMC](https://europepmc.org/article/MED/22734848)。収載要旨を確認。
+4. 〔書誌のみ〕The Breast Journal（2016年4月28日オンライン）、[試験報告への懸念表明](https://europepmc.org/article/MED/27124773)。対象と公表日はEurope PMCとCrossrefの書誌、撤回告知の参照先で照合。
 
 ## 留保・未確認事項（Limitations）
 
 撤回例と再解析で取り上げた薬剤は異なる。全試験での不正や制吐薬一般の無効を意味しない。
+
+## 再評価履歴（Review History）
+
+- 2026-12-29 懸念表明と撤回の順序を確認した。撤回告知が掲載号より先に公表されていたため、年差の終点を2017年からオンライン公表の2016年に変更した。[1][2][4]
