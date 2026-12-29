@@ -56,8 +56,16 @@ ORIは図1F〜Hで追跡ソフトの位置データの群が入れ替わり、�
 
 ## 留保・未確認事項（Limitations）
 
-告知から分かるのは、著者や掲載誌が理由として挙げた点と撤回への返答である。個人に関する研究不正の認定はORIの公示に基づく。研究者の元ファイルを独自に解析してはいない。[1][2][3]
+告知から分かるのは、著者や掲載誌が理由として挙げた点と撤回への返答である。個人に関する研究不正の認定はORIの公示に基づく。研究者の元ファイルを独自に解析してはいない。[1][2][3]一覧はORIの公示順で、年は掲載号に合わせた。2番の電子公開は2018年で、掲載号は2019年である。[1][5]
 
 ## 再評価履歴（Review History）
 
 - 2026-12-29 二つの撤回告知を本文まで確認し、元記録を使うと統計的な結論が変わった図と、別報で指摘されたデータ重複を区別した。[2][3][4][5]
+- 2026-12-29 両論文を公示の順に並べ、2019年号の原報には2024年、2020年の原報には2021年の撤回通知が対応することを双方の書誌でも確認した。[1][2][3][4][5]
+
+## 論文別の確認記録（Publication Checks）
+
+2026-12-29 全2編[1][2][3][4][5]
+
+- 1｜2020｜eLife｜[Alcohol drinking alters stress response to predator odor via BNST kappa opioid receptor signaling in male mice](https://europepmc.org/article/MED/32692311)｜[撤回の告知](https://pmc.ncbi.nlm.nih.gov/articles/PMC8562998/)
+- 2｜2019｜Neuropsychopharmacology｜[Predator odor increases avoidance and glutamatergic synaptic transmission in the prelimbic cortex via corticotropin-releasing factor receptor 1 signaling](https://europepmc.org/article/MED/30470839)｜[撤回の告知](https://pmc.ncbi.nlm.nih.gov/articles/PMC10876657/)

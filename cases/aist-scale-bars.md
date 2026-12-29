@@ -67,7 +67,7 @@
 9. 〔書誌のみ〕[国立国会図書館サーチ、別紙25番の『化學工業』掲載記事](https://ndlsearch.ndl.go.jp/books/R000000004-I026443400)。書誌の「取下げ勧告」という表示を確認。撤回が完了した根拠には用いていない。
 
 10. 〔原資料〕[オレオサイエンス編集委員会、別紙17番の「論文取り下げのお知らせ」](https://www.jstage.jst.go.jp/article/oleoscience/24/5/24_17_623E/_pdf/-char/ja)。対象論文と、引用した原著の取下げに伴う著者の申出を確認。
-11. 〔書誌のみ〕Chemical Communications（2018年）、[別紙14番の論文に対する訂正通知](https://europepmc.org/article/MED/30067269)。2018年の原報（PMID 29682658）への訂正と確認。
+11. 〔書誌のみ〕Chemical Communications（2018年）、[別紙14番の論文に対する訂正通知](https://europepmc.org/article/MED/30067269)。[2018年の原報（PMID 29682658）](https://europepmc.org/article/MED/29682658)の書誌からも訂正と後の撤回の対応を確認。
 12. 〔書誌のみ〕Chemical Communications（2024年）、[同じ論文の撤回通知](https://europepmc.org/article/MED/39420784)。通知が指す原報が訂正時と同じであることを確認。
 
 ## 留保・未確認事項（Limitations）
