@@ -11,8 +11,9 @@ import {coverage} from './coverage.mjs';
 import {publicationSources,noticeKinds} from './publications.mjs';
 import {readTable} from './identifier-table.mjs';
 import {verifyIdentifiers} from './verify-identifiers.mjs';
+import {maturity} from './maturity.mjs';
 
-export const researchCommands=['collect','citations','gaps','monitor','identifiers','retractions','review'];
+export const researchCommands=['collect','citations','gaps','monitor','identifiers','retractions','review','maturity'];
 export const researchHelp=`  collect <語句> [--from=both|europepmc|crossref] [--limit=6]  公開書誌から候補を収集
   collect --stdin                JSONの候補と出典を既存記事と比較（通信なし）
   citations <DOI|pmid:番号> [--since=年] [--until=年] [--limit=10] [--offset=0] [--baseline]  引用した研究を探す
@@ -22,7 +23,8 @@ export const researchHelp=`  collect <語句> [--from=both|europepmc|crossref] [
   monitor --web [slug...] [--baseline|--resume]  前回JSONと比較、または未取得・新規の資料だけ点検
   identifiers --stdin            全件の照合結果をPubMedで確認し、検索用の識別子対応表を提案
   retractions <CSV> [--stdin]   Retraction WatchのCSVを原報・通知の両側から照合（通信なし）
-  review [--days=180] [--limit=25] [--as-of=YYYY-MM-DD] [--stdin]  再確認の順番を提案`;
+  review [--days=180] [--limit=25] [--as-of=YYYY-MM-DD] [--stdin]  再確認の順番を提案
+  maturity [--days=180] [--as-of=YYYY-MM-DD]  収録の偏り、出典・再評価、収録回別の比較を集計`;
 function requireValue(valid,message) {
   if(!valid) throw new Error(message);
 }
@@ -43,7 +45,8 @@ function parseArgs(command,args) {
   const options={};
   const positionals=[];
   const keys={collect:['from','limit','stdin'],citations:['since','until','limit','offset','baseline'],
-    gaps:['stdin'],monitor:['web','papers','baseline','resume'],identifiers:['stdin'],retractions:['stdin'],review:['stdin','days','limit','as-of']};
+    gaps:['stdin'],monitor:['web','papers','baseline','resume'],identifiers:['stdin'],retractions:['stdin'],
+    review:['stdin','days','limit','as-of'],maturity:['days','as-of']};
   for (const arg of args) {
     if (!arg.startsWith('--')) {positionals.push(arg);continue;}
     const [name,...rest]=arg.slice(2).split('=');
@@ -127,6 +130,10 @@ function checkPaperNotices(out,cases) {
 export async function research(root,command,args,{stream=process.stdin,...services}={}) {
   const {options,positionals}=parseArgs(command,args);
   const archive=loadArchive(root);
+  if(command==='maturity') {
+    requireValue(!positionals.length,'maturity [--days=180] [--as-of=YYYY-MM-DD]');
+    return maturity(archive,{days:options.days,asOf:options['as-of']??new Date().toISOString().slice(0,10)});
+  }
   if(command==='identifiers') {
     requireValue(options.stdin&&!positionals.length,'identifiers --stdin に照合結果を指定してください');
     return verifyIdentifiers(archive.cases,await inputJSON(stream),readTable(root),services);

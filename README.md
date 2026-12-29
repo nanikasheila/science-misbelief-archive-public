@@ -24,6 +24,8 @@ Science Misbelief & Pseudoscience Boundary Archive
 
 ## 収録方針とこれまでの整備
 
+[収録の広がりと課題](https://nanikasheila.github.io/science-misbelief-archive-public/coverage.html)では、分野と年代の表から各事例の年表に移れます。出典を複数読めた記事と、独立した観測を照合できた記事を分けて集計し、[収録回ごと](https://nanikasheila.github.io/science-misbelief-archive-public/coverage.html#growth)にどんな比較が増えたかを記録しています。
+
 2026-09-30の拡充時点では、初版12件に22件を加え、**全34件（出典確認済み31件／未検証候補3件）**となりました。最新の記事数・内訳は自動生成するWeb一覧・Markdown索引に表示します。[リセンコ農法](cases/lysenko-agriculture.md)、[武器軟膏](cases/weapon-salve.md)、[四体液説](cases/four-humours.md)から、現代の観測・生命科学の事例までを追加しました。出典確認済みは「この記事が示す範囲の根拠を読んだ」という編集状態です。原著全文まで確認できたか、機関解説・要旨までかは各記事の出典節を参照してください。歴史上の全論点が解決済みという意味ではありません。
 
 追加記事では学説史、科学的誤認、研究不正、未確立の起源解釈を「事例区分」で区別します。[大陸移動説](cases/continental-drift.md)と[ピロリ菌](cases/helicobacter-pylori.md)は後に支持された**対照例**で、疑似科学や誤説として数えるための収録ではありません。[ALH84001](cases/alh84001.md)も、火星生命全般が否定された事件とは扱いません。

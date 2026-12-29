@@ -6,7 +6,7 @@
   const $=selector=>document.querySelector(selector);
   const panel=$('#compare'),form=$('#compare-filter'),output=$('#ex-output');
   const tabs=Array.from(panel.querySelectorAll('[data-view]'));
-  const fields=['q','subject','category','type','topic','place'];
+  const fields=['q','subject','category','type','topic','place','period'];
   const options={timeline:['band','year','newest'],map:[],network:['case','pair','kind','cross'],
     intervals:['span','length','asc'],evidence:['path','relation','case','pair'],sources:['scope'],reviews:[]};
   const {articles,definitions}=data;
@@ -314,8 +314,7 @@
     if (edge.back) why.append(text('参照元の記述　',edge.back));
     if (edge.kind==='auto') why.append(text(edge.reasons.join(' ・ '),' が共通します。'));
     const recenter=action('この事例を起点にする →',()=>{
-      const {subject,category,type,topic,place,q}=state;
-      const inResult=X.select([right],{subject,category,type,topic,place,q},find).length;
+      const inResult=X.select([right],currentFields(),find).length;
       const next={view,case:right.slug,pair:center.slug,...(inResult?currentFields():{})};
       if (!inResult) {
         for (const key of fields) form.elements.namedItem(key).value='';
@@ -540,6 +539,24 @@
     const rows=X.select(articles,filters,find);
     output.replaceChildren();
     $('#compare-status').textContent='';
+    if(active) {
+      const chosen=div('ex-applied');
+      for(const key of fields.slice(1)) {
+        if(!filters[key]) continue;
+        const el=form.elements.namedItem(key);
+        const label=el.selectedOptions[0].textContent;
+        const remove=action(label+' ×',()=>{
+          el.value='';
+          const keep=view==='evidence'?{...state,p:''}:{};
+          change({...keep,view,...currentFields()},{focus:'#compare-filter [name="'+key+'"]'});
+        });
+        remove.setAttribute('aria-label',label+' の絞り込みを解除');
+        chosen.append(remove);
+      }
+      output.append(chosen);
+    }
+    if(filters.period) output.append(small('記事の年表で最初に記録した年に基づく絞り込みです。後の出来事も含めて表示します。 ',
+      link('coverage.html#periods','分野と年代の一覧')));
     if (view==='map') {
       const context=filters.place?X.select(articles,{...filters,place:''},find):rows;
       worldMap(rows,context);

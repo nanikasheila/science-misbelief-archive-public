@@ -11,6 +11,8 @@ function counts(list) {
 }
 const dayMs=86400000;
 const weak=new Set(['書誌のみ','要旨']);
+export const readBeyondAbstract=refs=>refs.filter(r=>r.scope&&!weak.has(r.scope)).length;
+export const daysSince=(date,asOf)=>Math.floor((Date.parse(asOf)-Date.parse(date))/dayMs);
 const sameText='公開資料に変化（抽出テキストに差なし）';
 const sameTrial='臨床試験の登録情報に変化（計画・結果・文書情報に差なし）';
 
@@ -121,8 +123,8 @@ export function reviewQueue(cases,{asOf=new Date().toISOString().slice(0,10),day
   let one=0,onlyAbstract=0,oneAbstract=0,oneBeyondAbstract=0,stale=0;
   for (const c of checked) {
     const refs=c.references;
-    const age=Math.floor((Date.parse(asOf)-Date.parse(c.meta['最終確認日']))/dayMs);
-    const beyond=refs.filter(r=>!weak.has(r.scope)).length;
+    const age=daysSince(c.meta['最終確認日'],asOf);
+    const beyond=readBeyondAbstract(refs);
     const limited=beyond===0;
     const single=refs.length===1;
     const pending=c.comparison?.types.includes('未決着');

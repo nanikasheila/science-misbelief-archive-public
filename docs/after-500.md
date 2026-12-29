@@ -4,6 +4,22 @@
 
 **500件を超えても、選んで収集を続ける価値がある。** 500件到達後に優先した20件を再調査し、根拠を絞れた[16件を収録した](priority-review.md)。次の総数目標は置かず、少ない分類、日本語の一次資料、後に支持された説を優先する。
 
+## 最初の3回で加わったもの
+
+[最新の収録状況](https://nanikasheila.github.io/science-misbelief-archive-public/coverage.html)は原稿から再集計する。以下は[522件に達した時点](https://github.com/nanikasheila/science-misbelief-archive-public/tree/a65cc2231a357ea63ad8d7d168a8f87e97bd3287)での判定。最初の22件は、追加後にそれぞれ以前の記事と照合した。[判定の基準と再集計方法](research-tools.md#収録状況を集計する)も参照。
+
+| 収録回 | 収録 | 新しい仕組み | 既出の仕組み | 対照・検証 | 新たな分野と比較軸の組 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 1 | 8 | 1 | 5 | 2 | 7 |
+| 2 | 8 | 1 | 6 | 1 | 2 |
+| 3 | 6 | 0 | 0 | 6 | 0 |
+
+新しい仕組みとして記録したのは、推計で補った分に遅れて届いた実績も足し、下流の統計で伸び率を使うと誤りが見えにくくなる[建設工事の二重計上](../cases/construction-orders-double-count.md)と、発症の初期症状に処方した薬が原因の候補でもあった[スモン](../cases/smon-clioquinol.md)。この資料集で比較した範囲での判断である。一方、[スリランカの経営支援](../cases/sri-lanka-training-grants.md)の効果を時期別に比べる問題は、[神経科学の例](../cases/interaction-significance.md)と共通していた。
+
+第3回は後に支持された説を選んだため、未知の誤認が減ったかはこの3回だけでは分からない。ただし、[ミリカンがどの式を認めたか](../cases/millikan-photoelectric-law.md)など、異論や判断を改めた経緯を原資料で追える事例は増えた。分野と比較軸の組が増えない場合にも、反証例と対照にできるか、別々の根拠を照合できるかで採否を決める。
+
+この時点では、確認済み522件すべてに出典が2項目以上ある。要旨や書誌より先まで2項目以上を確認したのは352件。再評価履歴があるのは313件だが、複数の異なる日付に履歴があるものは38件にとどまる。履歴は原稿の更新記録なので、これだけで定期的な点検を実証することもできない。次の調査では古い時代や事例が少ない分野を優先しつつ、既存の主要記事の照合と再評価も並行する。
+
 ## 516件になって増えた比較
 
 追加調査時点の[500件](https://github.com/nanikasheila/science-misbelief-archive-public/tree/719dfb6697866f46d469e19979ec66f98521dded)で、分野と比較軸の組み合わせは206通りだった。第1回の[8件](https://github.com/nanikasheila/science-misbelief-archive-public/commit/db67d11cb62efd85f7e17e72a50b7e219002a7d0)で213通り、第2回の[8件](https://github.com/nanikasheila/science-misbelief-archive-public/commit/424f67022bfb5a86f8c1c652a51c4bd6b7c13ae2)で215通りになった。初めに見込んでいた7通りに加えて、[細胞を入れない対照](../cases/citrate-plastic-binding.md)が、生物・地球と科学史・方法論の両方に「比較対照」の例を加えた。複数の分野が付いた場合はそれぞれで数える。

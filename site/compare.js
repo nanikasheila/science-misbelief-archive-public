@@ -22,12 +22,12 @@ const archiveExplorer = (() => {
     return {path,relation,filtered,left,right};
   }
   function select(articles,filters,find) {
-    const {subject,category,type,topic,place,q}=filters;
+    const {subject,category,type,topic,place,period,q}=filters;
     const ranking=q?new Map(find(q).map(({slug},i)=>[slug,i])):null;
     const matched=articles.filter(a=>(!ranking||ranking.has(a.slug)) &&
       (!subject||a.subjects.includes(subject)) && (!category||a.tags.includes(category)) &&
       (!type||a.types.includes(type)) && (!topic||a.topic===topic) &&
-      (!place||a.places.some(r=>r.code===place)));
+      (!period||a.period===period)&&(!place||a.places.some(r=>r.code===place)));
     return ranking?matched.sort((a,b)=>ranking.get(a.slug)-ranking.get(b.slug)):matched;
   }
 

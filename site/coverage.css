@@ -1,0 +1,95 @@
+/* Counts are in the HTML. The scale is an additional reading aid. */
+.coverage { max-width:1000px; padding:2.8rem 0 4rem; font-variant-numeric:tabular-nums }
+.coverage header { display:flex; justify-content:space-between; align-items:end; gap:.75rem 2rem; flex-wrap:wrap }
+.coverage header a { font-size:.89rem }
+.coverage h1,.coverage h2 { font-family:var(--serif); line-height:1.45 }
+.coverage h2,.coverage .matrix th { text-wrap:balance }
+.coverage h1 { font-size:clamp(1.65rem,4vw,2.45rem); margin:.25rem 0 0 }
+.coverage h2 { font-size:clamp(1.36rem,3vw,1.8rem) }
+.coverage h3 { font-size:1.13rem; margin-top:1.65rem }
+.coverage h4 { margin:1rem 0 .5rem }
+.coverage p:not(.kicker) { color:var(--muted); font-size:.96rem; margin:.7rem 0; max-width:51rem }
+.coverage section { margin-top:2.4rem; scroll-margin:1rem }
+.coverage section+section,.coverage .end { padding-top:2.5rem; border-top:1px solid var(--rule) }
+.coverage .jump { display:flex; gap:.5rem 1.8rem; flex-wrap:wrap; font-weight:650; font-size:.94rem }
+.reach,.measures { display:grid; grid-template-columns:repeat(4,1fr); margin:1.5rem 0; gap:1px; border-radius:12px; overflow:hidden; background:var(--rule); border:1px solid var(--rule) }
+.reach>div,.measures>div { background:white; padding:1.1rem 1.2rem }
+.reach dt,.measures dt { font-size:.88rem; font-weight:550; color:var(--muted) }
+.reach dd,.measures dd { font:650 2rem/1.2 var(--serif); margin:.35rem 0 0 }
+.reach dd span,.measures span { font:500 .86rem/1.3 sans-serif; color:var(--muted); margin-left:.5em; display:inline-block }
+.reach>div:first-child { background:#125651; color:white }
+.reach>div:first-child :is(dt,span) { color:#effaf3 }
+.measures { grid-template-columns:1fr 1fr }
+.measures>div { display:flex; align-items:center; gap:.8rem; justify-content:space-between }
+.measures dd { font-size:1.54rem; margin:0; white-space:nowrap }
+.coverage table { width:100%; table-layout:fixed; border-collapse:collapse; margin:1rem 0; font-size:.95rem; color:var(--ink) }
+.coverage :is(td,th) { padding:.47rem .6rem; border-bottom:1px solid var(--rule); text-align:center; font-weight:500 }
+.coverage tbody th,.coverage tfoot th,.coverage thead th:first-child { text-align:left; width:26% }
+.coverage thead th { font-size:.84rem; line-height:1.45; color:var(--muted); vertical-align:bottom; font-weight:600 }
+.coverage tbody th a,.coverage .dist td a { text-decoration-thickness:1px; text-decoration-color:#a1bcb6 }
+.coverage .dist tbody td:first-of-type { font-weight:700 }
+.coverage :is(.dist,.waves) tr:hover { background:#f0f4ef }
+.coverage .matrix { margin:.4rem 0 1rem; border-collapse:separate; border-spacing:4px }
+.coverage .matrix th,.coverage .matrix td { border:0; padding:0; line-height:1.4 }
+.coverage .matrix th { width:18% }
+.coverage .matrix thead th { width:auto; padding-bottom:.36rem }
+.coverage .matrix thead th:first-child { width:21% }
+.coverage .matrix tbody th a { text-decoration:none; display:block; padding:.58rem 0 }
+.coverage .matrix tbody th a:hover { text-decoration:underline }
+.matrix td { border-radius:5px; font-weight:650 }
+.matrix td a { display:block; padding:.57rem 0; color:inherit; text-decoration:none; border-radius:inherit }
+.matrix td a:hover { box-shadow:inset 0 0 0 2px currentColor; text-decoration:underline }
+.matrix td a:focus-visible { outline:3px solid #a03e00; outline-offset:2px }
+.matrix tfoot { font-weight:700 }
+.matrix tfoot td,.matrix tfoot th { border-top:4px solid var(--paper)!important }
+.scale { display:flex; justify-content:flex-end; margin-top:1rem; gap:.22rem; font-size:.78rem }
+.scale span { padding:.15rem .75rem; border-radius:5px }
+.tone-0 { color:#596564; background:#eceeea }
+.tone-1 { color:#104841; background:#d7ede2 }
+.tone-2 { color:#113d3a; background:#a5d5c6 }
+.tone-3 { color:white; background:#297469 }
+.tone-4 { color:white; background:#134f4b }
+.coverage details { border-top:1px solid var(--rule); padding:.85rem 0; scroll-margin:1rem }
+.coverage details:target summary { background:#e8f3ec }
+.coverage summary { font-weight:650; color:var(--accent); padding:.35rem .2rem }
+.coverage summary span { font-size:.86rem; color:var(--muted); font-weight:500; margin-left:.4rem }
+.coverage summary:hover { text-decoration:underline }
+.coverage .waves th:first-child { width:18% }
+.growth-notes { padding:0; list-style:none; line-height:1.65 }
+.growth-notes li { padding:1rem; background:white; margin-bottom:.6rem; border-radius:9px; border:1px solid var(--rule) }
+.growth-notes li b { display:inline-block; font-size:.81rem; color:#733b1d; background:#f8efe1; padding:.08rem .42rem; margin:0 .55rem .22rem 0; border-radius:5px }
+.coverage .growth-notes p { margin:.28rem 0; font-size:.91rem }
+.growth-pairs { padding-left:1.4rem; font-size:.9rem }
+@media (max-width:850px) {
+  .reach { grid-template-columns:1fr 1fr }
+  .coverage .matrix tbody th,.coverage .matrix thead th:first-child { width:23% }
+  .measures>div { padding:.85rem }
+}
+@media (max-width:650px) {
+  .coverage { padding:1.7rem 0 2.5rem }
+  .coverage p:not(.kicker) { font-size:.88rem }
+  .coverage .jump { font-size:.88rem; gap:.5rem 1.1rem }
+  .reach>div { padding:.8rem .68rem }
+  .reach dt,.measures dt,.reach dd span { font-size:.78rem }
+  .reach dd { font-size:1.55rem }
+  .measures { grid-template-columns:1fr }
+  .measures dd { font-size:1.33rem }
+  .scale { font-size:.72rem }
+  .scale span { padding:.12rem .48rem }
+  .coverage table,.coverage .growth-notes p { font-size:.82rem }
+  .coverage .matrix { border-spacing:2px }
+  .coverage .matrix tbody th,.coverage .matrix thead th:first-child { width:26% }
+  .coverage table.matrix-wide thead th:first-child { width:21% }
+  .coverage .matrix tbody th { font-size:.76rem }
+  .coverage .matrix th,.coverage .matrix td { line-height:1.3 }
+  .coverage .matrix thead th,.coverage thead th { font-size:clamp(.66rem,2.8vw,.78rem) }
+  .coverage .matrix td a { padding:.79rem 0 }
+  .coverage :is(td,th) { padding:.5rem .06rem }
+  .coverage .dist th:first-child { width:34% }
+  .coverage :is(.dist,.waves) th a { font-size:.77rem }
+  .coverage .dist td a { display:block; padding:.3rem 0 }
+  .coverage .waves th:first-child { width:19% }
+  .coverage summary { font-size:.9rem }
+  .coverage summary span { display:block; margin-left:1rem }
+  .growth-notes li { padding:.78rem; font-size:.9rem }
+}

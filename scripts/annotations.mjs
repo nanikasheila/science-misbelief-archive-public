@@ -122,11 +122,13 @@ export function dataPage(data) {
     .sort((a,b)=>b.publications.items.length-a.publications.items.length);
   return `<main id="main" class="wrap report-page">
   <div class="report-title"><p class="kicker">DATA &amp; METHODS</p><h1>公開データと読み方</h1>
-  <p>出典確認済み ${counts.confirmed} 件と未検証候補 ${counts.candidates} 件を収録。確認状態は編集時に読めた資料を示します。未検証候補は歴史上の事実として引用しないでください。</p></div>
+  <p>出典確認済み ${counts.confirmed} 件と未検証候補 ${counts.candidates} 件を収録。確認状態は編集時に読めた資料を示します。未検証候補は歴史上の事実として引用しないでください。</p>
+  <p><a href="coverage.html">収録状況を見る</a>　分野と年代、分類ごとの出典と再評価、追加した事例の比較</p></div>
   <div class="reading-layout"><article class="prose">
   <h2 id="download">データを取得する</h2>
   <p>共通の識別子は <code>slug</code> です。JSONには定義と記事ごとの比較情報、関連リンク、出典をまとめています。</p>
   <div class="downloads"><a download href="data/archive.json"><strong>全${counts.total}件をまとめて取得</strong><span>JSON ↓</span></a>
+   <a download href="data/coverage.json">収録状況の集計<span>JSON ↓</span></a>
    ${Object.entries(csvFiles).map(([file,name])=>`<a download href="data/${file}">${name}<span>CSV ↓</span></a>`).join('')}</div>
    <details class="notes"><summary>データ形式・結合方法</summary>
    <p>記事のURLはサイトのトップを基準にした相対パスです。CSVはUTF-8（BOM付き）で、複数の値は <code> | </code> で区切ります。数式と誤認され得る文字列の先頭には安全のためアポストロフィを加えています。元の値はJSONで確認できます。</p>

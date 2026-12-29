@@ -18,6 +18,7 @@
 | `_site/explore.html` | 絞り込みと年表・世界地図・関連図・年差・判断の変化・出典・再評価の比較 |
 | `_site/explore-data.js` | 比較画面用に出典確認済みの記事だけから生成したデータ |
 | `_site/catalog.md` | 全件・分類別のMarkdown索引 |
+| `_site/coverage.html` | 確認済みの記事の収録状況と追加した事例の比較。対応する集計は `_site/data/coverage.json` |
 | `_site/cases/*.html` | 本文、比較の視点、出典と確認範囲、目次、関連記事、再評価履歴 |
 | `_site/search-data.js` | 記事の本文とメタデータから生成する検索データ |
 | `_site/data.html` | データの読み方、類型と出典区分、ダウンロード |
@@ -38,6 +39,7 @@
 [比較画面](https://nanikasheila.github.io/science-misbelief-archive-public/explore.html)の `view` は `timeline`、`map`、`network`、`intervals`、`evidence`、`sources`、`reviews` の7通り。絞り込みには `q`、`subject`、`category`、`type`、`topic`、`place` を使う。比較画面の検索対象は題名、別名、比較の問い、判断の記録、文献識別子とslug。本文は事例一覧で検索する。検索条件や選んだ記事を含むURLは共有できる。
 
 - 年表は出来事の数を表示する。1900年より前はまとめ、その後は10年ごとに表示する。年差は比較する出来事の組を記事ごとに編集者が選んだもの。空欄と同年を区別する。
+- [分野と年代の表](https://nanikasheila.github.io/science-misbelief-archive-public/coverage.html#periods)と比較画面の共通条件 `period` は、記事ごとの年表の先頭年で事例を選ぶ。`early` は1500年より前、`1500`、`1800`、`1900` は各開始年から次の区分の前年まで、`2000` は2000年以降、`undated` は年表なし。年表内の出来事に対する絞り込みは別の条件。
 - 世界地図では地域以外の絞り込みに合わせて地図と一覧を変える。数字は地域ごとの掲載事例数。重なる地域をまとめたボタンには地域数を表示し、選択で拡大する。地域別の事例は下の表に出る。地図と同じ絞り込みを、キーボード・リストから操作できる。
 - 関連図では `case` に起点、`pair` に比較先のslugを指定する。上の条件は起点に適用する。比較先はリンク先、参照元、自動推薦の別を示す。分野間の比較には分野表記の最初に一致したグループを使う。
 - 判断の変化では `case` と `pair` に[判断の記録](comparison.md#判断の変化)がある任意の2件を指定できる。`path` に経緯、`relation` に照合の区分、`path=objections` で「本人の転換」と「異論の後に支持」をまとめて指定する。選択した事例を固定し、一覧だけを絞り込める。各事例の `#evidence` からも出典番号をたどれる。

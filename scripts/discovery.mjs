@@ -66,7 +66,7 @@ export function searchData(cases,table) {
     meta:[c.meta['分野'],c.meta['年代'],c.meta['事例区分'],...c.tags,...(c.comparison?.types??[]),
       c.comparison?.topic,...(c.comparison?.places.map(p=>p.name)??[])].join(' '),
     // Acquisition dates and candidate codes are editorial bookkeeping, not search terms.
-    text:plain(c.title+'\n'+Object.entries(c.meta).filter(([k])=>k!=='追加収録').map(([,v])=>v).join(' ')+'\n'+c.body)
+    text:plain(c.title+'\n'+Object.entries(c.meta).filter(([k])=>!['追加収録','収録比較'].includes(k)).map(([,v])=>v).join(' ')+'\n'+c.body)
   }]));
 }
 

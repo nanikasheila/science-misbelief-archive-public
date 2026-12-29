@@ -9,6 +9,8 @@ import {readTable} from './identifier-table.mjs';
 import {exportNames,exportData,publicRecords} from './public-data.mjs';
 import {publicationTitle} from './publications.mjs';
 import {checkEvidenceLinks,stages} from './evidence.mjs';
+import {maturity} from './maturity.mjs';
+import {maturityPage} from './maturity-page.mjs';
 import {sourceKey} from './identity.mjs';
 const root=path.resolve(process.argv[2]??fileURLToPath(new URL('..',import.meta.url)));
 const out=path.join(root,'_site');
@@ -16,7 +18,9 @@ const archive=loadArchive(root);
 const table=readTable(root);
 checkEvidenceLinks(archive.cases,table,sourceKey);
 const slugs=archive.cases.map(c=>c.slug);
-const expected=['.nojekyll','explore.html','explore-data.js','compare.js','explore.js','explore.css','land.svg','data.html',...exportNames,'index.html','catalog.md','about.html','style.css','observatory.webp','plates.webp','finder.js','search.js','search-data.js',...slugs.map(s=>'cases/'+s+'.html')].sort();
+const expected=['.nojekyll','explore.html','explore-data.js','compare.js','explore.js','explore.css','land.svg','data.html',
+  'coverage.html','coverage.css','data/coverage.json',...exportNames,'index.html','catalog.md','about.html','style.css',
+  'observatory.webp','plates.webp','finder.js','search.js','search-data.js',...slugs.map(s=>'cases/'+s+'.html')].sort();
 function walk(dir){return fs.readdirSync(path.join(out,dir),{withFileTypes:true}).flatMap(e=>{assert(!e.isSymbolicLink(),'No output symlinks');const p=path.posix.join(dir,e.name);return e.isDirectory()?walk(p):[p];});}
 assert.deepEqual(walk('').sort(),expected,'Only allowlisted output files may be published');
 const anchors=new Map();
@@ -60,6 +64,11 @@ assert.deepEqual(Object.keys(data).sort(),[...slugs].sort());
 assert.deepEqual(data,searchData(archive.cases,table),'Index matches the current articles');
 const network=graph(archive.cases);
 const records=publicRecords(archive,network);
+const report=maturity(archive);
+assert.deepEqual(JSON.parse(fs.readFileSync(path.join(out,'data/coverage.json'),'utf8')),report,'Coverage data is stale');
+assert(fs.readFileSync(path.join(out,'coverage.html'),'utf8').includes(maturityPage(report,records)),'Coverage page is stale');
+assert.equal(report.periods.reduce((n,r)=>n+r.articles,0),records.counts.confirmed,'Every case has one first period');
+assert.equal(report.waves.reduce((n,r)=>n+r.articles,0),records.counts.confirmed,'Every case has one intake');
 const explorer=fs.readFileSync(path.join(out,'explore.html'),'utf8');
 const payload=fs.readFileSync(path.join(out,'explore-data.js'),'utf8');
 assert(payload===explorerScript(records,table),'Comparison data is stale');

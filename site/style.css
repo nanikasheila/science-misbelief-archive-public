@@ -264,6 +264,10 @@ label .icon { position:absolute; pointer-events:none; color:#455959 }
 /* Reading aids and the data dictionary */
 .totals { display:flex; flex-wrap:wrap; align-items:center; gap:.35em 1.2em; margin-top:1em; font-size:.81rem; color:var(--muted) }
 .totals b { color:var(--accent); font-size:.89rem }
+@media(max-width:370px) {
+  .totals { column-gap:.72em; font-size:.76rem }
+  .totals b { font-size:.79rem }
+}
 .totals b::before { content:""; display:inline-block; vertical-align:.1em; border-radius:50%; background:currentColor; width:.48em; height:.48em; margin-right:.6em }
 #more-filters { grid-column:1/-1; min-width:0; line-height:1.6 }
 #more-filters summary { font-size:.85rem; color:var(--accent); font-weight:600; width:fit-content; padding:.2rem }
