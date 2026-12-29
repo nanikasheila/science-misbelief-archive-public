@@ -4,7 +4,7 @@
 
 調査時点の記録。題名は調べる問いで、分野と比較軸は仮置き。分類番号は調べる出発点を示す。新規候補も記事にする前に[採用基準](../CONTRIBUTING.md)に沿って原報と再検証を照合する。資料の件数には同じ研究の別版や紹介も含む。
 
-初回の判定はそのまま残す。後に独立した記事として収録した16件には掲載先を付けた。現在の調査状況は `node scripts/pilot.mjs --queue` で取得できる。
+初回の判定はそのまま残す。後に独立した記事として収録した22件には掲載先を付けた。現在の調査状況は `node scripts/pilot.mjs --queue` で取得できる。
 
 ## 初回調査で優先した20件
 
@@ -671,6 +671,7 @@ ICTを使った授業についての2018年の説明と、教材の提供範囲�
 
 ホイヘンスの光学書の英訳とレーマーの伝記を照合。木星の衛星の食がずれることから推定したのは、地球の公転軌道の直径を光が横切る時間。約22分という当時の推定と、有限の速さという主張を分けて扱う。
 
+- 収録先　[木星の衛星イオの食が遅れる——光が届くまでの時間を測る](../cases/romer-io-light-time.md)
 - 比較先　[片道の光速を測る前に、離れた二つの時計をどう合わせるか](../cases/one-way-light-speed.md)
 - [1 原資料・gutenberg.org](https://www.gutenberg.org/cache/epub/14725/pg14725.txt) ・ [2 二次資料・britannica.com](https://www.britannica.com/biography/Ole-Romer)
 
@@ -716,6 +717,7 @@ ICTを使った授業についての2018年の説明と、教材の提供範囲�
 
 微粒子の高さ別の分布や移動から求めるアボガドロ数と、別の現象からの推定の比較を照合。粒子が動くという観察だけに結論を帰さず、計算に必要な仮定と当時の反論を示す。
 
+- 収録先　[ブラウン運動はなぜ分子の実在を疑った人を説得したのか](../cases/perrin-brownian-atoms.md)
 - 比較先　[矛盾を抱えた原子模型は何を予測できたか——ボーアと水素の光](../cases/bohr-atom-consistency.md)
 - [1 原資料・nobelprize.org](https://www.nobelprize.org/prizes/physics/1926/perrin/lecture/) ・ [2 二次資料・plato.stanford.edu](https://plato.stanford.edu/entries/atomism-modern/) ・ [3 総説・論評本文・pmc.ncbi.nlm.nih.gov](https://pmc.ncbi.nlm.nih.gov/articles/PMC5476231/)
 
@@ -725,6 +727,7 @@ ICTを使った授業についての2018年の説明と、教材の提供範囲�
 
 1924年の本人の講演で、予想に反した式の検証と光のエネルギーが局在するという解釈への留保を確認。授賞時の説明と1910年代の実験の記述を時系列で区別する。
 
+- 収録先　[予想に反して成立した光電効果の式——ミリカンがなお疑ったこと](../cases/millikan-photoelectric-law.md)
 - 比較先　[矛盾を抱えた原子模型は何を予測できたか——ボーアと水素の光](../cases/bohr-atom-consistency.md)
 - [1 原資料・nobelprize.org](https://www.nobelprize.org/uploads/2018/06/millikan-lecture.pdf) ・ [2 機関解説・nobelprize.org](https://www.nobelprize.org/prizes/physics/1921/ceremony-speech/) ・ [3 機関解説・nobelprize.org](https://www.nobelprize.org/prizes/physics/1923/ceremony-speech/)
 
@@ -752,6 +755,7 @@ ICTを使った授業についての2018年の説明と、教材の提供範囲�
 
 ギルバートが蒸気爆発説を採った理由、バリンジャーが見いだした鉄片と地層の関係、高圧で生じる鉱物を照合。衝突という説明と地下に大きな鉄の塊が残るという予測を区別できる。三つの章は同じ著作。別の研究者の分析とも照合したい。
 
+- 収録先　[アリゾナのクレーター、ぶつかったはずの鉄の塊はどこへ行ったか](../cases/barringer-meteor-crater.md)
 - 比較先　[空から石が降るという証言——レーグルの隕石雨と現地調査](../cases/laigle-stones.md)
 - [1 総説・論評本文・lpi.usra.edu](https://www.lpi.usra.edu/publications/books/barringer_crater_guidebook/chapter_1.pdf) ・ [2 総説・論評本文・lpi.usra.edu](https://www.lpi.usra.edu/publications/books/barringer_crater_guidebook/chapter_5.pdf) ・ [3 総説・論評本文・lpi.usra.edu](https://www.lpi.usra.edu/publications/books/barringer_crater_guidebook/chapter_9.pdf) ・ [4 機関解説・barringercrater.com](https://www.barringercrater.com/the-crater)
 
@@ -761,6 +765,7 @@ ICTを使った授業についての2018年の説明と、教材の提供範囲�
 
 急激な浸食の痕跡と、水源と考えられる湖の証拠は別に得られた。米国立公園局の研究史と、氷床荷重に伴う地形変化が流路を変え得たとする2022年の研究を確認。洪水の回数や流路は別に検証する。
 
+- 収録先　[滝の跡を残した水はどこから来たか——ブレッツと氷河湖の巨大洪水](../cases/bretz-missoula-floods.md)
 - 比較先　[大陸移動説からプレートテクトニクスへ（対照例）](../cases/continental-drift.md)
 - [1 機関解説・nps.gov](https://www.nps.gov/iafl/learn/index.htm) ・ [2 原著本文・pmc.ncbi.nlm.nih.gov](https://pmc.ncbi.nlm.nih.gov/articles/PMC8872708/)
 
@@ -770,6 +775,7 @@ ICTを使った授業についての2018年の説明と、教材の提供範囲�
 
 1980年の提案と2010年の総括を照合し、衝突に伴う寒冷化の研究と硫黄放出量の下方修正を確認。境界での絶滅要因、衝突以前の多様性の推移、寒冷化に寄与した物質の量は別の問い。
 
+- 収録先　[恐竜の絶滅と小惑星衝突——遠くの地層とクレーターを結ぶ薄い層](../cases/chicxulub-extinction.md)
 - 比較先　[太古の糸状化石か、鉱物の隙間か——アペックス・チャートの論争](../cases/apex-chert-filaments.md)
 - [1 要旨・doi.org](https://doi.org/10.1126/science.208.4448.1095) ・ [2 要旨・doi.org](https://doi.org/10.1126/science.1177265) ・ [3 原著本文・pmc.ncbi.nlm.nih.gov](https://pmc.ncbi.nlm.nih.gov/articles/PMC7382232/) ・ [4 原著本文・pmc.ncbi.nlm.nih.gov](https://pmc.ncbi.nlm.nih.gov/articles/PMC11739411/) ・ [5 原著本文・pmc.ncbi.nlm.nih.gov](https://pmc.ncbi.nlm.nih.gov/articles/PMC8242047/)
 
