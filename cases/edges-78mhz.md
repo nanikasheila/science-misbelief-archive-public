@@ -2,16 +2,17 @@
 
 - 年代: 2018–2021年の報告
 - 分野: 宇宙論、電波天文学
-- 検索語: 宇宙最初の星, 21cm線, 電波天文学
+- 検索語: 宇宙最初の星, 21cm線, 電波天文学, SARAS 3, サラス, エッジズ
 - カテゴリ: 原因帰属・モデルの不完全さ
 - 事例区分: 観測解釈の再検討
 - 類型: 追試で未再現
 - 比較軸: 再現の条件
 - 比較の焦点: 同じ深さと形の吸収を別の装置でも検出できるか
-- 年表: 2018 吸収の候補を報告[1] | 2018 データ処理に疑問[2] | 2021 別の観測による検討を公開[3]
-- 年差: 1→3 報告から追試
+- 年表: 2018 吸収の候補を報告[1] | 2018 データ処理に疑問[2] | 2020 インドの2地点でSARAS 3が観測[3] | 2021 別の観測による検討を公開[3]
+- 年差: 1→4 報告から追試
+- 関連地域: IN[3]
 - 検証状態: 出典確認済み
-- 最終確認日: 2026-12-25
+- 最終確認日: 2026-12-29
 
 ## 概要（Overview）
 
@@ -23,11 +24,11 @@ BowmanらはEDGESで中心周波数78 MHz、最適な当てはめで深さ0.5 K�
 
 ## 誤認の原因構造（Cause Analysis）
 
-観測量には手前の天体からの放射も含まれる。Hillsらは原報の前景パラメータに物理的な難点を指摘し、形の違う信号でもデータを説明できるとした。[2]
+観測量には、手前の天体からの放射や地球の電離層の影響が重なる。Hillsらの再解析では、元の形に近い曲線を当てはめられても、電離層の電子温度などが物理的にあり得ない負の値になった。考えられる範囲に値を制限すると、今度は当てはまりが悪くなり、吸収の中心も変わった（図1b・c）。[2]
 
 ## 反証と終息（Refutation）
 
-Singhらは55–85 MHzを独立に測定した。EDGESが報告した最適形状を95.3％の信頼度で棄却したと報告した。[3]
+Singhらは2020年、インド南部の2地点で水面に浮かべた電波望遠鏡SARAS 3を使って観測した。55〜85 MHzの範囲で比べ、系統誤差も考慮すると、EDGESの最適な曲線については95.3％の信頼度で、EDGESのデータが許す形の幅を含めると90.4％の信頼度で棄却したと報告した。[3]
 
 ## 社会的影響（Impact）
 
@@ -48,9 +49,13 @@ Singhらは55–85 MHzを独立に測定した。EDGESが報告した最適形�
 ## 出典（Sources）
 
 1. 〔要旨〕Bowman JD et al. (2018), An absorption profile centred at 78 megahertz in the sky-averaged spectrum. [Europe PMC](https://europepmc.org/article/MED/29493587)。収載要旨の該当記述を確認。
-2. 〔要旨〕Richard Hills et al. (2018), Concerns about Modelling of the EDGES Data. [arXiv 1805.01421](https://arxiv.org/abs/1805.01421)。公開版の要旨を確認。
-3. 〔要旨〕Saurabh Singh et al. (2021), On the detection of a cosmic dawn signal in the radio background. [arXiv 2112.06778](https://arxiv.org/abs/2112.06778)。公開版の要旨を確認。
+2. 〔原著本文〕Richard Hills et al. (2018), Concerns about Modelling of the EDGES Data. [arXiv 1805.01421](https://arxiv.org/abs/1805.01421) / [v3 本文](https://arxiv.org/pdf/1805.01421v3)。図1b・cと前景の条件を変えたときの当てはまりを確認。
+3. 〔原著本文〕Saurabh Singh et al. (2021), On the detection of a cosmic dawn signal in the radio background. [arXiv 2112.06778](https://arxiv.org/abs/2112.06778) / [v1 本文](https://arxiv.org/pdf/2112.06778v1)。観測時期・場所、系統誤差を含む振幅の推定と形を変えた検定の区別を確認。
 
 ## 留保・未確認事項（Limitations）
 
-95.3％は特定の曲線に対する検定である。初期宇宙の水素信号一般の存在確率には読み替えられない。
+二つの信頼度は検定対象とした曲線の範囲で変わる。初期宇宙の水素信号一般の存在確率には読み替えられない。[3]
+
+## 再評価履歴（Review History）
+
+- 2026-12-29 電離層の仮定が結果に与える影響と、別の観測で一つの曲線と複数の形を検証した結果を確認した。[2][3]

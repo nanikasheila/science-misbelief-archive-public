@@ -2,16 +2,16 @@
 
 - 年代: 2015–2017年
 - 分野: 高エネルギー物理学
-- 検索語: 二光子, LHC, 素粒子実験
+- 検索語: 二光子, LHC, 素粒子実験, アトラス, ルック・エルスウェア効果, look elsewhere effect
 - カテゴリ: 原因帰属・モデルの不完全さ
 - 事例区分: 新粒子候補の追跡検証
 - 類型: 裏付け不足
 - 比較軸: 不確かさの解釈
 - 比較の焦点: 増えたデータでも新粒子を示す山が残るか
-- 年表: 2016 初期データの超過を報告[1] | 2017 追加データで有意なずれなし[3]
-- 年差: 1→2 報告から再検討
+- 年表: 2015 光子対を測定、新粒子を仮定した理論研究を公表[1][2] | 2016 初期データの超過を論文で報告[1] | 2017 追加データで有意なずれなし[3]
+- 年差: 2→3 報告から再検討
 - 検証状態: 出典確認済み
-- 最終確認日: 2026-12-25
+- 最終確認日: 2026-12-29
 
 ## 概要（Overview）
 
@@ -27,7 +27,9 @@ ATLASの2015年データでは、スピン2と0を想定した探索の局所有
 
 ## 反証と終息（Refutation）
 
-2015年分の積分ルミノシティ3.2 fb⁻¹に対し、2016年分を含む解析は36.7 fb⁻¹を使用した。標準模型からの有意なずれはなく、生成率と光子対への崩壊割合の積に上限が付いた。[1][3]
+初めの2015年分は、解析した衝突データの量を表す積分ルミノシティで3.2 fb⁻¹だった。翌年に加わった33.5 fb⁻¹だけを見ると、当初注目された750 GeV付近には超過が見られなかった。[1][3]
+
+両年を合わせた36.7 fb⁻¹で改めて探すと、最も目立つ場所はスピン0なら約730 GeV、スピン2なら約708 GeVに移った。探索全体ではどちらも標準模型から有意にずれておらず、生成率と光子対への崩壊割合の積に上限が付いた。[3]
 
 ## 社会的影響（Impact）
 
@@ -47,10 +49,14 @@ Franceschiniらは初期の兆候を新しいボソンと仮定し、可能な�
 
 ## 出典（Sources）
 
-1. 〔要旨〕ATLAS Collaboration (2016), Search for resonances in diphoton events at √s=13 TeV with the ATLAS detector. [arXiv 1606.03833](https://arxiv.org/abs/1606.03833)。公開版の要旨を確認。
-2. 〔要旨〕Roberto Franceschini et al. (2015), What is the gamma gamma resonance at 750 GeV? [arXiv 1512.04933](https://arxiv.org/abs/1512.04933)。公開版の要旨を確認。
-3. 〔要旨〕ATLAS Collaboration (2017), Search for new phenomena in high-mass diphoton final states using 37 fb⁻¹ of proton-proton collisions collected at $\sqrt{s}=13$ TeV with the ATLAS detector. [arXiv 1707.04147](https://arxiv.org/abs/1707.04147)。公開版の要旨を確認。
+1. 〔原著本文〕ATLAS Collaboration (2016), Search for resonances in diphoton events at √s=13 TeV with the ATLAS detector. [arXiv 1606.03833](https://arxiv.org/abs/1606.03833) / [v2 本文](https://arxiv.org/pdf/1606.03833v2)。二つの探索で質量と幅を変えた範囲、局所と探索全体での有意性を確認。
+2. 〔原著本文〕Roberto Franceschini et al. (2015), What is the gamma gamma resonance at 750 GeV? [arXiv 1512.04933](https://arxiv.org/abs/1512.04933) / [v3 本文](https://arxiv.org/pdf/1512.04933v3)。新しい粒子があると仮定したときの生成や崩壊の条件と、幅が広い場合の議論を確認。
+3. 〔原著本文〕ATLAS Collaboration (2017), Search for new phenomena in high-mass diphoton final states using 37 fb⁻¹ of proton-proton collisions collected at $\sqrt{s}=13$ TeV with the ATLAS detector. [arXiv 1707.04147](https://arxiv.org/abs/1707.04147) / [v3 本文](https://arxiv.org/pdf/1707.04147v3)。年別の積分ルミノシティ、750 GeV付近の2016年分と全期間の探索結果を確認。
 
 ## 留保・未確認事項（Limitations）
 
 ATLASの二つの解析を比較した。他の実験との統合や全理論模型の排除を扱わない。
+
+## 再評価履歴（Review History）
+
+- 2026-12-29 2016年だけで元の位置を調べた結果と、両年のデータで山を探し直した結果を区別した。[1][2][3]
