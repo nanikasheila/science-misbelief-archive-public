@@ -2,7 +2,7 @@
 
 - 年代: 1960年代の排出、1970〜2010年の魚の記録、2024年の調査
 - 分野: 環境疫学、河川生態学
-- 検索語: カナダ水俣病, グラッシーナロウズ, オンタリオ州, ワビグーン川, イングリッシュ川
+- 検索語: カナダ水俣病, グラッシーナロウズ, オンタリオ州, ワビグーン川, イングリッシュ川, クレイ湖, ウォールアイ, Wabigoon, Clay Lake
 - カテゴリ: 長期残留物質に対する誤評価
 - 事例区分: 水系の長期監視（低下の鈍化）
 - 類型: 範囲・解釈の修正
@@ -11,7 +11,7 @@
 - 関連地域: CA[1]
 - 年表: 1970 解析した監視記録の始まり[1] | 2010 解析対象の最終年[1] | 2012 水銀の長期変化を報告[1] | 2024 後続研究を報告[3]
 - 検証状態: 出典確認済み
-- 最終確認日: 2026-12-25
+- 最終確認日: 2026-12-29
 
 ## 概要（Overview）
 
@@ -25,13 +25,15 @@
 
 最初の低下傾向を将来に延ばすと、長く高止まりする地点や魚種のリスクを小さく見積もり得る。魚の大きさや採れた湖の違いも比較を難しくする。[2]
 
+州の公開データでは、1行が一つの汚染物質の測定を表す。同じ魚の別の物質の測定を別個体と数えないよう、試料番号を確かめる。採取日、体長、どの部位を測ったかも記録される。[4][5]
+
 ## 反証と終息（Refutation）
 
-1970〜2010年の3魚種の監視記録では、湖と魚種によって36〜94％の低下があったが、低下が鈍るか横ばいになる証拠があった。[1]
+1970〜2010年のウォールアイ、ノーザンパイク、レイクホワイトフィッシュの監視記録を解析すると、水銀濃度は湖と魚種の組み合わせにより36〜94％低下した。一方、低下が鈍るか横ばいになる兆候もあった。[1]
 
 ## 社会的影響（Impact）
 
-地域の食生活に役立つ情報を得るための別の調査では、13の湖や川から集めた851試料を、魚の長さや採取場所を含めて調べた。[2]
+グラッシーナロウズなどの地域で食生活の判断に役立てるため、別の調査は13の湖や川から集めた851試料を調べた。多くの湖で大きな魚ほど水銀濃度が高く、かつての排出源に近いクレイ湖はほかの湖より高かった。結果は地域に伝えられた。[2]
 
 ## 現在の評価（Current Assessment）
 
@@ -50,7 +52,15 @@
 1. 〔要旨〕Neff MR et al. (2012), Long-term changes in fish mercury levels in the historically impacted English-Wabigoon River system (Canada). [Europe PMC](https://europepmc.org/article/MED/22785387)。収載要旨を確認。
 2. 〔要旨〕Kinghorn A et al. (2007), Temporal and spatial trends of mercury in fish collected in the English-Wabigoon river system in Ontario, Canada. [Europe PMC](https://europepmc.org/article/MED/17161450)。収載要旨を確認。
 3. 〔要旨〕McGovarin S, Hintelmann H. (2024), Tracking mercury sources in the Wabigoon River: Use of stable mercury isotopes in bioindicator organisms. [Europe PMC](https://europepmc.org/article/MED/39306108)。収載要旨を確認。
+4. 〔原資料〕[オンタリオ州、Metadata for Fish Contaminant Data（PDF）](https://files.ontario.ca/moe_mapping/downloads/metadata/opendata/Fish_Contaminants_metadata_EN.pdf)。1行が表す測定、魚種・体長・部位・単位などの記録項目と、食用魚の調査目的を確認。
+5. 〔原資料〕[オンタリオ州、Fish Contaminants（データ目録）](https://data.ontario.ca/dataset/fish-contaminants)。[1967〜1980年版（Excel）](https://files.ontario.ca/moe_mapping/downloads/2Water/fish_contaminant_data/Fish%20Contaminant%20Data%201967-1980.xlsx)の75行目と[2005〜2018年版（Excel）](https://files.ontario.ca/moe_mapping/downloads/2Water/fish_contaminant_data/Fish%20Contaminant%20Data%202005-2018.xlsx)の3071行目で、クレイ湖のウォールアイの記録と列の違いを確認。提供元はオンタリオ州政府。
 
 ## 留保・未確認事項（Limitations）
 
-減少幅は地点や魚種ごとの数字。現在の個別の魚の摂食判断や、下流の水銀全ての起源を示すものではない。
+州の表で水域コード50039330のクレイ湖を引くと、1970年と2005年に同じ魚種（ウォールアイ）・部位・検査コード（HGUT）の記録がある。2005年の例には水銀、湿重量1グラムあたりのマイクログラムと記されるが、1970年の例は物質名と単位の欄が空白だった。これらの行が論文の解析対象だったかは特定していない。減少幅は論文の値で、公開表の2行を比べて求めたものではない。[1][4][5]
+
+現在の個別の魚の摂食判断や、下流の水銀全ての起源を示すものではない。
+
+## 再評価履歴（Review History）
+
+- 2026-12-29 州のデータ目録、項目定義とクレイ湖の記録例を確認した。論文の長期推計と区別し、古い記録例で単位が空欄だった点を留保した。[1][4][5]
