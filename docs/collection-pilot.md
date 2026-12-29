@@ -4,7 +4,7 @@
 
 調査時点の記録。題名は調べる問いで、分野と比較軸は仮置き。分類番号は調べる出発点を示す。新規候補も記事にする前に[採用基準](../CONTRIBUTING.md)に沿って原報と再検証を照合する。資料の件数には同じ研究の別版や紹介も含む。
 
-初回の判定はそのまま残す。後に独立した記事として収録した54件には掲載先を付けた。現在の調査状況は `node scripts/pilot.mjs --queue` で取得できる。
+初回の判定はそのまま残す。後に独立した記事として収録した60件には掲載先を付けた。現在の調査状況は `node scripts/pilot.mjs --queue` で取得できる。
 
 ## 初回調査で優先した20件
 
@@ -326,6 +326,7 @@ GSM1kは掲載済み。同じ問題から作った派生問題に関する別研
 
 人口減少を気候と食料供給から論じる研究に対し、農地面積の見直しと17世紀の極端な人口縮小を支持しない研究がある。推定上の扶養可能人口、実際の人口、遺伝学上の有効集団サイズを区別する。
 
+- 収録先　[ラパ・ヌイの人口は急減したのか——農地と遺跡とDNAが数えるもの](../cases/rapa-nui-demography.md)
 - 比較先　[足跡の年代は水草のせいで古く出たのか——ホワイトサンズでの再検証](../cases/white-sands-footprints.md)
 - [1 原著本文・pmc.ncbi.nlm.nih.gov](https://pmc.ncbi.nlm.nih.gov/articles/PMC7329031/) ・ [2 原著本文・pmc.ncbi.nlm.nih.gov](https://pmc.ncbi.nlm.nih.gov/articles/PMC11192071/) ・ [3 原著本文・pmc.ncbi.nlm.nih.gov](https://pmc.ncbi.nlm.nih.gov/articles/PMC11390480/)
 
@@ -345,6 +346,7 @@ GSM1kは掲載済み。同じ問題から作った派生問題に関する別研
 
 1878年の発掘以降の男性という見立てと2017年の調査、2019年の再検討を照合した。埋葬された人の身体的特徴と生前の役割の推定は別の問題。著者の一部が共通する。
 
+- 収録先　[ビルカの武器の墓に眠っていたのは誰か——保管箱にあった3本目の大腿骨](../cases/birka-grave-581.md)
 - 比較先　[リチャード3世の背中——戯曲の人物像と骨格のずれ](../cases/richard-iii-spine.md)
 - [1 原著本文・pmc.ncbi.nlm.nih.gov](https://pmc.ncbi.nlm.nih.gov/articles/PMC5724682/) ・ [2 原著本文・cambridge.org](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/S0003598X18002582)
 
@@ -364,6 +366,7 @@ GSM1kは掲載済み。同じ問題から作った派生問題に関する別研
 
 馬具の痕跡との説に対して自然の摩耗を重視する再検討がある。世代間隔から現地での飼育を支持する2024年の別の証拠もある。飼育、騎乗、現在の家畜馬の祖先という三つの問いを分ける。
 
+- 収録先　[ボタイの馬の歯は、騎乗の証拠か——飼うことと乗ること](../cases/botai-horse-teeth.md)
 - 比較先　[タウングの子どもの眼窩に残った傷と猛禽類説](../cases/taung-orbits.md)
 - [1 要旨・europepmc.org](https://europepmc.org/article/MED/19265018) ・ [2 原著本文・pmc.ncbi.nlm.nih.gov](https://pmc.ncbi.nlm.nih.gov/articles/PMC8018961/) ・ [3 原著本文・pmc.ncbi.nlm.nih.gov](https://pmc.ncbi.nlm.nih.gov/articles/PMC11269178/) ・ [4 原著本文・pmc.ncbi.nlm.nih.gov](https://pmc.ncbi.nlm.nih.gov/articles/PMC8550961/)
 
@@ -391,6 +394,7 @@ GSM1kは掲載済み。同じ問題から作った派生問題に関する別研
 
 現代の住民を調べた研究、つながりの時期を問う再検討、古代人を時代ごとに比較した研究を照合した。人の移動の時期と言語・文化の由来を切り分ける。
 
+- 収録先　[エトルリア人はいつ来たのか——現代のトスカーナから古代へさかのぼる限界](../cases/etruscans-modern-tuscany.md)
 - 比較先　[マンゴ湖の人骨に特別に古い母系が残っていたのか](../cases/mungo-wlh3.md)
 - [1 原著本文・pmc.ncbi.nlm.nih.gov](https://pmc.ncbi.nlm.nih.gov/articles/PMC1852723/) ・ [2 要旨・europepmc.org](https://europepmc.org/article/MED/23900768) ・ [3 原著本文・pmc.ncbi.nlm.nih.gov](https://pmc.ncbi.nlm.nih.gov/articles/PMC8462907/)
 
@@ -409,6 +413,7 @@ GSM1kは掲載済み。同じ問題から作った派生問題に関する別研
 
 母子と紹介されてきた二人のうち、成人が男性で子どもとの血縁はみられなかったという報告。血縁と養育関係を区別し、従来の説明がどの展示や刊行物にあったかを追う。
 
+- 収録先　[ポンペイの黄金の腕輪——子どものそばにいた大人は母親か](../cases/pompeii-golden-bracelet.md)
 - 比較先　[リチャード3世の背中——戯曲の人物像と骨格のずれ](../cases/richard-iii-spine.md)
 - [1 原著本文・pmc.ncbi.nlm.nih.gov](https://pmc.ncbi.nlm.nih.gov/articles/PMC11627482/)
 
@@ -418,6 +423,7 @@ GSM1kは掲載済み。同じ問題から作った派生問題に関する別研
 
 2024年の研究では石の来歴をウェールズに求めた経緯と、鉱物のデータからスコットランド北東部に絞った根拠を読める。産地の範囲と、採石場所や運搬経路の仮説を分ける。2023年の研究は書誌まで。
 
+- 収録先　[ストーンヘンジの祭壇石はどこから来たか——砂粒の故郷と巨石の産地](../cases/stonehenge-altar-stone.md)
 - 比較先　[博物館の古代の水差しに残る成分——発掘後の付着物と一つの未確定な信号](../cases/cyprus-jug-museum.md)
 - [1 書誌のみ・doi.org](https://doi.org/10.1016/j.jasrep.2023.104215) ・ [2 原著本文・pmc.ncbi.nlm.nih.gov](https://pmc.ncbi.nlm.nih.gov/articles/PMC11324516/)
 

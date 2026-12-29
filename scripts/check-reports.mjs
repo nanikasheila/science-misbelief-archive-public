@@ -5,6 +5,10 @@ import {createHash} from 'node:crypto';
 import {setTimeout as delay} from 'node:timers/promises';
 
 const sources=[
+  ['birkaportalen.historiska.se',/^\/wp-content\/uploads\/\d{4}\/(?:0[1-9]|1[0-2])\/(?:Stolpe\d{4}|Bok\d+)\.pdf$/],
+  ['www.cambridge.org',/^\/core\/services\/aop-cambridge-core\/content\/view\/S\d{7}[\dX]\d{8}$/],
+  ['static.cambridge.org',/^\/content\/id\/urn:cambridge\.org:id:article:(S\d{7}[\dX]\d{8})\/resource\/name\/\1sup\d{3}\.pdf$/],
+  ['pompeiisites.org',/^\/en\/(?:archaeological-site|comunicati)\/[a-z-]+\/$/],
   ['damfailures.org',/^\/(?:case-study\/[a-z0-9-]+|sites\/default\/files\/wp-pdf\/(?:IR_St\.-Francis|120_Reassessment-of-the-St\.-Francis-Dam-Failure)\.pdf)$/],
   ['www.usbr.gov',/^\/ssle\/damsafety\/risk\/BestPractices\/Chapters\/[A-Z]\d+-[a-zA-Z0-9-]+\.pdf$/],
   ['iopscience.iop.org',/^\/article\/10\.1088\/1361-6498\/[a-z0-9]+\/pdf$/],
@@ -292,7 +296,7 @@ async function inspect(url,request,required) {
   // Older scanned reports can take longer to transfer. Keep the byte cap.
   const law=url.startsWith('https://laws.e-gov.go.jp/api/1/lawdata/');
   const pdf=/\.pdf(?:$|\?)/i.test(url)||(url.startsWith('https://www.jstage.jst.go.jp/')&&url.includes('/_pdf'))||
-    url.startsWith('https://iopscience.iop.org/article/')||
+    url.startsWith('https://iopscience.iop.org/article/')||url.startsWith('https://www.cambridge.org/core/services/')||
     ['https://iiif.wellcomecollection.org/pdf/',
     'https://www.fsc.go.jp/fsciis/','https://publikationen.bibliothek.kit.edu/',
     'https://edepot.wur.nl/'].some(prefix=>url.startsWith(prefix));

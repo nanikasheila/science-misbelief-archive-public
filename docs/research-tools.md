@@ -337,4 +337,34 @@ node scripts/manage.mjs review --stdin < .drafts/resumed.json
 
 ## 4　記事を更新する
 
+### 本文・表・配布データの数字が合わないとき
+
+[ラパ・ヌイの人口と農地](../cases/rapa-nui-demography.md)では、[2024年の論文](https://pmc.ncbi.nlm.nih.gov/articles/PMC11192071/)の本文に0.76平方キロ（76ヘクタール）、表3の「This study」の連作の行に760ヘクタールとある。さらに論文は画像を区画に変換して人手で選別したと記す。どの値が正しいかを先に決めず、配布ファイルで検証できる範囲を記録した。
+
+2026年12月29日、[著者が公開した版](https://github.com/d-davis/rapanui_mulching/tree/66db5d61a74b9393b5adcc1bd9e7630c3fa42930)の `Mulch_Estimation.zip` を照合した。以下はローカルに保存した同じ版で画素数を確かめる例。ここだけPythonのGDALを使う。サイトの生成には不要。
+
+```python
+from hashlib import sha256
+from pathlib import Path
+from osgeo import gdal
+
+gdal.UseExceptions()
+path = Path("Mulch_Estimation.zip").resolve()
+assert sha256(path.read_bytes()).hexdigest() == "0416bd24a53dcc442053050e2ceec7f2cc5b1b77c36ac90dedb743cb4ffff473"
+grid = gdal.Open(f"/vsizip/{path}/Mulch_Cleaned.tif")
+band = grid.GetRasterBand(1)
+assert band.DataType == gdal.GDT_Byte and band.GetNoDataValue() == 15
+assert grid.GetSpatialRef().GetLinearUnits() == 1
+_, dx, rx, _, ry, dy = grid.GetGeoTransform()
+assert (dx, rx, ry, dy) == (3.7, 0, 0, -3.7)
+cells = band.ReadRaster()
+used = cells.count(b"\x05")
+assert used + cells.count(b"\x0f") == len(cells)
+print(used, used * abs(dx * dy) / 1_000_000)
+```
+
+値5は750,880画素で、投影座標上の面積は約10.28平方キロ。欠測値15の21,111,620画素は含めない。これは配布画像で値のある部分の面積であり、選別後の区画の合計や同時期に耕作した面積と一致する保証はない。人口を補正する根拠には使わない。今後、区画のデータや著者・掲載誌による説明を確認できたら、どの段階の数字かを明記して記事と履歴を更新する。
+
+### 確認と反映
+
 確認できた点と留保を分け、[比較情報と出典](comparison.md)を更新する。再評価履歴には読んだ日、結論や解釈への影響、出典番号を残す。これらのツールは原稿の加筆、検証状態の昇格、記事の統合、コミットを行わない。最後に `node scripts/manage.mjs check` と `git diff --check` を実行する。

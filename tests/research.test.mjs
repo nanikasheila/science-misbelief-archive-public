@@ -478,6 +478,24 @@ test('accident reports include only approved documents and reject partial replie
   }
   assert.equal((await feed(200,{'content-type':'text/html'})).pages[0].state,'unexpected-content');
 });
+test('check excavation documents, matching Cambridge supplements and park releases on narrow paths',async()=>{
+  const portal='https://birkaportalen.historiska.se/wp-content/uploads/2025/04/';
+  const paper='https://www.cambridge.org/core/services/aop-cambridge-core/content/view/S0003598X18002582';
+  const supp='https://static.cambridge.org/content/id/urn:cambridge.org:id:article:S0003598X18002582/resource/name/S0003598X18002582sup001.pdf';
+  const park='https://pompeiisites.org/en/';
+  for(const url of [portal+'Stolpe1878.pdf',portal+'Bok8.pdf',paper,supp,
+    park+'archaeological-site/house-of-marcus-fabius-rufus-and-the-golden-bracelet/',park+'comunicati/the-dna-of-the-inhabitants-of-pompeii/']) {
+    assert.equal(reportURL(url+'#details'),url);
+    assert.equal(reportURL(url+'?target=x'),'');
+    assert.equal(reportURL(url+'extra'),'');
+  }
+  for(const url of [portal+'Bok8.zip',portal+'Other.pdf',paper.slice(0,-1),supp.replace('2582sup','2583sup'),
+    park+'admin/house/',park+'comunicati/a/b/']) assert.equal(reportURL(url),'');
+  const run=async html=>monitorReports([article('site',[paper])],{pause:echo,
+    request:async()=>new Response(html?'<p>Log in</p>':'%PDF-1.4',{headers:{'content-type':html?'text/html':'application/pdf'}})});
+  assert.equal((await run(true)).pages[0].state,'unexpected-content');
+  assert.equal((await run(false)).pages[0].state,'retrieved');
+});
 test('non-text changes remain in review behind changed HTML text',async()=>{
   const cases=[article('style',[agency]),article('words',[agency.replace('example','changed')])];
   const check=(pass,previous)=>monitorReports(cases,{pause:echo,previous,request:async url=>{
