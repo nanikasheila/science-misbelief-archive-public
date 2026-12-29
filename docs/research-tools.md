@@ -390,6 +390,37 @@ print(used, used * abs(dx * dy) / 1_000_000)
 
 値5は750,880画素で、投影座標上の面積は約10.28平方キロ。欠測値15の21,111,620画素は含めない。これは配布画像で値のある部分の面積であり、選別後の区画の合計や同時期に耕作した面積と一致する保証はない。人口を補正する根拠には使わない。今後、区画のデータや著者・掲載誌による説明を確認できたら、どの段階の数字かを明記して記事と履歴を更新する。
 
+#### 試験の数と論文の数を分ける
+
+[抗うつ薬の公表バイアス](../cases/antidepressant-publication.md)では、2008年の要旨と2009年の再分析が旧薬の試験を肯定的38件、それ以外36件とした。一方、2022年の更新研究は、旧薬で肯定的でなかった試験のうち結果がその通りに報告されたものを4/37と記している。分母を確かめるため、更新研究の [S1 Data](https://doi.org/10.1371/journal.pmed.1003886.s012) と [S2 Data](https://doi.org/10.1371/journal.pmed.1003886.s013) を照合した。どちらも同じ試験のデータであり、二つの独立した追試には数えない。
+
+手元にダウンロードしたファイルを次のように集計できる。再集計には Python と pandas、Excel 読み込み用の openpyxl を使用した。サイトのビルドでは実行しない。
+
+```python
+import pandas as pd
+
+def results(d):
+    keys = ["cohort_txt", "drug", "trial_num"]
+    fields = keys + ["fda_pos_neg", "jo_otcm_w_unpub", "published", "tparent"]
+    assert len(d) == 104 and not d[fields].isna().any().any()
+    assert not d.duplicated(keys).any()
+    return d[fields].astype(str).sort_values(keys).reset_index(drop=True)
+
+a = results(pd.read_stata("S1.dta"))
+b = results(pd.read_excel("S2.xlsx"))
+pd.testing.assert_frame_equal(a, b)
+print(pd.crosstab([a.cohort_txt, a.fda_pos_neg], a.jo_otcm_w_unpub))
+```
+
+| 薬の群 | FDA評価の区分 | 否定的に公表 | 肯定的に公表 | 未公表 |
+| --- | --- | ---: | ---: | ---: |
+| 新薬 | negative | 7 | 2 | 6 |
+| 新薬 | positive | 0 | 15 | 0 |
+| 旧薬 | negative | 4 | 11 | 22 |
+| 旧薬 | positive | 0 | 36 | 1 |
+
+新薬の `negative` のうち肯定的に公表された2件は、一つの論文にまとめられた2試験。旧薬の `negative` は4＋11＋22の37試験で、更新研究の本文と合う。旧報との差の理由を確定するには、旧報の試験別判定や更新時の変更記録が必要になる。試験の肯定・否定と、個々の患者の改善の有無は区別する。
+
 ### 確認と反映
 
 確認できた点と留保を分け、[比較情報と出典](comparison.md)を更新する。再評価履歴には読んだ日、結論や解釈への影響、出典番号を残す。これらのツールは原稿の加筆、検証状態の昇格、記事の統合、コミットを行わない。最後に `node scripts/manage.mjs check` と `git diff --check` を実行する。
