@@ -6,7 +6,9 @@ import {Readable} from 'node:stream';
 import {coverage} from '../scripts/coverage.mjs';
 import {research} from '../scripts/research.mjs';
 import {loadArchive,readInput} from '../scripts/archive.mjs';
-import {pilotMarkdown,priorityReview} from '../scripts/pilot.mjs';
+import {pilotMarkdown,priorityReview,pilotQueue} from '../scripts/pilot.mjs';
+import {parseIntake,checkIntakes} from '../scripts/intake.mjs';
+import {searchData} from '../scripts/discovery.mjs';
 
 const root=path.resolve(fileURLToPath(new URL('..',import.meta.url)));
 const sample={subject:'天文・宇宙',topic:'信号と背景',title:'測光と空の明るさ'};
@@ -39,7 +41,12 @@ test('照合の誤集計につながる未知の項目や入力の不足を検�
     assert.throws(()=>coverage([present],[{...sample,...r}]),/確認|指定/);
   }
   await assert.rejects(research(root,'gaps',[]),/stdin/);
-  await assert.rejects(research(root,'gaps',['--stdin'],stream([])),/件/);
+  for(const command of ['gaps','collect']) {
+    const empty=await research(root,command,['--stdin'],stream([]));
+    assert.equal(empty.count,0);
+    assert.deepEqual(empty.items,[]);
+    await assert.rejects(research(root,command,['--stdin'],stream(Array(501).fill(sample))),/500/);
+  }
   await assert.rejects(research(root,'gaps',['--stdin'],stream({...sample,aliases:'略称'})),/配列/);
   const result=await research(root,'gaps',['--stdin'],stream(sample));
   assert.equal(result.count,1);
@@ -64,14 +71,51 @@ test('再調査の結果を候補IDで対応させ、執筆可能な候補だけ
   const records=JSON.parse(readInput(root,'docs/collection-pilot.json'));
   const reviews=JSON.parse(readInput(root,'docs/priority-review.json'));
   const archive=loadArchive(root);
-  const {markdown,ready}=priorityReview(archive,records,reviews.toReversed());
+  const {markdown,ready,reviewed}=priorityReview(archive,records,reviews.toReversed());
   assert.ok(markdown===readInput(root,'docs/priority-review.md'),
     'node scripts/pilot.mjs --review > docs/priority-review.md で再生成してください');
-  assert.deepEqual(ready.map(r=>r.id),reviews.filter(r=>r.decision==='執筆に進める').map(r=>r.id));
-  const first=reviews.find(v=>v.id===ready[0].id);
-  assert.deepEqual(ready[0].urls,[...first.initialUrls,...first.additional.map(a=>a.url)]);
-  assert.equal(ready[0].urls.length,ready[0].scopes.length);
+  assert.deepEqual(reviewed.map(r=>r.id),reviews.filter(r=>r.decision==='執筆に進める').map(r=>r.id));
+  const first=reviews.find(v=>v.id===reviewed[0].id);
+  assert.deepEqual(reviewed[0].urls,[...first.initialUrls,...first.additional.map(a=>a.url)]);
+  assert.equal(reviewed[0].urls.length,reviewed[0].scopes.length);
+  const published=new Set(archive.cases.map(c=>c.intake?.candidate));
+  assert.deepEqual(ready,reviewed.filter(r=>!published.has(r.id)));
   assert.equal(coverage(archive.cases,ready).candidates,ready.length);
+});
+
+test('候補の調査時点の判定と収録後の状態を分け、記事の改題や主題の重複で採否を決めない',()=>{
+  const records=JSON.parse(readInput(root,'docs/collection-pilot.json'));
+  const reviews=JSON.parse(readInput(root,'docs/priority-review.json'));
+  const archive=loadArchive(root);
+  const doc=archive.cases.find(c=>c.intake?.candidate==='R01');
+  assert(!searchData([doc])[doc.slug].text.includes(doc.meta['追加収録']));
+  const q=pilotQueue(archive,records,reviews);
+  assert(q.published.some(r=>r.id==='R01'&&r.slug===doc.slug));
+  assert.equal(Object.values(q.counts).reduce((x,y)=>x+y),records.length);
+  assert.equal(new Set(Object.keys(q.counts).flatMap(k=>q[k].map(r=>r.id))).size,records.length);
+  const variant=candidate=>({...archive,cases:archive.cases.map(c=>c===doc?
+    {...c,title:records.find(r=>r.id==='R01').title,intake:{...c.intake,candidate}}:c)});
+  const unmatched=pilotQueue(variant(null),records,reviews);
+  assert(unmatched.ready.some(r=>r.id==='R01'&&r.checkExisting.includes(doc.slug)));
+  assert.throws(()=>pilotQueue(variant('Z99'),records,reviews),/候補ID/);
+});
+
+test('収録回は任意。重複・日付の前後・未検証候補への誤記を検知する',()=>{
+  const fail=(...args)=>{throw new Error(args.join(' '));};
+  const parse=(value,verified=true)=>parseIntake({検証状態:verified?'出典確認済み':'未検証候補',追加収録:value},fail);
+  assert.equal(parse(),null);
+  const a={file:'a',intake:parse('1 2026-12-28 R02')};
+  const b={file:'b',intake:parse('2 2026-12-29')};
+  assert.deepEqual(a.intake,{wave:1,date:'2026-12-28',candidate:'R02'});
+  assert.equal(b.intake.candidate,null);
+  checkIntakes([b,a,{}],fail);
+  for(const value of ['0 2026-12-29','1 2025-02-29','1 2026-12-29 r2','1 2026-12-29 R09 D04']) {
+    assert.throws(()=>parse(value),/収録/);
+  }
+  assert.throws(()=>parse('2 2026-12-29',false),/収録/);
+  for(const value of ['2 2026-12-29 R02','1 2026-12-29','2 2026-12-27']) {
+    assert.throws(()=>checkIntakes([a,{file:'c',intake:parse(value)}],fail),/収録/);
+  }
 });
 
 test('初回資料の順序変更、候補の欠落や重複、範囲外の出典番号、未引用の追加資料を拒む',()=>{

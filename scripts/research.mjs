@@ -62,7 +62,8 @@ function parseArgs(command,args) {
 }
 function parseCandidates(input) {
   const records=Array.isArray(input)?input:[input];
-  requireValue(records.length&&records.length<=500,'候補は1〜500件です');
+  // An entire batch can have been published. Empty input still has to be valid JSON.
+  requireValue(records.length<=500,'候補は500件以下です');
   for (const row of records) {
     requireValue(row&&typeof row==='object'&&!Array.isArray(row),'候補はJSONオブジェクトで指定します');
     for (const key of ['title','topic','url','doi','pmcid']) if(key in row) {

@@ -37,7 +37,7 @@ node scripts/manage.mjs gaps --stdin < docs/collection-pilot.json
 printf '%s\n' '[{"title":"津波警報の更新","subject":"生物・地球","topic":"警告と初動"}]' | node scripts/manage.mjs gaps --stdin
 ```
 
-`collect --stdin` と同じ候補1〜500件に、分野名 `subject` と比較軸 `topic` を各一つ指定する。分野名は `scripts/presentation.mjs` の `subjectNames`、比較軸は `scripts/comparison.mjs` の `topics` を使用する。`decision` が「新規候補」または未指定のものを集計する。「既存記事の補強」と「保留」も重複候補は返す。
+`collect --stdin` と同じ候補（最大500件）に、分野名 `subject` と比較軸 `topic` を各一つ指定する。分野名は `scripts/presentation.mjs` の `subjectNames`、比較軸は `scripts/comparison.mjs` の `topics` を使用する。`decision` が「新規候補」または未指定のものを集計する。「既存記事の補強」と「保留」も重複候補は返す。全件採用後の空配列 `[]` は0件として扱う。
 
 - `coveredPairs` は確認済み記事で扱う分野と比較軸の組み合わせ数。既存記事は各分野で一度ずつ数える。`items[].current` は同じ組み合わせの確認済み記事のslug。未検証候補も題名や出典の照合には含む。
 - `uncoveredItems` はその組み合わせをまだ扱っていない候補の件数。`uncovered` は該当する組み合わせごとに入力の項目番号（1始まり）をまとめる。同じ組み合わせが3回出ても `uncoveredPairs` では1通り。題名や出典の重複は自動で除外しない。以下の `checkExisting` などと合わせて点検する。
@@ -48,13 +48,19 @@ printf '%s\n' '[{"title":"津波警報の更新","subject":"生物・地球","to
 [優先候補の再調査](priority-review.md)と[初回調査](collection-pilot.md)は候補の `id` で対応する。[再調査のJSON](priority-review.json)の `decision` は執筆に進めるか、`boundary` は結論の限界を示す。確認した事実ごとに `findings[].references` に出典番号を記録する。番号は候補ごとに1から始め、初回の `urls` の後に `additional` の資料を並べる。初回の出典URLの変更・並べ替えは `initialUrls` と照合して検出する。変更時には出典番号の対応を読み直す。
 
 ```sh
+node scripts/pilot.mjs --queue
+node scripts/pilot.mjs --id=R01
 node scripts/pilot.mjs --ready | node scripts/manage.mjs gaps --stdin
-node scripts/pilot.mjs --ready | node scripts/manage.mjs collect --stdin
+node scripts/pilot.mjs --reviewed | node scripts/manage.mjs collect --stdin
 node scripts/pilot.mjs > docs/collection-pilot.md
 node scripts/pilot.mjs --review > docs/priority-review.md
 ```
 
-`--ready` は「執筆に進める」候補の初回分と追加分の出典を統合し、確認内容と留保を含むJSONを出力する。後続の `gaps` と `collect` が使う `decision` は初回判定の「新規候補」。調査後の採用や類似事例の追加は最新の記事と照合して判断する。最後の2コマンドは記録の訂正時にMarkdownを再生成する。
+- `--queue` は再調査して執筆に進める未収録分（`ready`）、未再調査の新規候補（`unreviewed`）、再調査で追加確認となった候補（`needsEvidence`）、初回保留（`held`）、新規収録（`published`）、既存記事の補強（`revised`）を分ける。`pairCount` は現時点の同じ分野と比較軸の記事数。`categoryCount` は初回に調査の起点とした分類がある場合の現在の件数で、採用時の分類は本文の根拠から選ぶ。
+- `--id=R01` は候補1件の初回調査・再調査・反映先・重複確認の手掛かりを返す。実際の収録先は記事で指定する。検索結果や似た題名からは自動確定しない。
+- `--ready` は「執筆に進める」候補のうち未収録分だけ、`--reviewed` は同じ判定の掲載済みも含め、初回分と追加分の出典、確認内容と留保を含むJSONを出力する。後続の `gaps` と `collect` が使う `decision` は初回判定の「新規候補」。
+
+新規記事の先頭で、例えば `- 追加収録: 1 2026-12-29 R01` と記録する。左から一緒に調べて収録した回、収録日、追加調査の候補ID。候補台帳を経由していない新規記事では末尾のIDを省略する。同じ回は同じ日付とし、別の回が同日でもよい。最終確認日の更新ではこの値を変えない。導入前の記事や収録回の不明な記事には推測で補わない。最後の2コマンドで掲載先が変わったときにMarkdownを再生成する。
 
 ## 2　論文を探し、重複の可能性を調べる
 

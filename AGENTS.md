@@ -15,7 +15,7 @@
 
 - `node scripts/manage.mjs review --limit=10` で、分野・類型・比較軸の件数と、出典の補強や再確認が必要な記事を調べる。未検証候補を件数目標に含めない。
 - [500件以降の収集方針](docs/after-500.md)と[追加調査](docs/collection-pilot.md)も参照する。`node scripts/manage.mjs gaps --stdin < docs/collection-pilot.json` で現在の収録状況と照合できる。調査時点の候補は記事数に加えない。
-- [再調査](docs/priority-review.md)で根拠を絞れた候補を `node scripts/pilot.mjs --ready | node scripts/manage.mjs gaps --stdin` で照合する。初回と追加の資料が一緒に照合される。判定は調査時点のものなので、既に記事がある場合は改稿を検討する。
+- `node scripts/pilot.mjs --queue` で掲載済み、補強済み、追加確認、未再調査などを分ける。`node scripts/pilot.mjs --id=R01` で[再調査](docs/priority-review.md)の記録、掲載先、類似記事を確認する。`--ready` は執筆に進めるとした未収録分。`--reviewed` には掲載済みも含む。後二つの出力は `node scripts/manage.mjs gaps --stdin` に渡せる。
 - `node scripts/manage.mjs collect "公開できる論文の検索語"` でEurope PMCとCrossrefの候補と重複の理由を取得する。通信せずに手元の資料を照合する場合は `collect --stdin` に候補のJSONを渡す。
 - `node scripts/manage.mjs citations 10.1126/science.1126021 --until=2007` のように DOI または `pmid:番号` から引用した文献を探す。`origin` と `items` の `checkExisting` で出典番号と論文番号を確認する。引用だけでは追試や批判の有無は分からない。[前回との差分](docs/research-tools.md#原報を引用した文献をたどる)も調べられる。
 - `node scripts/manage.mjs monitor 対象slug` で訂正・撤回などの関連書誌、`monitor --web 対象slug` で対応する機関資料の取得状況を確認する。JSONを `review --stdin` に渡して再調査の順序を更新できる。未取得と資料の不存在を区別し、反映は根拠を読んだ後に行う。
@@ -34,5 +34,7 @@
 4. 検索語は題名にない通称・別表記・読みを中心にする。テンプレートの例文を残さない。公表できる原稿だけを `cases/` に移す。未検証候補もサイトに載るので注意。
 5. 具体的な比較理由を「関連事件」に片側だけ書く。逆リンクと自動推薦はビルドに任せる。自動候補をそのまま根拠にしない。`node scripts/manage.mjs link 元slug 先slug "比較理由"` はプレビュー。内容を確認して末尾に `--write` を付けると元の記事に追記する。手作業の編集も可能。
 6. `node scripts/manage.mjs check` と `git diff --check` を実行し、原稿と出典の差分を読む。新規ファイルも確認する。`_site/` と生成索引を手で編集・コミットしない。公開の範囲は依頼に従う。
+
+500件以降の新規記事を一群として調べたときは[収録回と日付](docs/research-tools.md#再調査の記録を使う)を付ける。既存記事を改稿しても収録回は変えない。初回調査から採用した記事は候補IDも記録し、`node scripts/pilot.mjs > docs/collection-pilot.md` と `node scripts/pilot.mjs --review > docs/priority-review.md` で掲載先を更新する。
 
 検索・関連付けの仕様と公開境界は [サイト更新手順](docs/site.md) を参照。

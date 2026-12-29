@@ -2,7 +2,13 @@
 
 2026年12月29日　[公開サイト](https://nanikasheila.github.io/science-misbelief-archive-public/) ・ [調査した104件](collection-pilot.md) ・ [優先20件の再調査](priority-review.md) ・ [調査データ](collection-pilot.json)
 
-**500件を超えても、選んで収集を続ける価値がある。** 優先した20件を再調査すると、16件は資料から問いと結論の範囲を絞れた。うち7件は、今の500件でまだ取り上げていない分野と比較軸の組み合わせをそれぞれ一つ増やせる。次の総数目標は置かず、この7件、少ない分類、日本語の一次資料、後に支持された説を優先する。
+**500件を超えても、選んで収集を続ける価値がある。** 500件到達後に優先した20件を再調査し、根拠を絞れた[16件を収録した](priority-review.md)。次の総数目標は置かず、少ない分類、日本語の一次資料、後に支持された説を優先する。
+
+## 516件になって増えた比較
+
+追加調査時点の[500件](https://github.com/nanikasheila/science-misbelief-archive-public/tree/719dfb6697866f46d469e19979ec66f98521dded)で、分野と比較軸の組み合わせは206通りだった。第1回の[8件](https://github.com/nanikasheila/science-misbelief-archive-public/commit/db67d11cb62efd85f7e17e72a50b7e219002a7d0)で213通り、第2回の[8件](https://github.com/nanikasheila/science-misbelief-archive-public/commit/424f67022bfb5a86f8c1c652a51c4bd6b7c13ae2)で215通りになった。初めに見込んでいた7通りに加えて、[細胞を入れない対照](../cases/citrate-plastic-binding.md)が、生物・地球と科学史・方法論の両方に「比較対照」の例を加えた。複数の分野が付いた場合はそれぞれで数える。
+
+空いていた組み合わせを先に選んでいるため、7通りから2通りへの変化を未知の誤認パターンが減った証拠にはできない。[アルタミラ](../cases/altamira-cave-art.md)のように、組み合わせが既存でも、いつ誰がどの根拠で異論を撤回したかを原文で追える場合もある。下記の500件の表は追加前の記録として残す。
 
 ## 12月29日の点検結果
 
@@ -100,7 +106,7 @@
 
 残りの9件にも独自の価値がある。例えば[カブウェの鉛汚染](priority-review.md#d02)では、事業目標の「半減」と安全性を分けられる。[スモン](priority-review.md#j11)では原因が確定する前の使用中止を同日の国会答弁で、[アルタミラ](priority-review.md#r01)では懐疑から支持への転換を1880年と1902年の原文で追える。
 
-**4件は追加確認を要する。** [研究不正調査後の撤回勧告](priority-review.md#d13)は出版社の処理を匿名記録から特定できず、[処方薬の使用率の報道](priority-review.md#d10)は訂正文と質問文、[テキサスシティー港](priority-review.md#q05)は現場への警告内容、[出生日の選択](priority-review.md#d20)は母集団の定義や調整条件が不足している。これらの候補も執筆可能な16件も、公開中の確認済み500件や未検証候補3件には含まれない。
+**再調査時に4件は追加確認を要した。** [研究不正調査後の撤回勧告](priority-review.md#d13)は出版社の処理を匿名記録から特定できず、[処方薬の使用率の報道](priority-review.md#d10)は訂正文と質問文、[テキサスシティー港](priority-review.md#q05)は現場への警告内容、[出生日の選択](priority-review.md#d20)は母集団の定義や調整条件が不足していた。これらの候補と未同定で公開している3件は別に管理する。
 
 ## 収集を続ける条件
 
@@ -108,4 +114,4 @@
 2. 既存記事で扱える追試や訂正はその記事に反映する。要旨・書誌だけの記事、出版後の訂正、未決着の論争を優先し、同じ論文の紹介を独立した追試に数えない。
 3. 一群の候補を調べるごとに、新たな比較、改稿で済んだ件数、原資料を取得できなかった理由を記録する。新たな比較が生まれず既存記事に集約できるテーマは探索を休み、出典の点検に時間を振り向ける。
 
-集計を再現するときは、この文書冒頭の基準点の原稿に対して `audit` と `review` を実行する。現在の原稿に対しては全候補を `node scripts/manage.mjs gaps --stdin < docs/collection-pilot.json` で、執筆に進める候補だけを `node scripts/pilot.mjs --ready | node scripts/manage.mjs gaps --stdin` で照合できる。[入力と結果の読み方](research-tools.md)も参照。
+集計を再現するときは、この文書冒頭の基準点の原稿に対して `audit` と `review` を実行する。調査記録と収録先を対応させた現況は `node scripts/pilot.mjs --queue` で、調査時点で執筆に進めるとした候補は `node scripts/pilot.mjs --reviewed | node scripts/manage.mjs gaps --stdin` で照合できる。[入力と結果の読み方](research-tools.md#再調査の記録を使う)も参照。

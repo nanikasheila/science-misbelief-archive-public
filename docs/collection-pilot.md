@@ -4,7 +4,9 @@
 
 調査時点の記録。題名は調べる問いで、分野と比較軸は仮置き。分類番号は調べる出発点を示す。新規候補も記事にする前に[採用基準](../CONTRIBUTING.md)に沿って原報と再検証を照合する。資料の件数には同じ研究の別版や紹介も含む。
 
-## 次に調べる20件
+初回の判定はそのまま残す。後に独立した記事として収録した16件には掲載先を付けた。現在の調査状況は `node scripts/pilot.mjs --queue` で取得できる。
+
+## 初回調査で優先した20件
 
 | 順 | 調査対象 | 次に確かめること |
 | ---: | --- | --- |
@@ -91,6 +93,7 @@
 
 参加年の収入は増え、続く3年間の平均収入はわずかに減った一方、収監と死亡の減少が報告された。追跡期間と政策目標別に検討する。
 
+- 収録先　[若者の夏の仕事は、その後の賃金だけで評価できるか](../cases/nyc-summer-jobs.md)
 - 比較先　[転居支援の効果はいつ分かるか——幼かった子どもが働く年齢に達するまで](../cases/moving-opportunity-age.md)
 - [1 機関解説・povertyactionlab.org](https://www.povertyactionlab.org/evaluation/effects-youth-employment-evidence-new-york-city-summer-youth-employment-program) ・ [2 要旨・doi.org](https://doi.org/10.1093/qje/qjv034)
 
@@ -118,6 +121,7 @@
 
 既存事業者では帳簿などの実務の改善と利益の増加が一致せず、助成金を加えた群で見られた短期の増益は2年後には明確でなかった。起業前の層を別に検討する。
 
+- 収録先　[経営研修と助成金で増えた利益は2年後も続いたか](../cases/sri-lanka-training-grants.md)
 - 比較先　[小口融資が広がれば、家計と教育はどう変わるか](../cases/hyderabad-microcredit.md)
 - [1 機関解説・povertyactionlab.org](https://www.povertyactionlab.org/evaluation/impact-training-and-cash-grants-female-owned-businesses-sri-lanka) ・ [2 原著本文・openknowledge.worldbank.org](https://openknowledge.worldbank.org/server/api/core/bitstreams/48de1b64-dc1c-533a-9c6e-550b269550b5/content)
 
@@ -201,6 +205,7 @@
 
 写真の出所を示す印を消した場合と車の写真へ加えた場合の判定を比較できる。図2と図14で対象の分類器を特定でき、同じ画像で別のモデルが示した反応との対照もある。別グループの再検査を探す。
 
+- 収録先　[車を馬と判定させた、写真の隅の小さな印](../cases/horse-image-watermark.md)
 - 比較先　[肺炎の画像判定で、撮影した病院を識別できることがなぜ問題か](../cases/pneumonia-hospital-markers.md)
 - [1 原著本文・arxiv.org](https://arxiv.org/pdf/1902.10178)
 
@@ -228,6 +233,7 @@
 
 人との一致率の高さと提示順の影響を最初の研究も併記。後続研究は課題、採点モデル、回答間の質の差で影響が違うと報告した。長文での根拠の位置とは別の比較。
 
+- 収録先　[同じ二つの回答でも、AIに見せる順番で勝者が変わるか](../cases/llm-judge-order.md)
 - 比較先　[長文が入ることと、真ん中の情報で答えられること](../cases/long-context-position.md)
 - [1 原著本文・arxiv.org](https://arxiv.org/pdf/2306.05685) ・ [2 原著本文・arxiv.org](https://arxiv.org/pdf/2406.07791)
 
@@ -320,6 +326,7 @@ GSM1kは掲載済み。同じ問題から作った派生問題に関する別研
 
 入植地付近の気温と乾燥の記録、海面上昇による浸水の推定を比較できる。人々が環境に合わせて生活を変えた可能性もある。西部入植地の放棄とは時期を分ける。
 
+- 収録先　[グリーンランドの東部入植地を離れたのは、寒くなったからか](../cases/norse-greenland-abandonment.md)
 - 比較先　[水没した遺跡に8000年前のコムギ？——堆積物とその中のDNAの年代](../cases/bouldnor-wheat.md)
 - [1 原著本文・pmc.ncbi.nlm.nih.gov](https://pmc.ncbi.nlm.nih.gov/articles/PMC8942370/) ・ [2 原著本文・pmc.ncbi.nlm.nih.gov](https://pmc.ncbi.nlm.nih.gov/articles/PMC10151458/) ・ [3 原著本文・pmc.ncbi.nlm.nih.gov](https://pmc.ncbi.nlm.nih.gov/articles/PMC6182579/)
 
@@ -338,6 +345,7 @@ GSM1kは掲載済み。同じ問題から作った派生問題に関する別研
 
 地図の顔料について2002〜2004年に議論があり、2021年に所蔵大学が全面調査を報告。遺跡での活動を示す別の木材の伐採年1021年は地図の真贋と独立し、最初の渡航年とも限らない。
 
+- 収録先　[ヴィンランド地図が偽物でも、北欧人の北米到達は確かめられるか](../cases/vinland-map-ink.md)
 - 比較先　[引用先の所蔵館が使わない資料番号——思想史の論文をどう検証したか](../cases/historical-archive-citations.md)
 - [1 要旨・europepmc.org](https://europepmc.org/article/MED/12175150) ・ [2 要旨・europepmc.org](https://europepmc.org/article/MED/16468159) ・ [3 要旨・europepmc.org](https://europepmc.org/article/MED/15117215) ・ [4 機関解説・news.yale.edu](https://news.yale.edu/2021/09/01/analysis-unlocks-secret-vinland-map-its-fake) ・ [5 原著本文・pmc.ncbi.nlm.nih.gov](https://pmc.ncbi.nlm.nih.gov/articles/PMC8770119/)
 
@@ -439,6 +447,7 @@ GSM1kは掲載済み。同じ問題から作った派生問題に関する別研
 
 二重計上の生じる集計、建設総合統計の伸び率への反映、GDPへの間接的な影響を区別できる。2022年の会議録の試算と最終的な遡及改定は時点が違い、後者を照合する。
 
+- 収録先　[建設工事の二重計上は、別の統計にどう伝わったか](../cases/construction-orders-double-count.md)
 - 比較先　[別の教育調査でも同じ結果が出たのか——過去の分析結果への入れ替え](../cases/education-survey-substitution.md)
 - [1 原資料・kokkai.ndl.go.jp](https://kokkai.ndl.go.jp/txt/120815261X00820220304/76) ・ [2 原資料・kokkai.ndl.go.jp](https://kokkai.ndl.go.jp/txt/120815261X00820220304/78) ・ [3 原資料・kokkai.ndl.go.jp](https://kokkai.ndl.go.jp/txt/120814319X01520220524/6)
 
@@ -448,6 +457,7 @@ GSM1kは掲載済み。同じ問題から作った派生問題に関する別研
 
 初報時に求めたマグニチュード7.9と津波の高さの過小評価を気象庁の検証で確認。国会答弁と、規模をすぐ求められない巨大地震で用いる表現を照合した。発震後の警報と直前予知を分ける。
 
+- 収録先　[東日本大震災で、最初の津波警報の予想はなぜ低かったか](../cases/tohoku-tsunami-warning.md)
 - 比較先　[「前兆すべり」が見えれば東海地震を直前に予知できるか](../cases/tokai-preslip-forecast.md)
 - [1 公的調査報告・data.jma.go.jp](https://www.data.jma.go.jp/eqev/data/tsunamihyoka/20110311Tohokuchihoutaiheiyouoki/index.html) ・ [2 原資料・kokkai.ndl.go.jp](https://kokkai.ndl.go.jp/txt/118304319X00720130424/24) ・ [3 機関解説・jma.go.jp](https://www.jma.go.jp/jma/kishou/know/jishin/joho/tsunamiinfo.html)
 
@@ -520,6 +530,7 @@ GSM1kは掲載済み。同じ問題から作った派生問題に関する別研
 
 当初の感染説、薬剤への着目、使用中止の判断と後の評価を神経学会誌の回顧と国会参考人の説明で確認。証言の時点と1970年当時の判断を区別し、当時の通知を探す。
 
+- 収録先　[スモンは感染するのか——整腸剤への疑いと使用中止の判断](../cases/smon-clioquinol.md)
 - 比較先　[水俣病――汚染の証拠と予防措置の遅れ](../cases/minamata-disease.md)
 - [1 原著本文・neurology-jp.org](https://www.neurology-jp.org/Journal/public_pdf/061020109.pdf) ・ [2 原資料・kokkai.ndl.go.jp](https://kokkai.ndl.go.jp/txt/113614258X00319960603/7)
 
@@ -650,6 +661,7 @@ ICTを使った授業についての2018年の説明と、教材の提供範囲�
 
 国立博物館は1880年の年代の主張への懐疑、フランスの別の洞窟での発見、1902年のカルタイヤックの再考を記録する。個々の絵の年代を一括りにせず、本人の論考で何を撤回したかを詰める。
 
+- 収録先　[アルタミラの壁画は新しすぎるのか——懐疑派が見直した証拠](../cases/altamira-cave-art.md)
 - 比較先　[足跡の年代は水草のせいで古く出たのか——ホワイトサンズでの再検証](../cases/white-sands-footprints.md)
 - [1 機関解説・cultura.gob.es](https://www.cultura.gob.es/mnaltamira/en/cueva-altamira/descubrimiento.html) ・ [2 機関解説・whc.unesco.org](https://whc.unesco.org/en/list/310/) ・ [3 二次資料・britannica.com](https://www.britannica.com/place/Altamira)
 
@@ -778,6 +790,7 @@ ICTを使った授業についての2018年の説明と、教材の提供範囲�
 
 ドイツの農地2か所で最後の施用から約34年後に調べた分布と、別の農地で耕作層より深くまで測った研究を比較。横への広がり、深さ方向の移動、表面だけを調べたときの過小評価を分ける。作物や人体への影響は別途検証が必要。
 
+- 収録先　[汚泥をまかなくなって約34年、畑のどこにプラスチックが残ったか](../cases/sewage-sludge-plastic.md)
 - 比較先　[表土だけの農薬調査で見えないもの——インドのヒンドン川流域](../cases/hindon-pesticide-mixtures.md)
 - [1 原著本文・europepmc.org](https://europepmc.org/articles/PMC9013367) ・ [2 要旨・europepmc.org](https://europepmc.org/article/MED/38852659) ・ [3 要旨・europepmc.org](https://europepmc.org/article/MED/38040367)
 
@@ -787,6 +800,7 @@ ICTを使った授業についての2018年の説明と、教材の提供範囲�
 
 1994年に採掘が終了した地域で、子どもの血中鉛濃度の地理的な偏りと、妊婦510人の横断調査を照合。採掘の終了と曝露の終了を区別する。採血1回での推定の限界と居住年数などの要因を残し、過去の対策目標と比較したい。
 
+- 収録先　[閉山後のカブウェで、血中鉛が「半減」すれば安全と言えるか](../cases/kabwe-blood-lead.md)
 - 比較先　[有鉛ガソリンの廃止後もロンドンの空気に戻る鉛](../cases/legacy-lead-london.md)
 - [1 原著本文・europepmc.org](https://europepmc.org/articles/PMC13156126) ・ [2 要旨・europepmc.org](https://europepmc.org/article/MED/34979123) ・ [3 要旨・europepmc.org](https://europepmc.org/article/MED/34052649)
 
@@ -796,6 +810,7 @@ ICTを使った授業についての2018年の説明と、教材の提供範囲�
 
 カナダの旧鉱山で、胃に近い条件で溶け出す鉛の割合と鉱物の種類に関連があった。別の地域での表層の風化と比較する。鉛の総量、試験で溶け出す割合、実際の人体への取り込み量を区別する。
 
+- 収録先　[古い選鉱くずの鉛は、風化するほど溶け出しにくいか](../cases/weathered-tailings-lead.md)
 - 比較先　[リン肥料をやめれば土のカドミウムは減るか——ニュージーランドの三つの牧草地](../cases/phosphate-cadmium-pastures.md)
 - [1 原著本文・pmc.ncbi.nlm.nih.gov](https://pmc.ncbi.nlm.nih.gov/articles/PMC12279896/) ・ [2 要旨・europepmc.org](https://europepmc.org/article/MED/22553941) ・ [3 要旨・europepmc.org](https://europepmc.org/article/MED/36226550)
 
@@ -814,6 +829,7 @@ ICTを使った授業についての2018年の説明と、教材の提供範囲�
 
 スウェーデンの季節別の減り方と、ノルウェー2地域で秋と冬の測定値が時期によっては低下を示さなかった調査を確認。核種の物理的半減期、餌からの移行、対策を受けた人の線量を分けて比較できる。
 
+- 収録先　[トナカイ肉のセシウム、秋なら冬より少ないか](../cases/reindeer-cesium-seasons.md)
 - 比較先　[低地の牧草地では減ったのに、なぜ高地の羊には放射性セシウムが移り続けたのか](../cases/uk-upland-sheep.md)
 - [1 要旨・europepmc.org](https://europepmc.org/article/MED/8175357) ・ [2 要旨・europepmc.org](https://europepmc.org/article/MED/15939511) ・ [3 要旨・europepmc.org](https://europepmc.org/article/MED/22217593) ・ [4 要旨・europepmc.org](https://europepmc.org/article/MED/21451316)
 
@@ -841,6 +857,7 @@ ICTを使った授業についての2018年の説明と、教材の提供範囲�
 
 細胞に取り込まれたか付着したと考えた信号が、細胞なしでも観察された。容器表面への吸着を測定に使い直した点が特徴。容器から物質が溶け出した既存例と区別し、独立した確認を探す。
 
+- 収録先　[細胞がないのに現れた「取り込み」——鉄とクエン酸が残った場所](../cases/citrate-plastic-binding.md)
 - 比較先　[使い捨て実験器具から溶け出す添加剤——タンパク質の測定に入る作用](../cases/plasticware-protein.md)
 - [1 原著本文・europepmc.org](https://europepmc.org/articles/PMC9223814)
 
@@ -922,6 +939,7 @@ ICTを使った授業についての2018年の説明と、教材の提供範囲�
 
 殻の材料特性が測る尺度や乾湿条件で変わることと、特定の生態上の機能に適応したという説明を比較。水圧や捕食に関してどんな観察なら候補の説明を区別できるかを検討する。
 
+- 収録先　[オウムガイの殻の硬さから、進化した理由まで分かるか](../cases/nautilus-shell-adaptation.md)
 - 比較先　[自然選択は「生き残ったものが生き残る」だけか——ポパーの撤回](../cases/popper-selection.md)
 - [1 原著本文・europepmc.org](https://europepmc.org/articles/PMC9198522)
 

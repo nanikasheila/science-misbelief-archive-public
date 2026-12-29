@@ -3,6 +3,8 @@ import path from 'node:path';
 import {loadArchive,readInput} from './archive.mjs';
 import {scopes,topics} from './comparison.mjs';
 import {subjectNames} from './presentation.mjs';
+import {coverage} from './coverage.mjs';
+import {readTable} from './identifier-table.mjs';
 
 const root=path.resolve(fileURLToPath(new URL('..',import.meta.url)));
 const text=s=>typeof s==='string'&&s.trim()===s&&s.length&&!/[\r\n<>\[\]|`]/.test(s);
@@ -38,15 +40,24 @@ function indexPilot({cases,categories},records) {
   }
   ranks.sort((a,b)=>a.rank-b.rank);
   if(ranks.some((r,i)=>r.rank!==i+1)) throw new Error('調査順は1からの連番で指定してください');
-  return {checked,category,ranks,groups};
+  const published=new Map();
+  for(const c of cases) {
+    const id=c.intake?.candidate;
+    if(!id) continue;
+    if(!ids.has(id)||published.has(id)||!checked.has(c.slug)) throw new Error('追加収録の候補IDを確認してください '+id);
+    published.set(id,c);
+  }
+  return {checked,category,ranks,groups,published};
 }
 
+const articleLink=c=>'['+c.title+'](../cases/'+c.slug+'.md)';
 export function pilotMarkdown(archive,records) {
-  const {checked,category,ranks,groups}=indexPilot(archive,records);
+  const {checked,category,ranks,groups,published}=indexPilot(archive,records);
   const lines=['# 500件到達後の追加調査','',
     '2026年12月29日　[調査の評価と収集方針](after-500.md) ・ [優先候補の再調査結果](priority-review.md) ・ [機械可読データ](collection-pilot.json) ・ [出典の確認範囲](comparison.md)','',
     '調査時点の記録。題名は調べる問いで、分野と比較軸は仮置き。分類番号は調べる出発点を示す。新規候補も記事にする前に[採用基準](../CONTRIBUTING.md)に沿って原報と再検証を照合する。資料の件数には同じ研究の別版や紹介も含む。','',
-    '## 次に調べる'+ranks.length+'件','',
+    '初回の判定はそのまま残す。後に独立した記事として収録した'+published.size+'件には掲載先を付けた。現在の調査状況は `node scripts/pilot.mjs --queue` で取得できる。','',
+    '## 初回調査で優先した'+ranks.length+'件','',
     '| 順 | 調査対象 | 次に確かめること |','| ---: | --- | --- |',
     ...ranks.map(r=>'| '+r.rank+' | ['+r.id+'　'+r.title+'](#'+r.id.toLowerCase()+') | '+r.next+' |'),''];
   for(const [group,rows] of groups) {
@@ -54,7 +65,9 @@ export function pilotMarkdown(archive,records) {
     for(const r of rows) {
       const extra=r.investigatedCategory?'　分類'+r.investigatedCategory+' '+category.get(r.investigatedCategory):'';
       const links=r.urls.map((url,i)=>sourceLink(url,r.scopes[i],i));
+      const current=published.get(r.id);
       lines.push('### '+r.id,'','**'+r.title+'**　'+r.decision+'　'+r.subject+' × '+r.topic+extra,'',r.note,'',
+        ...(current?['- 収録先　'+articleLink(current)]:[]),
         '- '+(r.decision==='既存記事の補強'?'反映先':'比較先')+'　['+checked.get(r.closest)+'](../cases/'+r.closest+'.md)',
         '- '+links.join(' ・ '),'');
     }
@@ -64,7 +77,7 @@ export function pilotMarkdown(archive,records) {
 
 // Keep the initial decisions intact. Source numbers refer to the first list followed by the additions.
 export function priorityReview(archive,records,reviews) {
-  const {ranks}=indexPilot(archive,records);
+  const {ranks,published}=indexPilot(archive,records);
   if(!Array.isArray(reviews)||reviews.length!==ranks.length) throw new Error('優先候補の件数を確認してください');
   const byId=new Map(reviews.map(r=>[r.id,r]));
   const rows=ranks.map(r=>{
@@ -93,9 +106,10 @@ export function priorityReview(archive,records,reviews) {
   const lines=['# 優先候補'+rows.length+'件の再調査','',
     '2026年12月29日　[収集方針と結論](after-500.md) ・ [初回調査](collection-pilot.md) ・ [再調査データ](priority-review.json) ・ [出典の確認範囲](comparison.md)','',
     decisions.map(d=>d+' '+count(d)+'件').join('、')+'。追加で参照した資料は延べ'+total+'件。同じ研究の別版も含む。','',
-    '「執筆に進める」は根拠を示せる問いとその限界を特定できた候補。「追加確認」は結論を左右する資料や対象の特定が残る候補。ここでの判定は[記事の採用](../CONTRIBUTING.md)に先立つもので、確認済み記事の件数には含めない。','',
-    '| 順 | 調べた問い | 分野と比較軸 | 判定 |','| ---: | --- | --- | --- |',
-    ...rows.map(({r,v})=>'| '+r.rank+' | ['+r.id+'　'+r.title+'](#'+r.id.toLowerCase()+') | '+r.subject+' × '+r.topic+' | '+v.decision+' |'),''];
+    '「執筆に進める」は根拠を示せる問いとその限界を特定できた候補。「追加確認」は結論を左右する資料や対象の特定が残る候補。判定は[記事の採用](../CONTRIBUTING.md)に先立つ調査時点のもの。掲載先のある記事だけを確認済みの件数に含める。','',
+    '| 順 | 調べた問い | 分野と比較軸 | 再調査時の判定 | 収録先 |','| ---: | --- | --- | --- | --- |',
+    ...rows.map(({r,v})=>'| '+r.rank+' | ['+r.id+'　'+r.title+'](#'+r.id.toLowerCase()+') | '+r.subject+' × '+r.topic+' | '+v.decision+' | '+
+      (published.has(r.id)?articleLink(published.get(r.id)):'未収録')+' |'),''];
   for(const {r,v,links} of rows) {
     lines.push('## '+r.id,'','**'+r.title+'**　'+v.decision,'',
       '[初回調査](collection-pilot.md#'+r.id.toLowerCase()+')での確認事項　'+r.next,'',
@@ -104,19 +118,71 @@ export function priorityReview(archive,records,reviews) {
       '**初回の資料**　'+links.slice(0,r.urls.length).join(' ・ '),'');
     if(v.additional.length) lines.push(...v.additional.map(({title},i)=>'- '+links[r.urls.length+i]+'　'+title),'');
   }
-  const ready=rows.filter(({v})=>v.decision==='執筆に進める').map(({r,v,urls,scopes})=>
+  const reviewed=rows.filter(({v})=>v.decision==='執筆に進める').map(({r,v,urls,scopes})=>
     ({...r,urls,scopes,findings:v.findings,boundary:v.boundary}));
-  return {markdown:lines.join('\n'),ready};
+  const ready=reviewed.filter(r=>!published.has(r.id));
+  return {markdown:lines.join('\n'),ready,reviewed};
+}
+
+// Historical findings and the current queue serve different purposes. A
+// confirmed link is explicit even when the title or the main source changed.
+export function pilotQueue(archive,records,reviews,table) {
+  const {published,category}=indexPilot(archive,records);
+  const {ready}=priorityReview(archive,records,reviews);
+  const pending=new Map(ready.map(r=>[r.id,r]));
+  const review=new Map(reviews.map(r=>[r.id,r]));
+  const unresolved=records.filter(r=>!published.has(r.id)&&r.decision!=='既存記事の補強').map(r=>{
+    const extra=review.get(r.id)?.additional??[];
+    return {...r,urls:[...r.urls,...extra.map(a=>a.url)]};
+  });
+  const {items,coveredPairs}=coverage(archive.cases,unresolved,table);
+  const counts=new Map([...category].map(([n,name])=>[n,archive.cases.filter(c=>c.comparison&&c.tags.includes(name)).length]));
+  const stages={ready:[],unreviewed:[],needsEvidence:[],held:[],published:[],revised:[]};
+  for(const r of records) {
+    const current=published.get(r.id);
+    if(current) stages.published.push({id:r.id,slug:current.slug,wave:current.intake.wave});
+    else if(r.decision==='既存記事の補強') stages.revised.push({id:r.id,slug:r.closest});
+  }
+  for(const item of items) {
+    const r=unresolved[item.item-1],v=review.get(r.id);
+    const stage=pending.has(r.id)?'ready':v?'needsEvidence':r.decision==='保留'?'held':'unreviewed';
+    const summary={id:r.id,title:r.title,subject:r.subject,topic:r.topic,pairCount:item.current.length,
+      ...(r.investigatedCategory?{category:category.get(r.investigatedCategory),categoryCount:counts.get(r.investigatedCategory)}:{}),
+      checkExisting:item.checkExisting.map(hit=>hit.slug),...(v?{boundary:v.boundary}:{})};
+    stages[stage].push(summary);
+  }
+  stages.unreviewed.sort((a,b)=>Number(!!a.pairCount)-Number(!!b.pairCount)||
+    Number(b.id.startsWith('R'))-Number(a.id.startsWith('R'))||
+    (a.categoryCount??Infinity)-(b.categoryCount??Infinity)||a.pairCount-b.pairCount||a.id.localeCompare(b.id,'en'));
+  return {total:records.length,coveredPairs,counts:Object.fromEntries(Object.entries(stages).map(([k,v])=>[k,v.length])),
+    order:'未再調査は未収録の分野と比較軸、科学史の再評価、調査の起点とした分類の少なさ、組み合わせの少なさの順。採否は資料を読んで判断します。',
+    ...stages};
 }
 
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)) {
   const args=process.argv.slice(2);
-  if(args.length>1||(args.length&&!['--review','--ready'].includes(args[0]))) throw new Error('pilot.mjs [--review|--ready]');
+  const [flag]=args;
+  if(args.length>1||(flag&&!['--review','--ready','--reviewed','--queue'].includes(flag)&&!/^--id=[A-Z]\d{2}$/.test(flag)))
+    throw new Error('pilot.mjs [--review|--ready|--reviewed|--queue|--id=R01]');
   const archive=loadArchive(root);
   const records=JSON.parse(readInput(root,'docs/collection-pilot.json'));
   if(!args.length) process.stdout.write(pilotMarkdown(archive,records));
   else {
-    const result=priorityReview(archive,records,JSON.parse(readInput(root,'docs/priority-review.json')));
-    process.stdout.write(args[0]==='--review'?result.markdown:JSON.stringify(result.ready,null,2)+'\n');
+    const reviews=JSON.parse(readInput(root,'docs/priority-review.json'));
+    const json=value=>process.stdout.write(JSON.stringify(value,null,2)+'\n');
+    if(flag==='--queue') json(pilotQueue(archive,records,reviews,readTable(root)));
+    else if(flag.startsWith('--id=')) {
+      const id=flag.slice(5),record=records.find(r=>r.id===id);
+      if(!record) throw new Error('該当する候補がありません '+id);
+      const review=reviews.find(r=>r.id===id);
+      const article=archive.cases.find(c=>c.intake?.candidate===id);
+      const urls=[...record.urls,...(review?.additional??[]).map(a=>a.url)];
+      const match=coverage(archive.cases,[{...record,urls}],readTable(root)).items[0];
+      json({record,review:review??null,article:article?.slug??(record.decision==='既存記事の補強'?record.closest:null),match});
+    } else {
+      const result=priorityReview(archive,records,reviews);
+      if(flag==='--review') process.stdout.write(result.markdown);
+      else json(flag==='--ready'?result.ready:result.reviewed);
+    }
   }
 }

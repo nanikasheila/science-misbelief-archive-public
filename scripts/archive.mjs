@@ -4,6 +4,7 @@ import path from 'node:path';
 import finder from '../site/finder.js';
 import {comparisonFields, parseComparison, historyTitle, validDate, citations} from './comparison.mjs';
 import {parsePublications,publicationTitle} from './publications.mjs';
+import {parseIntake,checkIntakes} from './intake.mjs';
 
 export const requiredSections = [
   '概要（Overview）', '当時信じられていた主張（Claims）',
@@ -62,7 +63,7 @@ export function loadArchive(root) {
     const firstSection = text.search(/^## /m);
     const header = text.slice(0, firstSection<0 ? text.length : firstSection);
     const meta = {};
-    const optional=['事例区分','検索語',...comparisonFields];
+    const optional=['事例区分','検索語','追加収録',...comparisonFields];
     const fields=['年代','分野','カテゴリ','検証状態','最終確認日',...optional];
     for (const key of fields) {
       const values = [...header.matchAll(new RegExp(`^- ${key}:(.*)$`,'gm'))];
@@ -117,6 +118,7 @@ export function loadArchive(root) {
     });
     const {comparison,history}=parseComparison(meta,references,sections[historyTitle],message=>fail(relative,message));
     const publications=parsePublications(meta,sections[publicationTitle],message=>fail(relative,message));
+    const intake=parseIntake(meta,message=>fail(relative,message));
     const content=Object.entries(sections).filter(([title])=>title!=='出典（Sources）'&&title!==historyTitle);
     const citedIds=citations(content.map(([,text])=>text).join('\n'));
     for (const id of citedIds) if (!ids.includes(String(id))) fail(relative,'missing source ['+id+']');
@@ -125,8 +127,9 @@ export function loadArchive(root) {
     const lead=header.split('\n').filter(l=>!l.startsWith('# ')&&!fields.some(key=>l.startsWith('- '+key+':'))).join('\n').trim();
     const body=[lead,firstSection<0?'':text.slice(firstSection).trim()].filter(Boolean).join('\n\n');
     return {slug:file.slice(0,-3),file:relative,title:titles[0]?.[1]??'',meta,aliases,tags:caseTags,sections,body,text,
-      comparison,references,history,publications,citedIds:[...new Set(citedIds)]};
+      comparison,references,history,publications,intake,citedIds:[...new Set(citedIds)]};
   });
+  checkIntakes(cases,fail);
   // A legacy-only archive can still be read. A migrated one must stay complete.
   if (cases.some(c=>c.comparison)) {
     for (const c of cases) {
