@@ -1,17 +1,17 @@
 # 二つの検出器の「同時刻」は本物か——ウェーバーの重力波報告
 
-- 年代: 1969年の報告と追試、2015年の別方式の観測
+- 年代: 1969年の報告と追試、1978年の間接証拠、2015年の別方式の観測
 - 分野: 実験物理学、データ解析
-- 検索語: ジョセフ・ウェーバー, ウェーバー棒, 同時計数, LIGO, 重力波検出
+- 検索語: ジョセフ・ウェーバー, ウェーバー棒, 同時計数, 連星パルサー, LIGO, GW150914, 重力波検出
 - カテゴリ: 解析ミス・統計錯誤
 - 事例区分: 個別研究（独立追試と解析の照合）
 - 類型: 追試で未再現
 - 比較軸: 信号と背景
 - 比較の焦点: 別の方法での発見は当初の検出報告も裏付けるか
 - 関連地域: US[3]
-- 年表: 1969 検出を報告[1] | 2015 別方式の装置で異なる信号を観測[3][4]
+- 年表: 1969 検出を報告[1] | 1978 連星の公転周期の短縮を報告[5] | 2015 別方式の装置で異なる信号を観測[3][4]
 - 検証状態: 出典確認済み
-- 最終確認日: 2026-12-25
+- 最終確認日: 2026-12-29
 
 ## 概要（Overview）
 
@@ -35,7 +35,9 @@
 
 ## 現在の評価（Current Assessment）
 
-2015年にLIGOが二地点で捉えたのは、ブラックホール合体の予測と合う別の波形で、方式も異なる。[3][4]
+1978年に報告された連星パルサーの公転周期の短縮は、重力波を放出してエネルギーを失うという予測に合った。これは天体の運動を通した間接的な証拠だった。[5]
+
+2015年にLIGOの二つの観測所が直接捉えた波形は、ブラックホールの合体の予測に合った。信号はリビングストンから約6.9ミリ秒遅れてハンフォードに届いた。偶然の一致がどの程度生じるかは、片方の時刻を光が両地点を移動する時間よりずっと大きくずらして調べた。[3][4]
 
 ## 教訓（Lessons）
 
@@ -50,8 +52,13 @@
 1. 〔書誌のみ〕J. Weber（1969年）、[Evidence for Discovery of Gravitational Radiation](https://api.crossref.org/works/10.1103/PhysRevLett.22.1320)。Crossref登録書誌（DOI 10.1103/PhysRevLett.22.1320）のみを確認。
 2. 〔二次資料〕Stanford Encyclopedia of Philosophy、[Experiment in Physics](https://plato.stanford.edu/entries/physics-experiment/)。ウェーバーの重力波検出をめぐる論争、データ交換と校正試験を確認。
 3. 〔機関解説〕スウェーデン王立科学アカデミー（2017年）、[Cosmic chirps](https://www.nobelprize.org/prizes/physics/2017/popular-information/)。ウェーバーの検出器とLIGOによる観測の経緯を確認。
-4. 〔要旨〕LIGO Scientific Collaboration、Virgo Collaboration（2016年）、[Observation of Gravitational Waves from a Binary Black Hole Merger](https://arxiv.org/abs/1602.03837)。arXiv公開版の要旨を確認。
+4. 〔原著本文〕LIGO Scientific Collaboration、Virgo Collaboration（2016年）、[Observation of Gravitational Waves from a Binary Black Hole Merger](https://arxiv.org/pdf/1602.03837)（[書誌・要旨](https://arxiv.org/abs/1602.03837)）。図1の到達時刻差と二つの解析に共通する背景推定の手順を確認。
+5. 〔機関解説〕スウェーデン王立科学アカデミー（1993年）、[ノーベル物理学賞の発表](https://www.nobelprize.org/prizes/physics/1993/press-release/)。連星パルサーの軌道の変化を初めて報告した時期と、間接的な証拠としての位置づけを確認。
 
 ## 留保・未確認事項（Limitations）
 
-1969年の書誌、事典と授賞機関の解説、LIGOの論文要旨を確認。全ての一致を一つのバグに帰さない。
+1969年の原報は書誌、追試は事典と授賞機関の解説で確認。すべての一致を一つのプログラムの誤りに帰すことはできない。連星の観測は授賞機関の解説、LIGOの観測は論文本文で確認した。
+
+## 再評価履歴（Review History）
+
+- 2026-12-29 連星の公転周期を測った間接証拠とLIGOが測った波形を区別し、到達時刻の差と偶然の一致の調べ方を補った。[3][4][5]

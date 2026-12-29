@@ -281,3 +281,60 @@ test('additional agency checks stay on fixed report and investigation pages',asy
   const got=await monitorReports(cases,{pause:echo,request:async()=>new Response('test',{headers:{'content-type':'Text/HTML; charset=utf-8'}})});
   assert.deepEqual(got.pages.map(p=>p.state),['retrieved','unexpected-content']);
 });
+
+test('non-text changes remain in review behind changed HTML text',async()=>{
+  const cases=[article('style',[agency]),article('words',[agency.replace('example','changed')])];
+  const check=(pass,previous)=>monitorReports(cases,{pause:echo,previous,request:async url=>{
+    const changed=pass===2&&url.endsWith('changed.html');
+    const body='<html><style>p{color:'+pass+'}</style><script>t='+pass+';if (a < b) go()</SCRIPT>'
+      +'<!-- '+pass+' --><p title="a > b" class="c'+pass+'">  2026   年 '+(changed?'訂正':'発行')
+      +'</p><a href="doc'+pass+'.pdf">本文</a></html>';
+    return new Response(body,{headers:{'content-type':'text/html; charset="UTF-8"'}});
+  }});
+  const first=await check(1);
+  assert.equal(first.counts.textCompared,0);
+  const next=await check(2,first);
+  assert.equal(next.counts.changed,2);
+  assert.equal(next.counts.textCompared,2);
+  assert.equal(next.counts.textChanged,1);
+  assert.deepEqual(next.pages.map(p=>p.textChanged),[false,true]);
+  const {queue}=reviewQueue(cases,{reports:[next]});
+  assert.deepEqual(queue.map(c=>c.slug),['words','style']);
+  assert.match(queue[1].reasons.join(' '),/抽出テキストに差なし/);
+  const old={pages:first.pages.map(({url,sha256})=>({url,sha256}))};
+  const legacy=await check(2,old);
+  assert.equal(legacy.counts.textCompared,0);
+  assert.equal(legacy.counts.changed,2);
+  first.pages[0].textMethod='older';
+  assert.equal((await check(2,first)).pages[0].textChanged,null);
+});
+
+test('no textual equality is claimed for documents without extractable text',async()=>{
+  const cases=[article('alpha',[agency])];
+  const check=(body,mime,previous)=>monitorReports(cases,{pause:echo,previous,
+    request:async()=>new Response(body,{headers:{'content-type':mime}})});
+  const first=await check('<p>例</p>','text/html');
+  for(const [body,mime] of [['%PDF-1.6','application/pdf'],['<script>1</script>','text/html'],
+    ['<p>文</p><!--','text/html'],['<p>example</p>','text/html; charset=invalid'],
+    [Uint8Array.of(255,255),'text/html'],['<p>文</p><style>abc','text/html']]) {
+    const next=await check(body,mime,first);
+    assert.equal(next.pages[0].textChanged,null);
+    assert.equal(next.pages[0].changed,true);
+  }
+});
+
+test('additional archive and research URLs follow tightly scoped path and query rules',()=>{
+  for(const path of ['www.gutenberg.org/cache/epub/1234/pg1234.txt','www.gutenberg.org/files/123/123-h/123-h.htm',
+    'www.povertyactionlab.org/sites/default/files/research-paper/33%20Textbooks%20Kenya.pdf',
+    'www.osti.gov/biblio/5716119','www.povertyactionlab.org/evaluation/textbooks-and-test-scores-kenya',
+    'www.nasa.gov/history/a-new-discovery/','www.bpo.gr.jp/?p=11824&meta_key=2023']) {
+    const url='https://'+path;
+    assert.equal(reportURL(url),url);
+    assert.equal(reportURL(url+'?redirect=1'),'');
+    assert.equal(reportURL(url+'/test'),'');
+  }
+  for(const path of ['www.gutenberg.org/cache/epub/1234/pg123.txt','www.bpo.gr.jp/?p=11824&meta_key=other',
+    'www.povertyactionlab.org/sites/default/files/research-paper/33%2Ftest.pdf','www.osti.gov/search/123']) {
+    assert.equal(reportURL('https://'+path),'');
+  }
+});

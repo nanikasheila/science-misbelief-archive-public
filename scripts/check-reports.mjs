@@ -17,8 +17,19 @@ const paths=new Map([
   ['www.nihs.go.jp',/^\/tox\/history\.html$/],
   ['jtsb.mlit.go.jp',/^\/(?:railway|aircraft|ship|jtsb|kaisetsu|fukuchiyama)\//],
   ['kokkai.ndl.go.jp',/^\/txt\/[A-Z0-9]+\/\d+\/?$/i],
-  ['www.bpo.gr.jp',/^\/$/],
+  ['www.bpo.gr.jp',/^\/(?:wordpress\/wp-content\/themes\/codex\/pdf\/kensyo\/determination\/\d{4}\/\d+\/dec\/\d+\.pdf)?$/],
+  ['www-sk.icrr.u-tokyo.ac.jp',/^\/sk\/(?:neutrino\/kajita\/vibration|about\/research)\/$/],
   ['www.ntsb.gov',/^\/investigations\//],
+  ['www.osti.gov',/^\/biblio\/\d+$/],
+  ['pubs.usgs.gov',/^\/gip\/dynamic\/[a-z]+\.html$/],
+  ['www.osha.gov',/^\/(?:laws-regs\/federalregister\/\d{4}-\d\d-\d\d|publications\/hib\d+)$/],
+  ['www.cdc.gov',/^\/(?:mmwr\/preview\/mmwrhtml\/\d+\.htm|vaccine-safety\/historical-concerns\/index\.html|niosh\/bulletin\/\d{4}\/[a-z-]+\.html)$/],
+  ['www.fda.gov',/^\/(?:files\/about%20fda\/published\/[\w-]+\.pdf|about-fda\/fda-history-exhibits\/[a-z-]+|cosmetics\/cosmetic-ingredients\/[a-z-]+)$/],
+  ['www-pub.iaea.org',/^\/MTCD\/[Pp]ublications\/PDF\/[\w-]+\.pdf$/],
+  ['www.bankofengland.co.uk',/^\/(?:quarterly-bulletin\/\d{4}\/q[1-4]\/[a-z-]+|-\/media\/boe\/files\/quarterly-bulletin\/\d{4}\/[a-z-]+\.pdf)$/],
+  ['www.povertyactionlab.org',/^\/(?:evaluation\/[a-z0-9-]+|sites\/default\/files\/research-paper\/(?:[\w-]|%20)+\.pdf)$/],
+  ['www.jameslindlibrary.org',/^\/(?:articles\/[a-z0-9-]+|[a-z-]+-\d{4})\/$/],
+  ['www.gutenberg.org',/^\/(?:cache\/epub\/(\d+)\/pg\1\.txt|files\/(\d+)\/\2-h\/\2-h\.htm)$/],
   ['www.faa.gov',/^\/lessons_learned\/transport_airplane\/accidents\/[A-Z0-9-]+\/?$/],
   ['www.hse.gov.uk',/^\/comah\/sragtech\/case\w+\.htm$/],
   ['www.gov.uk',/^\/raib-reports\/[a-z0-9-]+\/?$/],
@@ -31,7 +42,11 @@ const paths=new Map([
   ['www.nccih.nih.gov',/^\/health\/[a-z-]+$/],
   ['www.who.int',/^\/news-room\/fact-sheets\/detail\/[a-z-]+$/],
   ['www.nobelprize.org',/^\/(?:prizes\/|uploads\/\d{4}\/\d{2}\/[\w.-]+\.pdf$)/],
-  ['www.nasa.gov',/^\/(?:history\/[\w/-]+\.html?|wp-content\/uploads\/static\/history\/[\w/-]+\.pdf)$/],
+  ['www.nasa.gov',/^\/(?:history\/[\w/-]+\.html?|history\/[a-z0-9-]+\/|science-research\/heliophysics\/[a-z0-9-]+\/|wp-content\/uploads\/static\/history\/[\w/-]+\.pdf)$/],
+  ['ntrs.nasa.gov',/^\/citations\/\d+$/],
+  ['astrobiology.nasa.gov',/^\/news\/[a-z0-9-]+\/$/],
+  ['curator.jsc.nasa.gov',/^\/antmet\/mmc\/[a-z0-9]+\.pdf$/],
+  ['www.eso.org',/^\/public\/news\/eso\d+\/$/],
   ['www.esa.int',/^\/(?:media-advisories\/news-media\/media\/media-advisories|articles\/about-us\/directorates\/(?:science\/[a-z-]+|earth-observation-programmes))\/[a-z0-9-]+$/],
   ['oceanservice.noaa.gov',/^\/(?:education\/tutorial_tides|facts)\/\w+\.html$/],
   ['nvlpubs.nist.gov',/^\/nistpubs\/(?:ir\/\d{4}|Legacy\/IR)\/[\w.-]+\.pdf$/],
@@ -46,8 +61,8 @@ export function reportURL(raw) {
   let u;
   try { u=new URL(raw); } catch { return ''; }
   if (u.protocol!=='https:'||u.port||u.username||u.password||!paths.get(u.hostname)?.test(u.pathname)) return '';
-  if (u.hostname==='www.bpo.gr.jp') {
-    if(!/^\?p=\d+$/.test(u.search)) return '';
+  if (u.hostname==='www.bpo.gr.jp'&&u.pathname==='/') {
+    if(!/^\?p=\d+(?:&meta_key=\d{4})?$/.test(u.search)) return '';
   } else if(u.hostname==='jtsb.mlit.go.jp' && /^\/jtsb\/(?:railway|aircraft|ship)\/detail\.php$/.test(u.pathname)) {
     if (!/^\?id=\d+$/.test(u.search)) return '';
   } else if (u.search) return '';
@@ -62,6 +77,53 @@ export function reportURL(raw) {
 }
 
 const MB=1024*1024;
+// A secondary signal for triage, never a substitute for comparing the bytes.
+// Do not render, execute, or fetch anything referenced by the document.
+function htmlFingerprint(bytes,contentType) {
+  const encoding=/charset\s*=\s*["']?([\w-]+)/i.exec(contentType)?.[1]??'utf-8';
+  let html;
+  try { html=new TextDecoder(encoding,{fatal:true}).decode(bytes); }
+  catch { return {}; }
+  const hash=createHash('sha256');
+  const tag=/<\/?([a-z][\w:-]*)\b|<![^-]|<\?/iy;
+  let pos=0,hasText=false;
+  const add=s=>{
+    const text=s.replace(/\s+/g,' ').trim();
+    if(text) { hash.update(text).update('\n'); hasText=true; }
+  };
+  while(pos<html.length) {
+    const start=html.indexOf('<',pos);
+    if(start===-1) { add(html.slice(pos)); break; }
+    add(html.slice(pos,start));
+    if(html.startsWith('<!--',start)) {
+      const end=html.indexOf('-->',start+4);
+      if(end===-1) return {};
+      pos=end+3;
+      continue;
+    }
+    tag.lastIndex=start;
+    const match=tag.exec(html);
+    if(!match) { add('<'); pos=start+1; continue; }
+    let quote='';
+    pos=tag.lastIndex;
+    for(;pos<html.length;pos++) {
+      const ch=html[pos];
+      if(quote) { if(ch===quote) quote=''; }
+      else if(ch==='"'||ch==="'") quote=ch;
+      else if(ch==='>') break;
+    }
+    if(pos===html.length) return {};
+    pos++;
+    const name=match[1]?.toLowerCase();
+    if(html[start+1]!=='/'&&(name==='script'||name==='style')) {
+      const close=name==='script'?/<\/script\s*>/ig:/<\/style\s*>/ig;
+      close.lastIndex=pos;
+      if(!close.test(html)) return {};
+      pos=close.lastIndex;
+    }
+  }
+  return hasText?{textMethod:'html-v1',textSha256:hash.digest('hex')}:{};
+}
 async function inspect(url,request) {
   const r=await request(url,{redirect:'manual',signal:AbortSignal.timeout(25000),
     headers:{'user-agent':'ScienceMisbeliefArchive/1.0 (https://github.com/nanikasheila/science-misbelief-archive-public)'}});
@@ -77,16 +139,18 @@ async function inspect(url,request) {
     return {status,state:'unexpected-type',mime};
   }
   let length=0;
+  const html=mime==='text/html'||mime==='application/xhtml+xml';
   const hash=createHash('sha256');
   const sample=[];
   for await(const chunk of r.body) {
-    if(ndl) sample.push(chunk);
+    if(ndl||html) sample.push(chunk);
     else if(length<16000) sample.push(chunk.subarray(0,16000-length));
     length+=chunk.byteLength;
     if(length>(mime==='application/pdf'?32:12)*MB) return {status,state:'oversize',mime};
     hash.update(chunk);
   }
-  const header=Buffer.concat(sample).toString('utf8');
+  const bytes=Buffer.concat(sample);
+  const header=bytes.subarray(0,ndl?bytes.length:16000).toString('utf8');
   if (ndl) {
     const record=JSON.parse(header)?.speechRecord?.[0];
     if (!record?.speech || record.speechID!==new URL(url).searchParams.get('speechID')) return {status,state:'unexpected-content',mime};
@@ -97,7 +161,8 @@ async function inspect(url,request) {
       /<title>[^<]*(?:access denied|forbidden|not found|404|just a moment|captcha|ページが見つかりません)/i.test(header)) {
     return {status,state:'unexpected-content',mime};
   }
-  return {status,state:'retrieved',mime,bytes:length,sha256:hash.digest('hex')};
+  const text=html?htmlFingerprint(bytes,r.headers.get('content-type')):{};
+  return {status,state:'retrieved',mime,bytes:length,sha256:hash.digest('hex'),...text};
 }
 
 export async function monitorReports(cases,{request=fetch,pause=delay,previous=null}={}) {
@@ -112,7 +177,7 @@ export async function monitorReports(cases,{request=fetch,pause=delay,previous=n
       targets.get(url).push({slug:c.slug,number:r.number});
     }
   }
-  const before=new Map((previous?.pages??[]).filter(p=>p.sha256).map(p=>[p.url,p.sha256]));
+  const before=new Map((previous?.pages??[]).filter(p=>p.sha256).map(p=>[p.url,p]));
   const pages=[];
   for(const [url,references] of targets) {
     const host=new URL(url).hostname;
@@ -127,11 +192,15 @@ export async function monitorReports(cases,{request=fetch,pause=delay,previous=n
         if([429,503].includes(check.status)) blocked.add(host);
       } catch(e) { check={state:'unverified',message:e.name}; }
     }
-    const changed=check.sha256&&before.has(url)?check.sha256!==before.get(url):null;
-    pages.push({url,references,...check,changed});
+    const old=before.get(url);
+    const changed=check.sha256&&old?check.sha256!==old.sha256:null;
+    const textChanged=check.textSha256&&old?.textSha256&&check.textMethod===old.textMethod
+      ?check.textSha256!==old.textSha256:null;
+    pages.push({url,references,...check,changed,textChanged});
   }
   const ok=pages.filter(p=>p.state==='retrieved').length;
-  return {guidance:'公開資料の取得状況を確認しました。arXivは要旨ページ、国会会議録は会議録APIで日付・発言者・発言本文を照合します。バイト単位の変化には書式や広告の変更も含まれます。資料の同一性や主張の根拠は別途確認してください。',
+  return {guidance:'arXivは要旨ページ、国会会議録は会議録APIで日付・発言者・発言本文を照合します。changed は書式の変更も含みます。textChanged はHTMLから抽出できた文字列の比較で、リンク先や図の変更を見逃します。null は比較不能です。資料の同一性や主張の根拠は別途確認してください。',
     counts:{totalReferences:all,eligibleReferences:covered,targets:pages.length,retrieved:ok,
-      unverified:pages.length-ok,changed:pages.filter(p=>p.changed).length},pages};
+      unverified:pages.length-ok,changed:pages.filter(p=>p.changed).length,
+      textChanged:pages.filter(p=>p.textChanged).length,textCompared:pages.filter(p=>p.textChanged!==null).length},pages};
 }
