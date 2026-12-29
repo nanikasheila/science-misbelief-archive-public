@@ -669,3 +669,78 @@ test('scanned archival publications must actually have a PDF header',async()=>{
     {headers:{'Content-Type':'text/html'}})});
   assert.equal(res.pages[0].state,'unexpected-content');
 });
+
+test('historical sources and agency publications use bounded, matching paths',()=>{
+  const paths=[
+    'jahis.law.nagoya-u.ac.jp/lawdb/l/210a0061','www.srf.or.jp/about/about.html',
+    'www.legislation.gov.uk/ukpga/Edw7/8/42/pdfs/ukpga_19080042_en.pdf',
+    'www.imf.org/-/media/websites/imf/imported-full-text-pdf/external/pubs/ft/wp/2014/_wp1434.pdf',
+    'www.unscear.org/unscear/en/areas-of-work/fukushima-report-faq.html',
+    'www.sec.gov/files/litigation/admin/2024/ia-6573.pdf','www.sec.gov/newsroom/press-releases/2024-36',
+    'publikationen.bibliothek.kit.edu/1000010972/901157','www.eso.org/public/archives/releases/sciencepapers/eso2204/eso2204a.pdf',
+    'home.cern/science/accelerators/large-hadron-collider','phys-astro.sonoma.edu/brucemedalists/ira-bowen',
+    'sites.astro.caltech.edu/~srk/Ay102/Lecture9/Nebulium.pdf','proceedings.mlr.press/v119/engstrom20a/engstrom20a.pdf',
+    'aclanthology.org/2024.tacl-1.9/','journals.openedition.org/bibnum/499','www.econstor.eu/bitstream/10419/45314/1/655942777.pdf',
+    'eprints.gla.ac.uk/170404/13/170404.pdf','escholarship.org/content/qt6h92v832/qt6h92v832.pdf?t=q5l8ac',
+    'www.fsc.go.jp/fsciis/attachedFile/download?fileId=02-001&retrievalId=cho20060331050'
+  ];
+  for(const part of paths) {
+    const url='https://'+part;
+    assert.equal(reportURL(url+'#page=12'),url);
+    for(const bad of ['http://'+part,url+'?other=1',url+'/more','https://name@'+part]) assert.equal(reportURL(bad),'',bad);
+  }
+  const bad=['www.fsc.go.jp/fsciis/attachedFile/download','www.fsc.go.jp/fsciis/attachedFile/download?fileId=02-001&retrievalId=cho20060331050&next=1',
+    'www.legislation.gov.uk/ukpga/Edw7/8/42/pdfs/ukpga_19080043_en.pdf','www.eso.org/public/archives/releases/sciencepapers/eso2204/eso2222a.pdf',
+    'www.imf.org/-/media/websites/imf/imported-full-text-pdf/external/pubs/ft/wp/2014/_wp1334.pdf','eprints.gla.ac.uk/170404/13/170504.pdf',
+    'proceedings.mlr.press/v119/engstrom20a/other.pdf','escholarship.org/content/qt6h92v832/qt6h92v821.pdf',
+    'archive.org/metadata/a','archive.org/download/a/x%2Fy.pdf','archive.org/download/a/other/file.pdf','archive.org/details/scan?url=test'];
+  for(const path of bad) assert.equal(reportURL('https://'+path),'',path);
+});
+
+test('archived scans check the cited PDF inventory and ignore mirror and traffic data',async()=>{
+  const page='https://archive.org/details/book_1864/page/20/mode/2up';
+  const first='https://archive.org/download/book_1864/paper.pdf';
+  const next='https://archive.org/download/book_1864/other.pdf';
+  const lookup='https://archive.org/metadata/book_1864';
+  for(const ref of [page,first,next]) assert.equal(reportURL(ref+'#page=7'),lookup);
+  let calls=0;
+  const listing={metadata:{identifier:'book_1864',title:'Book',date:'1864'},
+    files:[{name:'paper.pdf',size:'300',sha1:'a'.repeat(40)},{name:'extra.pdf'},{name:'ocr.txt'}]};
+  const request=async url=>{calls++;assert.equal(url,lookup);return Response.json(listing);};
+  const run=(refs,previous,resume=false)=>monitorReports([article('nebula',refs)],{request,pause:echo,previous,resume});
+  const a=await run([page,first]);
+  assert.equal(calls,1);
+  assert.equal(a.pages[0].references.length,2);
+  assert.deepEqual(a.pages[0].indexedPDFs,['extra.pdf','paper.pdf']);
+  listing.downloads=19;listing.server='example.invalid';listing.files.reverse();
+  const stable=await run([first],a);
+  assert.equal(stable.pages[0].changed,false);
+  assert.equal((await run([page],a,true)).counts.reused,1);
+  assert.equal(calls,2);
+  const mismatch=await run([first,next],a,true);
+  assert.equal(calls,3);
+  assert.equal(mismatch.pages[0].state,'unexpected-content');
+  assert.equal(mismatch.pages[0].lastRetrieved.sha256,a.pages[0].sha256);
+  listing.files.find(f=>f.name==='paper.pdf').sha1='b'.repeat(40);
+  assert.equal((await run([first],mismatch)).pages[0].changed,true);
+  listing.metadata.identifier='other';
+  assert.equal((await run([page])).counts.retrieved,0);
+  listing.metadata.identifier='book_1864';
+  listing.files.find(f=>f.name==='paper.pdf').private='true';
+  assert.equal((await run([first])).counts.retrieved,0);
+  listing.metadata['access-restricted-item']='true';
+  assert.equal((await run([page])).counts.retrieved,0);
+});
+
+test('Ontario workbook checks require the data path, a spreadsheet type and a ZIP header',async()=>{
+  const url='https://files.ontario.ca/moe_mapping/downloads/2Water/fish_contaminant_data/Fish%20Contaminant%20Data%202005-2018.xlsx';
+  const mime='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
+  assert.equal(reportURL(url),url);
+  assert.equal(reportURL(url.replace('2005-2018','all')),'');
+  assert.equal(reportURL(url.replace('.xlsx','.xlsm')),'');
+  const run=async (type,body)=> (await monitorReports([article('fish',[url])],{
+    request:async()=>new Response(body,{headers:{'content-type':type}})})).pages[0].state;
+  assert.equal(await run('text/html','file unavailable'),'unexpected-type');
+  assert.equal(await run(mime,'not a workbook'),'unexpected-content');
+  assert.equal(await run(mime,'PK\x03\x04sample'),'retrieved');
+});

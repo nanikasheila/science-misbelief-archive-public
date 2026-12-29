@@ -4,7 +4,10 @@
 import {createHash} from 'node:crypto';
 import {setTimeout as delay} from 'node:timers/promises';
 
-const paths=new Map([
+const sources=[
+  ['jahis.law.nagoya-u.ac.jp',/^\/lawdb\/l\/\d{3}a\d{4}$/],
+  ['www.fsc.go.jp',/^\/fsciis\/attachedFile\/download$/],
+  ['www.srf.or.jp',/^\/about\/about\.html$/],
   ['www.mext.go.jp',/^(?:\/a_menu\/jinzai\/fusei\/|\/b_menu\/houdou\/\d\d\/\d\d\/__icsFiles\/afieldfile\/\d{4}\/\d\d\/\d\d\/[\d_]+\.pdf$)/],
   ['www.caa.go.jp',/^\/(?:notice|policies)\//],
   ['www.jma.go.jp',/^\/jma\//],
@@ -81,7 +84,7 @@ const paths=new Map([
   ['chemicals.gov.in',/^\/bhopal-gas-leak-disaster$/],
   ['consumeraffairs.gov.in',/^\/public\/upload\/files\/(?:[a-zA-Z0-9_]|%20)+\.pdf$/],
   ['data.ontario.ca',/^\/dataset\/fish-contaminants$/],
-  ['files.ontario.ca',/^\/moe_mapping\/downloads\/metadata\/opendata\/[\w-]+\.pdf$/],
+  ['files.ontario.ca',/^\/moe_mapping\/downloads\/(?:metadata\/opendata\/[\w-]+\.pdf|2Water\/fish_contaminant_data\/Fish%20Contaminant%20Data%20\d{4}-\d{4}\.xlsx)$/],
   ['www.bankofengland.co.uk',/^\/(?:quarterly-bulletin\/\d{4}\/q[1-4]\/[a-z-]+|-\/media\/boe\/files\/quarterly-bulletin\/\d{4}\/[a-z-]+\.pdf)$/],
   ['www.povertyactionlab.org',/^\/(?:evaluation\/[a-z0-9-]+|sites\/default\/files\/research-paper\/(?:[\w-]|%20)+\.pdf)$/],
   ['www.jameslindlibrary.org',/^\/(?:articles\/[a-z0-9-]+|[a-z-]+-\d{4})\/$/],
@@ -91,7 +94,9 @@ const paths=new Map([
   ['www.publichealth.columbia.edu',/^\/news\/[a-z0-9-]+$/],
   ['www.gutenberg.org',/^\/(?:cache\/epub\/(\d+)\/pg\1(?:\.txt|-images\.html)|files\/(\d+)\/\2-h\/\2-h\.htm)$/],
   ['www.faa.gov',/^\/(?:lessons_learned\/transport_airplane\/accidents\/[A-Z0-9-]+\/?|sites\/faa\.gov\/files\/[\w-]+\.pdf)$/],
-  ['www.imf.org',/^\/en\/Publications\/WP\/Issues\/\d{4}\/\d\d\/\d\d\/[a-zA-Z0-9-]+$/],
+  ['www.imf.org',/^\/(?:en\/Publications\/WP\/Issues\/\d{4}\/\d\d\/\d\d\/[a-zA-Z0-9-]+|-\/media\/websites\/imf\/imported-full-text-pdf\/external\/pubs\/ft\/wp\/20(\d\d)\/_wp\1\d{1,3}\.pdf)$/],
+  ['www.sec.gov',/^\/(?:files\/litigation\/admin\/\d{4}\/ia-\d+\.pdf|newsroom\/press-releases\/\d{4}-\d+)$/],
+  ['www.unscear.org',/^\/unscear\/en\/areas-of-work\/[a-z-]+\.html$/],
   ['www.hse.gov.uk',/^\/comah\/sragtech\/case\w+\.htm$/],
   ['weather.metoffice.gov.uk',/^\/learn-about\/weather\/case-studies\/[a-z-]+$/],
   ['www.nice.org.uk',/^\/guidance\/ta\d+$/],
@@ -101,7 +106,7 @@ const paths=new Map([
   ['www.nhm.ac.uk',/^\/discover\/(?:news\/\d{4}\/[a-z]+\/)?[a-z-]+\.html$/],
   ['www.gov.uk',/^\/(?:raib-reports\/[a-z0-9-]+\/?|government\/publications\/([a-z0-9-]+)\/\1)$/],
   ['publications.parliament.uk',/^\/pa\/cm\d{6}\/cmselect\/cmsctech\/(\d+)\/\1\.pdf$/],
-  ['www.legislation.gov.uk',/^\/(?:(?:uksi|wsi)\/\d{4}\/\d+\/made|eudr\/(\d{4})\/(\d\d)\/pdfs\/eudr_(?:\1)00\2_adopted_en\.pdf)$/],
+  ['www.legislation.gov.uk',/^\/(?:(?:uksi|wsi)\/\d{4}\/\d+\/made|eudr\/(\d{4})\/(\d\d)\/pdfs\/eudr_(?:\1)00\2_adopted_en\.pdf|ukpga\/Edw7\/8\/(\d\d)\/pdfs\/ukpga_190800\3_en\.pdf)$/],
   ['www.inrae.fr',/^\/actualites\/[a-z0-9-]+$/],
   ['www.cirad.fr',/^\/dans-le-monde\/nos-directions-regionales\/[a-z-]+\/actualites\/[a-z0-9-]+$/],
   ['assets.publishing.service.gov.uk',/^\/media\/[a-f0-9]{24}\/R[\w-]+\.pdf$/],
@@ -118,7 +123,7 @@ const paths=new Map([
   ['discovery.larc.nasa.gov',/^\/(?:pdf_files|discovery\/PDF_FILES)\/\w+\.pdf$/],
   ['astrobiology.nasa.gov',/^\/news\/[a-z0-9-]+\/$/],
   ['curator.jsc.nasa.gov',/^\/antmet\/mmc\/[a-z0-9]+\.pdf$/],
-  ['www.eso.org',/^\/public\/news\/eso\d+(?:-[a-z0-9-]+)?\/$/],
+  ['www.eso.org',/^\/public\/(?:news\/eso\d+(?:-[a-z0-9-]+)?\/|archives\/releases\/sciencepapers\/(eso\d{4})\/\1[a-z]\.pdf)$/],
   ['www.esa.int',/^\/(?:media-advisories\/news-media\/media\/media-advisories|articles\/about-us\/directorates\/(?:science\/[a-z-]+|earth-observation-programmes))\/[a-z0-9-]+$/],
   ['oceanservice.noaa.gov',/^\/(?:education\/tutorial_tides|facts)\/\w+\.html$/],
   ['nvlpubs.nist.gov',/^\/nistpubs\/(?:ir\/\d{4}|Legacy\/IR)\/[\w.-]+\.pdf$/],
@@ -131,14 +136,44 @@ const paths=new Map([
   ['evolution.berkeley.edu',/^\/the-history-of-evolutionary-thought\/[a-z0-9-]+\/[a-z-]+\/$/],
   ['undsci.berkeley.edu',/^\/wp-content\/uploads\/\d{4}\/\d\d\/[a-z_]+\.pdf$/],
   ['davidcard.berkeley.edu',/^\/papers\/[a-z-]+\.pdf$/],
+  ['archive.org',/^\/(?:details\/[\w-]+(?:\/page\/n?\d+\/mode\/[12]up)?|download\/[\w-]+\/[\w-]+\.pdf)$/],
+  ['journals.openedition.org',/^\/bibnum\/\d+$/],
+  ['eprints.gla.ac.uk',/^\/(\d+)\/\d+\/\1\.pdf$/],
+  ['research-information.bris.ac.uk',/^\/ws\/files\/\d+\/[\w-]+\.pdf$/],
+  ['pure.rug.nl',/^\/ws\/files\/\d+\/[\w-]+\.pdf$/],
+  ['www.tilburguniversity.edu',/^\/sites\/default\/files\/download\/(?:[\w-]|%20)+\.pdf$/],
+  ['www.plymouth.ac.uk',/^\/news\/[a-z0-9-]+$/],
+  ['www.econstor.eu',/^\/bitstream\/10419\/\d+\/\d+\/\d+\.pdf$/],
+  ['opportunityinsights.org',/^\/wp-content\/uploads\/\d{4}\/\d\d\/[\w-]+\.pdf$/],
+  ['edepot.wur.nl',/^\/\d+$/],
+  ['escholarship.org',/^\/content\/(qt[a-z0-9]{8})\/\1\.pdf$/],
+  ['publikationen.bibliothek.kit.edu',/^\/\d{10}\/\d+$/],
+  ['aclanthology.org',/^\/\d{4}\.[a-z0-9-]+\.\d+\/$/],
+  ['proceedings.mlr.press',/^\/v\d+\/([a-z0-9]+)\/\1\.pdf$/],
+  ['www-users.cse.umn.edu',/^\/~arnold\/disasters\/[a-z0-9]+\.html$/],
+  ['home.cern',/^\/(?:science\/accelerators\/[a-z-]+|opera-experiment-[a-z-]+\/)$/],
+  ['phys-astro.sonoma.edu',/^\/brucemedalists\/[a-z-]+$/],
+  ['sites.astro.caltech.edu',/^\/~srk\/Ay\d+\/Lecture\d+\/[a-zA-Z0-9]+\.pdf$/],
+  ['humanorigins.si.edu',/^\/evidence\/human-fossils\/(?:fossils|species)\/[a-z-]+$/],
+  ['embryo.asu.edu',/^\/pages\/[a-z0-9-]+$/],
+  ['www.aaaai.org',/^\/tools-for-the-public\/conditions-library\/allergies\/[a-z-]+$/],
+  ['www.thyroid.org',/^\/american-thyroid-association-statement-on-[a-z-]+\/$/],
+  ['www.icmje.org',/^\/recommendations\/browse\/[a-z-]+\/[a-z-]+\.html$/],
+  ['aapor.org',/^\/standards-and-ethics\/[a-z-]+\/$/],
   ['mathshistory.st-andrews.ac.uk',/^\/(?:Biographies|HistTopics)\//],
   ['arxiv.org',/^\/(?:abs|html|pdf)\/(?:\d{4}\.\d{4,5}|[a-z.-]+\/\d{7})(?:v\d+)?(?:\.pdf)?\/?$/i]
-]);
+];
+const paths=new Map(sources);
+if(paths.size!==sources.length) throw new Error('出典点検のホストが重複しています。同じホストのパスは一つにまとめてください');
 export function reportURL(raw) {
   let u;
   try { u=new URL(raw); } catch { return ''; }
   if (u.protocol!=='https:'||u.port||u.username||u.password||!paths.get(u.hostname)?.test(u.pathname)) return '';
-  if (u.hostname==='www.bpo.gr.jp'&&u.pathname==='/') {
+  if(u.hostname==='www.fsc.go.jp') {
+    if(!/^\?fileId=\d\d-\d{3}&retrievalId=cho\d{11}$/.test(u.search)) return '';
+  } else if(u.hostname==='escholarship.org'&&u.search) {
+    if(!/^\?t=[a-z0-9]{6}$/.test(u.search)) return '';
+  } else if (u.hostname==='www.bpo.gr.jp'&&u.pathname==='/') {
     if(!/^\?p=\d+(?:&meta_key=\d{4})?$/.test(u.search)) return '';
   } else if(u.hostname==='jtsb.mlit.go.jp' && /^\/jtsb\/(?:railway|aircraft|ship)\/detail\.php$/.test(u.pathname)) {
     if (!/^\?id=\d+$/.test(u.search)) return '';
@@ -149,6 +184,7 @@ export function reportURL(raw) {
   }
   // Repository downloads lead to temporary storage URLs. Check the stable
   // record, not a signed redirect. The listing can change independently of the PDF.
+  if(u.hostname==='archive.org') u.pathname='/metadata/'+u.pathname.split('/')[2];
   if(u.hostname==='ntrs.nasa.gov') u.pathname=u.pathname.replace(/^\/api\/citations\/(\d+)\/downloads\/\1\.pdf$/,'/citations/$1');
   if(u.hostname==='nipr.repo.nii.ac.jp') u.pathname=u.pathname.replace(/^\/record\/(\d+)\/files\/KJ\d+\.pdf$/,'/records/$1');
   // Check the arXiv version history page once, even if both PDF and HTML are cited.
@@ -226,10 +262,32 @@ function compareTrial(trial,old) {
     !trialSections.every(key=>/^[a-f0-9]{64}$/.test(old.digests?.[key]))) return null;
   return trialSections.filter(key=>trial.digests[key]!==old.digests[key]);
 }
-async function inspect(url,request) {
+const archiveRoot='https://archive.org/metadata/';
+const spreadsheetType='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
+const pdfName=name=>typeof name==='string'&&/^[\w.-]{1,250}\.pdf$/.test(name);
+function archiveListing(bytes,id,required) {
+  let value;
+  try {value=JSON.parse(bytes.toString('utf8'));} catch {return null;}
+  const meta=value?.metadata;
+  if(meta?.identifier!==id||!Array.isArray(value.files)||value.is_dark||
+    String(meta['access-restricted-item'])==='true') return null;
+  // Compare bibliographic data and the PDF inventory. Download counts,
+  // mirrors and temporary storage paths can change between requests.
+  const files=value.files.filter(f=>pdfName(f?.name)&&String(f.private)!=='true')
+    .map(f=>[f.name,f.size,f.sha1]).sort(([a],[b])=>a.localeCompare(b));
+  const indexedPDFs=files.map(([name])=>name);
+  if(!indexedPDFs.length||required.some(name=>!indexedPDFs.includes(name))) return null;
+  const data=JSON.stringify([id,meta.title,meta.creator,meta.date,meta.publisher,files]);
+  return {indexedPDFs,sha256:createHash('sha256').update(data).digest('hex')};
+}
+async function inspect(url,request,required) {
   // Older scanned reports can take longer to transfer. Keep the byte cap.
-  const pdf=/\.pdf$/i.test(url)||url.startsWith('https://iiif.wellcomecollection.org/pdf/');
-  const timeout=url.startsWith('https://nvlpubs.nist.gov/')?300000:pdf?90000:25000;
+  const pdf=/\.pdf(?:$|\?)/i.test(url)||['https://iiif.wellcomecollection.org/pdf/',
+    'https://www.fsc.go.jp/fsciis/','https://publikationen.bibliothek.kit.edu/',
+    'https://edepot.wur.nl/'].some(prefix=>url.startsWith(prefix));
+  const sheet=url.startsWith('https://files.ontario.ca/')&&url.endsWith('.xlsx');
+  const archive=url.startsWith(archiveRoot);
+  const timeout=url.startsWith('https://nvlpubs.nist.gov/')?300000:(pdf||sheet)?90000:25000;
   const r=await request(url,{redirect:'manual',signal:AbortSignal.timeout(timeout),
     headers:{'user-agent':'ScienceMisbeliefArchive/1.0 (https://github.com/nanikasheila/science-misbelief-archive-public)'}});
   const status=r.status;
@@ -241,7 +299,8 @@ async function inspect(url,request) {
   const ndl=url.startsWith('https://kokkai.ndl.go.jp/api/speech?');
   const trialId=url.startsWith('https://clinicaltrials.gov/api/v2/studies/')?url.split('/').at(-1):null;
   const documentTypes=['application/pdf','text/html','application/xhtml+xml','text/plain'];
-  if(!ndl && !(trialId?mime==='application/json':documentTypes.includes(mime))) {
+  const valid=trialId||archive?mime==='application/json':sheet?mime===spreadsheetType:documentTypes.includes(mime);
+  if(!ndl&&!valid) {
     await r.body.cancel();
     return {status,state:'unexpected-type',mime};
   }
@@ -250,13 +309,18 @@ async function inspect(url,request) {
   const hash=createHash('sha256');
   const sample=[];
   for await(const chunk of r.body) {
-    if(ndl||trialId||html) sample.push(chunk);
+    if(ndl||trialId||html||archive) sample.push(chunk);
     else if(length<16000) sample.push(chunk.subarray(0,16000-length));
     length+=chunk.byteLength;
-    if(length>(mime==='application/pdf'?32:12)*MB) return {status,state:'oversize',mime};
+    if(length>((mime==='application/pdf'||sheet)?32:12)*MB) return {status,state:'oversize',mime};
     hash.update(chunk);
   }
   const bytes=Buffer.concat(sample);
+  if(archive) {
+    const listing=archiveListing(bytes,url.slice(archiveRoot.length),required);
+    if(!listing) return {status,state:'unexpected-content',mime};
+    return {status,state:'retrieved',mime,bytes:length,...listing};
+  }
   if(trialId) {
     let trial;
     try { trial=trialFingerprint(bytes,trialId); } catch { trial=null; }
@@ -270,7 +334,7 @@ async function inspect(url,request) {
     const content=JSON.stringify([record.date,record.speaker,record.speech]);
     return {status,state:'retrieved',mime,bytes:Buffer.byteLength(content),sha256:createHash('sha256').update(content).digest('hex')};
   }
-  if (!length||((mime==='application/pdf'||pdf)&&!header.startsWith('%PDF-'))||
+  if (!length||(sheet&&!header.startsWith('PK\u0003\u0004'))||((mime==='application/pdf'||pdf)&&!header.startsWith('%PDF-'))||
       /<title>[^<]*(?:access denied|forbidden|not found|404|just a moment|captcha|crowdsec challenge|ページが見つかりません)/i.test(header)) {
     return {status,state:'unexpected-content',mime};
   }
@@ -289,6 +353,8 @@ function observation(row,reportDate) {
   if(Number.isInteger(row.status)) data.status=row.status;
   if(Number.isSafeInteger(row.bytes)) data.bytes=row.bytes;
   if(typeof row.mime==='string') data.mime=row.mime;
+  if(Array.isArray(row.indexedPDFs)&&row.indexedPDFs.length&&row.indexedPDFs.every(pdfName))
+    data.indexedPDFs=row.indexedPDFs;
   if(row.textMethod==='html-v1'&&typeof row.textSha256==='string'&&/^[0-9a-f]{64}$/.test(row.textSha256)) {
     data.textMethod=row.textMethod;
     data.textSha256=row.textSha256;
@@ -303,11 +369,20 @@ function observation(row,reportDate) {
   return data;
 }
 export async function monitorReports(cases,{request=fetch,pause=delay,previous=null,resume=false}={}) {
-  const targets=new Map(),hostTimes=new Map(),blocked=new Set();
+  const targets=new Map(),hostTimes=new Map(),blocked=new Set(),pdfs=new Map();
   let all=0,covered=0;
   for(const c of cases) for(const r of c.references) {
     all++;
-    const urls=new Set(r.urls.map(reportURL).filter(Boolean));
+    const urls=new Set();
+    for(const link of r.urls) {
+      const url=reportURL(link);
+      if(!url) continue;
+      urls.add(url);
+      if(url.startsWith(archiveRoot)&&new URL(link).pathname.startsWith('/download/')) {
+        if(!pdfs.has(url)) pdfs.set(url,new Set());
+        pdfs.get(url).add(new URL(link).pathname.split('/').at(-1));
+      }
+    }
     if(urls.size) covered++;
     for(const url of urls) {
       if(!targets.has(url)) targets.set(url,[]);
@@ -319,7 +394,10 @@ export async function monitorReports(cases,{request=fetch,pause=delay,previous=n
   for(const [url,references] of targets) {
     const prior=before.get(url);
     const saved=observation(prior,previous?.checkedAt);
-    if(resume&&saved&&prior.state==='retrieved') {
+    const required=[...(pdfs.get(url)??[])];
+    const coveredScan=!url.startsWith(archiveRoot)||
+      (saved?.indexedPDFs&&required.every(file=>saved.indexedPDFs.includes(file)));
+    if(resume&&saved&&prior.state==='retrieved'&&coveredScan) {
       pages.push({url,references,...saved,reused:true});
       continue;
     }
@@ -331,7 +409,7 @@ export async function monitorReports(cases,{request=fetch,pause=delay,previous=n
     else {
       hostTimes.set(host,Date.now());
       try {
-        check=await inspect(url,request);
+        check=await inspect(url,request,required);
         if([429,503].includes(check.status)) blocked.add(host);
       } catch(e) { check={state:'unverified',message:e.name}; }
       check.checkedAt=new Date().toISOString();
@@ -347,7 +425,7 @@ export async function monitorReports(cases,{request=fetch,pause=delay,previous=n
   const ok=pages.filter(p=>p.state==='retrieved').length;
   const reused=pages.filter(p=>p.reused).length;
   const deferred=pages.filter(p=>p.state==='deferred').length;
-  return {guidance:'arXivは要旨ページ、NASA技術報告書と国立極地研究所は書誌ページ、国会会議録は会議録APIで日付・発言者・発言本文を照合します。ClinicalTrials.govは登録番号を照合し、trialChanges に試験計画・結果・文書情報の差を示します。reused は以前の取得結果です。changed は書式の変更も含みます。textChanged はHTMLから抽出できた文字列の比較で、リンク先や図の変更を見逃します。null は比較不能です。資料の同一性や主張の根拠は別途確認してください。',
+  return {guidance:'arXivは要旨ページ、NASA技術報告書と国立極地研究所は書誌ページ、Internet Archiveは書誌とPDF一覧、国会会議録は会議録APIで日付・発言者・発言本文を照合します。ClinicalTrials.govは登録番号を照合し、trialChanges に試験計画・結果・文書情報の差を示します。reused は以前の取得結果です。changed は書式の変更も含みます。textChanged はHTMLから抽出できた文字列の比較で、リンク先や図の変更を見逃します。null は比較不能です。資料の同一性や主張の根拠は別途確認してください。',
     counts:{totalReferences:all,eligibleReferences:covered,targets:pages.length,retrieved:ok,
       reused,deferred,requested:pages.length-reused-deferred,
       unverified:pages.length-ok,changed:pages.filter(p=>p.changed).length,
