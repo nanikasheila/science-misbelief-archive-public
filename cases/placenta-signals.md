@@ -9,6 +9,7 @@
 - 比較軸: 混入と由来
 - 比較の焦点: 信号が見つかったことから常在性を推定できるか
 - 年表: 2014 微量試料での混入の問題を報告[2] | 2019 7月、胎盤の信号の由来を検討した論文を公表[1] | 2019 10月、著者訂正を公表[3]
+- 関連地域: GB[4]
 - 検証状態: 出典確認済み
 - 最終確認日: 2026-12-29
 
@@ -19,6 +20,8 @@
 ## 当時信じられていた主張（Claims）
 
 研究は妊娠高血圧腎症、自然早産、在胎期間に比して小さい児の出生と、胎盤中の細菌DNAとの関係を調べた。[1]
+
+もとになった追跡研究には、2008〜2012年に英国ケンブリッジのロージー病院で、単胎妊娠中の未産婦4,212人が参加した。胎盤の分析は、そのうち一部を選んで行った。[1][4]
 
 ## 誤認の原因構造（Cause Analysis）
 
@@ -51,6 +54,7 @@
 1. 〔原著本文〕de Goffau MC et al. (2019), Human placenta has no microbiome but can contain potential pathogens. [公開本文](https://europepmc.org/articles/PMC6697540) / [書誌・要旨](https://europepmc.org/article/MED/31367035)。2集団の比較、考察に示された総数と対象の内訳、陣痛開始前の所見と妊娠の結果との関係を確認。
 2. 〔原著本文〕Salter SJ et al. (2014), Reagent and laboratory contamination can critically impact sequence-based microbiome analyses. [公開本文](https://europepmc.org/articles/PMC4228153) / [書誌・要旨](https://europepmc.org/article/MED/25387460)。背景の差によって解釈が変わる別の研究の事例と図4を確認。
 3. 〔書誌のみ〕de Goffau MC ほか（2019年10月）、[Natureの著者訂正](https://europepmc.org/article/MED/31570886)。574巻E15。Europe PMCの書誌とCrossrefの対象DOI、オンライン公表月を確認。
+4. 〔原著本文〕Olga L et al. (2023), Association between antenatal diagnosis of late fetal growth restriction and educational outcomes in mid-childhood: A UK prospective cohort study with long-term data linkage study. [公開本文](https://pmc.ncbi.nlm.nih.gov/articles/PMC10166482/) / [書誌・要旨](https://europepmc.org/article/MED/37093852)。同じ妊娠転帰予測研究の参加者について、方法欄で募集施設、募集期間と全体の人数を確認。
 
 ## 留保・未確認事項（Limitations）
 
@@ -60,3 +64,4 @@
 
 - 2026-12-29 2019年の論文と著者訂正を対象DOIで照合。公表の順序と、訂正について確認できた範囲を明記した。[1][3]
 - 2026-12-29 本文の537人の内訳と約5％の対象を確認し、特定の菌の検出と妊娠の結果との関連を分けた。[1][2]
+- 2026-12-29 同じ追跡研究の報告で募集地と人数を照合し、全参加者4,212人と胎盤を調べた537人を区別した。[1][4]

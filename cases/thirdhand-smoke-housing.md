@@ -1,6 +1,6 @@
 # 前の住人がたばこを吸っていた家で、清掃後のほこりに戻ったニコチン
 
-- 年代: 2011〜2021年の報告
+- 年代: 2010〜2021年の報告
 - 分野: 室内環境、公衆衛生
 - 検索語: 三次喫煙, サードハンドスモーク, 残留受動喫煙, ハウスダスト, 退去後, 禁煙住宅, THS
 - カテゴリ: 長期残留物質に対する誤評価
@@ -8,9 +8,10 @@
 - 類型: 範囲・解釈の修正
 - 比較軸: 対策の実効性
 - 比較の焦点: 清掃直後に減った値はその後も保たれたか
-- 年表: 2011 退去前後の比較を報告[1] | 2021 清掃効果を追跡した研究を掲載[3]
+- 年表: 2010 退去前後の比較をオンライン公表[1] | 2011 退去前後の研究を掲載[1] | 2016 禁煙を続けた人の家を追跡した研究を公表[2] | 2021 清掃効果を追跡した研究を掲載[3]
+- 関連地域: US[1][2]
 - 検証状態: 出典確認済み
-- 最終確認日: 2026-12-25
+- 最終確認日: 2026-12-29
 
 ## 概要（Overview）
 
@@ -26,7 +27,9 @@
 
 ## 反証と終息（Refutation）
 
-2か月空き家で清掃もされた家に残留物があった。[1] 別の禁煙後の追跡では、最長6か月後もほこりや表面にたばこ由来の物質が残っていた。[2]
+米国サンディエゴ郡の母子向け栄養支援事業の窓口などで参加者を募った調査では、喫煙者が住んでいた25戸は、非喫煙者が住んでいた16戸よりも、退去後に居間の表面やほこりから多くのニコチンが検出された。空室期間の中央値はそれぞれ62日と34日だった。全41戸のうち、7戸は次の住人が入る前に空室のまま測っている。[1]
+
+サンディエゴの退役軍人向け電話禁煙相談などで参加者を募った別の調査では、住人が禁煙した後も最長6か月にわたってほこりや表面にたばこ由来の物質が残っていた。禁煙開始日を決めた88人のうち、1週後まで禁煙を続けた人は35人、6か月後まで続けた人は8人だった。[2]
 
 ## 社会的影響（Impact）
 
@@ -46,10 +49,14 @@
 
 ## 出典（Sources）
 
-1. 〔要旨〕Matt GE et al. (2011), When smokers move out and non-smokers move in: residential thirdhand smoke pollution and exposure. [Europe PMC](https://europepmc.org/article/MED/21037269)。収載要旨を確認。
-2. 〔要旨〕Matt GE et al. (2016), When smokers quit: exposure to nicotine and carcinogens persists from thirdhand smoke pollution. [Europe PMC](https://europepmc.org/article/MED/27655249)。収載要旨を確認。
+1. 〔原著本文〕Matt GE et al. (2011), When smokers move out and non-smokers move in: residential thirdhand smoke pollution and exposure. [公開本文](https://pmc.ncbi.nlm.nih.gov/articles/PMC3666918/) / [書誌・要旨](https://europepmc.org/article/MED/21037269)。方法欄の募集経路と退去後の訪問状況、結果欄の空室期間と表2の比較を確認。2010年オンライン公表、2011年掲載。
+2. 〔原著本文〕Matt GE et al. (2016), When smokers quit: exposure to nicotine and carcinogens persists from thirdhand smoke pollution. [公開本文](https://pmc.ncbi.nlm.nih.gov/articles/PMC6478602/) / [書誌・要旨](https://europepmc.org/article/MED/27655249)。募集経路、追跡時点ごとの禁煙継続者数と表2の比較を確認。
 3. 〔原著本文〕Matt GE ほか（2021年）、[Remediating Thirdhand Smoke Pollution in Multiunit Housing: Temporary Reductions and the Challenges of Persistent Reservoirs](https://pmc.ncbi.nlm.nih.gov/articles/PMC7822102/)。要旨、参加条件、表3の比較と再上昇の別の説明を含む考察を確認。
 
 ## 留保・未確認事項（Limitations）
 
 退去、禁煙、清掃は別々の調査である。清掃後の変化には外から新たに煙が入る可能性もある。これらの測定から個人の発病確率は分からない。[3]
+
+## 再評価履歴（Review History）
+
+- 2026-12-29 退去と禁煙の調査をともに本文まで確認した。約2か月は喫煙者が住んでいた家の空室期間の中央値で、6か月後の禁煙継続者は8人だった。[1][2]
