@@ -4,7 +4,7 @@
 
 調査時点の記録。題名は調べる問いで、分野と比較軸は仮置き。分類番号は調べる出発点を示す。新規候補も記事にする前に[採用基準](../CONTRIBUTING.md)に沿って原報と再検証を照合する。資料の件数には同じ研究の別版や紹介も含む。
 
-初回の判定はそのまま残す。後に独立した記事として収録した42件には掲載先を付けた。現在の調査状況は `node scripts/pilot.mjs --queue` で取得できる。
+初回の判定はそのまま残す。後に独立した記事として収録した49件には掲載先を付けた。現在の調査状況は `node scripts/pilot.mjs --queue` で取得できる。
 
 ## 初回調査で優先した20件
 
@@ -448,6 +448,7 @@ GSM1kは掲載済み。同じ問題から作った派生問題に関する別研
 
 政府答弁では東京の大規模事業所で抽出に変えた点と適切な復元処理をしなかった点を区別。雇用・労災保険の追加給付についても説明がある。抽出調査一般への批判とせず、期間別の再集計と照合する。
 
+- 収録先　[賃金の伸び率が二つある理由——毎月勤労統計で抜けていた「復元」](../cases/tokyo-monthly-labour-weights.md)
 - 比較先　[別の教育調査でも同じ結果が出たのか——過去の分析結果への入れ替え](../cases/education-survey-substitution.md)
 - [1 原資料・kokkai.ndl.go.jp](https://kokkai.ndl.go.jp/txt/119805254X00220190130/5) ・ [2 原資料・kokkai.ndl.go.jp](https://kokkai.ndl.go.jp/txt/119815261X00220190207/456) ・ [3 原資料・kokkai.ndl.go.jp](https://kokkai.ndl.go.jp/txt/119814260X00120190312/7)
 
@@ -477,6 +478,7 @@ GSM1kは掲載済み。同じ問題から作った派生問題に関する別研
 
 気象庁の技術部会資料に、複数の地震の分離失敗とその後の対策がある。国会での的中率の定義と技術部会の誤報の定義を区別する。津波の高さの過小評価とは信号処理も指標も異なる。
 
+- 収録先　[10秒差で起きた二つの地震を、速報はなぜ一つとみなしたか](../cases/jma-overlapping-earthquakes.md)
 - 比較先　[「前兆すべり」が見えれば東海地震を直前に予知できるか](../cases/tokai-preslip-forecast.md)
 - [1 公的調査報告・data.jma.go.jp](https://www.data.jma.go.jp/eqev/data/study-panel/eew-hyoka/t04/20121001_siryou1.pdf) ・ [2 公的調査報告・data.jma.go.jp](https://www.data.jma.go.jp/eqev/data/study-panel/eew-hyoka/t06/20160224_siryou2.pdf) ・ [3 原資料・kokkai.ndl.go.jp](https://kokkai.ndl.go.jp/txt/119814319X00520190409/96) ・ [4 機関解説・jma.go.jp](https://www.jma.go.jp/jma/kishou/know/jishin/eew/shikumi/tokusei.html)
 
@@ -495,6 +497,7 @@ GSM1kは掲載済み。同じ問題から作った派生問題に関する別研
 
 国土交通大臣が発見できなかった複数の主体と、一定の建築物で第三者の判定を求める制度の案を説明。個別建物の責任認定と制度の弱点を分け、法改正の適用範囲を確認する。
 
+- 収録先　[耐震偽装はどこで見抜けたか——建築確認と構造計算の再検証](../cases/structural-calculation-review.md)
 - 比較先　[フロリダ国際大学の歩道橋——崩落前の亀裂をどう評価したか](../cases/fiu-bridge-2018.md)
 - [1 原資料・kokkai.ndl.go.jp](https://kokkai.ndl.go.jp/txt/116414319X02120060601/198) ・ [2 原資料・kokkai.ndl.go.jp](https://kokkai.ndl.go.jp/txt/116605254X03220070518/28)
 
@@ -504,6 +507,7 @@ GSM1kは掲載済み。同じ問題から作った派生問題に関する別研
 
 事故前の点検計画と実施範囲の変更、事故調査と法定点検の範囲を政府答弁で照合した。調査報告書と突き合わせ、特定の点検をすれば確実に防げたと断じない。
 
+- 収録先　[笹子トンネルの「近接目視」——天井を支えるボルトにどこまで近づいたか](../cases/sasago-ceiling-inspections.md)
 - 比較先　[フロリダ国際大学の歩道橋——崩落前の亀裂をどう評価したか](../cases/fiu-bridge-2018.md)
 - [1 原資料・kokkai.ndl.go.jp](https://kokkai.ndl.go.jp/txt/118314319X00220130326/136) ・ [2 原資料・kokkai.ndl.go.jp](https://kokkai.ndl.go.jp/txt/121115254X02220230515/17) ・ [3 原資料・kokkai.ndl.go.jp](https://kokkai.ndl.go.jp/txt/121114319X01620230530/64)
 
@@ -513,6 +517,7 @@ GSM1kは掲載済み。同じ問題から作った派生問題に関する別研
 
 揚水規制の目的、1995年の上野駅で将来の水圧上昇を見込んだ説明、2016年の上野駅・東京駅の対策を照合した。対策を講じた記録と、浮上事故の発生は区別する。
 
+- 収録先　[上野駅のホームの下に鉄の重りを置く理由——地下水位の回復と浮力](../cases/ueno-groundwater-buoyancy.md)
 - 比較先　[地表水による病気を防ぐための井戸で見落とされたヒ素——バングラデシュ](../cases/bangladesh-wells-arsenic.md)
 - [1 原資料・kokkai.ndl.go.jp](https://kokkai.ndl.go.jp/txt/119214319X00520161124/83) ・ [2 原資料・kokkai.ndl.go.jp](https://kokkai.ndl.go.jp/txt/113214009X00319950221/31) ・ [3 原資料・kokkai.ndl.go.jp](https://kokkai.ndl.go.jp/txt/119214319X00520161124/81)
 
@@ -522,6 +527,7 @@ GSM1kは掲載済み。同じ問題から作った派生問題に関する別研
 
 1974年の参考人は局所での改善と一定濃度以上の地域の広がり、排出源が集中した地域の総量規制を説明。欧州の既存記事は越境した酸性降下物が中心。地域の当時の測定資料と比較し、後年の健康調査から個別対策の効果を逆算しない。
 
+- 収録先　[煙突のそばでは改善、遠くでは悪化——四日市で見え方が変わる大気汚染](../cases/yokkaichi-stack-dispersion.md)
 - 比較先　[煙突を高くして薄めれば大気汚染は解決するか](../cases/acid-rain-tall-stacks.md)
 - [1 原資料・kokkai.ndl.go.jp](https://kokkai.ndl.go.jp/txt/107214205X01019740510/2) ・ [2 原資料・kokkai.ndl.go.jp](https://kokkai.ndl.go.jp/txt/106414207X00419701215/42) ・ [3 原著本文・pmc.ncbi.nlm.nih.gov](https://pmc.ncbi.nlm.nih.gov/articles/PMC2311286/)
 
@@ -569,6 +575,7 @@ GSM1kは掲載済み。同じ問題から作った派生問題に関する別研
 
 2025年の質疑で2009年計画の想定と実績の開きを取り上げ、大臣は節水機器の普及や都市活動用水の減少を挙げた。実測値の系列を確認し、渇水に備える余裕の議論と分ける。
 
+- 収録先　[給水人口は想定の99％、取水量は75％——淀川の水需要を読み解く](../cases/yodo-water-demand.md)
 - 比較先　[農地の窒素を減らせば、メキシコ湾の貧酸素域は何年で縮むか](../cases/gulf-legacy-nitrogen.md)
 - [1 原資料・kokkai.ndl.go.jp](https://kokkai.ndl.go.jp/txt/121704319X01820250617/162) ・ [2 原資料・kokkai.ndl.go.jp](https://kokkai.ndl.go.jp/txt/121704319X01820250617/163)
 
