@@ -787,8 +787,18 @@ test('supplementary files and scans require consistent identifiers and filenames
   const journal='https://nzmj.org.nz/media/pages/journal/vol-136-no-1572/stars/3ecc6790ea-1696473280/stars.pdf';
   const archive='https://archive.org/download/101770367.nlm.nih.gov/101770367.pdf';
   assert.equal(reportURL(archive),'https://archive.org/metadata/101770367.nlm.nih.gov');
+  const scan='https://archive.org/download/jbc.bj.uj.edu.pl.NDIGSTDR047117/NDIGSTDR047117_text.pdf';
+  assert.equal(reportURL(scan),'https://archive.org/metadata/jbc.bj.uj.edu.pl.NDIGSTDR047117');
+  assert.equal(reportURL(scan.replace('047117_text','044351_text')),'');
+  for(const url of ['https://articles.adsabs.harvard.edu/pdf/1971JHA.....2..195F',
+    'https://oceanexplorer.noaa.gov/expedition-feature/19biolum-logs-jun20/',
+    'https://eclipse.gsfc.nasa.gov/transit/catalog/VenusCatalog.html']) {
+    assert.equal(reportURL(url),url);
+    assert.equal(reportURL(url+'?file=other'),'');
+    assert.equal(reportURL(url+'/other'),'');
+  }
   assert.equal(sourceKey(supplement),'url:'+supplement);
-  for(const id of ['news030609-11','423688a.pdf','s41591-025-04045-3.pdf','35069145']) {
+  for(const id of ['news030609-11','423688a.pdf','s41591-025-04045-3.pdf','35069145','nature.2013.12202']) {
     const link='https://www.nature.com/articles/'+id;
     const stable=link+'?error=cookies_not_supported';
     assert.equal(reportURL(link),stable);

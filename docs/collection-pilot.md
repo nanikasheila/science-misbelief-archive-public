@@ -4,7 +4,7 @@
 
 調査時点の記録。題名は調べる問いで、分野と比較軸は仮置き。分類番号は調べる出発点を示す。新規候補も記事にする前に[採用基準](../CONTRIBUTING.md)に沿って原報と再検証を照合する。資料の件数には同じ研究の別版や紹介も含む。
 
-初回の判定はそのまま残す。後に独立した記事として収録した73件には掲載先を付けた。現在の調査状況は `node scripts/pilot.mjs --queue` で取得できる。
+初回の判定はそのまま残す。後に独立した記事として収録した76件には掲載先を付けた。現在の調査状況は `node scripts/pilot.mjs --queue` で取得できる。
 
 ## 初回調査で優先した20件
 
@@ -735,6 +735,7 @@ ICTを使った授業についての2018年の説明と、教材の提供範囲�
 
 ホロックスの伝記の旧暦11月24日とNASAの表の12月4日を確認。暦法を明示し、ケプラーの表で予測から漏れた経緯とホロックスの計算を本人の記録で検証したい。
 
+- 収録先　[金星が太陽を横切るのは130年後か、8年後か——ホロックスの予測](../cases/horrocks-venus-transit.md)
 - 比較先　[火星の軌道を変えた8分角——円で合っていたはずの位置](../cases/kepler-mars.md)
 - [1 二次資料・britannica.com](https://www.britannica.com/biography/Jeremiah-Horrocks) ・ [2 機関解説・eclipse.gsfc.nasa.gov](https://eclipse.gsfc.nasa.gov/transit/catalog/VenusCatalog.html)
 
@@ -744,6 +745,7 @@ ICTを使った授業についての2018年の説明と、教材の提供範囲�
 
 軌道からの位置予測には資料間の一致がある。再発見をMacTutorは1801年12月7日、ブリタニカは1802年1月1日と記す。最初の候補観測、再観測と確定を同時代の記録で区別する。
 
+- 収録先　[ケレスを再発見したのはいつか——ガウスの予測と二つの夜](../cases/ceres-recovery.md)
 - 比較先　[天王星の軌道のずれから海王星へ——重力理論を残した予測](../cases/neptune-uranus.md)
 - [1 機関解説・mathshistory.st-andrews.ac.uk](https://mathshistory.st-andrews.ac.uk/Biographies/Gauss/) ・ [2 二次資料・britannica.com](https://www.britannica.com/place/Ceres-dwarf-planet)
 
@@ -822,6 +824,7 @@ ICTを使った授業についての2018年の説明と、教材の提供範囲�
 
 打ち上げや混獲で得た個体による推測と、海中で餌に向かった行動の観察を比較。限定された条件で撮影した一例を種全体に広げず、後続の独立した映像研究を確認してから判断する。
 
+- 収録先　[ダイオウイカは獲物を待つだけか——深海で撮れた一枚目](../cases/giant-squid-hunting.md)
 - 比較先　[船乗りの語る巨大な一波を記録した北海の観測装置](../cases/draupner-rogue-wave.md)
 - [1 原著本文・pmc.ncbi.nlm.nih.gov](https://pmc.ncbi.nlm.nih.gov/articles/PMC1559985/) ・ [2 書誌のみ・doi.org](https://doi.org/10.1038/nature.2013.12202)
 
