@@ -38,7 +38,7 @@ const sources=[
   ['www.isas.jaxa.jp',/^\/topics\/\d{6}\.html$/],
   ['www.env.go.jp',/^\/(?:policy\/hakusyo\/[a-z]\d+\/\d+\.html|en\/focus\/docs\/files\/[\d-]+\.pdf)$/],
   ['nimd.env.go.jp',/^\/english\/qa\/$/],
-  ['www.mhlw.go.jp',/^\/(?:toukei\/saikin\/hw\/jinkou|toukei\/itiran\/roudou\/monthly\/\d\d\/\d{4}p\/dl|file\/\d+-[a-zA-Z0-9-]+)\/[\w/-]+\.pdf$/],
+  ['www.mhlw.go.jp',/^\/(?:topics\/syokuchu\/06hassei\/xls\/jirei18\.xls|(?:toukei\/saikin\/hw\/jinkou|toukei\/itiran\/roudou\/monthly\/\d\d\/\d{4}p\/dl|file\/\d+-[a-zA-Z0-9-]+)\/[\w/-]+\.pdf)$/],
   ['www.mlit.go.jp',/^\/(?:(?:mizukokudo\/mizsei|policy\/shingikai)\/content\/\d{9}|road\/ir\/ir-council\/tunnel\/pdf\/\d{6}_houkoku)\.pdf$/],
   ['www.shugiin.go.jp',/^\/internet\/itdb_housei\.nsf\/html\/housei\/\d{14}\.htm$/],
   ['laws.e-gov.go.jp',/^\/api\/1\/lawdata\/\d{3}AC\d{10}$/],
@@ -60,10 +60,12 @@ const sources=[
   ['ndlsearch.ndl.go.jp',/^\/books\/R\d+-I\d+$/],
   ['www.kyoshin.bosai.go.jp',/^\/ja\/knetascii\/$/],
   ['www.pref.toyama.jp',/^\/documents\/\d+\/[a-z_-]+\d{4}\.pdf$/],
-  ['www.jstage.jst.go.jp',/^\/article\/(?:jjpsy|jaesjb|jaem|jjseg1960|jriet1972|seikatsueisei1957|jhs|oleoscience|bunsekikagaku|yukigoseikyokaishi|membrane|ase1911|jaqua1957|chitoka|geosocabst|pacjpa)\/(\d+)\/\d+\/\1_[a-zA-Z0-9_.]+\/(?:_pdf(?:\/-char\/ja)?|_article\/-char\/ja\/)$/],
+  ['www.jstage.jst.go.jp',/^\/article\/(?:jjpsy|jaesjb|jaem|jjseg1960|jriet1972|seikatsueisei1957|jhs|oleoscience|bunsekikagaku|yukigoseikyokaishi|membrane|ase1911|jaqua1957|chitoka|geosocabst|pacjpa|jfw|shokueishi|mibyou1998|cookeryscience)\/(\d+)\/\d+\/\1_[a-zA-Z0-9_.]+\/(?:_pdf(?:\/-char\/ja)?|_article\/-char\/ja\/)$/],
   ['jtsb.mlit.go.jp',/^\/(?:railway|aircraft|ship|jtsb|kaisetsu|fukuchiyama)\//],
   ['kokkai.ndl.go.jp',/^\/txt\/[A-Z0-9]+\/\d+\/?$/i],
   ['www.ktv.jp',/^\/corp\/history\/$/],
+  ['www.bmj.com',/^\/content\/349\/bmj\.g7346\/T2$/],
+  ['www.kokusen.go.jp',/^\/(?:news\/data\/n-20\d{6}_\d+\.html|pdf\/n-20\d{6}_\d+\.pdf)$/],
   ['www.bpo.gr.jp',/^\/(?:wordpress\/wp-content\/themes\/codex\/pdf\/kensyo\/determination\/\d{4}\/\d+\/dec\/\d+\.pdf)?$/],
   ['www-sk.icrr.u-tokyo.ac.jp',/^\/sk\/(?:neutrino\/kajita\/vibration|about\/research)\/$/],
   ['www.ntsb.gov',/^\/investigations\//],
@@ -344,7 +346,8 @@ async function inspect(url,request,required) {
     ['https://iiif.wellcomecollection.org/pdf/','https://articles.adsabs.harvard.edu/pdf/',
     'https://www.fsc.go.jp/fsciis/','https://publikationen.bibliothek.kit.edu/',
     'https://edepot.wur.nl/'].some(prefix=>url.startsWith(prefix));
-  const sheet=url.startsWith('https://files.ontario.ca/')&&url.endsWith('.xlsx');
+  const xls=url.startsWith('https://www.mhlw.go.jp/')&&url.endsWith('.xls');
+  const sheet=xls||(url.startsWith('https://files.ontario.ca/')&&url.endsWith('.xlsx'));
   // Hash the supplementary download as supplied. Never unpack data or run code.
   const zip=url.startsWith('https://pmc-oa-opendata.s3.amazonaws.com/')&&url.endsWith('.zip');
   const archive=url.startsWith(archiveRoot);
@@ -361,7 +364,7 @@ async function inspect(url,request,required) {
   const ndl=url.startsWith('https://kokkai.ndl.go.jp/api/speech?');
   const trialId=url.startsWith('https://clinicaltrials.gov/api/v2/studies/')?url.split('/').at(-1):null;
   const documentTypes=['application/pdf','text/html','application/xhtml+xml','text/plain'];
-  const valid=trialId||archive||opinion?mime==='application/json':sheet?mime===spreadsheetType:
+  const valid=trialId||archive||opinion?mime==='application/json':xls?mime==='application/vnd.ms-excel':sheet?mime===spreadsheetType:
     zip?['application/zip','application/octet-stream','binary/octet-stream'].includes(mime):
     law?['application/xml','text/xml'].includes(mime):documentTypes.includes(mime);
   if(!ndl&&!valid) {
@@ -409,7 +412,11 @@ async function inspect(url,request,required) {
     const content=JSON.stringify([record.date,record.speaker,record.speech]);
     return {status,state:'retrieved',mime,bytes:Buffer.byteLength(content),sha256:createHash('sha256').update(content).digest('hex')};
   }
-  if (!length||((sheet||zip)&&!header.startsWith('PK\u0003\u0004'))||((mime==='application/pdf'||pdf)&&!header.startsWith('%PDF-'))||
+  // The 2006 MHLW table uses a compound binary file, not an OOXML ZIP.
+  // Compare its signature as raw bytes. No workbook content is evaluated.
+  const badSheet=xls?!bytes.subarray(0,8).equals(Buffer.from('d0cf11e0a1b11ae1','hex')):
+    (sheet||zip)&&!header.startsWith('PK\u0003\u0004');
+  if (!length||badSheet||((mime==='application/pdf'||pdf)&&!header.startsWith('%PDF-'))||
       /<title>[^<]*(?:access denied|forbidden|not found|404|just a moment|captcha|crowdsec challenge|ページが見つかりません)/i.test(header)) {
     return {status,state:'unexpected-content',mime};
   }

@@ -575,6 +575,13 @@ test('official notices, reports and archival sources use the expected identifier
     'www.jstage.jst.go.jp/article/geosocabst/2007/0/2007_0_79/_pdf/-char/ja',
     'www.jstage.jst.go.jp/article/pacjpa/74/0/74_2EV015/_pdf/-char/ja',
     'www.ktv.jp/corp/history/',
+    'www.bmj.com/content/349/bmj.g7346/T2',
+    'www.kokusen.go.jp/news/data/n-20161215_2.html',
+    'www.kokusen.go.jp/pdf/n-20161215_2.pdf',
+    'www.jstage.jst.go.jp/article/cookeryscience/42/4/42_255/_pdf/-char/ja',
+    'www.jstage.jst.go.jp/article/shokueishi/55/1/55_55/_pdf/-char/ja',
+    'www.jstage.jst.go.jp/article/mibyou1998/12/2/12_2_296/_pdf/-char/ja',
+    'www.jstage.jst.go.jp/article/jfw/12/1/12_17/_pdf/-char/ja',
     'www.jstage.jst.go.jp/article/membrane/35/4/35_160/_article/-char/ja/',
     'www.chem.ucla.edu/~craigim/pdfmanuals/misc/Lucent_researchreview.pdf',
     'www.kyoto-u.ac.jp/uni_int/kitei/reiki_honbun/w002RG00001171.html',
@@ -949,6 +956,20 @@ test('conference abstracts and versioned PMC data packages are checked only on s
   assert.equal(await run('text/html','Download'),'unexpected-type');
   assert.equal(await run('application/zip','Not an archive'),'unexpected-content');
   assert.equal(await run('binary/octet-stream','PK\x03\x04sample'),'retrieved');
+});
+
+test('the Japanese 2006 food poisoning table requires an XLS MIME type and compound file signature',async()=>{
+  const url='https://www.mhlw.go.jp/topics/syokuchu/06hassei/xls/jirei18.xls';
+  const mime='application/vnd.ms-excel';
+  const bytes=Buffer.from('d0cf11e0a1b11ae1000000','hex');
+  assert.equal(reportURL(url),url);
+  for(const bad of [url+'m',url+'?view=1',url.replace('jirei18','other')]) assert.equal(reportURL(bad),'');
+  const run=async(type,body)=>(await monitorReports([article('bean',[url])],{
+    request:async()=>new Response(body,{headers:{'content-type':type}})})).pages[0].state;
+  assert.equal(await run('text/html',bytes),'unexpected-type');
+  assert.equal(await run(mime,'PK\x03\x04sample'),'unexpected-content');
+  assert.equal(await run(mime,bytes.subarray(0,7)),'unexpected-content');
+  assert.equal(await run(mime,bytes),'retrieved');
 });
 
 test('Ontario workbook checks require the data path, a spreadsheet type and a ZIP header',async()=>{

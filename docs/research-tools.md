@@ -506,6 +506,26 @@ for (const group of [samples, samples.slice(2)]) {
 
 5測定では `0.9434` と `2.58`、3測定では `0.9391` と `0.96`。測ったのは羊皮紙の炭素であり、描線のインクの年代を示す値ではない。暦年への換算や試料選択の適否の検証はこの計算には含まれない。
 
+#### 白インゲン豆の食中毒を食品名から数える
+
+[記事](../cases/white-kidney-bean-broadcast.md)の出典5の表を `jirei18.xls` として保存する。例は Python と xlrd 2.0.1 を使用。部分一致は行ごとに判定し、人数は「摂食者数」と「患者数」を取り違えないように見出しで指定する。
+
+```python
+import xlrd
+
+table = xlrd.open_workbook("jirei18.xls").sheet_by_name("2006jiken")
+names = table.row_values(1)
+food = names.index("原因食品")
+patients = names.index("患者数")
+beans = ("白インゲン豆", "白いんげん豆")
+for terms in (beans, beans + ("白花豆",)):
+    rows = [r for r in range(2, table.nrows)
+            if any(t in str(table.cell_value(r, food)) for t in terms)]
+    print(len(rows), sum(table.cell_value(r, patients) for r in rows))
+```
+
+前者は26件44人、後者は31件52人。両方の名前を含む行も1件に数える。出典3の28件49人は、どちらの集計とも一致しない。表に番組の視聴を示す欄はなく、空欄を日付や症状が似た事件から補うこともしない。`monitor --web` はこの表のファイル形式と変更を点検する。件数の照合は別途行う。
+
 ### 確認と反映
 
 確認できた点と留保を分け、[比較情報と出典](comparison.md)を更新する。再評価履歴には読んだ日、結論や解釈への影響、出典番号を残す。これらのツールは原稿の加筆、検証状態の昇格、記事の統合、コミットを行わない。最後に `node scripts/manage.mjs check` と `git diff --check` を実行する。
