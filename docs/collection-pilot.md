@@ -4,7 +4,7 @@
 
 調査時点の記録。題名は調べる問いで、分野と比較軸は仮置き。分類番号は調べる出発点を示す。新規候補も記事にする前に[採用基準](../CONTRIBUTING.md)に沿って原報と再検証を照合する。資料の件数には同じ研究の別版や紹介も含む。
 
-初回の判定はそのまま残す。後に独立した記事として収録した30件には掲載先を付けた。現在の調査状況は `node scripts/pilot.mjs --queue` で取得できる。
+初回の判定はそのまま残す。後に独立した記事として収録した33件には掲載先を付けた。現在の調査状況は `node scripts/pilot.mjs --queue` で取得できる。
 
 ## 初回調査で優先した20件
 
@@ -683,6 +683,7 @@ ICTを使った授業についての2018年の説明と、教材の提供範囲�
 
 1531・1607・1682年の記録を一つの天体とみて1705年に回帰を予測した。1758年末の目撃と1759年3月の近日点通過を区別する。予測の精度は本人の文言で照合する。
 
+- 収録先　[ハレー彗星の回帰——予告したのは1758年の何だったか](../cases/halley-return.md)
 - 比較先　[彗星は大気の屈折で見えるのか——ガリレオが退けたティコの観測](../cases/galileo-comets.md)
 - [1 機関解説・science.nasa.gov](https://science.nasa.gov/solar-system/comets/1p-halley/) ・ [2 機関解説・mathshistory.st-andrews.ac.uk](https://mathshistory.st-andrews.ac.uk/Biographies/Halley/) ・ [3 二次資料・britannica.com](https://www.britannica.com/science/Halleys-Comet)
 
@@ -692,6 +693,7 @@ ICTを使った授業についての2018年の説明と、教材の提供範囲�
 
 1780年代の周期の決定と天体が光を遮るという解釈、1889年の分光観測による連星説の検証には隔たりがある。初期の説明に含まれた選択肢を当時の報告で確かめる。
 
+- 収録先　[アルゴルが暗くなるのは、別の星が前を通るからか](../cases/algol-eclipses.md)
 - 比較先　[HR 6819——「最も近いブラックホール」を星の間隔で検証する](../cases/hr-6819.md)
 - [1 機関解説・aavso.org](https://www.aavso.org/vsots_betaper) ・ [2 二次資料・britannica.com](https://www.britannica.com/biography/John-Goodricke)
 
@@ -739,6 +741,7 @@ ICTを使った授業についての2018年の説明と、教材の提供範囲�
 
 アンダーソンは陽子説と逆向きに走った電子説を検討し、鉛板を通過する前後の曲がり方と飛程を比べた。本人の講演とディラックの理論の説明を区別し、発見が理論に導かれたかは別に調べる。
 
+- 収録先　[曲がった飛跡は陽子か、逆向きの電子か——陽電子の識別](../cases/positron-track.md)
 - 比較先　[地球を通ると減るミューニュートリノ——神岡で比べた空の上下](../cases/atmospheric-neutrino-asymmetry.md)
 - [1 原資料・nobelprize.org](https://www.nobelprize.org/uploads/2018/06/anderson-lecture.pdf) ・ [2 原資料・nobelprize.org](https://www.nobelprize.org/uploads/2018/06/dirac-lecture.pdf) ・ [3 機関解説・nobelprize.org](https://www.nobelprize.org/prizes/physics/1936/ceremony-speech/)
 
