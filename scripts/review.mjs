@@ -23,6 +23,12 @@ export function reviewQueue(cases,{asOf=new Date().toISOString().slice(0,10),day
   for (const report of reports) {
     if(!report||(!Array.isArray(report.alerts)&&!Array.isArray(report.pages))) throw new Error('monitor のJSONが必要です');
     for (const row of report.alerts??[]) if (row.review) note(row.slug,'関連書誌の確認',row.number);
+    for (const row of report.changes??[]) note(row.slug,'訂正・撤回などの通知に変化',row.number);
+    for (const row of report.errors??[]) for (const work of report.matched??[]) {
+      if(work.identifiers.some(id=>row.ids.includes(id))) {
+        for(const r of work.references??[]) note(r.slug,'書誌の一部を取得できず',r.number);
+      }
+    }
     for (const row of report.versions??[]) for (const n of row.sources) note(row.slug,'同じ論文の別表記',n);
     for (const row of report.noMatch??[]) for (const r of row.references) note(r.slug,'書誌を照合できず',r.number);
     for (const row of report.pages??[]) if(row.changed||row.state!=='retrieved') {

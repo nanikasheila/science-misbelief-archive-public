@@ -5,6 +5,7 @@ import {cleanDoi,recordKeys,sourceIndex,uniq} from './identity.mjs';
 
 const europe='https://www.ebi.ac.uk/europepmc/webservices/rest/search';
 const crossref='https://api.crossref.org/works';
+const idConverter='https://pmc.ncbi.nlm.nih.gov/tools/idconv/api/v1/articles/';
 const clean=value=>String(value??'').replace(/<[^>]*>/g,' ').replaceAll('&amp;','&')
   .replaceAll('&lt;','<').replaceAll('&gt;','>').replaceAll('&quot;','"').replace(/\s+/g,' ').trim();
 const isImportant=label=>/retract|erratum|correct|concern|withdraw|update|republi|replac/i.test(label);
@@ -43,20 +44,28 @@ export function crossrefRecord(row) {
     doi,url:doi?doiUrl(doi):'',types,notices,hasAbstract:Boolean(row.abstract)};
 }
 
-export async function readJSON(url) {
+function retryWait(value,attempt) {
+  const raw=value?.trim();
+  if (!raw) return 3000*2**attempt;
+  const ms=/^\d+$/.test(raw)?Number(raw)*1000:Date.parse(raw)-Date.now();
+  return Number.isNaN(ms)?3000*2**attempt:Math.max(1000,ms);
+}
+export async function readJSON(url,{request=fetch,pause=delay}={}) {
   const target=new URL(url);
   if (target.protocol!=='https:' || target.username || target.password ||
     !((target.origin===new URL(europe).origin&&target.pathname===new URL(europe).pathname) ||
+      (target.origin+target.pathname===idConverter&&target.searchParams.getAll('ids').length===1&&
+       /^PMC[1-9]\d{0,9}(?:,PMC[1-9]\d{0,9}){0,24}$/.test(target.searchParams.get('ids'))) ||
       (target.origin===new URL(crossref).origin&&/^\/works(?:\/10\.\d{4,9}\/[^?#]+)?$/.test(target.pathname))))
     throw new Error('unexpected bibliography endpoint');
-  for(let attempt=0;attempt<2;attempt++) {
-    const r=await fetch(target,{redirect:'error',signal:AbortSignal.timeout(20000),
+  for(let attempt=0;attempt<3;attempt++) {
+    const r=await request(target,{redirect:'error',signal:AbortSignal.timeout(20000),
       headers:{accept:'application/json','user-agent':'ScienceMisbeliefArchive/1.0 (https://github.com/nanikasheila/science-misbelief-archive-public)'}});
-    if(!attempt && (r.status===429||r.status===503)) {
+    if(attempt<2 && (r.status===429||r.status===503)) {
       await r.body?.cancel();
-      const seconds=Number(r.headers.get('retry-after'))||3;
-      if (seconds>20) throw new Error('HTTP '+r.status+' (retry later)');
-      await delay(Math.max(1000,seconds*1000));
+      const wait=retryWait(r.headers.get('retry-after'),attempt);
+      if (wait>20000) throw new Error('HTTP '+r.status+' (retry later)');
+      await pause(wait);
       continue;
     }
     if (!r.ok) {
@@ -110,7 +119,7 @@ export function evaluateNotices(index,found,aliases=index) {
       return {...n,citedAs:targets};
     });
     const review=!links.length||links.some(l=>!l.citedAs.length);
-    return {slug,number,title:found[0].title,types,links,review};
+    return {slug,number,title:found[0].title,identifiers:keys.filter(k=>!k.startsWith('url:')),types,links,review};
   });
 }
 
@@ -130,7 +139,89 @@ function combine(rows) {
   }
   return [...groups.values()];
 }
-export async function monitor(cases,{request=readJSON,pause=delay}={}) {
+// Europe PMC sometimes lacks a PMCID even though a MED record exists. Only
+// augment it when the NLM mapping and the independently fetched record agree.
+async function lookupMissingPMC(ids,rows,{request,pause,failed,errors}) {
+  const known=new Set(rows.flatMap(recordKeys));
+  const missing=ids.filter(k=>k.startsWith('pmcid:')&&!known.has(k)&&!failed.has(k));
+  const resolved=[];
+  for (let i=0;i<missing.length;i+=25) {
+    const batch=missing.slice(i,i+25);
+    const pmcids=batch.map(k=>k.slice(6));
+    let provider='idconv';
+    try {
+      await pause(400);
+      const data=await request(idConverter+'?'+new URLSearchParams({ids:pmcids.join(','),format:'json',tool:'ScienceMisbeliefArchive'}));
+      if(!Array.isArray(data?.records)) throw new Error('invalid PMC ID Converter response');
+      const pairs=data.records.filter(r=>pmcids.includes(r.pmcid)&&r['requested-id']===r.pmcid&&
+        ['number','string'].includes(typeof r.pmid)&&/^[1-9]\d{0,9}$/.test(r.pmid)&&
+        r.status!=='error'&&(!r.doi||cleanDoi(r.doi)));
+      if(!pairs.length) continue;
+      provider='europepmc';
+      const query=uniq(pairs.map(r=>'(SRC:MED AND EXT_ID:'+r.pmid+')')).join(' OR ');
+      await pause(400);
+      const found=await searchEurope(request,query,pairs.length*2);
+      for (const r of pairs) {
+        const record=found.find(item=>item.pmid===String(r.pmid));
+        if (!record?.title || (record.pmcid && record.pmcid!==r.pmcid) ||
+            (r.doi && cleanDoi(r.doi)!==record.doi)) continue;
+        const existing=rows.find(item=>item.pmid===record.pmid);
+        if (existing && (existing.doi!==record.doi || (existing.pmcid&&existing.pmcid!==r.pmcid))) continue;
+        if (existing) existing.pmcid=r.pmcid;
+        else rows.push({...record,pmcid:r.pmcid});
+        resolved.push({pmcid:r.pmcid,pmid:record.pmid,doi:record.doi,title:record.title});
+      }
+    } catch(e) {
+      batch.forEach(k=>failed.add(k));
+      errors.push({provider,ids:batch,message:errorText(e)});
+    }
+  }
+  return resolved;
+}
+
+// Compare only the same article and work, even when citations were renumbered.
+// A partial provider failure must not look like a disappearing correction.
+function noticeState(report) {
+  const blocked=new Set(report.errors.flatMap(e=>e.ids));
+  const alerts=new Map(report.alerts.flatMap(a=>a.identifiers.map(k=>[a.slug+':'+a.number+':'+k,a])));
+  const index=new Map(),entries=[];
+  for (const work of report.matched) {
+    if (work.identifiers.some(k=>blocked.has(k))) continue;
+    for (const {slug,number} of work.references) {
+      const keys=work.identifiers.map(k=>slug+':'+k);
+      const row=alerts.get(slug+':'+number+':'+work.identifiers[0]);
+      const signature=!row?'':JSON.stringify([
+        uniq(row.types).sort(),
+        uniq(row.links.map(n=>JSON.stringify([n.type,n.relation,n.pmid??'',n.doi??'',n.reference??'']))).sort()
+      ]);
+      const entry={slug,number,keys,signature};
+      entries.push(entry);
+      for(const key of keys) index.set(key,entry);
+    }
+  }
+  return {index,entries};
+}
+function validatePrevious(previous) {
+  if (!Array.isArray(previous?.matched)||!previous.matched.every(w=>Array.isArray(w?.identifiers)&&Array.isArray(w?.references))||
+      !Array.isArray(previous.alerts)||!previous.alerts.every(a=>Array.isArray(a?.identifiers)&&Array.isArray(a?.links)&&Array.isArray(a?.types))||
+      !Array.isArray(previous.errors)||!previous.errors.every(e=>Array.isArray(e?.ids))) {
+    throw new Error('出典番号付きの monitor のJSONを指定してください。古い形式の場合は初回の結果を取り直してください');
+  }
+}
+function compareNotices(current,previous) {
+  const {index}=noticeState(previous);
+  const {entries}=noticeState(current);
+  const changes=[];
+  for (const {slug,number,keys,signature} of entries) {
+    const before=uniq(keys.map(k=>index.get(k))).map(row=>row.signature);
+    if (!before.length||new Set(before).size!==1||signature===before[0]) continue;
+    changes.push({slug,number,change:!before[0]?'appeared':!signature?'not-seen':'updated'});
+  }
+  return changes;
+}
+
+export async function monitor(cases,{request=readJSON,pause=delay,previous=null}={}) {
+  if(previous!==null) validatePrevious(previous);
   const index=sourceIndex(cases);
   const ids=[...index.keys()].filter(k=>/^(pmid|pmcid|doi):/.test(k)).sort();
   const errors=[],rows=[],failed=new Set();
@@ -146,9 +237,10 @@ export async function monitor(cases,{request=readJSON,pause=delay}={}) {
       errors.push({provider:'europepmc',ids:batch,message:errorText(e)});
     }
   }
+  const resolvedPMC=await lookupMissingPMC(ids,rows,{request,pause,failed,errors});
   for(const id of ids.filter(k=>k.startsWith('doi:'))) {
     try {
-      await pause(850);
+      await pause(1800);
       const doi=id.slice(4);
       const path=doi.split('/').map(encodeURIComponent).join('/');
       const d=await request(crossref+'/'+path);
@@ -171,14 +263,17 @@ export async function monitor(cases,{request=readJSON,pause=delay}={}) {
     const idsForRecord=uniq(group.flatMap(recordKeys));
     const linked=idsForRecord.filter(id=>index.has(id));
     if (!linked.length) continue;
-    const record={identifiers:idsForRecord.filter(k=>!k.startsWith('url:')),title:group[0].title};
+    const record={identifiers:idsForRecord.filter(k=>!k.startsWith('url:')),title:group[0].title,references:[]};
     for(const key of linked) matches.set(key,record);
     const refs=new Map();
     for(const key of linked) for(const r of index.get(key)) {
       if(!refs.has(r.slug)) refs.set(r.slug,new Set());
       refs.get(r.slug).add(r.number);
     }
-    for (const [slug,items] of refs) if (items.size>1) versions.push({slug,sources:[...items],...record});
+    for (const [slug,items] of refs) {
+      for(const number of items) record.references.push({slug,number});
+      if (items.size>1) versions.push({slug,sources:[...items],title:record.title,identifiers:record.identifiers});
+    }
     alerts.push(...evaluateNotices(index,group,aliases));
   }
   const noMatch=ids.filter(id=>!matches.has(id)).map(id=>({
@@ -186,9 +281,14 @@ export async function monitor(cases,{request=readJSON,pause=delay}={}) {
   }));
   const totalReferences=cases.reduce((sum,c)=>sum+c.references.length,0);
   const matchedReferences=new Set([...matches.keys()].flatMap(k=>index.get(k).map(r=>r.slug+':'+r.number)));
-  return {counts:{identifiers:ids.length,matchedIdentifiers:matches.size,totalReferences,
+  const result={counts:{identifiers:ids.length,matchedIdentifiers:matches.size,totalReferences,
     linkedReferences:matchedReferences.size,unmatchedIdentifiers:noMatch.length,
     noticeReferences:alerts.length,review:alerts.filter(a=>a.review).length,requestErrors:errors.length},
     guidance:'訂正・撤回などの関連書誌が記事内に見当たらない場合は review が true です。通知の方向と本文への影響は各資料で確認してください。未照合には対象外の資料も含まれます。',
-    alerts,versions,noMatch,errors,matched:[...new Set(matches.values())]};
+    alerts,versions,noMatch,errors,resolvedPMC,matched:[...new Set(matches.values())]};
+  if (previous) {
+    result.changes=compareNotices(result,previous);
+    result.counts.changed=result.changes.length;
+  }
+  return result;
 }

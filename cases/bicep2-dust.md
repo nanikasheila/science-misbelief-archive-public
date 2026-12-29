@@ -12,7 +12,7 @@
 - 年表: 2014 Bモード偏光を報告[3] | 2015 銀河の塵を含め再解釈[1] | 2021 多周波の観測で上限を更新[4]
 - 年差: 1→2 報告から修正
 - 検証状態: 出典確認済み
-- 最終確認日: 2026-12-25
+- 最終確認日: 2026-12-29
 
 ## 概要（Overview）
 
@@ -30,7 +30,7 @@ BICEP2は2014年、宇宙背景放射を観測した領域にBモード偏光の
 
 ## 反証と終息（Refutation）
 
-2015年の共同解析は、BICEP2/KeckのデータとPlanckの多周波観測を組み合わせ、塵との相関を検討した。論文は強い塵成分を認める一方、テンソルモードの有意な証拠を得ず、振幅の上限を与えた。また重力レンズによるBモードも解析しており、すべてのBモードを塵だけで説明したとの要約も不正確である。[1]
+2015年の共同解析は、空の同じ約400平方度を対象に、BICEP2とKeck Arrayの150 GHzでの観測と、Planckの30〜353 GHzにわたる観測を組み合わせた。周波数による信号の違いを使い、銀河の塵が偏光にどれだけ寄与したかを調べた。[2] 論文は強い塵成分を認める一方、テンソルモードの有意な証拠を得ず、振幅の上限を与えた。また重力レンズによるBモードも解析しており、すべてのBモードを塵だけで説明したとの要約も不正確である。[1]
 
 ## 社会的影響（Impact）
 
@@ -54,7 +54,7 @@ ESAは、期待された原始重力波検出が頑健ではなくなった経�
 ## 出典（Sources）
 
 1. 〔要旨〕BICEP2/Keck and Planck Collaborations（2015）[A Joint Analysis of BICEP2/Keck Array and Planck Data](https://arxiv.org/abs/1502.00612), Physical Review Letters 114, 101301. DOI: 10.1103/PhysRevLett.114.101301。原研究の公開要旨を確認。塵、テンソル成分の非検出、重力レンズ成分、上限の記述を参照。
-2. 〔原資料〕ESA（2015-01-30）[Planck: gravitational waves remain elusive](https://www.esa.int/Science_Exploration/Space_Science/Planck/Planck_gravitational_waves_remain_elusive)。当事機関の発表本文を確認。初期モデル、Planckの塵観測、共同解析の位置づけ。
+2. 〔原資料〕ESA（2015-01-30）[Planck: gravitational waves remain elusive](https://www.esa.int/articles/about-us/directorates/science/planck/planck-gravitational-waves-remain-elusive)。当事機関の発表本文を確認。初期モデル、Planckの塵観測、共同解析の位置づけ。
 3. 〔要旨〕Ade PA et al. (2014), Detection of B-mode polarization at degree angular scales by BICEP2. [Europe PMC](https://europepmc.org/article/MED/24996078)。収載要旨で対象天域の観測、塵モデルの制約と留保を確認。
 4. 〔要旨〕Ade PAR et al. (2021), Improved Constraints on Primordial Gravitational Waves using Planck, WMAP, and BICEP/Keck Observations through the 2018 Observing Season. [Europe PMC](https://europepmc.org/article/MED/34678017)。収載要旨で観測期間、前景モデルと制約値を確認。
 
@@ -65,3 +65,4 @@ ESAは、期待された原始重力波検出が頑健ではなくなった経�
 ## 再評価履歴（Review History）
 
 - 2026-12-25 2014年の論文にあった塵に関する留保を確認。後続解析が得た上限も追加し、検出と制約を区別した。[3][4]
+- 2026-12-29 ESAの共同解析の解説を移転先で再確認。比較した空の範囲と周波数帯を明記した。[2]

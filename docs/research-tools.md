@@ -44,6 +44,8 @@ node scripts/manage.mjs monitor --web mars-canals
 
 slugを省くと未検証候補を含めた全記事の対象資料を調べる。`monitor` は記事内のURLから抽出したPMID・PMCID・DOIをまとめてEurope PMCに照会し、DOIはCrossrefでも照合する。`alerts` の `received` は対象の論文に対する通知、`issued` は通知から元の論文への参照。関連先の番号が記事の出典と照合できた場合は `citedAs` に表示する。`review` が真の行には、本文の留保で言及済みのもの、旧版へのリンク、対象論文を特定できない書誌も含む。`versions` は同じ著作が複数の番号に該当する候補。`noMatch` は照会失敗と未収載・照合不能を分けて返す。関連書誌の索引には漏れと遅れがあるため、出版社のページや調査機関の公表資料も確認する。
 
+BMJ、Nature、PLOS、米国経済学会などの[対応する論文ページ](../scripts/identity.mjs)はURLからDOIを抽出する。Europe PMCが正常応答してもPMCIDが見つからないときだけ、[米国立医学図書館のID変換サービス](https://pmc.ncbi.nlm.nih.gov/tools/id-converter-api/)で対応するPMIDを引く。Europe PMCにその番号で再照会し、題名の存在、PMIDと取得できたDOIの整合を確認できた記録を `resolvedPMC` に残す。関連書誌の取得先と照合内容は `matched` にある識別子・出典番号と `errors` を参照。429・503の応答は待機を挟んで最大2回再試行し、20秒を超える待機を求められたときは再試行を見送る。
+
 `monitor --web` は [対象ホスト・パス](../scripts/check-reports.mjs) と一致する既存記事の公開URLだけを取得する。自動で転送先やページ内リンクを開かず、同じホストへの連続アクセスには間隔を置く。国会会議録は発言IDから国立国会図書館の会議録APIを引いて日付・発言者・発言本文を、arXivは要旨ページを照合する。容量制限、接続エラー、転送、取得保留は「未確認」に残す。HTTPの成功だけでは引用内容を検証できない。
 
 前回の取得結果を使えば変化の候補を抽出できる。観測記録は作業場所に保管する。`.drafts/` はGit管理とサイト生成の対象外。
@@ -58,11 +60,15 @@ node scripts/manage.mjs monitor --web > .drafts/first.json
 後日、別のファイルに次の結果を保存する。
 
 ```sh
+node scripts/manage.mjs monitor --baseline < .drafts/notices.json > .drafts/notices-next.json
+node scripts/manage.mjs review --stdin < .drafts/notices-next.json
 node scripts/manage.mjs monitor --web --baseline < .drafts/first.json > .drafts/second.json
 node scripts/manage.mjs review --stdin < .drafts/second.json
 ```
 
-`changed` は前回と今回の両方で取得できた資料のダイジェストを比較した結果。比較できなければ `null`。表示書式の変更でも変化し得る。`review --stdin` は複数の点検結果をまとめたJSON配列にも対応する。古い結果を使う際は現在のslugと出典番号を照合する。
+- 書誌の `changes` は両回で照合できた同じ記事・同じ文献の通知を比較する。出典番号を振り直しても文献の識別子で追う。新たに見えた通知は `appeared`、種類や参照の変化は `updated`、今回見えなかった通知は `not-seen`。最後の値だけで訂正が取り消されたとは判断できない。取得エラーに関係する識別子は比較から外す。差分がなくても未解決の `review` は残す。旧版のJSONに `matched[].references` がなければ、まず初回の点検を行う。
+- 公開ページの `changed` は前回と今回の両方で取得できた資料のダイジェストを比較した結果。比較できなければ `null`。表示書式の変更でも変化し得る。
+- `review --stdin` は複数の点検結果をまとめたJSON配列にも対応する。古い結果を使う際は現在のslugと出典番号を照合する。取得に失敗した項目は次回の比較基準を置き換える前に再試行する。
 
 書誌APIのエラーがあると、取得できた項目とエラーをJSONで出し、終了コードを2にする。入力エラーなどは1。公開ページの閲覧可否は `pages[].state` で判別する。プロキシ環境では、対応するNode.jsで `node --use-env-proxy --use-system-ca scripts/manage.mjs ...` と実行できる。
 

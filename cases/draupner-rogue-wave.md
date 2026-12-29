@@ -10,7 +10,7 @@
 - 比較の焦点: 平均的な海の統計ではまれな一波を別の方法でも捉えられるか
 - 年表: 1995 北海の一波を観測[2][4] | 2004 衛星調査の結果を公表[2] | 2018 水槽実験の研究を発表[4]
 - 検証状態: 出典確認済み
-- 最終確認日: 2026-12-25
+- 最終確認日: 2026-12-29
 
 ## 概要（Overview）
 
@@ -30,7 +30,7 @@
 
 ## 社会的影響（Impact）
 
-欧州宇宙機関は2004年、衛星レーダーを使ったMaxWave計画で高さ25メートルを超える波を世界で10例以上見つけたと報告した。[2]
+欧州宇宙機関は2004年、MaxWave計画で3週間分、約3万枚の衛星レーダー画像を調べ、高さ25メートルを超える波を世界で10例以上見つけたと報告した。船舶の被害があった時期を選んだ調査なので、これだけでは通年の発生頻度は分からない。[2]
 
 ## 現在の評価（Current Assessment）
 
@@ -47,10 +47,14 @@
 ## 出典（Sources）
 
 1. 〔機関解説〕米国海洋大気庁（NOAA）、[What is a rogue wave?](https://oceanservice.noaa.gov/facts/roguewaves.html)。海上の伝承と科学的受容、周囲の波との高さの比較に関する公式解説を確認。
-2. 〔機関解説〕欧州宇宙機関（ESA、2004年7月21日）、[Ship-sinking monster waves revealed by ESA satellites](https://www.esa.int/Applications/Observing_the_Earth/Ship-sinking_monster_waves_revealed_by_ESA_satellites)。北海の観測装置と波高、MaxWave計画による衛星調査の公式解説を確認。
+2. 〔機関解説〕欧州宇宙機関（ESA、2004年7月21日）、[Ship-sinking monster waves revealed by ESA satellites](https://www.esa.int/articles/about-us/directorates/earth-observation-programmes/ship-sinking-monster-waves-revealed-by-esa-satellites)。北海の観測装置と波高、MaxWave計画による衛星調査の公式解説を確認。
 3. 〔要旨〕Adcock TAA ほか（2011年）、[Did the Draupner wave occur in a crossing sea?](https://doi.org/10.1098/rspa.2011.0049)。Crossref収載要旨で方向の広がりに関する直接測定の不足と交差の仮説を確認。
 4. 〔原著本文〕McAllister ML ほか（2018年オンライン）、[Laboratory recreation of the Draupner wave and the role of breaking in crossing seas](https://doi.org/10.1017/jfm.2018.886)。公開本文の冒頭、図6・表3の比較、水槽で縮尺を合わせて再現した波形と交差条件を確認。
 
 ## 留保・未確認事項（Limitations）
 
 現場では波の方向の広がりが直接測られておらず、再現条件が当日の唯一の説明とは限らない。[3]
+
+## 再評価履歴（Review History）
+
+- 2026-12-29 ESAの資料を移転先で再確認し、MaxWave計画の調査期間、画像数、観測時期の選び方を追記した。[2]

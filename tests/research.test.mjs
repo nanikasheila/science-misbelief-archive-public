@@ -168,3 +168,116 @@ test('Diet speech checks match the exact identifier and ignore API envelope chan
   assert.equal((await check(id,'追加',3,first)).pages[0].changed,true);
   assert.equal((await check(id+'1','記録',4,first)).pages[0].state,'unexpected-content');
 });
+
+test('journal article URLs resolve only their own DOI on a supported publisher path',()=>{
+  for (const [url,id] of [
+    ['www.bmj.com/content/362/bmj.k2937','10.1136/bmj.k2937'],
+    ['www.nature.com/articles/35069145?error=cookies_not_supported','10.1038/35069145'],
+    ['www.nature.com/articles/s41586-019-1256-6','10.1038/s41586-019-1256-6'],
+    ['journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0201424','10.1371/journal.pone.0201424'],
+    ['www.aeaweb.org/articles?id=10.1257/aer.100.2.573','10.1257/aer.100.2.573'],
+    ['api.crossref.org/works/10.1103/PhysRevLett.22.1320','10.1103/physrevlett.22.1320'],
+    ['iopscience.iop.org/article/10.1088/0031-9112/38/12/022/pdf','10.1088/0031-9112/38/12/022'],
+    ['www.frontiersin.org/journals/abc/articles/10.3389/test.1234/full','10.3389/test.1234']
+  ]) assert.equal(sourceKey('https://'+url),'doi:'+id);
+  for(const url of ['www.bmj.com/content/362/bmj.k2937/reply','www.nature.com/articles/news',
+    'journals.plos.org/plosone/article?id=10.1371/a&id=10.1371/b','www.aeaweb.org/search?id=10.1257/a',
+    'example.org/articles?id=10.1257/a','www.aeaweb.org/articles?id=10.1111/b'])
+    assert(sourceKey('https://'+url).startsWith('url:'));
+});
+test('PMC ID fallback uses only the requested ID and an independently verified MED record',async()=>{
+  const cases=[article('test',[pmc(7)])];
+  const run=(pair,record,urls=[])=>monitor(cases,{pause:echo,request:async raw=>{
+    const url=new URL(raw);
+    urls.push(url.hostname);
+    if(url.hostname==='pmc.ncbi.nlm.nih.gov') {
+      assert.equal(url.searchParams.get('ids'),'PMC7');
+      return {records:[{'requested-id':'PMC7',pmcid:'PMC7',pmid:11,doi,...pair}]};
+    }
+    const query=url.searchParams.get('query');
+    if(query==='PMCID:PMC7') return {resultList:{result:[]}};
+    assert.equal(query,'(SRC:MED AND EXT_ID:11)');
+    return {resultList:{result:[{source:'MED',pmid:'11',doi,title:'History',...record}]}};
+  }});
+  const out=await run();
+  assert.equal(out.resolvedPMC[0].pmid,'11');
+  assert.equal(out.counts.linkedReferences,1);
+  for (const record of [{pmid:'12'},{title:''},{doi:'10.5555/other'},{pmcid:'PMC8'}]) {
+    const missing=await run({},record);
+    assert.equal(missing.noMatch.length,1);
+    assert.equal(missing.resolvedPMC.length,0);
+  }
+  for (const pair of [{pmid:'11 OR DOI:a'},{'requested-id':'PMC6'},{pmcid:'PMC17'},{pmid:['11']}]) {
+    const calls=[];
+    const result=await run(pair,{},calls);
+    assert.equal(result.counts.matchedIdentifiers,0);
+    assert.equal(calls.length,2);
+  }
+  let count=0;
+  const failed=await monitor(cases,{pause:echo,request:async()=>{count++;throw new Error('offline');}});
+  assert.equal(count,1);
+  assert.equal(failed.noMatch[0].reason,'request-failed');
+  await assert.rejects(readJSON('https://pmc.ncbi.nlm.nih.gov/tools/idconv/api/v1/articles/?ids=other',offline),/endpoint/);
+});
+test('metadata requests use a bounded backoff and respect longer Retry-After periods',async()=>{
+  const url='https://api.crossref.org/works';
+  const pauses=[];
+  let tries=0;
+  const result=await readJSON(url,{pause:async ms=>pauses.push(ms),request:async()=>{
+    tries++;
+    if(tries===1) return new Response(null,{status:429,headers:{'retry-after':'2'}});
+    if(tries===2) return new Response(null,{status:503});
+    return Response.json({ok:true});
+  }});
+  assert.deepEqual(pauses,[2000,6000]);
+  assert.equal(result.ok,true);
+  for(const time of ['99',new Date(Date.now()+60000).toUTCString()]) {
+    await assert.rejects(readJSON(url,{pause:assert.fail,request:async()=>
+      new Response(null,{status:429,headers:{'retry-after':time}})}),/retry later/);
+  }
+  tries=0;
+  await assert.rejects(readJSON(url,{pause:echo,request:async()=>{tries++;return new Response(null,{status:429});}}),/HTTP 429/);
+  assert.equal(tries,3);
+});
+test('notice changes track the cited work across renumbering without losing outstanding alerts',async()=>{
+  const before=[article('alpha',[med(15)])],after=[article('alpha',[agency,med(15)])];
+  const run=(cases,ids,previous)=>monitor(cases,{previous,pause:echo,request:async()=>({
+    resultList:{result:[{source:'MED',pmid:'15',title:'An article',commentCorrectionList:{
+      commentCorrection:ids.map(id=>({source:'MED',id,type:'Erratum in'}))
+    }}]}})});
+  const first=await run(before,[]);
+  const next=await run(after,['31','32'],first);
+  assert.deepEqual(next.changes,[{slug:'alpha',number:2,change:'appeared'}]);
+  const pending=await run(before,['32','31'],next);
+  assert.equal(pending.counts.changed,0);
+  assert.equal(pending.counts.review,1);
+  const update=await run(after,['32'],pending);
+  assert.equal(update.changes[0].change,'updated');
+  const missing=await run(after,[],update);
+  assert.equal(missing.changes[0].change,'not-seen');
+  const queue=reviewQueue(after,{reports:[missing]});
+  assert(queue.queue[0].reasons.some(s=>s.includes('通知に変化')));
+  const outage=await monitor(after,{...offline,previous:update});
+  assert.equal(outage.changes.length,0);
+  assert.equal((await run(after,[],outage)).changes.length,0);
+  let contacted=false;
+  await assert.rejects(research(repo,'monitor',['--baseline','mars-canals'],{
+    ...stdin({pages:[]}),request:async()=>{contacted=true;}}),/monitor/);
+  assert(!contacted);
+});
+test('additional agency checks stay on fixed report and investigation pages',async()=>{
+  const pages=['www.isas.jaxa.jp/topics/002513.html','evostc.state.ak.us/status-of-restoration/lingering-oil/',
+    'www.bousai.go.jp/jishin/nankai/yosoku/pdf/20130528yosoku_houkoku1.pdf',
+    'www.faa.gov/lessons_learned/transport_airplane/accidents/N963AS',
+    'www.gov.uk/raib-reports/example-railway-incident',
+    'www.nobelprize.org/uploads/2020/10/advanced-physicsprize2020.pdf'];
+  for (const path of pages) {
+    const url='https://'+path;
+    assert.equal(reportURL(url),url);
+    assert.equal(reportURL(url+'?extra=1'),'');
+    assert.equal(reportURL(url+'/extra'),'');
+  }
+  const cases=[article('html',['https://'+pages[0]]),article('pdf',['https://'+pages[2]])];
+  const got=await monitorReports(cases,{pause:echo,request:async()=>new Response('test',{headers:{'content-type':'Text/HTML; charset=utf-8'}})});
+  assert.deepEqual(got.pages.map(p=>p.state),['retrieved','unexpected-content']);
+});

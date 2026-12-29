@@ -8,13 +8,33 @@ const paths=new Map([
   ['www.mext.go.jp',/^\/a_menu\/jinzai\/fusei\//],
   ['www.caa.go.jp',/^\/(?:notice|policies)\//],
   ['www.jma.go.jp',/^\/jma\//],
+  ['www.data.jma.go.jp',/^\/eqev\/data\/gaikyo\/monthly\/\d{6}\/\d{6}monthly\.pdf$/],
+  ['www.isas.jaxa.jp',/^\/topics\/\d{6}\.html$/],
+  ['www.env.go.jp',/^\/(?:policy\/hakusyo\/[a-z]\d+\/\d+\.html|en\/focus\/docs\/files\/[\d-]+\.pdf)$/],
+  ['nimd.env.go.jp',/^\/english\/qa\/$/],
+  ['www.mhlw.go.jp',/^\/(?:toukei\/saikin\/hw\/jinkou|file\/\d+-[a-zA-Z0-9-]+)\/[\w/-]+\.pdf$/],
+  ['www.bousai.go.jp',/^\/jishin\/nankai\/yosoku\/pdf\/[\w-]+\.pdf$/],
+  ['www.nihs.go.jp',/^\/tox\/history\.html$/],
   ['jtsb.mlit.go.jp',/^\/(?:railway|aircraft|ship|jtsb|kaisetsu|fukuchiyama)\//],
   ['kokkai.ndl.go.jp',/^\/txt\/[A-Z0-9]+\/\d+\/?$/i],
   ['www.bpo.gr.jp',/^\/$/],
   ['www.ntsb.gov',/^\/investigations\//],
+  ['www.faa.gov',/^\/lessons_learned\/transport_airplane\/accidents\/[A-Z0-9-]+\/?$/],
+  ['www.hse.gov.uk',/^\/comah\/sragtech\/case\w+\.htm$/],
+  ['www.gov.uk',/^\/raib-reports\/[a-z0-9-]+\/?$/],
+  ['assets.publishing.service.gov.uk',/^\/media\/[a-f0-9]{24}\/R[\w-]+\.pdf$/],
+  ['evostc.state.ak.us',/^\/(?:status-of-restoration\/[a-z-]+\/|media\/\d+\/[\w.-]+\.pdf)$/],
   ['ori.hhs.gov',/^\/(?:content\/)?case-summary-/],
-  ['www.ftc.gov',/^\/(?:news-events|legal-library)\//],
-  ['www.nobelprize.org',/^\/prizes\//],
+  ['www.govinfo.gov',/^\/content\/pkg\/FR-\d{4}-\d{2}-\d{2}\/(?:pdf\/\d{4}-\d+\.pdf|html\/\d{4}-\d+\.htm)$/],
+  ['www.ftc.gov',/^\/(?:(?:news-events|legal-library)\/|system\/files\/ftc_gov\/pdf\/[\w.-]+\.pdf$)/],
+  ['www.cancer.gov',/^\/about-cancer\/(?:treatment\/cam\/hp|causes-prevention\/risk\/hormones)\/[a-z-]+$/],
+  ['www.nccih.nih.gov',/^\/health\/[a-z-]+$/],
+  ['www.who.int',/^\/news-room\/fact-sheets\/detail\/[a-z-]+$/],
+  ['www.nobelprize.org',/^\/(?:prizes\/|uploads\/\d{4}\/\d{2}\/[\w.-]+\.pdf$)/],
+  ['www.nasa.gov',/^\/(?:history\/[\w/-]+\.html?|wp-content\/uploads\/static\/history\/[\w/-]+\.pdf)$/],
+  ['www.esa.int',/^\/(?:media-advisories\/news-media\/media\/media-advisories|articles\/about-us\/directorates\/(?:science\/[a-z-]+|earth-observation-programmes))\/[a-z0-9-]+$/],
+  ['oceanservice.noaa.gov',/^\/(?:education\/tutorial_tides|facts)\/\w+\.html$/],
+  ['nvlpubs.nist.gov',/^\/nistpubs\/(?:ir\/\d{4}|Legacy\/IR)\/[\w.-]+\.pdf$/],
   ['science.nasa.gov',/^\/[a-z0-9-]+\//],
   ['www.epa.gov',/^\/[a-z0-9-]+\//],
   ['www.eea.europa.eu',/^\/(?:en\/analysis\/)?publications\//],
@@ -50,7 +70,7 @@ async function inspect(url,request) {
     await r.body?.cancel();
     return {status,state:status>=300&&status<400?'redirect':'unverified'};
   }
-  const mime=(r.headers.get('content-type')??'').split(';')[0];
+  const mime=(r.headers.get('content-type')??'').split(';')[0].toLowerCase().trim();
   const ndl=url.startsWith('https://kokkai.ndl.go.jp/api/speech?');
   if(!ndl&&!['application/pdf','text/html','application/xhtml+xml','text/plain'].includes(mime)) {
     await r.body.cancel();

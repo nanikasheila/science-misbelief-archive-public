@@ -27,6 +27,19 @@ export function sourceKey(raw) {
     const doi=cleanDoi(path.slice(1));
     if (doi) return 'doi:'+doi;
   }
+  // Only extract a publisher DOI from a canonical article path. Do not
+  // treat a search result, attachment or a DOI in an arbitrary query as the work.
+  if (u.searchParams.getAll('id').length===1) {
+    const doi=cleanDoi(u.searchParams.get('id'));
+    if (host==='journals.plos.org' && /^\/[a-z]+\/article\/?$/.test(path) && doi.startsWith('10.1371/')) return 'doi:'+doi;
+    if (host==='www.aeaweb.org' && /^\/articles\/?$/.test(path) && doi.startsWith('10.1257/')) return 'doi:'+doi;
+  }
+  const rule=publisherPaths.get(host);
+  if (rule) {
+    const match=path.match(rule[0]);
+    const doi=match&&cleanDoi((rule[1]??'')+match[1]);
+    if(doi) return 'doi:'+doi;
+  }
   let id;
   if (host==='pubmed.ncbi.nlm.nih.gov') id=path.match(/^\/(\d+)\/?$/)?.[1];
   if (['europepmc.org','www.europepmc.org'].includes(host)) id=path.match(/^\/article\/MED\/(\d+)\/?$/i)?.[1];
@@ -45,6 +58,15 @@ export function sourceKey(raw) {
   u.searchParams.sort();
   return 'url:'+u.href;
 }
+const publisherPaths=new Map([
+  ['www.bmj.com',[/^\/content\/\d+\/(bmj\.[a-z]\d+)\/?$/i,'10.1136/']],
+  ['www.nature.com',[/^\/articles\/(s\d{5}-\d{3}-\d{4,5}-[a-z0-9]|nature\d+|\d{8}|\d{6}[a-z]\d)\/?$/i,'10.1038/']],
+  ['api.crossref.org',[/^\/works\/(10\.\d{4,9}\/.+)$/i]],
+  ['iopscience.iop.org',[/^\/article\/(10\.\d{4,9}\/.+?)(?:\/(?:meta|pdf))?\/?$/i]],
+  ['www.annualreviews.org',[/^\/content\/journals\/(10\.1146\/[^/]+)\/?$/i]],
+  ['www.frontiersin.org',[/^\/journals\/[\w-]+\/articles\/(10\.3389\/[^/]+)(?:\/full)?\/?$/i]],
+  ['onlinelibrary.wiley.com',[/^\/doi\/(?:pdf\/|full\/|abs\/)?(10\.1111\/[^/]+)\/?$/i]]
+]);
 export function recordKeys(row) {
   const doi=cleanDoi(row.doi);
   const urls=Array.isArray(row.urls)?row.urls:[];

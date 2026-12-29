@@ -7,7 +7,7 @@ import {reviewQueue} from './review.mjs';
 export const researchCommands=['collect','monitor','review'];
 export const researchHelp=`  collect <語句> [--from=both|europepmc|crossref] [--limit=6]  公開書誌から候補を収集
   collect --stdin                JSONの候補と出典を既存記事と比較（通信なし）
-  monitor [slug...]              PubMed・PMC・DOIの関連書誌を照合
+  monitor [slug...] [--baseline] PubMed・PMC・DOIの関連書誌を照合し、前回と比較
   monitor --web [slug...] [--baseline]  対象の機関資料を取得し前回JSONと比較
   review [--days=180] [--limit=25] [--as-of=YYYY-MM-DD] [--stdin]  再確認の順番を提案`;
 function requireValue(valid,message) {
@@ -84,13 +84,13 @@ export async function research(root,command,args,{stream=process.stdin,...servic
     const slugs=new Set(positionals);
     const cases=slugs.size?archive.cases.filter(c=>slugs.has(c.slug)):archive.cases;
     requireValue(!slugs.size||cases.length===slugs.size,'該当しないslugがあります');
-    requireValue(!options.baseline||options.web,'--baseline には --web が必要です');
+    const previous=options.baseline?await inputJSON(stream):null;
     if(options.web) {
-      const previous=options.baseline?await inputJSON(stream):null;
       if(options.baseline) requireValue(Array.isArray(previous?.pages),'前回の monitor --web のJSONを指定してください');
       return monitorReports(cases,{...services,previous});
     }
-    return monitor(cases,services);
+    if(options.baseline) requireValue(previous!==null,'前回の monitor のJSONを指定してください');
+    return monitor(cases,{...services,previous});
   }
   requireValue(command==='review'&&!positionals.length,researchHelp);
   const input=options.stdin?await inputJSON(stream):[];
