@@ -12,7 +12,7 @@
 - 年表: 1970 月試料の初期の有機物分析[1][2] | 1996 アポロ17号の試料を再評価[3] | 2016 アポロ16・17号の7試料を分析[4]
 - 年差: 1→2 報告から再検討
 - 検証状態: 出典確認済み
-- 最終確認日: 2026-12-25
+- 最終確認日: 2026-12-29
 
 ## 概要（Overview）
 
@@ -28,11 +28,11 @@
 
 ## 反証と終息（Refutation）
 
-1996年の研究はアポロ17号の土で、鏡に映したような関係にある分子の比率から、遊離のアラニンとアスパラギン酸を地球生物由来の混入で説明できるとした。[3]
+1996年の研究者らは、アポロ17号の土壌試料78421を調べた。鏡に映したような関係にあるD型とL型の割合から、遊離のアラニンとアスパラギン酸は地球の生物に由来する混入で説明できるとした。ただし、アスパラギン酸の同定には暫定的という注が付く。[3]
 
 ## 社会的影響（Impact）
 
-同じ研究でも、分解するとアミノ酸になる物質については月の土に含まれていた可能性を検討した。[3]
+一方、酸で分解した後にはD型のアラニンなども現れた。L型だけを同じ手順で処理しても、この比率を説明できるほどD型は生じなかった。著者らは、分解するとアミノ酸になる物質が月の土に含まれた可能性を検討した。[3]
 
 ## 現在の評価（Current Assessment）
 
@@ -50,9 +50,13 @@
 
 1. 〔要旨〕Nagy B et al. (1970), Organic compounds in lunar samples: pyrolysis products, hydrocarbons, amino acids. [Europe PMC](https://europepmc.org/article/MED/5410553)。収載要旨を確認。
 2. 〔要旨〕Johnson RD, Davis CC. (1970), Pyrolysis-hydrogen flame ionization detection of organic carbon in a lunar sample. [Europe PMC](https://europepmc.org/article/MED/17781582)。収載要旨を確認。
-3. 〔要旨〕Brinton KL, Bada JL. (1996), A reexamination of amino acids in lunar soils: implications for the survival of exogenous organic material during impact delivery. [Europe PMC](https://europepmc.org/article/MED/11541128)。収載要旨を確認。
+3. 〔原著本文〕Brinton KL, Bada JL. (1996), A reexamination of amino acids in lunar soils: implications for the survival of exogenous organic material during impact delivery. [公開本文](https://ntrs.nasa.gov/api/citations/19980036341/downloads/19980036341.pdf) / [書誌・要旨](https://europepmc.org/article/MED/11541128)。NASAが公開する掲載誌の複製で、試料番号、表の注と図1、処理中に鏡像の型が生じる可能性の点検を確認。
 4. 〔要旨〕NASA Technical Reports Server（2016年）、[The Origin of Amino Acids in Lunar Regolith Samples](https://ntrs.nasa.gov/citations/20160000364)。NASA収載要旨でアポロ16・17号試料の数とアミノ酸の立体構造別の分布を確認。
 
 ## 留保・未確認事項（Limitations）
 
 年代の異なる研究は同一の試料を繰り返し測った一続きの実験とは限らない。月で生命が存在したという主張を初期報告に帰さない。
+
+## 再評価履歴（Review History）
+
+- 2026-12-29 アポロ17号の試料番号、成分の同定に関する留保、処理中に鏡像の型が生じるかを調べた対照の結果を補った。[3]

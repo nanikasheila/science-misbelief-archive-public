@@ -9,9 +9,9 @@
 - 比較軸: 検証可能な予測
 - 比較の焦点: 否定の返答も当たりと解釈すれば何を外れと数えられるか
 - 関連地域: GB[1], US[1]
-- 年表: 2018 テレビのやり取りの分析を公表[1]
+- 年表: 2011 対象者を伏せた二つの研究を報告[2] | 2018 テレビのやり取りの分析を公表[1] | 2022 9月末までに100件を評価[3]
 - 検証状態: 出典確認済み
-- 最終確認日: 2026-12-25
+- 最終確認日: 2026-12-29
 
 ## 概要（Overview）
 
@@ -31,11 +31,11 @@
 
 ## 社会的影響（Impact）
 
-別の研究では個別のやり取りから離れ、誰向けの結果かを伏せて他の人向けの結果と比較した。2011年の2研究では片方だけで有意な差があり、後年の100件の調査では本人向けが65%選ばれた。[2][3]
+別の研究では、誰向けの内容かを伏せて、他の人向けの結果と比較した。2011年の二つの研究では片方だけで有意な差があった。[2] 後年の研究では、同性の死者2人について作った二つのリストを相談者が採点した。総合点が同じでも一つを選ぶよう求めたところ、100件中65件で本人向けのリストが選ばれた。[3]
 
 ## 現在の評価（Current Assessment）
 
-相談者が区別できた割合と、死者から情報が届いたかどうかは別に検討する必要がある。
+65%は二択で本人向けを選んだ割合を表す。リスト内の情報を一つずつ採点し、正解の割合から誤りの割合を引いた指標は、本人向けでも平均がマイナスだった。[3] 二つのリストを区別できた割合、個々の情報の正確さ、情報の由来は別々に検討する必要がある。
 
 ## 教訓（Lessons）
 
@@ -49,8 +49,12 @@
 
 1. 〔要旨〕Enoksen AE, Dickerson P. (2018), 'That proves my point': How mediums reconstrue disconfirmation in medium-sitter interactions. [Europe PMC](https://europepmc.org/article/MED/29460966)。収載要旨を確認。
 2. 〔要旨〕Kelly EW, Arcangel D. (2011), An investigation of mediums who claim to give information about deceased persons. [Europe PMC](https://europepmc.org/article/MED/21206241)。収載要旨を確認。
-3. 〔要旨〕Tressoldi P et al. (2025), Is There Someone in the Hereafter? Mediumship Accuracy of 100 Readings Obtained with a Triple Level of Blinding Protocol. [Europe PMC](https://europepmc.org/article/MED/36507932)。収載要旨を確認。
+3. 〔原著本文〕Tressoldi P et al. (2025), Is There Someone in the Hereafter? Mediumship Accuracy of 100 Readings Obtained with a Triple Level of Blinding Protocol. [掲載前原稿](https://psyarxiv.com/ywea6/download) / [書誌・要旨](https://europepmc.org/article/MED/36507932)。掲載前の公開原稿で選択の手順、同点時の扱い、各項目の採点と識別件数を確認。刊行版は書誌・要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 
 会話分析は個々の霊媒の意図を認定しない。[2][3]はテレビ出演者への追試ではない。
+
+## 再評価履歴（Review History）
+
+- 2026-12-29 同点でも選択が求められたことを確認し、二択での識別率と個々の情報の採点を分けた。[3]

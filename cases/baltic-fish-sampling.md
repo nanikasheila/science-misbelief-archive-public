@@ -8,9 +8,9 @@
 - 類型: 範囲・解釈の修正
 - 比較軸: 混入と由来
 - 比較の焦点: 採取作業で加わった繊維と魚が飲み込んだ繊維を区別したか
-- 年表: 2022 バルト海南部の魚の調査を公表[1]
+- 年表: 2019 ハドソン川で調査中の混入を調べる[2] | 2021 川の水試料の予備調査を公表[2] | 2022 バルト海南部の魚の調査を公表[1]
 - 検証状態: 出典確認済み
-- 最終確認日: 2026-12-25
+- 最終確認日: 2026-12-29
 
 ## 概要（Overview）
 
@@ -30,11 +30,11 @@
 
 ## 社会的影響（Impact）
 
-別の水試料の予備調査では、船員の衣服が調査時の混入の主な由来と特定された。[2]
+米国のハドソン川で行われた別の調査では、船上で混入防止策を徹底した場合も、水試料から数えた粒子610個のうち206個が作業中に加わったと判定された。そのうち142個は乗員の綿のTシャツに由来する繊維だった。[2]
 
 ## 現在の評価（Current Assessment）
 
-魚での検出と、船の上で対照試料も含めて調べる必要性は両立する。魚種や調べた部位でも結果は違った。[1]
+綿の繊維も含めて混入の経路をたどると、船上で調査員の衣服や器具を照合用に記録する理由が分かる。[2] 魚種や調べた部位で異なるバルト海の調査結果には、その調査での混入の判定が必要になる。[1]
 
 ## 教訓（Lessons）
 
@@ -47,8 +47,12 @@
 ## 出典（Sources）
 
 1. 〔要旨〕Białowąs M et al. (2022), Plastic in digestive tracts and gills of cod and herring from the Baltic Sea. [Europe PMC](https://europepmc.org/article/MED/35074362)。収載要旨を確認。
-2. 〔要旨〕Gwinnett C, Miller RZ. (2021), Are we contaminating our samples? A preliminary study to investigate procedural contamination during field sampling and processing for microplastic and anthropogenic microparticles. [Europe PMC](https://europepmc.org/article/MED/34768195)。収載要旨を確認。
+2. 〔原著本文〕Gwinnett C, Miller RZ. (2021), Are we contaminating our samples? A preliminary study to investigate procedural contamination during field sampling and processing for microplastic and anthropogenic microparticles. [著者原稿・Word](https://eprints.staffs.ac.uk/7306/7/Are%20We%20Contaminating%20Our%20Samples%20AAM.docx) / [書誌・要旨](https://europepmc.org/article/MED/34768195)。大学公開の著者最終原稿。2節で採水した場所と条件、3節で混入粒子の分母と衣服との照合結果を確認。
 
 ## 留保・未確認事項（Limitations）
 
 衣服に由来したという別の調査結果を、バルト海の魚から除外した繊維の発生源の確定には使わない。
+
+## 再評価履歴（Review History）
+
+- 2026-12-29 ハドソン川の水試料で数えた全粒子、混入とされた粒子、綿の衣服に由来するものの内訳を確認し、魚の調査と区別した。[1][2]

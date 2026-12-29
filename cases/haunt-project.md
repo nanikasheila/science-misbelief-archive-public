@@ -12,7 +12,7 @@
 - 年表: 2003 現地で体験の位置を調査[1] | 2009 実験室で環境条件を比較[2]
 - 年差: 1→2 報告から再検討
 - 検証状態: 出典確認済み
-- 最終確認日: 2026-12-25
+- 最終確認日: 2026-12-29
 
 ## 概要（Overview）
 
@@ -32,11 +32,11 @@
 
 ## 社会的影響（Impact）
 
-体験の報告は多数あったが、件数は条件に連動しなかった。研究者らは暗示の受けやすさによる説明を有力とした。[2]
+参加者は50分間滞在し、体験した場所を平面図に記録した。退出時の質問票で奇妙な感覚を一つも報告しなかった人は全体の6.3%にすぎない。それでも、平面図と質問票のどちらの集計でも、電磁場や超低周波音の有無と報告数の有意な関連はなかった。[2]
 
 ## 現在の評価（Current Assessment）
 
-調査で場所による違いが見えたことと、実験で選んだ二要因の効果を確認できなかったことは両立する。
+体験を報告する人が多くても、操作した二つの環境要因では報告数の違いを説明できなかった。全員に奇妙な感覚が起きる可能性を伝えており、その説明を聞いたこと自体の効果を測る比較はない。著者らは暗示の受けやすさを有力な説明とした。[2]
 
 ## 教訓（Lessons）
 
@@ -49,8 +49,12 @@
 ## 出典（Sources）
 
 1. 〔要旨〕Wiseman R et al. (2003), An investigation into alleged 'hauntings'. [Europe PMC](https://europepmc.org/article/MED/12803815)。収載要旨を確認。
-2. 〔要旨〕French CC et al. (2009), The "Haunt" project: an attempt to build a "haunted" room by manipulating complex electromagnetic fields and infrasound. [Europe PMC](https://europepmc.org/article/MED/18635163)。収載要旨を確認。
+2. 〔原著本文〕French CC et al. (2009), The "Haunt" project: an attempt to build a "haunted" room by manipulating complex electromagnetic fields and infrasound. [公開本文](https://research.gold.ac.uk/4209/2/French_et_al_Haunt_accepted.pdf) / [書誌・要旨](https://europepmc.org/article/MED/18635163)。大学公開の採択原稿で滞在時間、退出時の質問票と平面図による二通りの記録、表1〜3の集計と回帰分析を確認。
 
 ## 留保・未確認事項（Limitations）
 
 現地と実験室は別の環境である。暗示を唯一の原因と断定したり、報告者が事実と異なることを語ったと決めたりはできない。
+
+## 再評価履歴（Review History）
+
+- 2026-12-29 退出時の質問票と平面図による報告数の両方を確認し、全群に共通した事前説明について明記した。[2]
