@@ -1,6 +1,6 @@
 # ウィットヌームの青石綿——住民の曝露と発症までの時間
 
-- 年代: 1943–1966年の採鉱と閉山後の追跡
+- 年代: 1938〜1966年の採鉱と閉山後の追跡
 - 分野: 環境疫学、労働衛生
 - 検索語: アスベスト, 青石綿, 石綿被害, 中皮腫
 - カテゴリ: 原因帰属・モデルの不完全さ
@@ -9,9 +9,9 @@
 - 比較軸: 長期の影響
 - 比較の焦点: 閉山後も働いた人と住民を区別して追跡できたか
 - 関連地域: AU[1]
-- 年表: 1943 採鉱開始[2] | 1966 閉山[1][2] | 2018 初回曝露時の年齢で比較[3] | 2020 閉山後の被害を総括[1]
+- 年表: 1938 小規模な採鉱・加工が始まる[3] | 1943 事業を引き継いだ会社が規模を拡大し機械化[2][3] | 1966 閉山[1][2][3] | 2014 住民の中皮腫の年齢別比較でこの年末までを追跡[3] | 2018 初回曝露時の年齢で比較[3] | 2020 閉山後の被害を総括[1]
 - 検証状態: 出典確認済み
-- 最終確認日: 2026-12-25
+- 最終確認日: 2026-12-29
 
 ## 概要（Overview）
 
@@ -19,7 +19,7 @@
 
 ## 当時信じられていた主張（Claims）
 
-Reidらが検討したのは、子どもの頃に初めて曝露した住民は、成人後に初めて曝露した人より中皮腫にかかりやすいかという問いだった。[3]
+リードらは元住民4704人のうち、現地で初めて青石綿にさらされたときに15歳未満だった2439人を、それ以上の年齢だった人と比べた。15歳は当時、鉱山や加工場で働くことが許された年齢で、仕事を通じた曝露が混じる可能性を小さくするための区切りだった。[3]
 
 ## 誤認の原因構造（Cause Analysis）
 
@@ -27,7 +27,7 @@ Reidらが検討したのは、子どもの頃に初めて曝露した住民は�
 
 ## 反証と終息（Refutation）
 
-雇用記録と住民記録から二つの集団が作られ、入院・死亡・がん記録と照合された。住民の比較では15歳未満で初めて曝露した群により高い感受性は示されず、曝露量と発症の関係の傾きにも差を認めなかった。[1][3]
+労働者と住民は分けて記録を照合した。[1] 住民のうち初回曝露が15歳未満の群を基準にすると、累積曝露量と性別を調整した15歳以上の群の中皮腫のハザード比は2.51（95％信頼区間1.69〜3.72）だった。曝露量と発症の関係の傾きには、両群で差を認めなかった。[3]
 
 ## 社会的影響（Impact）
 
@@ -49,8 +49,12 @@ Reidらが検討したのは、子どもの頃に初めて曝露した住民は�
 
 1. 〔要旨〕Musk AWB et al. (2020), The Wittenoom legacy. [Europe PMC](https://europepmc.org/article/MED/31670764)。収載要旨の該当記述を確認。
 2. 〔要旨〕Rogers AJ. (2018), Exposures estimates of the Wittenoom mining workforce and town residents - Implications associated with risk estimation for persons exposed to asbestiform riebeckite. [Europe PMC](https://europepmc.org/article/MED/30563645)。収載要旨の該当記述を確認。
-3. 〔要旨〕Reid A et al. (2018), Are children more vulnerable to mesothelioma than adults? A comparison of mesothelioma risk among children and adults exposed non-occupationally to blue asbestos at Wittenoom. [Europe PMC](https://europepmc.org/article/MED/30158318)。収載要旨の該当記述を確認。
+3. 〔原著本文〕Reid A et al. (2018), Are children more vulnerable to mesothelioma than adults? A comparison of mesothelioma risk among children and adults exposed non-occupationally to blue asbestos at Wittenoom. [公開本文](https://oem.bmj.com/content/oemed/75/12/898.full.pdf) / [書誌・要旨](https://europepmc.org/article/MED/30158318)。方法欄で1938年からの採鉱と1943年の事業引き継ぎ、住民集団の選定、追跡の限界を確認。結果と考察で年齢別の比較を確認。
 
 ## 留保・未確認事項（Limitations）
 
-環境曝露の推定に論点を限定する。操業当時の企業の安全判断や長期残留性の過小評価は資料から認定していない。
+採鉱期間を1943〜1966年とする文献もある。[2] 住民研究の方法欄は、1938年からの小規模な作業と1943年以降の機械化を分ける。元住民の約2割は追跡できなくなり、研究者らは追跡をどの時点までとするかを変えて検討した。[3] 操業当時の企業の安全判断は認定していない。
+
+## 再評価履歴（Review History）
+
+- 2026-12-29 1943年を採鉱開始としていた年表を修正。小規模操業と機械化を分け、15歳で区切った理由と追跡の限界を加えた。[2][3]

@@ -8,10 +8,10 @@
 - 類型: 範囲・解釈の修正
 - 比較軸: 検証可能な予測
 - 比較の焦点: 歩き方を変える前に最適化の条件を定められるか
-- 年表: 2015 消費量の小さい歩調を動かす実験[1] | 2019 歩調を変え始める条件を比較[2]
-- 年差: 1→2 報告から再検討
+- 年表: 2015 消費量の小さい歩調を動かす実験[1] | 2018 歩調を変え始める条件をプレプリントで報告[2] | 2019 査読後の論文を掲載[2] | 2025 運動の最適化一般への批判を公表[3]
+- 年差: 1→3 報告から再検討
 - 検証状態: 出典確認済み
-- 最終確認日: 2026-12-25
+- 最終確認日: 2026-12-29
 
 ## 概要（Overview）
 
@@ -27,11 +27,11 @@
 
 ## 反証と終息（Refutation）
 
-2019年の検討では、何もしなくても探索を始めたのは一部で、多くの参加者は効率が下がった元の歩き方を続けた。消費の少ない歩き方を体験できると、変更が始まった。[2]
+次の研究では、装置が歩調に応じて抵抗を変え始めてから、12分間自由に歩いてもらった。2018年の査読前原稿によると、36人のうち6人が自分から徐々にエネルギー消費の少ない歩調に近づいた。装置が動き出した瞬間の変化とは区別し、最後の3分間に普段の歩調のばらつきを超える変化があるかも調べた。[2]
 
 ## 社会的影響（Impact）
 
-消費量を小さくできる能力と、新しい歩き方の探索を始める条件を分けて研究できた。[2]
+2019年の掲載論文も、多くの参加者が当初は元の歩き方を続け、消費が少ない歩き方を体験すると変更が始まると報告した。消費量を小さくできる能力と、新しい歩き方を探し始める条件を分けて検討できた。[2]
 
 ## 現在の評価（Current Assessment）
 
@@ -48,9 +48,13 @@
 ## 出典（Sources）
 
 1. 〔要旨〕Selinger JC et al. (2015), Humans Can Continuously Optimize Energetic Cost during Walking. [Europe PMC](https://europepmc.org/article/MED/26365256)。収載要旨を確認。
-2. 〔要旨〕Selinger JC et al. (2019), How humans initiate energy optimization and converge on their optimal gaits. [Europe PMC](https://europepmc.org/article/MED/31488623)。収載要旨を確認。
+2. 〔原著本文〕Selinger JC et al., How People Initiate Energy Optimization and Converge on Their Optimal Gaits. [2018年12月のプレプリント第1版](https://www.biorxiv.org/content/10.1101/503433v1.full.pdf) / [2019年の掲載版の書誌・要旨](https://europepmc.org/article/MED/31488623)。掲載題名は How humans initiate energy optimization and converge on their optimal gaits。初回の人数と判定条件は査読前原稿の図3に対応する本文を確認。
 3. 〔要旨〕Mangalam M. (2025), The myth of optimality in human movement science. [Europe PMC](https://europepmc.org/article/MED/40930339)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 
-題名の「疲れない」は日常の言い方で、指標は主観的な疲労感ではない。[3]は最適化一般への批判で、この実験個別の反証ではない。
+初回の人数と判定条件は査読前原稿に基づき、掲載版では要旨まで確認した。[2] 題名の「疲れない」は日常の言い方で、測定したのはエネルギー消費である。[3]は最適化一般への批判で、この実験個別の反証ではない。
+
+## 再評価履歴（Review History）
+
+- 2026-12-29 査読前原稿と掲載版の確認範囲を分け、最初の12分間に歩調を変えた人の判定方法を加えた。[2]
