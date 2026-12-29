@@ -737,7 +737,7 @@ ICTを使った授業についての2018年の説明と、教材の提供範囲�
 ホロックスの伝記の旧暦11月24日とNASAの表の12月4日を確認。暦法を明示し、ケプラーの表で予測から漏れた経緯とホロックスの計算を本人の記録で検証したい。
 
 - 収録先　[金星が太陽を横切るのは130年後か、8年後か——ホロックスの予測](../cases/horrocks-venus-transit.md)
-- 比較先　[火星の軌道を変えた8分角——円で合っていたはずの位置](../cases/kepler-mars.md)
+- 比較先　[火星の軌道を見直した8分角——円で合っていたはずの位置](../cases/kepler-mars.md)
 - [1 二次資料・britannica.com](https://www.britannica.com/biography/Jeremiah-Horrocks) ・ [2 機関解説・eclipse.gsfc.nasa.gov](https://eclipse.gsfc.nasa.gov/transit/catalog/VenusCatalog.html)
 
 ### R06
