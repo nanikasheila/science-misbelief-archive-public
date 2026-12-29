@@ -8,10 +8,10 @@
 - 類型: 後に支持, 範囲・解釈の修正
 - 比較軸: 独立した証拠
 - 比較の焦点: 細胞の各構造についてそれぞれ独立の証拠があるか
-- 年表: 1967 複数の細胞構造について起源を提案[1] | 2017 提案から50年の再評価[2][3] | 2021 鞭毛についての説明を批判的に検討[4]
+- 年表: 1967 複数の細胞構造について起源を提案[1] | 1970 細胞の起源についての議論を著書にまとめる[5] | 2017 提案から50年の再評価[2][3] | 2021 鞭毛についての説明を批判的に検討[4]
 - 年差: 1→2 報告から再検討
 - 検証状態: 出典確認済み
-- 最終確認日: 2026-12-25
+- 最終確認日: 2026-12-29
 
 ## 概要（Overview）
 
@@ -28,6 +28,8 @@
 ## 反証と終息（Refutation）
 
 形や生化学的な性質、遺伝情報による系統比較などは、ミトコンドリアと色素体がそれぞれ異なる細菌に由来するという考えを支持した。[2][3][4]
+
+例えば、ある種の藻類で葉緑体の遺伝子を調べると、同じ細胞の核にある遺伝子より、光合成をする細菌（シアノバクテリア）の遺伝子によく似ていた。ミトコンドリアのDNAはまた別の細菌のグループに近かった。細胞の中で隣り合っていても、系統をたどると違う生物に行き着く。[5]
 
 ## 社会的影響（Impact）
 
@@ -51,7 +53,12 @@
 2. 〔要旨〕Lazcano A, Peretó J. (2017), On the origin of mitosing cells: A historical appraisal of Lynn Margulis endosymbiotic theory. [Europe PMC](https://europepmc.org/article/MED/28684295)。収載要旨を確認。
 3. 〔要旨〕Martin WF. (2017), Physiology, anaerobes, and the origin of mitosing cells 50 years on. [Europe PMC](https://europepmc.org/article/MED/28087421)。収載要旨を確認。
 4. 〔要旨〕Lazcano A, Peretó J. (2021), Prokaryotic symbiotic consortia and the origin of nucleated cells: A critical review of Lynn Margulis hypothesis. [Europe PMC](https://europepmc.org/article/MED/33744400)。収載要旨を確認。
+5. 〔機関解説〕[カリフォルニア大学バークレー校、Understanding Evolution、Endosymbiosis: Lynn Margulis](https://evolution.berkeley.edu/the-history-of-evolutionary-thought/1900-to-present/endosymbiosis-lynn-margulis/)。1970年の著書、藻類の葉緑体と核の遺伝子比較、ミトコンドリアの起源と鞭毛についての留保を確認。
 
 ## 留保・未確認事項（Limitations）
 
 1967年論文は要旨を確認した。後年の二つの総説[2][4]は同じ著者による。細胞の成立過程のすべてが判明したという評価ではない。
+
+## 再評価履歴（Review History）
+
+- 2026-12-29 葉緑体・核・細菌の遺伝子を比較した例を加え、ミトコンドリアと葉緑体で支持された共生の起源を具体化した。[5]
