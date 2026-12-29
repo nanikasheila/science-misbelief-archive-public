@@ -1,6 +1,6 @@
 # 多発性硬化症の静脈還流障害説——関連の発見から血管形成術の検証へ
 
-- 年代: 2009–2019年
+- 年代: 2008年の先行公開、2009年の掲載と2012〜2019年の検証
 - 分野: 神経内科学、臨床疫学
 - 検索語: 多発性硬化症, 静脈狭窄, 血管形成術
 - カテゴリ: 原因帰属・モデルの不完全さ
@@ -8,10 +8,11 @@
 - 類型: 裏付け不足
 - 比較軸: 比較対照
 - 比較の焦点: 血管への処置は模擬処置を上回る利益をもたらすか
-- 年表: 2009 静脈の異常と疾患との関連を報告[1] | 2019 模擬処置と比べた試験を統合[2]
-- 年差: 1→2 報告から再検討
+- 年表: 2008 12月、静脈の異常と疾患との関連をオンライン公表[1] | 2012 レビューの条件を満たす無作為化試験なし[3] | 2019 3試験をまとめて模擬処置と比較[2]
+- 年差: 1→3 報告から再検討
+- 関連地域: US[2], IT[2], CA[2]
 - 検証状態: 出典確認済み
-- 最終確認日: 2026-12-25
+- 最終確認日: 2026-12-29
 
 ## 概要（Overview）
 
@@ -19,7 +20,7 @@
 
 ## 当時信じられていた主張（Claims）
 
-Zamboniらは多発性硬化症患者65人と対照235人を調べ、慢性脳脊髄静脈還流不全（CCSVI）との強い関連を報告した。閉塞の位置が病気の経過に重要と考えた。[1]
+Zamboniらは多発性硬化症患者65人と対照235人を調べ、慢性脳脊髄静脈還流不全（CCSVI）との強い関連を報告した。閉塞の位置が病気の経過に重要と考えた。超音波検査の読み手には診断名を伏せたが、静脈造影は診断を知った上で行った。[1]
 
 ## 誤認の原因構造（Cause Analysis）
 
@@ -27,15 +28,17 @@ Zamboniらは多発性硬化症患者65人と対照235人を調べ、慢性脳�
 
 ## 反証と終息（Refutation）
 
-2019年のコクランレビューは無作為化試験3件238人を対象とした。血管形成術134人と模擬処置104人の比較で、障害、身体・認知機能、再発、生活の質に利益を認めなかった。[2]
+2012年のコクランレビューでは、条件を満たす無作為化試験がなく、処置の有効性を判断できなかった。[3]
+
+2019年版には米国、イタリア、カナダの試験が加わった。3試験の計238人のうち134人が血管形成術、104人が模擬処置に割り付けられた。新たな再発を評価できた235人では、再発のリスク比は0.87、95％信頼区間は0.51〜1.49で、再発を減らす効果は確認できなかった。[2]
 
 ## 社会的影響（Impact）
 
-レビューは患者にとって重要な結果について証拠の質を中等度とし、多発性硬化症にこの処置を勧められないと結論した。[2]
+レビューは、患者らの関心やソーシャルメディアの影響が手術の検証を後押ししたと記す。検証の結果、著者らはこの疾患に血管形成術を勧められないと結論した。[2]
 
 ## 現在の評価（Current Assessment）
 
-検討した治療の臨床的な利益は裏付けられなかった。これだけで個々の画像にあった静脈の所見自体が誤りだったとはいえない。
+機能の改善に関する解析は1試験110人で、改善した人の割合の比は0.84、95％信頼区間は0.55〜1.30だった。再発と同様に推定の幅が広く、臨床的な利益を確認できなかった。[2] 初期の画像所見がどう生じたかは別に検討する必要がある。
 
 ## 教訓（Lessons）
 
@@ -47,9 +50,14 @@ Zamboniらは多発性硬化症患者65人と対照235人を調べ、慢性脳�
 
 ## 出典（Sources）
 
-1. 〔要旨〕Zamboni P et al. (2009), Chronic cerebrospinal venous insufficiency in patients with multiple sclerosis. [Europe PMC](https://europepmc.org/article/MED/19060024)。収載要旨の該当記述を確認。
-2. 〔要旨〕Jagannath VA et al. (2019), Percutaneous transluminal angioplasty for treatment of chronic cerebrospinal venous insufficiency (CCSVI) in people with multiple sclerosis. [Europe PMC](https://europepmc.org/article/MED/31150100)。収載要旨の該当記述を確認。
+1. 〔原著本文〕Zamboni P et al. （2008年オンライン、2009年4月号）, Chronic cerebrospinal venous insufficiency in patients with multiple sclerosis. [PMC公開版](https://pmc.ncbi.nlm.nih.gov/articles/PMC2647682/) / [書誌と要旨](https://europepmc.org/article/MED/19060024)。対象者、超音波検査と静脈造影での診断情報の扱い、結果、オンライン公表日を確認。
+2. 〔総説・論評本文〕Jagannath VA et al. (2019), Percutaneous transluminal angioplasty for treatment of chronic cerebrospinal venous insufficiency (CCSVI) in people with multiple sclerosis. [PMC公開版](https://pmc.ncbi.nlm.nih.gov/articles/PMC6543952/) / [書誌と要旨](https://europepmc.org/article/MED/31150100)。試験の実施国、参加者、再発と機能を比較した要約表、背景と結論を確認。
+3. 〔要旨〕van Zuuren EJ et al. (2012), Percutaneous transluminal angioplasty for treatment of chronic cerebrospinal venous insufficiency (CCSVI) in multiple sclerosis patients. [Europe PMC](https://europepmc.org/article/MED/23235683)。2012年版の採用試験数と著者の結論を確認。
 
 ## 留保・未確認事項（Limitations）
 
 初期の画像診断の再現性に関する研究を網羅していない。元の関連の大きさを独立に確認したものではない。
+
+## 再評価履歴（Review History）
+
+- 2026-12-29 初期報告と2019年のレビューを本文で確認。採択試験のなかった旧版と比較し、試験全体・再発・機能評価の人数を区別した。年差の起点を原報のオンライン公表に合わせた。[1][2][3]

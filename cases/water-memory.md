@@ -8,10 +8,10 @@
 - 類型: 追試で未再現
 - 比較軸: 再現の条件
 - 比較の焦点: 特徴的な結果を再現できないとき残るばらつきをどう扱うか
-- 年表: 1988 高度に希釈した試料での反応を報告[1][3] | 1988 訪問調査で疑義[2] | 1993 独立追試を報告[3]
-- 年差: 1→3 報告から追試
+- 年表: 1988 高度に希釈した試料での反応を報告[1][3] | 1988 訪問調査で疑義[2] | 1988 訪問報告の訂正を掲載[2] | 1993 独立追試を報告[3]
+- 年差: 1→4 報告から追試
 - 検証状態: 出典確認済み
-- 最終確認日: 2026-09-30
+- 最終確認日: 2026-12-29
 
 ## 概要（Overview）
 
@@ -49,9 +49,13 @@ Maddox、Randi、Stewartによる1988年の訪問報告は、主張を支える�
 ## 出典（Sources）
 
 1. 〔書誌のみ〕Davenas, E. et al.（1988）[Human basophil degranulation triggered by very dilute antiserum against IgE](https://www.nature.com/articles/333816a0?error=cookies_not_supported), Nature 333, 816–818. DOI: 10.1038/333816a0。原報のタイトル・書誌を確認。実験内容の要約は[3]が記す対象主張とも照合。原報全文は未読。
-2. 〔原著本文〕Maddox, J., Randi, J., Stewart, W.（1988）[“High-dilution” experiments a delusion](https://www.nature.com/articles/334287a0?error=cookies_not_supported), Nature 334, 287–290. DOI: 10.1038/334287a0。訪問調査の一次報告の公開導入文と書誌を確認。購読部分の手順詳細は未確認。
+2. 〔原著本文〕Maddox, J., Randi, J., Stewart, W.（1988）[“High-dilution” experiments a delusion](https://www.nature.com/articles/334287a0?error=cookies_not_supported), Nature 334, 287–290. DOI: 10.1038/334287a0。訪問調査の一次報告の公開導入文と[訂正先を示す書誌](https://europepmc.org/article/MED/2455869)を確認。購読部分の手順詳細は未確認。
 3. 〔要旨〕Hirst, S. J. et al.（1993）[Human basophil degranulation is not triggered by very dilute antiserum against human IgE](https://www.nature.com/articles/366525a0?error=cookies_not_supported), Nature 366, 525–527. DOI: 10.1038/366525a0。独立追試の公開要旨を確認。非再現と残存変動を参照。
 
 ## 留保・未確認事項（Limitations）
 
-全文で確認できていない盲検手順、採点過程、特定の人的原因は断定しない。撤回や研究不正が確定した事件としては分類しない。後年の関連実験・治療試験の全体評価は別途必要。
+訪問報告の書誌に、同年8月4日号368頁の訂正への参照がある。訂正内容と評価への影響は未確認。[2] 全文で確認できていない盲検手順、採点過程、特定の人的原因は断定しない。撤回や研究不正が確定した事件としては分類しない。後年の関連実験・治療試験の全体評価は別途必要。
+
+## 再評価履歴（Review History）
+
+- 2026-12-29 訪問報告の書誌にある訂正先を確認し、原報、訪問報告、独立追試のどれに関する参照かを明記した。訂正内容は保留した。[1][2][3]

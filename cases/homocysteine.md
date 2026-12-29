@@ -8,10 +8,10 @@
 - 類型: 範囲・解釈の修正
 - 比較軸: 代理指標
 - 比較の焦点: 血液の指標を変えるとどの疾患を防げるか
-- 年表: 2006 濃度を下げる介入の試験[1] | 2017 転帰別のレビュー更新[2]
-- 年差: 1→2 報告から再検討
+- 年表: 2006 濃度を下げる介入の試験[1] | 2015 12試験を含むレビューを公表[3] | 2017 3試験を加え転帰ごとに再評価[2]
+- 年差: 1→3 報告から再検討
 - 検証状態: 出典確認済み
-- 最終確認日: 2026-12-25
+- 最終確認日: 2026-12-29
 
 ## 概要（Overview）
 
@@ -31,11 +31,13 @@
 
 ## 社会的影響（Impact）
 
-2017年のコクランレビュー更新では、異なるビタミンの組み合わせも含め、心筋梗塞、死亡、脳卒中を個別に評価した。[2]
+2015年のコクランレビューは12試験、計47,429人を対象とした。脳卒中のリスク比は0.91、95％信頼区間は0.82〜1.00で、著者らは脳卒中の減少を明確には認めなかった。[3]
 
 ## 現在の評価（Current Assessment）
 
-レビューではプラセボと比べ心筋梗塞と全死亡に差はなく、脳卒中には小さな利益があった。何を防ぐかによって答えが変わる。[2]
+2017年版では3試験を加え、全体で15試験71,422人になった。このうち脳卒中を比較した10試験44,224人のリスク比は0.90、95％信頼区間は0.82〜0.99で、小さな減少がみられた。旧版と比べて効果の推定値はほとんど動いていない。[2][3]
+
+一方、心筋梗塞の12試験46,699人ではリスク比1.02、95％信頼区間0.95〜1.10だった。全死亡の減少も確かめられず、心血管疾患の転帰を一括して改善したとはいえない。[2]
 
 ## 教訓（Lessons）
 
@@ -48,8 +50,14 @@
 ## 出典（Sources）
 
 1. 〔要旨〕Lonn E et al. (2006), Homocysteine lowering with folic acid and B vitamins in vascular disease. [Europe PMC](https://europepmc.org/article/MED/16531613)。収載要旨の該当記述を確認。
-2. 〔要旨〕Martí-Carvajal AJ et al. (2017), Homocysteine-lowering interventions for preventing cardiovascular events. [Europe PMC](https://europepmc.org/article/MED/28816346)。収載要旨の該当記述を確認。
+2. 〔総説・論評本文〕Martí-Carvajal AJ et al. (2017), Homocysteine-lowering interventions for preventing cardiovascular events. [PMC公開版](https://pmc.ncbi.nlm.nih.gov/articles/PMC6483699/) / [書誌と要旨](https://europepmc.org/article/MED/28816346)。追加試験の数、解析1.1と1.2、全死亡に関する比較、著者の結論を確認。
+3. 〔要旨〕Martí-Carvajal AJ et al. (2015), Homocysteine-lowering interventions for preventing cardiovascular events. [Europe PMC](https://europepmc.org/article/MED/25590290)。2015年版の試験数、脳卒中と心筋梗塞のリスク比と信頼区間を確認。
+4. 〔書誌のみ〕The New England Journal of Medicine（2006年8月17日）、[Homocysteine Lowering with Folic Acid and B Vitamins in Vascular Disease](https://doi.org/10.1056/NEJMx060041)。原報の訂正欄とCrossrefの題名、355巻746頁を照合。
 
 ## 留保・未確認事項（Limitations）
 
-[1]には2006年の訂正書誌がある。告知本文は未確認。妊娠期など他の目的での葉酸補充を扱わない。
+2006年の試験には同年8月に訂正が掲載されている。[1][4] 訂正文の内容は確認できず、影響の有無は判定しない。妊娠期など他の目的での葉酸補充は扱っていない。
+
+## 再評価履歴（Review History）
+
+- 2026-12-29 2015年版と2017年版を照合。脳卒中で信頼区間の端が動いたことと、心筋梗塞では減少を確認できなかったことを比較し、転帰別の分母を追加した。[2][3] 試験の訂正は書誌の範囲を明記した。[1][4]
