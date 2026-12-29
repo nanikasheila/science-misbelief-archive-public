@@ -1,6 +1,6 @@
 # 成長マインドセット教育——二つの統合分析が比べたもの
 
-- 年代: 2023年の二つのレビュー
+- 年代: 2022年オンライン公表、2023年号掲載の二つのレビュー
 - 分野: 教育心理学、統計学
 - 検索語: 成長思考, グロースマインドセット, 教育効果
 - カテゴリ: 技術的誤伝・概念誤解
@@ -8,9 +8,9 @@
 - 類型: 範囲・解釈の修正
 - 比較軸: 集団の選び方
 - 比較の焦点: どの対象者と実施条件を選んだときの平均か
-- 年表: 2023 二つのレビューで選択基準により推定が分かれる[1][2]
+- 年表: 2022 10月にBurnetteら、11月にMacnamaraらがオンライン公表[1][2] | 2023 二つのレビューが掲載された号を刊行[1][2]
 - 検証状態: 出典確認済み
-- 最終確認日: 2026-12-25
+- 最終確認日: 2026-12-29
 
 ## 概要（Overview）
 
@@ -26,7 +26,9 @@
 
 ## 反証と終息（Refutation）
 
-Macnamaraらが最も質が高いとした6研究での標準化平均差は0.02、95％信頼区間は−0.06から0.10だった。Burnetteらの対象を絞り計画に忠実に実施した場合の推定は0.14、同区間は0.06から0.22だった。[1][2]
+Macnamaraらは、介入後に能力についての考え方が実際に変わった研究を選び、事前登録や全対象者の結果の報告など10項目で評価した。全部を満たす研究がなかったため、少なくとも5研究を含めるという方針に従い、基準を6項目以上まで下げた。[1]
+
+該当した6研究（計1万3571人、効果の推定値10個）での成績の標準化平均差は0.02、95％信頼区間は−0.06〜0.10だった。[1] 一方、Burnetteらが効果を期待できる対象者に絞り、計画に忠実に実施した場合を推定した結果は0.14、同区間は0.06〜0.22だった。[2]
 
 ## 社会的影響（Impact）
 
@@ -46,9 +48,13 @@ Macnamaraらが最も質が高いとした6研究での標準化平均差は0.02
 
 ## 出典（Sources）
 
-1. 〔要旨〕Macnamara BN et al. (2023), Do growth mindset interventions impact students' academic achievement? A systematic review and meta-analysis with recommendations for best practices. [Europe PMC](https://europepmc.org/article/MED/36326645)。収載要旨の該当記述を確認。
+1. 〔総説・論評本文〕Macnamara BN et al. (2023), Do growth mindset interventions impact students' academic achievement? A systematic review and meta-analysis with recommendations for best practices. [公開本文](https://psyarxiv.com/ba7pe/download) / [書誌・要旨](https://europepmc.org/article/MED/36326645)。著者公開稿の第3の統合分析、採用した10基準、表16と刊行版要旨を確認。公開稿は出版社の確定版と異なる場合がある。
 2. 〔要旨〕Burnette JL et al. (2023), A systematic review and meta-analysis of growth mindset interventions: For whom, how, and why might such interventions work? [Europe PMC](https://europepmc.org/article/MED/36227318)。収載要旨の該当記述を確認。
 
 ## 留保・未確認事項（Limitations）
 
-両レビューの対象論文の重複、選別方法の優劣や差の原因までは要旨から確定できない。教育以外への効果は扱わない。
+Macnamaraらの選択手順は著者公開稿で確認した。Burnetteらは要旨までで、対象論文の重複や選択基準の優劣、二つの推定値が異なる原因までは確定できない。ここでは学業成績に限って比較する。[1][2]
+
+## 再評価履歴（Review History）
+
+- 2026-12-29 二つのレビューのオンライン公表と掲載号を区別。Macnamaraらが10項目すべてを満たす研究を見いだせず、6項目以上に絞った経緯と分析人数を補った。[1][2]
