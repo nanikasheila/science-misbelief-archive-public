@@ -107,6 +107,8 @@ export function reviewQueue(cases,{asOf=new Date().toISOString().slice(0,10),day
       }
     }
     for (const row of report.versions??[]) for (const n of row.sources) note(row.slug,'同じ論文の別表記',n);
+    for (const row of report.conflicts??[]) for (const ref of row.references??[])
+      note(ref.slug,'同じDOIで掲載誌・巻・開始頁が不一致',ref.number);
     for (const row of report.noMatch??[]) for (const r of row.references) note(r.slug,'書誌を照合できず',r.number);
     for (const row of report.pages??[]) if(row.changed||row.state!=='retrieved') {
       const why=pageReason(row);
@@ -150,6 +152,7 @@ export function reviewQueue(cases,{asOf=new Date().toISOString().slice(0,10),day
   return {asOf,days,counts:{confirmed:checked.length,candidates:candidates.length,
     oneSource:one,abstractOrBibliographyOnly:onlyAbstract,singleAbstract:oneAbstract,
     oneBeyondAbstract,linkedPaperNotices:linkedPaperNotices.length,
+    metadataConflicts:reports.reduce((n,r)=>n+(r.conflicts?.length??0),0),
     noticeChecks:noticeChecks.length,previousNotes:noticeChecks.filter(n=>n.previous).length,
     stale,withHistory:checked.filter(a=>a.history.length).length,flagged:queue.length},
     linkedPaperNotices,noticeChecks,

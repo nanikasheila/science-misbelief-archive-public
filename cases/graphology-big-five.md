@@ -23,7 +23,7 @@
 
 ## 誤認の原因構造（Cause Analysis）
 
-字の特徴を表す言葉と性格を表す言葉の連想が強いと、実際には弱い関連も強く感じられる。キングとケーラーの実験では、実際の相関を考慮しても判断にこの偏りが残った。[2]
+字の特徴を表す言葉と性格を表す言葉の連想が強いと、実際には弱い関連も強く感じられる。キングとケーラーは、筆跡学を知らない人に筆跡の見本と架空の性格評を見せた。最初の実験では無作為に組み合わせ、次の実験では筆跡学の予測に沿う強い相関と逆向きの強い相関を作った。どちらでも、実際の相関を考慮した後に、筆跡学の予測に沿った方向への判断の偏りが残った。[2]
 
 ## 反証と終息（Refutation）
 
@@ -53,7 +53,7 @@
 ## 出典（Sources）
 
 1. 〔要旨〕Dazzi C, Pedrabissi L. (2009), Graphology and personality: an empirical study on validity of handwriting analysis. [Europe PMC](https://europepmc.org/article/MED/20229925)。収載要旨を確認。
-2. 〔要旨〕King RN, Koehler DJ. (2000), Illusory correlations in graphological inference. [Europe PMC](https://europepmc.org/article/MED/11218342)。収載要旨を確認。
+2. 〔要旨〕King RN, Koehler DJ. (2000), Illusory correlations in graphological inference. [Europe PMC](https://europepmc.org/article/MED/11218342)。二つの実験で変えた組み合わせと、実際の相関を考慮した後の結果を確認。CrossrefのDOIは 10.1037/1076-898X.6.4.336。
 3. 〔要旨〕Schlicht L. (2020), Graphology in Germany in the 1920s and 1930s : Amateurs, Psychologists, and the Police on the Scientific Nature of Graphology. [Europe PMC](https://europepmc.org/article/MED/32333033)。収載要旨を確認。
 4. 〔原著本文〕Gowda MR et al. (2015), Handprints of the Mind: Decoding Personality Traits and Handwritings. [公開本文](https://europepmc.org/articles/PMC4676206) / [書誌・要旨](https://europepmc.org/article/MED/26702172)。方法、分析と考察で児童の人数、14特性の分布の比較、H特性の例外を確認。
 5. 〔原著本文〕Yang Y et al. (2022), Personality traits modulate the neural responses to handwriting processing. [公開本文](https://europepmc.org/articles/PMC9796404) / [書誌・要旨](https://europepmc.org/article/MED/35899373)。紙上の筆記と脳活動の測定を分け、行動指標の回帰分析と脳活動との関連を確認。
@@ -65,3 +65,4 @@
 ## 再評価履歴（Review History）
 
 - 2026-12-29 児童の研究で集団の分布と個人の一致を分け、筆記中の脳活動を調べた研究とも比較した。[4][5]
+- 2026-12-29 架空の性格評を無作為に割り当てた実験と、強い相関を設定した実験の違いを要旨で再確認した。[2]

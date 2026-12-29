@@ -51,7 +51,7 @@
 
 ## 出典（Sources）
 
-1. 〔要旨〕Puech B et al. (1989), Craniofacial dysmorphism in Mozart's skull. [Europe PMC](https://europepmc.org/article/MED/2651556)。収載要旨を確認。
+1. 〔要旨〕Puech B et al. (1989), Craniofacial dysmorphism in Mozart's skull. [Europe PMC](https://europepmc.org/article/MED/2651556)。肖像と頭骨を結びつける根拠を要旨で確認。Journal of Forensic Sciences 34巻2号487〜490頁。著者・題名・掲載箇所をCrossrefの DOI 10.1520/JFS12663J と照合。
 2. 〔要旨〕Hauser G, Kritscher H. (1994), Brief communication: the skull attributed to Mozart--craniosynostosis or not? [Europe PMC](https://europepmc.org/article/MED/8085616)。収載要旨を確認。
 3. 〔要旨〕Puech PF et al. (1989), Identification of the cranium of W.A. Mozart. [Europe PMC](https://europepmc.org/article/MED/2670708)。頭骨の由来の引用頁、肖像との重ね合わせと所見を確認。
 4. 〔原資料〕La Chronique médicale（1906年、13巻）、[Le crâne de Mozart（432頁）](https://numerabilis.u-pariscite.fr/s/numerabilis/media/1812029) / [同巻423頁](https://numerabilis.u-pariscite.fr/s/numerabilis/media/1812020)。パリ・シテ大学の公開画像で「Le Charivari」によると記した欄と、蔵書票の図版を照合。

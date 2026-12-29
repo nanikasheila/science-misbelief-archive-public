@@ -105,6 +105,36 @@ test('linked notices are distinguished from the publication being corrected or r
   assert.equal(correction.notices[0].relation,'issued');
   assert.equal(correction.notices[0].doi,'10.5555/other');
 });
+test('a conflicting journal, volume and first page do not transfer a DOI notice to a different PubMed article',async()=>{
+  const cases=[article('notice',['https://doi.org/'+doi]),article('comment',[med(97)])];
+  const medRecord={title:'A clinical trial',source:'MED',pmid:'97',doi,pageInfo:'354-355',
+    journalInfo:{journal:{title:'Another journal',issn:'1234-5678',essn:'2345-6789'},volume:'15'}};
+  const cross={title:['A Clinical Trial'],DOI:doi,ISSN:['3456-789X'],'container-title':['Trial Journal'],
+    volume:'361',page:'2004-2004','update-to':[{type:'correction',DOI:'10.1234/original'}]};
+  const request=async url=>url.includes('crossref.org')?
+    {message:{...cross,items:[cross]}}:{resultList:{result:[medRecord]}};
+  const run=()=>monitor(cases,{request,pause:echo});
+  const report=await run();
+  assert.equal(report.counts.metadataConflicts,1);
+  assert.equal(report.counts.matchedIdentifiers,2);
+  assert.equal(report.conflicts[0].references.length,2);
+  assert.deepEqual(report.matched.map(r=>r.identifiers),[['pmid:97'],['doi:'+doi]]);
+  assert.deepEqual(report.alerts.map(r=>r.slug),['notice']);
+  const queue=reviewQueue(cases,{reports:[report],asOf:'2026-12-29'});
+  assert.equal(queue.counts.metadataConflicts,1);
+  assert(queue.queue.every(row=>row.reasons.some(s=>s.includes('掲載誌・巻・開始頁が不一致'))));
+  const online=await collectOnline('clinical trial',['europepmc','crossref'],2,request);
+  assert.equal(online.conflicts.length,1);
+  assert.equal(online.records[0].doi,'');
+  assert.equal(online.records[1].doi,doi);
+  for(const change of [{volume:'15'},{page:'354–355'},{ISSN:['2345-6789']},{ISSN:undefined},{page:undefined}]) {
+    const previous={...cross};
+    Object.assign(cross,change);
+    assert.equal((await run()).conflicts.length,0,'insufficient evidence to separate');
+    Object.assign(cross,previous);
+  }
+});
+
 test('monitor resolves PMID, PMC-only records and DOI aliases before flagging missing notices',async()=>{
   const cases=[article('alpha',[pmc(7),'https://doi.org/'+doi]),article('beta',[med(57)]),
     article('gamma',[med(23),pmc(7)]),article('delta',[pmc(12)])];
@@ -704,6 +734,7 @@ test('historical sources and agency publications use bounded, matching paths',()
     'sites.astro.caltech.edu/~srk/Ay102/Lecture9/Nebulium.pdf','proceedings.mlr.press/v119/engstrom20a/engstrom20a.pdf',
     'aclanthology.org/2024.tacl-1.9/','journals.openedition.org/bibnum/499','www.econstor.eu/bitstream/10419/45314/1/655942777.pdf',
     'eprints.gla.ac.uk/170404/13/170404.pdf','escholarship.org/content/qt6h92v832/qt6h92v832.pdf?t=q5l8ac',
+    'www.cdc.gov/mmwr/PDF/wk/mm4626.pdf','acmelab.yale.edu/sites/default/files/1996_automaticity_of_social_behavior.pdf',
     'www.fsc.go.jp/fsciis/attachedFile/download?fileId=02-001&retrievalId=cho20060331050'
   ];
   for(const part of paths) {

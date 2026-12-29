@@ -153,6 +153,8 @@ node scripts/manage.mjs review --stdin < .drafts/both.json
 
 ### 同じ文献の別番号を検索できるようにする
 
+`monitor` は、同じDOIでもEurope PMCとCrossrefで掲載誌のISSNに重なりがなく、巻と開始頁も両方異なる場合、二つの書誌を結合しない。`conflicts` に両者と参照元を残す。`collect` で両者が検索結果に含まれた場合も同様に扱う。片方しか取得していないときや書誌に欠落があるときは検知できない。`review --stdin` は不一致を優先点検の理由に含める。[訂正通知と別の雑誌の記事を照合した例](notice-review.md)を参照。
+
 一覧・比較・`find` では識別子を直接検索できる。`find` の `indirect: true` は対応表を通じた一致を含む。`anchors` に直接開ける出典・論文の番号を返す。`collect`、`citations`、`gaps` でも同じ文献の別番号を重複チェックに使う。原稿のURL、通知の種類、検証状態、公開データの出典は変更しない。`monitor` は引き続き原稿のURLから照合する。
 
 対応表を更新するには、同じ原稿を使った全件の照合結果を用意する。`.drafts/both.json` をすでに作成していれば最後の2行から実行できる。
@@ -167,7 +169,7 @@ node -e "const {counts,deferred,added,removed}=require('./.drafts/ids.json'); co
 
 1. `identifiers` は入力の識別子・記事・参照番号を現行の原稿と比較する。未照合の文献、通信エラー、対象の欠落、参照先のずれがあれば再調査する。出典だけを選んだ部分的な結果で全体を上書きしない。
 2. 対応候補のPMIDを [NCBI ESummary](https://www.ncbi.nlm.nih.gov/books/NBK25499/#chapter4.ESummary) に最大80件ずつ問い合わせ、照合結果とPubMedの書誌で同じ識別子を確認できた組だけを採用する。複数の記録に同じ番号が付いているときや一致を確認できないときは `deferred` に分ける。片側にだけある番号は追加しない。データベースは情報を共有する場合がある。
-3. `added` と `removed`、`deferred` を点検する。通信エラーがあれば表は生成しない。確認後、下の手順で [site/identifiers.tsv](../site/identifiers.tsv) を更新する。PMID昇順、該当しない欄は `-`。原稿や照合結果の自由記述は含めない。
+3. `added` と `removed`、`deferred` と照合段階で分けた `conflicts` を点検する。通信エラーがあれば表は生成しない。確認後、下の手順で [site/identifiers.tsv](../site/identifiers.tsv) を更新する。PMID昇順、該当しない欄は `-`。原稿や照合結果の自由記述は含めない。
 
 ```sh
 node -e "const {tsv}=require('./.drafts/ids.json'); if(typeof tsv !== 'string') throw Error('照合結果を確認'); require('node:fs').writeFileSync('site/identifiers.tsv',tsv)"

@@ -21,8 +21,34 @@ const doiInCitation=s=>cleanDoi(String(s??'').match(/doi:\s*(10[.]\d{4,9}\/[^\s]
 const pubUrl=pmid=>'https://europepmc.org/article/MED/'+pmid;
 const doiUrl=doi=>'https://doi.org/'+doi;
 
+function venue(journal,issns,volume,pages) {
+  const issn=uniq(issns.filter(id=>/^\d{4}-\d{3}[\dX]$/i.test(id)).map(id=>id.toUpperCase())).sort();
+  const page=clean(pages).match(/^(\d+)(?:[-–,]|$)/)?.[1];
+  return issn.length&&/^\d+$/.test(clean(volume))&&page?
+    {venue:{journal:clean(journal),issn,volume:clean(volume),page}}:{};
+}
+
+// A provider can attach the DOI of a notice to a similarly titled article in
+// another journal. Do not let that join the notice to an unrelated PMID.
+function separateConflicts(rows,index=new Map()) {
+  const crossref=new Map(rows.filter(r=>r.provider==='crossref'&&r.venue&&r.doi).map(r=>[r.doi,r]));
+  const conflicts=new Map();
+  const records=rows.map(r=>{
+    const other=r.provider==='europepmc'&&r.venue&&crossref.get(r.doi);
+    if(!other||r.venue.volume===other.venue.volume||r.venue.page===other.venue.page||
+      r.venue.issn.some(id=>other.venue.issn.includes(id))) return r;
+    const refs=new Map(recordKeys(r).flatMap(k=>index.get(k)??[]).map(ref=>[ref.slug+':'+ref.number,ref]));
+    const key=[r.doi,r.pmid,r.pmcid].join('|');
+    conflicts.set(key,{doi:r.doi,pmid:r.pmid,pmcid:r.pmcid,
+      europepmc:r.venue,crossref:other.venue,references:[...refs.values()]});
+    return {...r,doi:''};
+  });
+  return {records,conflicts:[...conflicts.values()]};
+}
+
 export function europeRecord(row) {
   const pmid=String(row.pmid??(row.source==='MED'?row.id:'')??'');
+  const journal=row.journalInfo?.journal;
   const types=(row.pubTypeList?.pubType??[]).filter(t=>typeAlerts.test(t));
   const notices=(row.commentCorrectionList?.commentCorrection??[])
     .filter(c=>isImportant(c.type)).map(c=>({
@@ -30,6 +56,7 @@ export function europeRecord(row) {
       pmid:c.source==='MED'&&/^\d+$/.test(c.id)?String(c.id):'',doi:doiInCitation(c.reference),reference:clean(c.reference)
     }));
   return {provider:'europepmc',title:clean(row.title),authors:clean(row.authorString).slice(0,220),
+    ...venue(journal?.title,[journal?.issn,journal?.essn],row.journalInfo?.volume,row.pageInfo),
     year:row.pubYear??null,pmid,pmcid:row.pmcid??'',doi:cleanDoi(row.doi),url:pmid?pubUrl(pmid):row.pmcid?'https://pmc.ncbi.nlm.nih.gov/articles/'+row.pmcid+'/':'',
     types,notices,hasAbstract:Boolean(row.abstractText)};
 }
@@ -47,6 +74,7 @@ export function crossrefRecord(row) {
   }
   const types=[row.subtype].filter(t=>t&&isImportant(t));
   return {provider:'crossref',title:clean(row.title?.[0]),year:row.published?.['date-parts']?.[0]?.[0]??null,
+    ...venue(row['container-title']?.[0],Array.isArray(row.ISSN)?row.ISSN:[],row.volume,row.page),
     authors:(row.author??[]).slice(0,6).map(a=>clean(a.family??a.name)).filter(Boolean).join(', '),
     doi,url:doi?doiUrl(doi):'',types,notices,hasAbstract:Boolean(row.abstract)};
 }
@@ -114,7 +142,8 @@ export async function collectOnline(query,providers,limit,request=readJSON) {
       } else throw new Error('unknown provider');
     } catch(e) { errors.push({provider,message:errorText(e)}); }
   }
-  return {records:records.filter(r=>r.title&&r.url),errors};
+  const separated=separateConflicts(records.filter(r=>r.title&&r.url));
+  return {...separated,errors};
 }
 
 export function evaluateNotices(index,found,aliases=index) {
@@ -272,7 +301,8 @@ export async function monitor(cases,{request=readJSON,pause=delay,previous=null}
     }
   }
   const matches=new Map(),alerts=[],versions=[];
-  const groups=combine(rows);
+  const {records,conflicts}=separateConflicts(rows,index);
+  const groups=combine(records);
   const aliases=new Map(index);
   for(const group of groups) {
     const keys=uniq(group.flatMap(recordKeys));
@@ -303,9 +333,9 @@ export async function monitor(cases,{request=readJSON,pause=delay,previous=null}
   const matchedReferences=new Set([...matches.keys()].flatMap(k=>index.get(k).map(r=>r.slug+':'+r.number)));
   const result={counts:{identifiers:ids.length,matchedIdentifiers:matches.size,totalReferences,
     linkedReferences:matchedReferences.size,unmatchedIdentifiers:noMatch.length,
-    ...noticeCounts(alerts),requestErrors:errors.length},
+    ...noticeCounts(alerts),requestErrors:errors.length,metadataConflicts:conflicts.length},
     guidance:'訂正・撤回などの関連書誌が記事内に見当たらない場合は review が true です。通知の方向と本文への影響は各資料で確認してください。未照合には対象外の資料も含まれます。',
-    alerts,versions,noMatch,errors,resolvedPMC,matched:[...new Set(matches.values())]};
+    alerts,versions,noMatch,errors,resolvedPMC,conflicts,matched:[...new Set(matches.values())]};
   if (previous) {
     result.changes=compareNotices(result,previous);
     result.counts.changed=result.changes.length;

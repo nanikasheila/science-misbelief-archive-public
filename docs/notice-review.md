@@ -116,3 +116,18 @@ Europe PMCで両方向の改訂関係とレビュー番号を照合した。同�
 2026年12月29日、[この記事の論文別記録](https://nanikasheila.github.io/science-misbelief-archive-public/cases/schon-fabrication.html#publications)に5編を追加した。調査報告の論文一覧と比較して2編を補い、著者名と表題からさらに3編を見つけた。後者の3編は同じ通知につながるが、Retraction Watchの対象別の書誌では2編が撤回、1編が懸念表明だった。通知本文は未確認。
 
 上記と同じCSVで再度照合すると、論文別記録の全135編のうち105編は原報の識別子で一致した。通常の出典を含めると、19記事と123行で原報か通知の識別子が一致した。論文別記録での処理の内訳は撤回102編、訂正14編、懸念表明3編、処理未確認16編。処理未確認の論文も、書誌や調査対象との関係までたどれたものは記録している。
+
+## 追補　同じDOIで誌名も巻も異なる2件
+
+2026年12月29日、検索用の[識別子対応表](../site/identifiers.tsv)を作るため、Europe PMCとCrossrefの照合から得た969組を点検した。964組はPubMedでも同じ番号の対応を確認できた。残りのうち2組は、似た題名の別の文献を結び付けるおそれがあった。
+
+| 対象 | 原報からたどった訂正の書誌 | 同じDOIを表示した別の文献 |
+| --- | --- | --- |
+| [ホモシステイン低下療法](../cases/homocysteine.md) | [原報の訂正欄](https://pubmed.ncbi.nlm.nih.gov/16531613/)と[Crossref](https://api.crossref.org/works/10.1056/NEJMx060041)は New England Journal of Medicine 355巻7号746頁、2006年8月17日 | [Europe PMC](https://europepmc.org/article/MED/16858361) / [PubMed](https://pubmed.ncbi.nlm.nih.gov/16858361/) は Kardiologiia 46巻70頁、ロシア語 |
+| [膝の関節鏡手術](../cases/knee-arthroscopy.md) | [原報の訂正欄](https://pubmed.ncbi.nlm.nih.gov/18784099/)と[Crossref](https://api.crossref.org/works/10.1056/NEJMx090060)は New England Journal of Medicine 361巻20号2004頁、2009年11月12日 | [Europe PMC](https://europepmc.org/article/MED/19156972) / [PubMed](https://pubmed.ncbi.nlm.nih.gov/19156972/) は Forschende Komplementarmedizin 15巻354〜355頁、2008年12月、ドイツ語 |
+
+[原報2編の書誌](https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=16531613,18784099&retmode=xml)の `ErratumIn` に中央列の掲載箇所が記載されている。右列の[Europe PMCの応答](https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=SRC%3AMED%20AND%20%28EXT_ID%3A16858361%20OR%20EXT_ID%3A19156972%29&resultType=core&format=json)には中央列の訂正のDOIが入っていた。[PubMedの書誌](https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=16858361,19156972&retmode=xml)にはこの対応がなく、掲載誌のISSN、巻、開始頁も違う。2組とも検索用の別番号から除外し、出典監視で別々に扱う。両記事とも訂正の存在と掲載箇所を確認した段階で、内容や試験結果への影響までは判定していない。
+
+残り3組も一律には補完しなかった。頭骨の論文（[PubMed](https://pubmed.ncbi.nlm.nih.gov/2651556/) / [Crossref](https://api.crossref.org/works/10.1520/JFS12663J)）と血中鉛の論文（[PubMed](https://pubmed.ncbi.nlm.nih.gov/8028141/) / [Crossref](https://api.crossref.org/works/10.1001/jama.1994.03520040046039)）は、著者・題名・掲載箇所を個別に照合し、記事の出典にDOIを記載した。[ヒ素を含む培地で育つ細菌の編集者注](../cases/arsenic-life-gfaj1.md)では、同じDOIを持つ二つのPMIDを区別して残している。
+
+心理学の2編には別の揺れがあった。[筆跡学](../cases/graphology-big-five.md)と[歩行時間の実験](../cases/elderly-walking-prime.md)は、[PubMedの書誌](https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=11218342,8765481&retmode=xml)では `10.1037//` で始まる。[筆跡学の照会](https://api.crossref.org/works/10.1037%2F%2F1076-898x.6.4.336)と[歩行実験の照会](https://api.crossref.org/works/10.1037%2F%2F0022-3514.71.2.230)で、Crossrefは同じ論文について `10.1037/` で始まるDOIを返した。両方の形で検索できるようにして、ほかのDOIの区切りはそのまま維持した。

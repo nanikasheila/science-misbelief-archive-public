@@ -160,7 +160,7 @@ export async function research(root,command,args,{stream=process.stdin,...servic
     }
     const items=matchCandidates(archive.cases,result.records,readTable(root));
     return {guidance:'書誌の一致は重複の手掛かりです。各記事が扱う主張・年代・対象を確認してください。原稿や状態は変更しません。',
-      count:items.length,errors:result.errors,items};
+      count:items.length,errors:result.errors,conflicts:result.conflicts??[],items};
   }
   if(command==='monitor') {
     const slugs=new Set(positionals);

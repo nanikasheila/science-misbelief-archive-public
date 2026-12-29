@@ -89,7 +89,9 @@ export async function verifyIdentifiers(cases,reports,current,{request=readJSON,
       errors.push({pmids,message:String(e.message).slice(0,200)});
     }
   }
-  const report={counts:{proposed:ok.length,deferred:deferred.length,requestErrors:errors.length},deferred,errors};
+  const conflicts=reports.flatMap(r=>r.conflicts??[]);
+  const report={counts:{proposed:ok.length,deferred:deferred.length,metadataConflicts:conflicts.length,
+    requestErrors:errors.length},deferred,conflicts,errors};
   if(errors.length) return report;
   const tsv=[header,...ok].join('\n')+'\n';
   parseTable(tsv);
