@@ -781,6 +781,22 @@ test('scanned archival publications must actually have a PDF header',async()=>{
   }
 });
 
+test('verified FDA warnings, recall, consumer guidance and historical rule have bounded paths',()=>{
+  const warnings='https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/';
+  for(const url of [warnings+'total-thermal-imaging-inc-567742-02222019',
+    warnings+'colloidal-vitality-llcvital-silver-604885-03062020',
+    'https://www.fda.gov/consumers/consumer-updates/breast-cancer-screening-thermogram-no-substitute-mammogram',
+    'https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/mcdaniel-life-line-llc-issues-voluntary-worldwide-recall-indian-herb',
+    'https://www.govinfo.gov/content/pkg/FR-1999-08-17/pdf/99-21253.pdf']) {
+    assert.equal(reportURL(url),url);
+    assert.equal(reportURL(url+'?test=1'),'');
+    assert.equal(reportURL(url+'/redirect'),'');
+  }
+  assert.equal(reportURL(warnings+'total-thermal-imaging-inc-567742-02222018'),'');
+  assert.equal(reportURL('https://www.govinfo.gov/content/pkg/FR-1998-08-17/pdf/99-21253.pdf'),'');
+  assert.equal(reportURL('https://www.govinfo.gov/content/pkg/FR-1999-08-17/pdf/9-21253.pdf'),'');
+});
+
 test('clinical guidance and original reviews use their verified pages or documents',()=>{
   for(const url of ['https://www.aafp.org/afp/2018/1015/p525',
     'https://www.aor.org.uk/home/about-us/what-is-reflexology/',

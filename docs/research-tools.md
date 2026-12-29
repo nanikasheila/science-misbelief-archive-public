@@ -526,6 +526,38 @@ for terms in (beans, beans + ("白花豆",)):
 
 前者は26件44人、後者は31件52人。両方の名前を含む行も1件に数える。出典3の28件49人は、どちらの集計とも一致しない。表に番組の視聴を示す欄はなく、空欄を日付や症状が似た事件から補うこともしない。`monitor --web` はこの表のファイル形式と変更を点検する。件数の照合は別途行う。
 
+#### 検査の分母と要旨の数字を照合する
+
+[乳房の熱画像検査](../cases/breast-thermography-screening.md)では、[原著6頁の表2](https://europepmc.org/articles/PMC9846488?pdf=render)の左右を別々に読む。左の熱画像側は行が研究上の診断、列が検査結果。分母を替えると、同じ20人が感度と陽性的中率の二つの値になる。[登録結果](https://clinicaltrials.gov/api/v2/studies/NCT04688086)は同じ研究の照合用に使う。
+
+```python
+from decimal import Decimal
+
+def percent(n, total, digits):
+    return round(Decimal(n) * 100 / total, digits)
+
+assert 687 - 228 == 459 == 20 + 1 + 50 + 388
+assert percent(20, 20 + 1, 2) == Decimal("95.24")
+assert percent(20, 20 + 50, 2) == Decimal("28.57")
+assert percent(388, 388 + 50, 2) == Decimal("88.58")
+assert percent(388, 388 + 1, 2) == Decimal("99.74")
+
+# 右側の陰性欄。印刷された合計139と内訳を別に残す。
+print(3 + 436, "原表の合計", 139)
+```
+
+[黒い軟膏を使った後の病理検査](../cases/black-salve-histology.md)では、[原著の表2・表3と結果・考察](https://europepmc.org/articles/PMC9893055?pdf=render)を突き合わせる。409人に475か所という単位の違いを確認する。次の計算も同じ `percent` を使う。
+
+```python
+remaining = sum([4, 32, 21, 5, 37, 34, 3, 1])  # 表3の各行
+assert remaining == 137
+assert 475 - remaining - 86 == 252
+assert percent(remaining, 475, 1) == Decimal("28.8")
+print(percent(remaining, 475 - 86, 1), "本文 35.2、要旨 34.2")
+```
+
+86か所を除く計算には、そこで見つかった良性病変がもともとの処置対象だったという仮定がある。残りの252か所について処置前の診断は確定できない。後に訂正が出た場合は、該当する版・欄・計算の変更点を再評価履歴に記録する。
+
 ### 確認と反映
 
 確認できた点と留保を分け、[比較情報と出典](comparison.md)を更新する。再評価履歴には読んだ日、結論や解釈への影響、出典番号を残す。これらのツールは原稿の加筆、検証状態の昇格、記事の統合、コミットを行わない。最後に `node scripts/manage.mjs check` と `git diff --check` を実行する。
