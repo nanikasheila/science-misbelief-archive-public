@@ -1,6 +1,6 @@
 # 皮膚の電気反応でダニや猫のアレルギーを見分けられるか
 
-- 年代: 1997〜2002年の検査法の比較
+- 年代: 1997〜2002年の検査法の比較、2011年の英国の勧告
 - 分野: アレルギー学、診断精度
 - 検索語: ベガテスト, Vega, 電気皮膚検査, 経絡測定, 電気診断
 - カテゴリ: 疑似科学への接近
@@ -8,11 +8,11 @@
 - 類型: 裏付け不足
 - 比較軸: 一般化の範囲
 - 比較の焦点: 試料を区別する試験から患者の診断能力が分かるか
-- 関連地域: GB[2]
-- 年表: 1997 試料識別の成績を報告[1] | 2001 英国で患者の識別を検証[2] | 2002 別の盲検試験で検証[3]
+- 関連地域: GB[2][5]
+- 年表: 1997 試料識別の成績を報告[1] | 2001 英国で患者の識別を検証[2] | 2002 別の盲検試験で検証[3] | 2011 英国の指針が19歳未満の食物アレルギー診断での使用を勧めず[5]
 - 年差: 1→2 報告から再検討
 - 検証状態: 出典確認済み
-- 最終確認日: 2026-12-25
+- 最終確認日: 2026-12-29
 
 ## 概要（Overview）
 
@@ -24,11 +24,13 @@
 
 ## 誤認の原因構造（Cause Analysis）
 
-既に患者と分かっている人で試料を区別できることと、誰にアレルギーがあるかを当てられることは、正答率の分母が違う。
+既に患者と分かっている人で試料を区別できることと、誰にアレルギーがあるかを当てられることは、問うていることが違う。診断性能を知るには、比較の基準に照らして陰性だった人を、陰性と判定できるかも確かめたい。[1][2]
 
 ## 反証と終息（Refutation）
 
 英国の研究者は皮膚プリック試験でダニか猫に反応した15人と両者に陰性の15人を二重盲検で調べた。ベガテストの判定はプリック試験と相関せず、両群を区別できなかった。[2]
+
+原著の表1で猫のふけの試料を見ると、ベガテストが陽性を示したのは前者で258回中61回、後者で269回中59回だった。対照の蒸留水でも、それぞれ257回中66回、270回中63回が陽性だった。一人に何度も検査しているので、陽性の人数を数えた表ではない。[2]
 
 ## 社会的影響（Impact）
 
@@ -37,6 +39,8 @@
 ## 現在の評価（Current Assessment）
 
 Quackwatchはこれらの盲検試験で診断能力を示せなかった点から電気診断の宣伝を批判している。[4]
+
+英国のNICEは19歳未満の食物アレルギーの診断にベガテストを用いないよう勧めている。2001年に検査したダニや猫とは、対象としたアレルギーが異なる。[2][5]
 
 ## 教訓（Lessons）
 
@@ -49,10 +53,24 @@ Quackwatchはこれらの盲検試験で診断能力を示せなかった点か�
 ## 出典（Sources）
 
 1. 〔要旨〕Krop J et al. (1997), A double blind, randomized, controlled investigation of electrodermal testing in the diagnosis of allergies. [Europe PMC](https://europepmc.org/article/MED/9430327)。収載要旨を確認。
-2. 〔要旨〕Lewith GT et al. (2001), Is electrodermal testing as effective as skin prick tests for diagnosing allergies? A double blind, randomised block design study. [Europe PMC](https://europepmc.org/article/MED/11159567)。収載要旨を確認。
+2. 〔原著本文〕G. T. Lewithら（2001）、[Is electrodermal testing as effective as skin prick tests for diagnosing allergies?](https://europepmc.org/articles/PMC26588?pdf=render)。図2と表1。プリック試験の群分けと、手順に沿った774回と810回の試料別の判定を確認。
 3. 〔要旨〕Semizzi M et al. (2002), A double-blind, placebo-controlled study on the diagnostic accuracy of an electrodermal test in allergic subjects. [Europe PMC](https://europepmc.org/article/MED/12047441)。収載要旨を確認。
 4. 〔二次資料〕S. Barrett、Quackwatch（2018年）、[Quack “Electrodiagnostic” Devices](https://quackwatch.org/related/electro/)。Vega検査への評価と英国・イタリアの二重盲検試験についての記述を確認。
+
+5. 〔公的総括資料〕NICE（2011）、[Food allergy in under 19s, CG116](https://www.nice.org.uk/guidance/cg116/chapter/Recommendations)。勧告1.1.18で対象となる年齢と検査を確認。
 
 ## 留保・未確認事項（Limitations）
 
 試験ごとに機器や対象、比較の基準が違う。一般の皮膚電気活動の測定に結論を広げない。
+
+## 再評価履歴（Review History）
+
+- 2026-12-29 2001年の原著表1まで確認し、被験者数と試料別の延べ検査数を区別。対象の異なる英国の指針を併記した。[2][5]
+
+## 判断の変化（Evidence）
+
+- 当初: 患者に使う試料がアレルゲンかどうかを区別できたと報告された。[1]
+- 転機: 陽性群と陰性群を分けた試験では、どちらの群でも猫のふけや蒸留水に似た割合の陽性判定が出た。[2]
+- 現在: 患者の識別に使えるとは示されず、英国では19歳未満の食物アレルギー診断の指針にも使わないよう記載がある。[2][5]
+- 照合: 問いの違い｜患者を集めて試料を区別できるかと、検査で患者を区別できるかでは比較対象が違う。[1][2]
+- 照合: 根拠の重なり｜解説のうち英国の検査結果に関する記述は、同じ盲検試験に基づく。[2][4]

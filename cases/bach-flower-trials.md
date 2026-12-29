@@ -24,7 +24,7 @@
 
 ## 誤認の原因構造（Cause Analysis）
 
-時間とともに評価が良くなったことだけでは、使った製品の作用と、支援を受けたり期待を抱いたりした影響を区別できない。
+時間とともに評価が良くなったことだけでは、使った製品の作用と、支援を受けたり期待を抱いたりした影響を区別できない。[1][3][4]
 
 2009年の総説で有効性を比べた無作為化試験は、試験を控えた学生の不安を扱う3件と、子どもの注意欠如・多動症を扱う1件だった。有害事象を調べるために加えた観察研究2件を含む計6件のうち、著者らは5件を偏りが入りやすい研究と評価した。[1]
 
@@ -37,6 +37,8 @@
 ## 社会的影響（Impact）
 
 2009年のレビューは試験不安なども含む4試験の証拠の弱さを指摘した。2010年にエルンストが集めた7試験のうち、偽薬を用いた6試験でも優越性は示されなかった。[1][3]
+
+二つの総説はどれだけ違う資料を読んでいるのか。2009年の表3に載る有効性の4試験は、すべて2010年の表1にも載っている。後者で加わるのは出産、手術、学生のストレスを扱った3試験で、出産の試験は偽薬を使っていない。二つの総説の件数を足すと4試験を二重に数えてしまう。[1][3]
 
 ## 現在の評価（Current Assessment）
 
@@ -54,10 +56,12 @@
 
 1. 〔総説・論評本文〕Thaler K et al. (2009), Bach Flower Remedies for psychological problems and pain: a systematic review. [公開本文](https://europepmc.org/articles/PMC2695424) / [書誌・要旨](https://europepmc.org/article/MED/19470153)。有効性と有害事象に関する選定の違い、研究数と偏りの評価を確認。
 2. 〔要旨〕Pintov S et al. (2005), Bach flower remedies used for attention deficit hyperactivity disorder in children--a prospective double blind controlled study. [Europe PMC](https://europepmc.org/article/MED/16257245)。収載要旨を確認。
-3. 〔要旨〕Ernst E. (2010), Bach flower remedies: a systematic review of randomised clinical trials. [Europe PMC](https://europepmc.org/article/MED/20734279)。収載要旨を確認。
+3. 〔総説・論評本文〕E. Ernst（2010）、[Bach flower remedies: a systematic review of randomised clinical trials](https://smw.ch/index.php/smw/article/download/1167/1218)。表1の比較群と文献17〜23を確認。DOI 10.4414/smw.2010.13079。
 4. 〔要旨〕Kokalj Ladan M. (2026), Bach flower remedies and the discrepancy between randomized controlled trials and patient-perspectives: A critical review. [Europe PMC](https://europepmc.org/article/MED/43051381)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
+
+2009年の総説はアームストロングらの試験を表3では2001年とするが、末尾の文献18では1999年とする。両総説の文献18で著者名、表題、誌名、巻と頁が対応するため、同じ試験と判断した。[1][3]
 
 2026年の論評は系統的レビューではない。体験が生まれる心理的な経路を個別に証明したわけではない。
 
@@ -65,3 +69,12 @@
 
 - 2026-12-29 2009年のレビューで、有効性の比較に含めた4試験と、有害事象の確認用に加わった2件の観察研究を区別した。[1]
 - 2026-12-29 2009年のレビュー本文で四つの試験の対象と地域を確認し、米国の試験全体と事後に選んだ39人の結果を分けた。[1][2]
+- 2026-12-29 2010年の総説本文を開き、二つの総説の対象試験を照合。表と文献表で年が違う試験を含め、重なる4試験を区別した。[1][3]
+
+## 判断の変化（Evidence）
+
+- 当初: 気持ちが楽になったという体験があり、試験不安や子どもの行動について比較試験が行われた。[1][4]
+- 転機: 子どもの行動は両群で改善し、より広く選ばれた試験でも偽薬に対する優越性は示されなかった。[2][3]
+- 現在: 本人が感じた変化と製品自体の作用を区別する。期待などの説明も検証が必要な仮説である。[3][4]
+- 照合: 根拠の重なり｜2009年の有効性の4試験が2010年の7試験に含まれる。各表と文献番号を照合した。[1][3]
+- 照合: 根拠の重なり｜2005年に子どもを対象としたピントフらの試験は2010年の文献20として採用されている。[2][3]

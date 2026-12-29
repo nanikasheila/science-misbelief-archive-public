@@ -105,7 +105,7 @@ const sources=[
   ['www.asha.org',/^\/policy\/ps\d{4}-\d{5}\/$/],
   ['www.endocrine.org',/^\/patient-engagement\/endocrine-library\/[a-z-]+$/],
   ['www.psychologicalscience.org',/^\/news\/releases\/[a-z0-9-]+\.html$/],
-  ['www.fda.gov',/^\/(?:files\/about%20fda\/published\/[\w-]+\.pdf|about-fda\/fda-history-exhibits\/[a-z-]+|cosmetics\/cosmetic-ingredients\/[a-z-]+|media\/\d+\/download)$/],
+  ['www.fda.gov',/^\/(?:regulatory-information\/search-fda-guidance-documents\/cpg-sec-370100-cytotoxic-testing-allergic-diseases|files\/about%20fda\/published\/[\w-]+\.pdf|about-fda\/fda-history-exhibits\/[a-z-]+|cosmetics\/cosmetic-ingredients\/[a-z-]+|media\/\d+\/download)$/],
   ['www-pub.iaea.org',/^\/MTCD\/[Pp]ublications\/PDF\/[\w-]+\.pdf$/],
   ['pub.iaea.org',/^\/MTCD\/Publications\/PDF\/(?:[\w-]|%20)+\.pdf$/],
   ['www.imo.org',/^\/en\/(?:OurWork\/Environment\/Pages|ourwork\/environment\/pages)\/[a-zA-Z-]+\.aspx$/],
@@ -132,7 +132,11 @@ const sources=[
   ['www.unscear.org',/^\/unscear\/en\/areas-of-work\/[a-z-]+\.html$/],
   ['www.hse.gov.uk',/^\/comah\/sragtech\/case\w+\.htm$/],
   ['weather.metoffice.gov.uk',/^\/learn-about\/weather\/case-studies\/[a-z-]+$/],
-  ['www.nice.org.uk',/^\/guidance\/ta\d+$/],
+  ['www.aafp.org',/^\/afp\/2018\/1015\/p525$/],
+  ['www.aor.org.uk',/^\/home\/about-us\/what-is-reflexology\/$/],
+  ['njl-admin.nihr.ac.uk',/^\/document\/download\/2004189$/],
+  ['smw.ch',/^\/index\.php\/smw\/article\/download\/1167\/1218$/],
+  ['www.nice.org.uk',/^\/guidance\/(?:ta\d+|cg116\/chapter\/Recommendations)$/],
   ['www.griffith.ox.ac.uk',/^\/discoveringTut\/journals-and-diaries\/season-\d+\/(?:diary|mace|journal)\.html$/],
   ['www.newtonproject.ox.ac.uk',/^\/view\/texts\/normalized\/NATP\d+$/],
   ['www.icheme.org',/^\/media\/\d+\/[a-z-]+\.pdf$/],
@@ -346,6 +350,7 @@ async function inspect(url,request,required) {
     url.startsWith('https://iopscience.iop.org/article/')||url.startsWith('https://www.cambridge.org/core/services/')||
     ['https://iiif.wellcomecollection.org/pdf/','https://articles.adsabs.harvard.edu/pdf/',
     'https://www.fsc.go.jp/fsciis/','https://publikationen.bibliothek.kit.edu/',
+    'https://smw.ch/index.php/smw/article/download/','https://njl-admin.nihr.ac.uk/document/download/',
     'https://edepot.wur.nl/'].some(prefix=>url.startsWith(prefix));
   const xls=url.startsWith('https://www.mhlw.go.jp/')&&url.endsWith('.xls');
   const sheet=xls||(url.startsWith('https://files.ontario.ca/')&&url.endsWith('.xlsx'));

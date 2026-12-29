@@ -781,6 +781,22 @@ test('scanned archival publications must actually have a PDF header',async()=>{
   }
 });
 
+test('clinical guidance and original reviews use their verified pages or documents',()=>{
+  for(const url of ['https://www.aafp.org/afp/2018/1015/p525',
+    'https://www.aor.org.uk/home/about-us/what-is-reflexology/',
+    'https://www.nice.org.uk/guidance/cg116/chapter/Recommendations',
+    'https://njl-admin.nihr.ac.uk/document/download/2004189',
+    'https://smw.ch/index.php/smw/article/download/1167/1218',
+    'https://www.fda.gov/regulatory-information/search-fda-guidance-documents/cpg-sec-370100-cytotoxic-testing-allergic-diseases']) {
+    assert.equal(reportURL(url),url);
+    assert.equal(reportURL(url+'?file=other'),'');
+    assert.equal(reportURL(url+'/download'),'');
+  }
+  // A different trial is listed alongside the NIHR eczema review in Crossref.
+  assert.equal(reportURL('https://njl-admin.nihr.ac.uk/document/download/2014644'),'');
+  assert.equal(reportURL('https://smw.ch/index.php/smw/article/download/1167/1217'),'');
+});
+
 test('early astronomy papers and the cited edition of Stellar Atmospheres stay in scope',()=>{
   const scan='https://archive.org/download/in.ernet.dli.2015.212833/2015.212833.Stellar-Atmospheres.pdf';
   assert.equal(reportURL(scan),'https://archive.org/metadata/in.ernet.dli.2015.212833');
