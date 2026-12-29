@@ -327,6 +327,7 @@ test('additional archive and research URLs follow tightly scoped path and query 
   for(const path of ['www.gutenberg.org/cache/epub/1234/pg1234.txt','www.gutenberg.org/files/123/123-h/123-h.htm',
     'www.povertyactionlab.org/sites/default/files/research-paper/33%20Textbooks%20Kenya.pdf',
     'www.osti.gov/biblio/5716119','www.povertyactionlab.org/evaluation/textbooks-and-test-scores-kenya',
+    'www.eso.org/public/news/eso2208-eht-mw/','opentextbc.ca/physicalgeology2ed/chapter/10-3-geological-renaissance-of-the-mid-20th-century/',
     'www.nasa.gov/history/a-new-discovery/','www.bpo.gr.jp/?p=11824&meta_key=2023']) {
     const url='https://'+path;
     assert.equal(reportURL(url),url);

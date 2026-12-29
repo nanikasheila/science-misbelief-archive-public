@@ -11,7 +11,7 @@
 - 関連地域: CL[2], US[2]
 - 年表: 2002 恒星S2の最接近を観測[1][2] | 2008 28個の星の軌道を検討[3] | 2022 中心天体の影の画像を公表[4]
 - 検証状態: 出典確認済み
-- 最終確認日: 2026-12-25
+- 最終確認日: 2026-12-29
 
 ## 概要（Overview）
 
@@ -28,6 +28,8 @@
 ## 反証と終息（Refutation）
 
 2002年に恒星S2が中心に接近した。2008年公開の研究は一周を追えたS2を含む28個の星の軌道を調べ、一点に集中した質量でよく説明できるとした。[1][2][3]
+
+ただし、小さな天体が周りにまったくないとまでは言えない。S2が中心に最も近づく距離と最も遠ざかる距離の間に広がる質量には、当時のデータから上限を付けた。中心の質量に対する比の99％上限は、2002年のS2の観測を含めると6.6％、除くと5.8％だった。[3]
 
 ## 社会的影響（Impact）
 
@@ -49,9 +51,13 @@
 
 1. 〔機関解説〕スウェーデン王立科学アカデミー物理学賞委員会（2020年）、[Theoretical foundation for black holes and the supermassive compact object at the Galactic Centre（PDF）](https://www.nobelprize.org/uploads/2020/10/advanced-physicsprize2020.pdf)。星の集団と単一の天体に対する軌道の違い、S2の観測、図8・9に対応する記述を確認。
 2. 〔原資料〕欧州南天天文台（2002年10月16日）、[Surfing a Black Hole](https://www.eso.org/public/news/eso0226/)。観測発表でチリとハワイでの追跡、2002年の接近と他の候補の検討を確認。
-3. 〔要旨〕Gillessen S ほか（2008年公開）、[Monitoring stellar orbits around the Massive Black Hole in the Galactic Center](https://arxiv.org/abs/0810.4674)。arXiv要旨で16年間の観測、軌道を定めた恒星数、S2の一周と質量分布の結果を確認。
-4. 〔原資料〕欧州南天天文台（2022年5月12日）、[Astronomers reveal first image of the black hole at the heart of our galaxy](https://www.eso.org/public/news/eso2208/)。共同観測の発表で観測年、公表日、中心の影と周りの光、理論との比較を確認。
+3. 〔原著本文〕Gillessen S ほか（2008年公開）、[Monitoring stellar orbits around the Massive Black Hole in the Galactic Center](https://arxiv.org/pdf/0810.4674)（[書誌・要旨](https://arxiv.org/abs/0810.4674)）。16年間の観測、軌道を求めた28個の恒星、6.3節の表6・式16〜17とその後の上限の説明を確認。
+4. 〔原資料〕欧州南天天文台（2022年5月12日）、[Astronomers reveal first image of the black hole at the heart of our galaxy](https://www.eso.org/public/news/eso2208-eht-mw/)。共同観測の発表で観測年、公表日、中心の影と周りの光、理論との比較を確認。
 
 ## 留保・未確認事項（Limitations）
 
-画像に写るのは周囲のガスが放つ光で、ブラックホールの内部ではない。画像のもとになった観測は2017年である。[4]
+画像に写るのは周囲のガスが放つ光で、ブラックホールの内部ではない。画像のもとになった観測は2017年である。[4] 2008年の上限はその時点の観測と仮定による。論文では質量分布のモデルの違いによる不確かさをこの上限の計算に含めていない。[3]
+
+## 再評価履歴（Review History）
+
+- 2026-12-29 中心以外に広がる質量を制約した範囲と、2002年の観測を含めるかで変わる上限を追記。2022年の画像公表資料を移転先で再確認した。[3][4]

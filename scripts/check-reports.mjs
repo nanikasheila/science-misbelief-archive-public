@@ -46,7 +46,7 @@ const paths=new Map([
   ['ntrs.nasa.gov',/^\/citations\/\d+$/],
   ['astrobiology.nasa.gov',/^\/news\/[a-z0-9-]+\/$/],
   ['curator.jsc.nasa.gov',/^\/antmet\/mmc\/[a-z0-9]+\.pdf$/],
-  ['www.eso.org',/^\/public\/news\/eso\d+\/$/],
+  ['www.eso.org',/^\/public\/news\/eso\d+(?:-[a-z0-9-]+)?\/$/],
   ['www.esa.int',/^\/(?:media-advisories\/news-media\/media\/media-advisories|articles\/about-us\/directorates\/(?:science\/[a-z-]+|earth-observation-programmes))\/[a-z0-9-]+$/],
   ['oceanservice.noaa.gov',/^\/(?:education\/tutorial_tides|facts)\/\w+\.html$/],
   ['nvlpubs.nist.gov',/^\/nistpubs\/(?:ir\/\d{4}|Legacy\/IR)\/[\w.-]+\.pdf$/],
@@ -54,6 +54,7 @@ const paths=new Map([
   ['www.epa.gov',/^\/[a-z0-9-]+\//],
   ['www.eea.europa.eu',/^\/(?:en\/analysis\/)?publications\//],
   ['plato.stanford.edu',/^\/entries\/[a-z0-9-]+\/?$/],
+  ['opentextbc.ca',/^\/physicalgeology2ed\/chapter\/[a-z0-9-]+\/$/],
   ['mathshistory.st-andrews.ac.uk',/^\/(?:Biographies|HistTopics)\//],
   ['arxiv.org',/^\/(?:abs|html|pdf)\/(?:\d{4}\.\d{4,5}|[a-z.-]+\/\d{7})(?:v\d+)?(?:\.pdf)?\/?$/i]
 ]);
