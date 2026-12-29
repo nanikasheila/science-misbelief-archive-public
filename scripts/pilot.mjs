@@ -5,6 +5,7 @@ import {loadArchive,readInput} from './archive.mjs';
 import {scopes,topics} from './comparison.mjs';
 import {subjectNames} from './presentation.mjs';
 import {coverage} from './coverage.mjs';
+import {readBeyondAbstract} from './review.mjs';
 import {readTable} from './identifier-table.mjs';
 
 const root=path.resolve(fileURLToPath(new URL('..',import.meta.url)));
@@ -102,16 +103,33 @@ export function priorityReview(archive,records,reviews) {
     if(v.additional.some((_,i)=>!cited.has(r.urls.length+i+1))) throw new Error('追加資料が未引用です '+r.id);
     return {r,v,urls,scopes,links};
   });
+  // Follow the actual article by candidate ID. The pilot's original bibliography
+  // and decision remain a dated record and don't count towards today's coverage.
+  const items=ranks.filter(r=>published.has(r.id)).map(({id})=>{
+    const c=published.get(id);
+    const relations=[...new Set((c.evidence?.checks??[]).map(check=>check.relation))];
+    return {id,slug:c.slug,references:c.references.length,beyondAbstract:readBeyondAbstract(c.references),relations};
+  });
+  const priority={total:ranks.length,published:items.length,
+    multipleBeyondAbstract:items.filter(r=>r.beyondAbstract>=2).length,
+    withEvidence:items.filter(r=>r.relations.length).length,
+    withIndependentObservation:items.filter(r=>r.relations.includes('独立した観測')).length,items};
   const count=decision=>rows.filter(({v})=>v.decision===decision).length;
   const total=rows.reduce((n,{v})=>n+v.additional.length,0);
   const lines=['# 優先候補'+rows.length+'件の再調査','',
     '2026年12月29日　[収集方針と結論](after-500.md) ・ [初回調査](collection-pilot.md) ・ [再調査データ](priority-review.json) ・ [出典の確認範囲](comparison.md)','',
-    '**現在の収録先あり　'+rows.filter(({r})=>published.has(r.id)).length+' / '+rows.length+'件**。下の表から各記事へ移動できます。','',
+    '**収録済み　'+priority.published+' / '+priority.total+'件**。'+(items.length?'[現在の出典と照合状況](#収録後の照合)は、記事の更新に合わせて再集計します。':''),'',
     '再調査時点の判定は'+decisions.map(d=>d+' '+count(d)+'件').join('、')+'。追加で参照した資料は延べ'+total+'件。同じ研究の別版も含む。','',
     '「執筆に進める」は根拠を示せる問いとその限界を特定できた候補。「追加確認」は結論を左右する資料や対象の特定が残る候補。判定は[記事の採用](../CONTRIBUTING.md)に先立つ調査時点のもの。掲載先のある記事だけを確認済みの件数に含める。','',
     '| 順 | 調べた問い | 分野と比較軸 | 再調査時の判定 | 収録先 |','| ---: | --- | --- | --- | --- |',
     ...rows.map(({r,v})=>'| '+r.rank+' | ['+r.id+'　'+r.title+'](#'+r.id.toLowerCase()+') | '+r.subject+' × '+r.topic+' | '+v.decision+' | '+
       (published.has(r.id)?articleLink(published.get(r.id)):'未収録')+' |'),''];
+  if(items.length) lines.push('## 収録後の照合','',
+    '収録した'+priority.published+'件のうち、要旨・書誌より先を2資料以上で確認したのは'+priority.multipleBeyondAbstract+'件。出典同士の関係を記録したのは'+priority.withEvidence+'件、そのうち少なくとも一つの論点を独立した観測で確認したのは'+priority.withIndependentObservation+'件。','',
+    '同じ研究の別の版も出典の項目には含まれる。独立性は記事全体でなく、比較した論点に限る。候補番号のリンクで照合内容を確認できる。','',
+    '| 候補 | 要旨・書誌より先を確認した出典 / 全出典 | 照合した関係 |','| --- | ---: | --- |',
+    ...items.map(({id,slug,beyondAbstract,references,relations})=>'| ['+id+'](https://nanikasheila.github.io/science-misbelief-archive-public/cases/'+slug+'.html'+
+      (relations.length?'#evidence':'')+') | '+beyondAbstract+' / '+references+' | '+(relations.join('、')||'照合の記録なし')+' |'),'');
   for(const {r,v,links} of rows) {
     lines.push('## '+r.id,'','**'+r.title+'**　'+v.decision,'',
       '[初回調査](collection-pilot.md#'+r.id.toLowerCase()+')での確認事項　'+r.next,'',
@@ -123,7 +141,7 @@ export function priorityReview(archive,records,reviews) {
   const reviewed=rows.filter(({v})=>v.decision==='執筆に進める').map(({r,v,urls,scopes})=>
     ({...r,urls,scopes,findings:v.findings,boundary:v.boundary}));
   const ready=reviewed.filter(r=>!published.has(r.id));
-  return {markdown:lines.join('\n'),ready,reviewed};
+  return {markdown:lines.join('\n'),ready,reviewed,priority};
 }
 
 // A shell redirect truncates a tracked report before the input is validated.
@@ -178,7 +196,7 @@ export function writePilotReports(directory,archive,records,reviews) {
 // confirmed link is explicit even when the title or the main source changed.
 export function pilotQueue(archive,records,reviews,table) {
   const {published,category}=indexPilot(archive,records);
-  const {ready}=priorityReview(archive,records,reviews);
+  const {ready,priority}=priorityReview(archive,records,reviews);
   const pending=new Map(ready.map(r=>[r.id,r]));
   const review=new Map(reviews.map(r=>[r.id,r]));
   const unresolved=records.filter(r=>!published.has(r.id)&&r.decision!=='既存記事の補強').map(r=>{
@@ -206,7 +224,7 @@ export function pilotQueue(archive,records,reviews,table) {
     (a.categoryCount??Infinity)-(b.categoryCount??Infinity)||a.pairCount-b.pairCount||a.id.localeCompare(b.id,'en'));
   return {total:records.length,coveredPairs,counts:Object.fromEntries(Object.entries(stages).map(([k,v])=>[k,v.length])),
     order:'未再調査は未収録の分野と比較軸、科学史の再評価、調査の起点とした分類の少なさ、組み合わせの少なさの順。採否は資料を読んで判断します。',
-    ...stages};
+    ...stages,priority};
 }
 
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)) {

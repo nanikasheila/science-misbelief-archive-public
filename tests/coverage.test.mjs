@@ -127,13 +127,38 @@ test('候補の調査時点の判定と収録後の状態を分け、記事の�
   assert(!searchData([doc])[doc.slug].text.includes(doc.meta['追加収録']));
   const q=pilotQueue(archive,records,reviews);
   assert(q.published.some(r=>r.id==='R01'&&r.slug===doc.slug));
+  assert.equal(q.priority.total,reviews.length);
+  assert.equal(q.priority.published,q.published.filter(c=>reviews.some(r=>r.id===c.id)).length);
   assert.equal(Object.values(q.counts).reduce((x,y)=>x+y),records.length);
   assert.equal(new Set(Object.keys(q.counts).flatMap(k=>q[k].map(r=>r.id))).size,records.length);
   const variant=candidate=>({...archive,cases:archive.cases.map(c=>c===doc?
     {...c,title:records.find(r=>r.id==='R01').title,intake:{...c.intake,candidate}}:c)});
   const unmatched=pilotQueue(variant(null),records,reviews);
   assert(unmatched.ready.some(r=>r.id==='R01'&&r.checkExisting.includes(doc.slug)));
+  assert.equal(unmatched.priority.published,q.priority.published-1);
+  assert(!unmatched.priority.items.some(r=>r.id==='R01'));
   assert.throws(()=>pilotQueue(variant('Z99'),records,reviews),/候補ID/);
+});
+
+test('優先候補の根拠は現在の記事から数え、一つの論点の独立性を記事全体に広げない',()=>{
+  const records=JSON.parse(readInput(root,'docs/collection-pilot.json'));
+  const reviews=JSON.parse(readInput(root,'docs/priority-review.json'));
+  const archive=loadArchive(root);
+  const doc=archive.cases.find(c=>c.intake?.candidate==='R01');
+  function changed(updates) {
+    const cases=archive.cases.map(c=>c===doc?{...c,...updates}:c);
+    return priorityReview({...archive,cases},records,reviews);
+  }
+  const {priority:a,markdown}=changed({references:[{scope:'要旨'},{scope:'書誌のみ'}],evidence:null});
+  const before=a.items.find(c=>c.id==='R01');
+  assert.equal(before.beyondAbstract,0);
+  assert.deepEqual(before.relations,[]);
+  assert(!markdown.includes(doc.slug+'.html#evidence'));
+  const {priority:b}=changed({references:[{scope:'原著本文'},{scope:'原資料'}],
+    evidence:{checks:[{relation:'独立した観測'},{relation:'独立した観測'},{relation:'根拠の重なり'}]}});
+  assert.deepEqual(b.items.find(c=>c.id==='R01').relations,['独立した観測','根拠の重なり']);
+  for(const key of ['multipleBeyondAbstract','withEvidence','withIndependentObservation'])
+    assert.equal(b[key],a[key]+1);
 });
 
 test('収録回は任意。重複・日付の前後・未検証候補への誤記を検知する',()=>{

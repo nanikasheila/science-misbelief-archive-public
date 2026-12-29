@@ -2,7 +2,7 @@
 
 2026年12月29日　[収集方針と結論](after-500.md) ・ [初回調査](collection-pilot.md) ・ [再調査データ](priority-review.json) ・ [出典の確認範囲](comparison.md)
 
-**現在の収録先あり　20 / 20件**。下の表から各記事へ移動できます。
+**収録済み　20 / 20件**。[現在の出典と照合状況](#収録後の照合)は、記事の更新に合わせて再集計します。
 
 再調査時点の判定は執筆に進める 16件、追加確認 4件、既存記事で扱う 0件。追加で参照した資料は延べ31件。同じ研究の別版も含む。
 
@@ -30,6 +30,35 @@
 | 18 | [D17　貝殻の硬さを測れば何のために進化したかまで分かるか](#d17) | 生物・地球 × 検証可能な予測 | 執筆に進める | [オウムガイの殻の硬さから、進化した理由まで分かるか](../cases/nautilus-shell-adaptation.md) |
 | 19 | [H04　ヴィンランド地図が偽作でも北欧人の北米到達を示す証拠は残るか](#h04) | 考古・歴史 × 資料の真正性 | 執筆に進める | [ヴィンランド地図が偽物でも、北欧人の北米到達は確かめられるか](../cases/vinland-map-ink.md) |
 | 20 | [D20　縁起のよい日に出産が集中するのはどんな場合か](#d20) | 医学・健康 × 相関と因果 | 追加確認 | [縁起のよい日の出産——希望した人と、その日に生まれた人数](../cases/auspicious-birth-dates.md) |
+
+## 収録後の照合
+
+収録した20件のうち、要旨・書誌より先を2資料以上で確認したのは20件。出典同士の関係を記録したのは20件、そのうち少なくとも一つの論点を独立した観測で確認したのは2件。
+
+同じ研究の別の版も出典の項目には含まれる。独立性は記事全体でなく、比較した論点に限る。候補番号のリンクで照合内容を確認できる。
+
+| 候補 | 要旨・書誌より先を確認した出典 / 全出典 | 照合した関係 |
+| --- | ---: | --- |
+| [D01](https://nanikasheila.github.io/science-misbelief-archive-public/cases/sewage-sludge-plastic.html#evidence) | 2 / 3 | 独立した観測、問いの違い |
+| [J03](https://nanikasheila.github.io/science-misbelief-archive-public/cases/tohoku-tsunami-warning.html#evidence) | 6 / 6 | 根拠の重なり、問いの違い |
+| [E10](https://nanikasheila.github.io/science-misbelief-archive-public/cases/sri-lanka-training-grants.html#evidence) | 2 / 3 | 根拠の重なり |
+| [D13](https://nanikasheila.github.io/science-misbelief-archive-public/cases/neuroscience-correction-review.html#evidence) | 3 / 3 | 史料の照合、問いの違い |
+| [H02](https://nanikasheila.github.io/science-misbelief-archive-public/cases/norse-greenland-abandonment.html#evidence) | 3 / 3 | 問いの違い |
+| [D02](https://nanikasheila.github.io/science-misbelief-archive-public/cases/kabwe-blood-lead.html#evidence) | 5 / 7 | 史料の照合、根拠の重なり、問いの違い |
+| [J02](https://nanikasheila.github.io/science-misbelief-archive-public/cases/construction-orders-double-count.html#evidence) | 5 / 5 | 問いの違い、史料の照合 |
+| [A06](https://nanikasheila.github.io/science-misbelief-archive-public/cases/llm-judge-order.html#evidence) | 2 / 2 | 問いの違い |
+| [D10](https://nanikasheila.github.io/science-misbelief-archive-public/cases/smart-drugs-poll.html#evidence) | 6 / 8 | 根拠の重なり、問いの違い |
+| [R01](https://nanikasheila.github.io/science-misbelief-archive-public/cases/altamira-cave-art.html#evidence) | 6 / 7 | 史料の照合、問いの違い |
+| [D05](https://nanikasheila.github.io/science-misbelief-archive-public/cases/reindeer-cesium-seasons.html#evidence) | 3 / 7 | 独立性を保留、問いの違い |
+| [Q05](https://nanikasheila.github.io/science-misbelief-archive-public/cases/texas-city-warning.html#evidence) | 5 / 5 | 史料の照合、問いの違い、根拠の重なり |
+| [D08](https://nanikasheila.github.io/science-misbelief-archive-public/cases/citrate-plastic-binding.html#evidence) | 2 / 4 | 根拠の重なり |
+| [E07](https://nanikasheila.github.io/science-misbelief-archive-public/cases/nyc-summer-jobs.html#evidence) | 2 / 3 | 根拠の重なり、史料の照合 |
+| [J11](https://nanikasheila.github.io/science-misbelief-archive-public/cases/smon-clioquinol.html#evidence) | 7 / 8 | 問いの違い、史料の照合 |
+| [D03](https://nanikasheila.github.io/science-misbelief-archive-public/cases/weathered-tailings-lead.html#evidence) | 3 / 3 | 問いの違い |
+| [A03](https://nanikasheila.github.io/science-misbelief-archive-public/cases/horse-image-watermark.html#evidence) | 3 / 3 | 独立した観測、問いの違い |
+| [D17](https://nanikasheila.github.io/science-misbelief-archive-public/cases/nautilus-shell-adaptation.html#evidence) | 2 / 4 | 問いの違い |
+| [H04](https://nanikasheila.github.io/science-misbelief-archive-public/cases/vinland-map-ink.html#evidence) | 4 / 7 | 根拠の重なり、別の方法、問いの違い |
+| [D20](https://nanikasheila.github.io/science-misbelief-archive-public/cases/auspicious-birth-dates.html#evidence) | 2 / 5 | 別の方法、問いの違い |
 
 ## D01
 
