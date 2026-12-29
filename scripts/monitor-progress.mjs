@@ -34,10 +34,10 @@ function project(row) {
 
 function checked(provider,ids,rows) {
   if(!Array.isArray(rows)||!rows.length||rows.length>ids.length*2||
-    (provider==='crossref'&&rows.length!==1)||rows.some(r=>r?.provider!==provider)) return;
+    (provider!=='europepmc'&&rows.length!==1)||rows.some(r=>r?.provider!==provider)) return;
   const data=rows.map(project);
   if(data.some(r=>!r||!recordKeys(r).some(k=>ids.includes(k)))) return;
-  // Europe PMC need not index every DOI. Crossref is checked separately.
+  // Europe PMC need not index every DOI. The DOI registry is checked separately.
   // Missing PubMed and PMC identifiers should be tried again on resumption.
   const keys=new Set(data.flatMap(recordKeys));
   if(ids.every(k=>(provider==='europepmc'&&k.startsWith('doi:'))||keys.has(k))) return data;

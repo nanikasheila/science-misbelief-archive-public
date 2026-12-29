@@ -4,7 +4,7 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {copyFileSync,mkdirSync,mkdtempSync,readFileSync,readdirSync,rmSync,symlinkSync,writeFileSync} from 'node:fs';
 import {openProgress} from '../scripts/monitor-progress.mjs';
-import {monitor} from '../scripts/literature.mjs';
+import {monitor,readJSON} from '../scripts/literature.mjs';
 import {research} from '../scripts/research.mjs';
 
 function temporary(t) {
@@ -17,6 +17,85 @@ const inputs=(slug,n=1)=>[{slug,references:[paper,notice].map((id,i)=>({
   number:n+i,urls:['https://doi.org/'+id]
 }))}];
 const pause=async()=>{};
+const dataCite='https://api.datacite.org/dois/';
+const missing=()=>{throw Object.assign(new Error('HTTP 404'),{status:404});};
+function edition(doi,relatedIdentifiers=[]) {
+  return {data:{type:'dois',id:doi,attributes:{doi,state:'findable',titles:[{title:'Digital edition'}],
+    url:'https://example.org/never-fetch',relatedIdentifiers}}};
+}
+const catalogue=(...ids)=>[{slug:'history',references:ids.map((doi,i)=>({number:i+1,urls:['https://doi.org/'+doi]}))}];
+const noMED={resultList:{result:[]}};
+
+test('DataCite fills Crossref 404s, saves its own record, and reconnects renumbered sources',async t=>{
+  const dir=temporary(t),requests=[];
+  const run=(ids)=>monitor(catalogue(...ids),{pause,progress:openProgress(dir,'books'),
+    request:url=>readJSON(url,{pause,request:async (u,{redirect})=>{
+      requests.push(u.href);
+      assert.equal(redirect,'error');
+      if(u.host==='www.ebi.ac.uk') return Response.json(noMED);
+      if(u.host==='api.crossref.org') return new Response(null,{status:404});
+      const id=u.href.slice(dataCite.length);
+      return Response.json(edition(id,[{relatedIdentifierType:'DOI',
+        relationType:id===paper?'IsPreviousVersionOf':'IsNewVersionOf',relatedIdentifier:id===paper?notice:paper},
+        {relatedIdentifierType:'DOI',relationType:'Cites',relatedIdentifier:'10.5678/not-a-version'},
+        {relatedIdentifierType:'URL',relationType:'IsNewVersionOf',relatedIdentifier:'https://example.org/not-a-doi'}]));
+    }})});
+  const first=await run([paper,notice]);
+  assert.deepEqual(first.errors,[]);
+  assert.equal(first.counts.matchedIdentifiers,2);
+  assert.deepEqual(first.matched.map(r=>r.providers),[['datacite'],['datacite']]);
+  assert.deepEqual(first.alerts.map(a=>[a.number,a.links[0].relation,a.links[0].citedAs,a.review]),
+    [[2,'issued',[1],false],[1,'received',[2],false]]);
+  assert.deepEqual(requests.slice(1),[notice,paper].flatMap(id=>['https://api.crossref.org/works/'+id,dataCite+id]));
+  requests.length=0;
+  const resumed=await run([notice,paper]);
+  assert.equal(resumed.checkpoint.reused,2);
+  assert(requests.every(u=>new URL(u).host==='www.ebi.ac.uk'));
+  assert.deepEqual(resumed.alerts.map(a=>a.number),[1,2]);
+});
+
+test('Only an actual 404 may switch registries. Failures stay attributed to the failing registry',async()=>{
+  for(const problem of [()=>{throw new Error('offline');},()=>{throw new Error('HTTP 404');},
+    ()=>{throw Object.assign(new Error('HTTP 503'),{status:503});},()=>({message:{DOI:notice}})]) {
+    let switched=false;
+    const result=await monitor(catalogue(paper),{pause,request:async url=>{
+      if(url.includes('ebi.ac.uk')) return noMED;
+      if(url.startsWith(dataCite)) switched=true;
+      return problem();
+    }});
+    assert.equal(switched,false);
+    assert.equal(result.errors[0].provider,'crossref');
+  }
+  for(const data of [undefined,edition(notice).data,{...edition(paper).data,id:notice},
+    {...edition(paper).data,attributes:{doi:paper,titles:[]}},
+    {...edition(paper).data,attributes:{...edition(paper).data.attributes,state:'draft'}},
+    edition(paper,[{relatedIdentifierType:'DOI',relationType:'Obsoletes',relatedIdentifier:'bad'}]).data]) {
+    const result=await monitor(catalogue(paper),{pause,request:async url=>
+      url.includes('ebi.ac.uk')?noMED:url.startsWith(dataCite)?{data}:missing()});
+    assert.equal(result.noMatch[0].reason,'request-failed');
+    assert.equal(result.errors[0].provider,'datacite');
+  }
+});
+
+test('A registry change is not a lost correction, and DataCite version changes can be reviewed',async()=>{
+  const check=(reply,previous)=>monitor(catalogue(paper),{pause,previous,request:async url=>
+    url.includes('ebi.ac.uk')?noMED:url.startsWith(dataCite)?reply:reply.message?reply:missing()});
+  const crossref=await check({message:{DOI:paper,title:['Paper'],'updated-by':[{type:'correction',DOI:notice}]}});
+  const other=await check(edition(paper),crossref);
+  assert.equal(crossref.counts.review,1);
+  assert.deepEqual(other.changes,[]);
+  const update=await check(edition(paper,[{relationType:'IsObsoletedBy',relatedIdentifierType:'DOI',relatedIdentifier:notice}]),other);
+  assert.equal(update.alerts[0].review,true);
+  assert.equal(update.changes[0].change,'appeared');
+  assert.deepEqual((await check(edition(paper),update)).changes.map(c=>c.change),['not-seen']);
+});
+
+test('DataCite endpoint accepts individual DOI metadata only',async()=>{
+  for(const url of [dataCite,dataCite+paper+'?x=1',dataCite+paper+'#bad',dataCite+'not-a-doi',
+    dataCite+'10.1234/../search','http://api.datacite.org/dois/'+paper,'https://api.datacite.org/events/'+paper]) {
+    await assert.rejects(readJSON(url,{request:assert.fail}),/unexpected bibliography endpoint/);
+  }
+});
 const europe=()=>({resultList:{result:[{doi:paper,title:'Original',pmid:'2',abstractText:'not retained',
   commentCorrectionList:{commentCorrection:[{source:'MED',type:'Erratum in',id:'3'}]}},
   {doi:notice,title:'Correction',pmid:'3'}]}});

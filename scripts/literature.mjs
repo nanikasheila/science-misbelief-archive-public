@@ -6,6 +6,7 @@ import {japanEndpoint,searchJapan} from './japan.mjs';
 
 const europe='https://www.ebi.ac.uk/europepmc/webservices/rest/search';
 const crossref='https://api.crossref.org/works';
+const datacite='https://api.datacite.org/dois/';
 export const citationRoot='https://api.opencitations.net/index/v2/citations/';
 // Keep the identifier a single, literal OpenCitations query. Exclude lists,
 // filters, encoded slashes and traversal even for invalid publisher metadata.
@@ -80,6 +81,31 @@ export function crossrefRecord(row) {
     doi,url:doi?doiUrl(doi):'',types,notices,hasAbstract:Boolean(row.abstract)};
 }
 
+// Digital editions and datasets may be registered with DataCite. A version
+// link is a review lead, never by itself a correction or a retraction.
+const versionRelations=new Map([
+  ['IsNewVersionOf','issued'],['IsPreviousVersionOf','received'],
+  ['Obsoletes','issued'],['IsObsoletedBy','received']
+]);
+function dataCiteRecord(data,doi) {
+  const attributes=data?.attributes;
+  if(data?.type!=='dois'||cleanDoi(data.id)!==doi||cleanDoi(attributes?.doi)!==doi)
+    throw new Error('DataCite DOI mismatch');
+  const {titles,relatedIdentifiers=[],state}=attributes;
+  const title=Array.isArray(titles)&&titles.find(t=>typeof t?.title==='string'&&clean(t.title))?.title;
+  if(!title||!Array.isArray(relatedIdentifiers)||(state&&state!=='findable'))
+    throw new Error('invalid DataCite response');
+  const notices=[];
+  for(const item of relatedIdentifiers) {
+    const type=item?.relationType,relation=versionRelations.get(type);
+    if(!relation||item.relatedIdentifierType!=='DOI') continue;
+    const target=cleanDoi(item.relatedIdentifier);
+    if(!target) throw new Error('invalid DataCite version DOI');
+    if(target!==doi) notices.push({type,relation,doi:target,reference:''});
+  }
+  return {provider:'datacite',doi,title:clean(title),types:[],notices};
+}
+
 function retryWait(value,attempt) {
   const raw=value?.trim();
   if (!raw) return 3000*2**attempt;
@@ -97,6 +123,8 @@ export async function readMetadata(url,{request=fetch,pause=delay}={},search=tru
        /^[1-9]\d{0,9}(?:,[1-9]\d{0,9}){0,79}$/.test(target.href.slice(pubmedSummary.length))) ||
       (target.origin+target.pathname===idConverter&&target.searchParams.getAll('ids').length===1&&
        /^PMC[1-9]\d{0,9}(?:,PMC[1-9]\d{0,9}){0,24}$/.test(target.searchParams.get('ids'))) ||
+      (target.href.startsWith(datacite)&&String(url)===target.href&&
+       /^10\.\d{4,9}\/[^?#]+$/.test(target.href.slice(datacite.length))) ||
       (target.origin===new URL(crossref).origin&&/^\/works(?:\/10\.\d{4,9}\/[^?#]+)?$/.test(target.pathname))))
     throw new Error('unexpected bibliography endpoint');
   for(let attempt=0;attempt<3;attempt++) {
@@ -112,7 +140,7 @@ export async function readMetadata(url,{request=fetch,pause=delay}={},search=tru
     }
     if (!r.ok) {
       await r.body?.cancel();
-      throw new Error('HTTP '+r.status);
+      throw Object.assign(new Error('HTTP '+r.status),{status:r.status});
     }
     const parts=[];
     let length=0;
@@ -240,7 +268,7 @@ function noticeState(report) {
         uniq(row.types).sort(),
         uniq(row.links.map(n=>JSON.stringify([n.type,n.relation,n.pmid??'',n.doi??'',n.reference??'']))).sort()
       ]);
-      const entry={slug,number,keys,signature};
+      const entry={slug,number,keys,signature,dataCite:Array.isArray(work.providers)&&work.providers.includes('datacite')};
       entries.push(entry);
       for(const key of keys) index.set(key,entry);
     }
@@ -258,8 +286,9 @@ function compareNotices(current,previous) {
   const {index}=noticeState(previous);
   const {entries}=noticeState(current);
   const changes=[];
-  for (const {slug,number,keys,signature} of entries) {
-    const before=uniq(keys.map(k=>index.get(k))).map(row=>row.signature);
+  for (const {slug,number,keys,signature,dataCite} of entries) {
+    // A switch of DOI registry should not look like a withdrawn notice.
+    const before=uniq(keys.map(k=>index.get(k))).filter(row=>row.dataCite===dataCite).map(row=>row.signature);
     if (!before.length||new Set(before).size!==1||signature===before[0]) continue;
     changes.push({slug,number,change:!before[0]?'appeared':!signature?'not-seen':'updated'});
   }
@@ -282,13 +311,14 @@ export async function monitor(cases,{request=readJSON,pause=delay,previous=null,
   const index=sourceIndex(cases);
   const ids=[...index.keys()].filter(k=>/^(pmid|pmcid|doi):/.test(k)).sort();
   const errors=[],rows=[],failed=new Set();
-  async function receive(provider,batch,lookup) {
-    const saved=progress?.load(provider,batch);
+  async function receive(provider,batch,lookup,fallback) {
+    const saved=progress?.load(provider,batch)??(fallback&&progress?.load(fallback.provider,batch));
     if(saved) {rows.push(...saved);return;}
     let records;
     try {
       records=await lookup();
     } catch(e) {
+      if(e?.status===404&&fallback) return receive(fallback.provider,batch,fallback.lookup);
       batch.forEach(k=>failed.add(k));
       errors.push({provider,ids:batch,message:errorText(e)});
       return;
@@ -308,14 +338,17 @@ export async function monitor(cases,{request=readJSON,pause=delay,previous=null,
   }
   const resolvedPMC=await lookupMissingPMC(ids,rows,{request,pause,failed,errors});
   for(const id of ids.filter(k=>k.startsWith('doi:'))) {
+    const doi=id.slice(4);
+    const path=doiLiteral(doi).split('/').map(encodeURIComponent).join('/');
     await receive('crossref',[id],async()=>{
       await pause(1800);
-      const doi=id.slice(4);
-      const path=doiLiteral(doi).split('/').map(encodeURIComponent).join('/');
       const d=await request(crossref+'/'+path);
       if (!d?.message?.DOI||cleanDoi(d.message.DOI)!==doi) throw new Error('DOI mismatch');
       return [crossrefRecord(d.message)];
-    });
+    },{provider:'datacite',lookup:async()=>{
+      const d=await request(datacite+path);
+      return [dataCiteRecord(d?.data,doi)];
+    }});
   }
   const matches=new Map(),alerts=[],versions=[];
   const {records,conflicts}=separateConflicts(rows,index);
@@ -330,7 +363,8 @@ export async function monitor(cases,{request=readJSON,pause=delay,previous=null,
     const idsForRecord=uniq(group.flatMap(recordKeys));
     const linked=idsForRecord.filter(id=>index.has(id));
     if (!linked.length) continue;
-    const record={identifiers:idsForRecord.filter(k=>!k.startsWith('url:')),title:group[0].title,references:[]};
+    const record={identifiers:idsForRecord.filter(k=>!k.startsWith('url:')),title:group[0].title,
+      providers:uniq(group.map(r=>r.provider)),references:[]};
     for(const key of linked) matches.set(key,record);
     const refs=new Map();
     for(const key of linked) for(const r of index.get(key)) {

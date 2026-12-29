@@ -183,6 +183,12 @@ slugを省くと未検証候補を含めた全記事の対象資料を調べる�
 
 BMJ、Nature、Springer（10.1007/BF と8桁の番号を持つ論文とそのPDF）、PLOS、米国経済学会などの[対応する論文ページ](../scripts/identity.mjs)はURLからDOIを抽出する。Europe PMCが正常応答してもPMCIDが見つからないときだけ、[米国立医学図書館のID変換サービス](https://pmc.ncbi.nlm.nih.gov/tools/id-converter-api/)で対応するPMIDを引く。Europe PMCにその番号で再照会し、題名の存在、PMIDと取得できたDOIの整合を確認できた記録を `resolvedPMC` に残す。関連書誌の取得先と照合内容は `matched` にある識別子・出典番号と `errors` を参照。429・503の応答は待機を挟んで最大2回再試行し、20秒を超える待機を求められたときは再試行を見送る。
 
+### 古い刊本やデータのDOI
+
+Crossrefで該当するDOIが見つからないとき（HTTP 404）だけ、同じDOIを[DataCite](https://api.datacite.org/)に照会する。通信障害や番号の不一致があるときは `errors` に残る。`matched[].providers` は一致した情報を返したサービス名。たとえば `node scripts/manage.mjs monitor kepler-solids` で[1596年の刊本](https://doi.org/10.3931/e-rara-445)の登録情報を照合できる。書誌が一致しても、本文で根拠を確かめる作業は別に必要になる。
+
+DataCiteの `IsPreviousVersionOf` と `IsObsoletedBy` は新しい版などへの参照を `received` に、`IsNewVersionOf` と `Obsoletes` は前の版への参照を `issued` に記録する。相手にもDOIがある場合が対象。単なる新版の刊行もあるので、訂正や撤回の有無は元の資料に戻って判断する。関係先のURLを自動で開くことはない。`--baseline` で前回から照合先がCrossrefとDataCiteの間で変わった場合、その書誌は通知の増減を比較しない。
+
 ### 書誌の点検を途中から再開する
 
 ```sh
