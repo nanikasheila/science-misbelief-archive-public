@@ -11,7 +11,7 @@
 - 年表: 2020 音楽と発作の研究を統合[1] | 2023 分析方法による違いを検討[2]
 - 年差: 1→2 報告から再検討
 - 検証状態: 出典確認済み
-- 最終確認日: 2026-12-25
+- 最終確認日: 2026-12-29
 
 ## 概要（Overview）
 
@@ -27,7 +27,9 @@
 
 ## 反証と終息（Refutation）
 
-2023年の分析は8研究207人を対象に、分析の選択を変えた場合も調べた。統合した効果は小さく統計的に明確でなく、一部の研究の影響が大きかった。[2]
+2023年の分析に入った8研究207人のうち、てんかんを扱った研究は6件だった。3件は発作の頻度、3件は発作と発作の間に脳波で見られる異常放電を調べた。残る2件は脳卒中と早産児の痛みを扱っていた。[2]
+
+音楽以外の刺激と比べた統合結果には、統計的に明確な効果がなかった。研究の組み合わせなどを変えて差が出た場合も、てんかん以外の1研究の影響が大きかったと著者らは述べている。[2]
 
 ## 社会的影響（Impact）
 
@@ -48,8 +50,12 @@
 ## 出典（Sources）
 
 1. 〔要旨〕Sesso G, Sicca F (2020), Safe and sound: Meta-analyzing the Mozart effect on epilepsy. [Europe PMC](https://europepmc.org/article/MED/32449680)。収載要旨の該当記述を確認。
-2. 〔要旨〕Oberleiter S, Pietschnig J (2023), Unfounded authority, underpowered studies, and non-transparent reporting perpetuate the Mozart effect myth: a multiverse meta-analysis. [Europe PMC](https://europepmc.org/article/MED/36878928)。収載要旨の該当記述を確認。
+2. 〔総説・論評本文〕Oberleiter S, Pietschnig J (2023), Unfounded authority, underpowered studies, and non-transparent reporting perpetuate the Mozart effect myth: a multiverse meta-analysis. [公開本文](https://pmc.ncbi.nlm.nih.gov/articles/PMC9988829/) / [書誌・要旨](https://europepmc.org/article/MED/36878928)。対象選定の結果、表2、分析条件を変えた検討と考察を確認。
 
 ## 留保・未確認事項（Limitations）
 
-両報の要旨に基づく。個別の治療判断や音楽鑑賞一般の価値は扱っていない。
+2020年の研究は要旨、2023年の分析は本文の対象選定と結果、考察を確認。後者の207人をすべててんかんの研究の参加者として扱うことはできない。個別の治療判断や音楽鑑賞一般の価値は扱っていない。
+
+## 再評価履歴（Review History）
+
+- 2026-12-29 統合対象8研究の内訳を確認。てんかんの6研究で発作と脳波のどちらを調べたか、他の疾患の研究が集計に及ぼした影響を明記した。[2]

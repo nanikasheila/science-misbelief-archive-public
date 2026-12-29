@@ -11,7 +11,7 @@
 - 関連地域: IT[1], ES[1], FR[1]
 - 年表: 2025 血液型の解釈を検討[1] | 2026 論評への応答を掲載[2]
 - 検証状態: 出典確認済み
-- 最終確認日: 2026-12-25
+- 最終確認日: 2026-12-29
 
 ## 概要（Overview）
 
@@ -27,7 +27,7 @@
 
 ## 反証と終息（Refutation）
 
-キアースは、A・B抗原を持つ細菌もあり、古い物品での反応に人の血液以外の説明があると指摘した。単一の由来を調べるには、個人を識別できる別の特徴の比較が要るとした。[1]
+キアースは、A・B抗原を持つ細菌もあり、古い物品での反応に人の血液以外の説明があると指摘した。聖体に関する複数の報告では、抗体が目的の物質だけに反応したかを調べる対照の記載が見当たらないとも述べている。さらに、仮に人の血液と分かっても、単一の由来を調べるには個人を識別できる別の特徴の比較が要るとした。[1]
 
 ## 社会的影響（Impact）
 
@@ -47,9 +47,13 @@
 
 ## 出典（Sources）
 
-1. 〔要旨〕Kearse KP. (2025), The relics of Jesus and Eucharistic miracles: scientific analysis of shared AB blood type. [Europe PMC](https://europepmc.org/article/MED/39520651)。収載要旨を確認。
+1. 〔総説・論評本文〕Kearse KP. (2025), The relics of Jesus and Eucharistic miracles: scientific analysis of shared AB blood type. [公開本文](https://pmc.ncbi.nlm.nih.gov/articles/PMC12491371/) / [書誌・要旨](https://europepmc.org/article/MED/39520651)。A・B抗原の由来、検査の対照の記載、共通の由来を推定する限界を確認。
 2. 〔要旨〕Kearse KP. (2026), Scientific analysis of shared AB blood type among relics and eucharistic miracles: A reply to Franco Serafini's commentary. [Europe PMC](https://europepmc.org/article/MED/40234367)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 
-報道の紹介と反論の要約は同一著者の2報による。元の各報道、セラフィーニの論評、各物品の測定記録の独立確認には至っていない。
+同一著者による論考の本文[1]と応答の要旨[2]を確認。報告に対照の記載がないことと、対照を設けなかったことは区別する。元の各報道、セラフィーニの論評、各物品の測定記録の独立確認には至っていない。
+
+## 再評価履歴（Review History）
+
+- 2026-12-29 著者が挙げた抗原の由来の候補と、対照の記載に関する指摘を本文で確認した。実物での混入の証明と区別した。[1]

@@ -10,7 +10,7 @@
 - 比較の焦点: 催眠中の語りに聞き手の示唆が入り込んでいないか
 - 年表: 2009 文化的背景との関連を報告[1] | 2015 人物を示唆した実験を報告[2]
 - 検証状態: 出典確認済み
-- 最終確認日: 2026-12-25
+- 最終確認日: 2026-12-29
 
 ## 概要（Overview）
 
@@ -34,7 +34,7 @@
 
 ## 現在の評価（Current Assessment）
 
-アンドラーデは、治療の根拠の不足と誤った記憶を植え付ける危険から、この臨床利用を倫理面でも批判した。[3]
+アンドラーデは、根拠の乏しさを患者に伝えずに同意を得ても、十分な説明を受けた上での選択にならないと論じた。誤った記憶を植え付けるおそれも指摘している。[3]
 
 ## 教訓（Lessons）
 
@@ -48,8 +48,12 @@
 
 1. 〔要旨〕Pyun YD, Kim YJ. (2009), Experimental production of past-life memories in hypnosis. [Europe PMC](https://europepmc.org/article/MED/19459088)。収載要旨を確認。
 2. 〔要旨〕Pyun YD. (2015), Creating past-life identity in hypnotic regression. [Europe PMC](https://europepmc.org/article/MED/25978087)。収載要旨を確認。
-3. 〔要旨〕Andrade G. (2017), Is past life regression therapy ethical? [Europe PMC](https://europepmc.org/article/MED/29416831)。収載要旨を確認。
+3. 〔総説・論評本文〕Andrade G. (2017), Is past life regression therapy ethical? [公開本文](https://europepmc.org/articles/PMC5797677) / [書誌・要旨](https://europepmc.org/article/MED/29416831)。臨床利用への批判と、同意の前提となる説明に関する議論を確認。
 
 ## 留保・未確認事項（Limitations）
 
-後者はごく少人数の研究。対象は催眠中の証言とその臨床利用で、宗教上の信念一般を判定しない。
+2015年の実験はごく少人数を対象とした。[2] 倫理面の論考は誤った記憶が生じる頻度を測定した研究ではない。[3] ここで扱うのは催眠中の証言とその臨床利用で、宗教上の信念一般を判定しない。
+
+## 再評価履歴（Review History）
+
+- 2026-12-29 臨床倫理の論考で、本人が同意したことと、根拠の限界について十分な説明を受けていたことの違いを確認した。[3]

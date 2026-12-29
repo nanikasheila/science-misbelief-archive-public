@@ -11,7 +11,7 @@
 - 関連地域: JP[1]
 - 年表: 2018 交通事故の救急搬送を報告[2] | 2019 院外心停止を報告[1]
 - 検証状態: 出典確認済み
-- 最終確認日: 2026-12-25
+- 最終確認日: 2026-12-29
 
 ## 概要（Overview）
 
@@ -27,7 +27,9 @@
 
 ## 反証と終息（Refutation）
 
-満月の148夜を1週間前と1週間後の同じ曜日に当たる296夜と比べると、院外心停止は一夜平均199.7件と198.3件で、相対リスクは1.007、95％信頼区間は0.993〜1.021だった。[1]
+研究で「夜」としたのは午後4時から翌朝8時前まで。満月の148夜に29,552件、1週間前と1週間後の同じ曜日に当たる296夜に58,707件の院外心停止が解析対象となった。[1]
+
+比較日の方が2倍あるため、一夜平均で比べると満月の夜は199.7件、比較日は198.3件だった。相対リスクは1.007、95％信頼区間は0.993〜1.021だった。[1]
 
 ## 社会的影響（Impact）
 
@@ -47,9 +49,13 @@
 
 ## 出典（Sources）
 
-1. 〔要旨〕Sado J et al. (2019), Full Moon and Out-of-Hospital Cardiac Arrest in Japan - Population-Based, Double-Controlled Case Series Analysis. [Europe PMC](https://europepmc.org/article/MED/33693140)。収載要旨を確認。
+1. 〔原著本文〕Sado J et al. (2019), Full Moon and Out-of-Hospital Cardiac Arrest in Japan - Population-Based, Double-Controlled Case Series Analysis. [公開本文](https://europepmc.org/articles/PMC7889489) / [書誌・要旨](https://europepmc.org/article/MED/33693140)。対象期間と除外条件、解析対象数と表1に対応する相対リスクを確認。
 2. 〔要旨〕Onozuka D et al. (2018), Full moon and traffic accident-related emergency ambulance transport: A nationwide case-crossover study. [Europe PMC](https://europepmc.org/article/MED/29990928)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 
 研究期間、統計モデル、対象が異なる。両研究の効果の大きさに統計的な差があるかを直接検定した比較ではない。
+
+## 再評価履歴（Review History）
+
+- 2026-12-29 院外心停止の研究で「夜」とした時間帯と解析対象88,259件の内訳を確認。集計日数の違いと一夜平均を追記した。[1]

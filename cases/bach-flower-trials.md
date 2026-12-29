@@ -11,7 +11,7 @@
 - 年表: 2005 子どもを対象に比較[2] | 2010 無作為化試験7件を総括[3] | 2026 試験と患者の見方の違いを論評[4]
 - 年差: 1→2 報告から再検討
 - 検証状態: 出典確認済み
-- 最終確認日: 2026-12-25
+- 最終確認日: 2026-12-29
 
 ## 概要（Overview）
 
@@ -24,6 +24,8 @@
 ## 誤認の原因構造（Cause Analysis）
 
 時間とともに評価が良くなったことだけでは、使った製品の作用と、支援を受けたり期待を抱いたりした影響を区別できない。
+
+2009年の総説で有効性を比べた無作為化試験は、試験を控えた学生の不安を扱う3件と、子どもの注意欠如・多動症を扱う1件だった。有害事象を調べるために加えた観察研究2件を含む計6件のうち、著者らは5件を偏りが入りやすい研究と評価した。[1]
 
 ## 反証と終息（Refutation）
 
@@ -47,7 +49,7 @@
 
 ## 出典（Sources）
 
-1. 〔要旨〕Thaler K et al. (2009), Bach Flower Remedies for psychological problems and pain: a systematic review. [Europe PMC](https://europepmc.org/article/MED/19470153)。収載要旨を確認。
+1. 〔総説・論評本文〕Thaler K et al. (2009), Bach Flower Remedies for psychological problems and pain: a systematic review. [公開本文](https://europepmc.org/articles/PMC2695424) / [書誌・要旨](https://europepmc.org/article/MED/19470153)。有効性と有害事象に関する選定の違い、研究数と偏りの評価を確認。
 2. 〔要旨〕Pintov S et al. (2005), Bach flower remedies used for attention deficit hyperactivity disorder in children--a prospective double blind controlled study. [Europe PMC](https://europepmc.org/article/MED/16257245)。収載要旨を確認。
 3. 〔要旨〕Ernst E. (2010), Bach flower remedies: a systematic review of randomised clinical trials. [Europe PMC](https://europepmc.org/article/MED/20734279)。収載要旨を確認。
 4. 〔要旨〕Kokalj Ladan M. (2026), Bach flower remedies and the discrepancy between randomized controlled trials and patient-perspectives: A critical review. [Europe PMC](https://europepmc.org/article/MED/43051381)。収載要旨を確認。
@@ -55,3 +57,7 @@
 ## 留保・未確認事項（Limitations）
 
 2026年の論評は系統的レビューではない。体験が生まれる心理的な経路を個別に証明したわけではない。
+
+## 再評価履歴（Review History）
+
+- 2026-12-29 2009年のレビューで、有効性の比較に含めた4試験と、有害事象の確認用に加わった2件の観察研究を区別した。[1]

@@ -10,7 +10,7 @@
 - 比較の焦点: 同じ研究を伝える言い回しだけで期待が変わるか
 - 年表: 2019 報道表現の影響を比較[1] | 2019 図の表示を訂正[2]
 - 検証状態: 出典確認済み
-- 最終確認日: 2026-12-25
+- 最終確認日: 2026-12-29
 
 ## 概要（Overview）
 
@@ -30,11 +30,11 @@
 
 ## 社会的影響（Impact）
 
-ほかの二種類でも強調版で期待が高かった。研究の段階が違っても、書き方が読者の判断に影響する例となった。[1]
+強調版を読んだ群と書き直した版を読んだ群の平均点の差は、前臨床研究の記事で1.7点、早期試験で1.8点、後期試験で2.3点だった。後期試験の差の95％信頼区間は1.4〜3.2点だった。[1]
 
 ## 現在の評価（Current Assessment）
 
-訂正文は図3の副次評価項目のラベルのずれを修正し、結果・解釈・結論に変更はないとしている。[2]
+この点数は主要評価項目である。公表後に直されたのは、図3で副次評価項目の名前と数値の対応がずれていた部分だった。訂正文は結果・解釈・結論に変更はないとしている。[1][2]
 
 ## 教訓（Lessons）
 
@@ -46,9 +46,13 @@
 
 ## 出典（Sources）
 
-1. 〔要旨〕Boutron I et al. (2019), Three randomized controlled trials evaluating the impact of "spin" in health news stories reporting studies of pharmacologic treatments on patients'/caregivers' interpretation of treatment benefit. [Europe PMC](https://europepmc.org/article/MED/31159786)。収載要旨の該当記述を確認。
-2. 〔要旨〕Boutron I et al. (2019), Correction to: Three randomized controlled trials evaluating the impact of "spin" in health news stories reporting studies of pharmacologic treatments on patients'/caregivers' interpretation of treatment benefit. [Europe PMC](https://europepmc.org/article/MED/31349847)。収載要旨の該当記述を確認。
+1. 〔原著本文〕Boutron I et al. (2019), Three randomized controlled trials evaluating the impact of "spin" in health news stories reporting studies of pharmacologic treatments on patients'/caregivers' interpretation of treatment benefit. [公開本文](https://pmc.ncbi.nlm.nih.gov/articles/PMC6547451/) / [書誌・要旨](https://europepmc.org/article/MED/31159786)。主要評価項目、3試験での平均の差と95％信頼区間を結果の節で確認。
+2. 〔原資料〕Boutron I et al. (2019), Correction to: Three randomized controlled trials evaluating the impact of "spin" in health news stories reporting studies of pharmacologic treatments on patients'/caregivers' interpretation of treatment benefit. [公開本文](https://pmc.ncbi.nlm.nih.gov/articles/PMC6660928/) / [書誌・要旨](https://europepmc.org/article/MED/31349847)。図3の項目名と対応する数値、訂正の影響についての説明を確認。
 
 ## 留保・未確認事項（Limitations）
 
-原報と訂正の要旨を確認した。オンライン参加者の回答を調べた研究で、実際の服薬行動や臨床効果は測っていない。
+オンライン参加者の回答を調べた研究で、実際の服薬行動や臨床効果は測っていない。3試験で読んだ記事が違うため、点差だけでどの段階の記事ほど強調の影響が大きいかまでは分からない。[1]
+
+## 再評価履歴（Review History）
+
+- 2026-12-29 結果と訂正文を本文で照合した。強調の有無による主要評価項目の差を3試験別に示し、図3の訂正対象と区別した。[1][2]
