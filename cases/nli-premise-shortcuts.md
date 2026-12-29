@@ -11,7 +11,7 @@
 - 年表: 2018 前提を隠したテスト[1] | 2019 近道が通用しないテスト[2]
 - 年差: 1→2 報告から再検討
 - 検証状態: 出典確認済み
-- 最終確認日: 2026-12-25
+- 最終確認日: 2026-12-29
 
 ## 概要（Overview）
 
@@ -31,7 +31,7 @@ Gururanganらが後の文だけで分類したところ、SNLIでの正解率は
 
 ## 社会的影響（Impact）
 
-McCoyらは別の検査HANSで、単語が同じでも主語と目的語を取り替えるなど近道が通じない問題を作った。調べたモデルは、こうした例を苦手とした。[2]
+McCoyらは別の検査HANSで、単語が同じでも主語と目的語を取り替えるなど、近道が通じない問題を作った。単語の重なりに着目した問題で、前の文から後の文が導ける場合、調べたBERTの正解率は95％だった。導けない場合の正解率は16％にとどまった。[2]
 
 ## 現在の評価（Current Assessment）
 
@@ -48,8 +48,12 @@ McCoyらは別の検査HANSで、単語が同じでも主語と目的語を取�
 ## 出典（Sources）
 
 1. 〔原著本文〕Suchin Gururangan ほか（2018年）、[Annotation Artifacts in Natural Language Inference Data（arXiv、PDF）](https://arxiv.org/pdf/1803.02324)。掲載版の要旨、表2の前提文なしの分類成績、単語選択と作問手順の分析を確認。
-2. 〔原著本文〕R. Thomas McCoy ほか（2019年）、[Right for the Wrong Reasons: Diagnosing Syntactic Heuristics in Natural Language Inference（arXiv、PDF）](https://arxiv.org/pdf/1902.01007)。掲載版の要旨と表1・2、HANSでの成績と主語・目的語の入れ替え例の分析を確認。
+2. 〔原著本文〕R. Thomas McCoy ほか（2019年）、[Right for the Wrong Reasons: Diagnosing Syntactic Heuristics in Natural Language Inference（arXiv、PDF）](https://arxiv.org/pdf/1902.01007)。掲載版の要旨と表1・2、付録Gの表15で正解の種類別に集計したHANSでの成績と主語・目的語の入れ替え例の分析を確認。
 
 ## 留保・未確認事項（Limitations）
 
-二つの研究は対象も評価法も異なる。前提を隠した正解率はBERTの通常の性能を表す数字ではない。
+二つの研究は対象も評価法も異なる。前提を隠した正解率はBERTの通常の性能を表す数字ではない。 HANSの数値はMNLIで調整したモデルの特定の問題群に限る。HANS全体や日常的な文章での正解率とは異なる。[2]
+
+## 再評価履歴（Review History）
+
+- 2026-12-29 HANSの表15で、単語の重なりを手掛かりにできる問題のうち、文の関係によって成績がどう異なるかを確認した。[2]
