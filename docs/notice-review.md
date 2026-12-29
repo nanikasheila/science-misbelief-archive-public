@@ -85,3 +85,26 @@ Europe PMCで両方向の改訂関係とレビュー番号を照合した。同�
 - [Schön](../cases/schon-fabrication.md)の調査委員会報告と案内の2件。報告書は以前の確認を残し、当時の記事や掲載誌ごとの通知も照合した。
 
 次回は[調査支援コマンド](research-tools.md)で同じ範囲を点検し、[点検メモ](notice-review.json)に対応しない新規・変更分を先に読む。ここに記載した集計は上記の原稿に対する記録で、外部書誌やサイトの変更によっても結果は変わる。
+
+## 追補　撤回日の欄をそのまま年表に使えるか
+
+2026年12月29日、[追補時点の原稿](https://github.com/nanikasheila/science-misbelief-archive-public/tree/75cb3fd8422ab1fd6679c31544c4f26b7cecc290)を、Crossref が公開する [Retraction Watch Database の12月28日版](https://gitlab.com/crossref/retraction-watch-data/-/tree/8dba7893f97ff393b4920bb56395bc2cc54d3306)と突き合わせた。**撤回を確認できても、日付には別の出来事が入っていることがある。** 出版社が原報のページに追記する場合は、同じ識別子の下で複数の出来事が記録される。
+
+| 事例と論文番号 | データの記録番号 | 撤回日欄 | 資料を読んで分かったこと |
+| --- | ---: | --- | --- |
+| [産総研 39番](../cases/aist-scale-bars.md) | 66723 | 2019年7月10日 | [掲載誌の訂正履歴](https://www.jstage.jst.go.jp/article/membrane/35/4/35_160/_article/-char/ja/)ではこの日にPDFの重複ページを削除し、2024年6月16日に改ざんを理由に取り下げた。 |
+| [北海道大学 1番](../cases/hokkaido-chemistry-notebooks.md) | 54142 | 2017年9月23日 | [大学報告](https://www.hokudai.ac.jp/news/pdf/230920_news.pdf)ではこの日が掲載日。第4節にある撤回発表日は2022年7月5日。 |
+| [Schön 29番](../cases/schon-fabrication.md) | 16540 | 2001年2月28日 | データの備考で撤回日は不明とされている。[原報の書誌](https://api.crossref.org/works/10.1016/s0379-6779%2800%2901353-9)にも独立した告知が見つからず、年表の撤回日に採用しなかった。 |
+
+### どこまで照合できたか
+
+- [照合手順](research-tools.md#retraction-watch-の記録を照合する)に従い、通常の出典と論文別の記録を一緒に調べた。75,022行のうち19記事に関係する120行で原報か通知の識別子が一致した。内訳は撤回105行、訂正8行、懸念表明7行。同じ論文の複数の通知もある。
+- 論文別の130編では102編の原報と一致した。残る28編は、他の資料で撤回を確認した7編、訂正を確認した7編、処理未確認の14編。28編のうち4編は原報のDOI・PMIDを原稿や点検結果から得られなかった。[配布元の説明](https://www.crossref.org/documentation/retrieve-metadata/retraction-watch/)でも訂正・懸念表明の収録には限りがある。
+- 自動照合で再確認の対象になった9行のうち5行は、原報と通知の識別子が同じだった。上の3行に加え、[産総研9番](../cases/aist-scale-bars.md)では掲載誌の告知を照合した。[デューク大学2番](../cases/duke-lung-instrument.md)では現在の書誌から分からない先行公開版の表題を、当時の報道に転載された通知から確認した。
+- 他の4行は、後の処理と区別して本文で扱っていた通知だった。該当するのは産総研14番の撤回前の訂正、デューク大学23番の訂正前の懸念表明、[黄禹錫らの2編](../cases/hwang-stem-cells.md)の撤回前の懸念表明。最新の処理だけを数えた表からは、この順番を読み取れない。
+
+配布元の書誌と報道に加え、利用できる掲載誌の告知、訂正履歴、大学報告を優先した。Crossref に転記された同じデータは独立の確認には数えていない。
+
+### 再取得の追補
+
+[大陸移動説](../cases/continental-drift.md)で挙げた米国地質調査所の2章について、配信元では引き続き取得できなかったが、[ウェブ版の保存PDF](https://archive.org/download/ost-earth-sciences-dynamic/dynamic.pdf#page=6)で両章の本文を再確認できた。保存版のPDFの頁番号を記事の出典に記した。
