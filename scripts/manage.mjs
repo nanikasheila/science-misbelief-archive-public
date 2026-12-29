@@ -9,7 +9,7 @@ import {readTable} from './identifier-table.mjs';
 import finder from '../site/finder.js';
 import {research,researchCommands,researchHelp} from './research.mjs';
 
-const root=fileURLToPath(new URL('..',import.meta.url));
+const root=path.resolve(fileURLToPath(new URL('..',import.meta.url)));
 const help=`node scripts/manage.mjs
   audit                         分類別件数・確認待ち・編集上の注意点をJSONで表示
   find <検索語...>              公開原稿を検索（空白区切りでAND）

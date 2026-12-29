@@ -4,7 +4,7 @@
 
 調査時点の記録。題名は調べる問いで、分野と比較軸は仮置き。分類番号は調べる出発点を示す。新規候補も記事にする前に[採用基準](../CONTRIBUTING.md)に沿って原報と再検証を照合する。資料の件数には同じ研究の別版や紹介も含む。
 
-初回の判定はそのまま残す。後に独立した記事として収録した33件には掲載先を付けた。現在の調査状況は `node scripts/pilot.mjs --queue` で取得できる。
+初回の判定はそのまま残す。後に独立した記事として収録した42件には掲載先を付けた。現在の調査状況は `node scripts/pilot.mjs --queue` で取得できる。
 
 ## 初回調査で優先した20件
 
@@ -39,6 +39,7 @@
 
 妊婦健診の施設で価格を変えると受け取りが減ったが、受け取った人の使用率の上昇は確認できなかった。購入者の選抜と支払ったこと自体の効果を区別できる。
 
+- 収録先　[蚊帳は買った人ほど使うか——ケニアで値札と支払額を別々に変えた実験](../cases/kenya-net-prices.md)
 - 比較先　[小口融資が広がれば、家計と教育はどう変わるか](../cases/hyderabad-microcredit.md)
 - [1 原著本文・povertyactionlab.org](https://www.povertyactionlab.org/sites/default/files/research-paper/83%20Dupas%20QJE.pdf) ・ [2 機関解説・povertyactionlab.org](https://www.povertyactionlab.org/evaluation/free-distribution-or-cost-sharing-evidence-malaria-prevention-experiment-kenya)
 
@@ -48,6 +49,7 @@
 
 実験室で評価したかまどを家庭で4年間追跡。初年の煙の吸入減少は2年目に消えた。使用頻度や保守の変化を装置の性能と比べられる。
 
+- 収録先　[改良かまどは家庭でも煙を減らし続けたか——インドの4年追跡](../cases/odisha-cookstoves.md)
 - 比較先　[密閉した試験室の結果を、換気する部屋の「空間除菌」に使えるか](../cases/room-disinfection-evidence.md)
 - [1 原著本文・povertyactionlab.org](https://www.povertyactionlab.org/sites/default/files/research-paper/52%20Up%20in%20Smoke%20AEJ2016.pdf) ・ [2 機関解説・povertyactionlab.org](https://www.povertyactionlab.org/evaluation/cooking-stoves-indoor-air-pollution-and-respiratory-health-india)
 
@@ -57,6 +59,7 @@
 
 招待状で出席者は増えたが、平均的な不正の減少は確かめられなかった。監査を増やした場合との違いを、工事費の推計方法から追う。
 
+- 収録先　[道路工事の説明会に人が集まれば、支出の食い違いは減るか](../cases/java-road-monitoring.md)
 - 比較先　[別の教育調査でも同じ結果が出たのか——過去の分析結果への入れ替え](../cases/education-survey-substitution.md)
 - [1 機関解説・povertyactionlab.org](https://www.povertyactionlab.org/evaluation/combating-corruption-community-development-indonesia) ・ [2 書誌のみ・doi.org](https://doi.org/10.1086/517935)
 
@@ -66,6 +69,7 @@
 
 呼びかけの効果は反復で弱まり、間隔を置くと回復した。価格変更とは持続性が違った。節電要請を何回、どの季節に行ったかを比較できる。
 
+- 収録先　[節電のお願いは何度目まで効くか——京都で比べた呼びかけと電気料金](../cases/keihanna-electricity.md)
 - 比較先　[目の絵を掲示すると正直になるか——飲み物の代金と分配の実験](../cases/watching-eyes.md)
 - [1 要旨・aeaweb.org](https://www.aeaweb.org/articles?id=10.1257/pol.20160093) ・ [2 機関解説・povertyactionlab.org](https://www.povertyactionlab.org/evaluation/energy-conservation-through-text-messages-and-price-increases-japan)
 
@@ -75,6 +79,7 @@
 
 無作為に追加した検査による改善は小さかった。裁量で選ぶ方が重大な違反を捉えたという観察と、別の配分を仮定したモデル推計を分ける。2018年稿と刊行版の照合が必要。
 
+- 収録先　[工場の査察を倍にすれば、排出基準は守られるか——インドの二つの実験](../cases/gujarat-environmental-inspections.md)
 - 比較先　[医療費を正しく予測できても、支援を必要とする人を選べるとは限らない](../cases/health-cost-proxy.md)
 - [1 原著本文・povertyactionlab.org](https://www.povertyactionlab.org/sites/default/files/research-paper/947_The-Value-of-Regulatory-Discretion_Duflo-et-al_March2018.pdf)
 
@@ -84,6 +89,7 @@
 
 無料配布で所有と利用は増えても、成績・出席の改善は確認できなかった。物を届ける効果と学習への効果を、教科書の事例と比較できる。
 
+- 収録先　[家にパソコンが届くと成績も上がるか——米国15校の無償配布](../cases/california-home-computers.md)
 - 比較先　[教科書を配った学校で、どの子の点数が伸びたか](../cases/kenya-textbooks.md)
 - [1 要旨・aeaweb.org](https://www.aeaweb.org/articles?id=10.1257/app.5.3.211) ・ [2 機関解説・povertyactionlab.org](https://www.povertyactionlab.org/evaluation/impact-home-computers-academic-achievement-low-income-children-united-states)
 
@@ -103,6 +109,7 @@
 
 2012〜2013年の事業で、事業のない村との比較で食料確保の改善は確認できなかった。事業のある村で無作為に選ばれなかった世帯にも、地域の推薦で参加した人が含まれる。表4の波及効果の解釈に注意する。
 
+- 収録先　[仕事の日数が増えた世帯で、収穫前の食料不足は和らいだか——マラウイの公共事業](../cases/malawi-public-works.md)
 - 比較先　[小口融資が広がれば、家計と教育はどう変わるか](../cases/hyderabad-microcredit.md)
 - [1 機関解説・povertyactionlab.org](https://www.povertyactionlab.org/evaluation/direct-and-indirect-effects-malawiaeurtms-public-works-program-food-security) ・ [2 原著本文・openknowledge.worldbank.org](https://openknowledge.worldbank.org/server/api/core/bitstreams/0a11b03b-dab8-54b3-a571-379bef8a363f/content)
 
@@ -112,6 +119,7 @@
 
 接続の補助だけでは消費や成績の改善を確認できなかった。有料でも接続したい層と無料で初めて接続する層では得られる便益が異なる可能性がある。
 
+- 収録先　[送電網が家のそばまで来たら——ケニアで接続費を変えた実験](../cases/kenya-grid-connections.md)
 - 比較先　[転居支援の効果はいつ分かるか——幼かった子どもが働く年齢に達するまで](../cases/moving-opportunity-age.md)
 - [1 要旨・aeaweb.org](https://www.aeaweb.org/articles?id=10.1257/jep.34.1.122) ・ [2 機関解説・povertyactionlab.org](https://www.povertyactionlab.org/evaluation/impact-subsidies-demand-electrification-rural-kenya) ・ [3 書誌のみ・doi.org](https://doi.org/10.1086/705417)
 
@@ -131,6 +139,7 @@
 
 2009年の選挙で情報を配布した地域では投票率も下がった。現職への評価、対立候補への投票と棄権を分けられる。
 
+- 収録先　[自治体の不正を知らせると投票は増えるか——メキシコの選挙で減った二つの票](../cases/mexico-audit-turnout.md)
 - 比較先　[目の絵を掲示すると正直になるか——飲み物の代金と分配の実験](../cases/watching-eyes.md)
 - [1 機関解説・povertyactionlab.org](https://www.povertyactionlab.org/evaluation/information-dissemination-campaign-and-voters-behavior-2009-municipal-elections-mexico) ・ [2 書誌のみ・doi.org](https://doi.org/10.1086/678766)
 

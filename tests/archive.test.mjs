@@ -233,6 +233,20 @@ test('mutual recommendations have matching reasons, limits and no inferred candi
   }
 });
 
+test('editor CLI can write a draft and a reviewed link from outside the repository',t=>{
+  const root=fixture(t);
+  for (const folder of ['templates','scripts']) fs.cpSync(path.join(repo,folder),path.join(root,folder),{recursive:true});
+  const cli=(...args)=>{
+    const result=spawnSync(process.execPath,[path.join(root,'scripts/manage.mjs'),...args],{cwd:temp,encoding:'utf8'});
+    assert.equal(result.status,0,result.stderr);
+    return JSON.parse(result.stdout);
+  };
+  assert.equal(cli('new','next','下書き').file,'.drafts/next.md');
+  assert.match(read(root,'.drafts/next.md'),/^# 下書き/);
+  assert.equal(cli('link','alpha','beta','関係を確認','--write').written,true);
+  assert.match(read(root,'cases/alpha.md'),/\(beta\.md\) — 関係を確認/);
+});
+
 test('editor workflow supports drafts, backlinks, safe updates and JSON audit',t=>{
   const root=fixture(t);
   fs.cpSync(path.join(repo,'templates'),path.join(root,'templates'),{recursive:true});

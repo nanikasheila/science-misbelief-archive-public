@@ -520,7 +520,8 @@
           .some(group=>group.items.includes(place)&&group.items.length>1)) scale*=2;
         camera={scale,x,y};
         const button=$('#region-'+place.code);
-        scroll.scrollTop=button.offsetTop-scroll.offsetTop-scroll.clientHeight/2;
+        const box=scroll.getBoundingClientRect(), item=button.getBoundingClientRect();
+        scroll.scrollTop+=item.top-box.top+(item.height-scroll.clientHeight)/2;
       }
     }
     draw();
