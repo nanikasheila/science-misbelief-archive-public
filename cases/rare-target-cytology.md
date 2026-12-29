@@ -9,9 +9,9 @@
 - 比較軸: 集団の選び方
 - 比較の焦点: まれな対象を頻繁に出す試験で現場の見逃し率を予測できるか
 - 関連地域: US[1], GB[1]
-- 年表: 2005 まれな標的の見落としを報告[2] | 2011 専門家が細胞画像を判定した結果を公表[1]
+- 年表: 2005 まれな標的の見落としを報告[2] | 2007 判定基準の変化と正誤を知らせる効果を検討[3] | 2010 二つの判断を区別する説明を公表[4] | 2011 専門家が細胞画像を判定した結果を公表[1]
 - 検証状態: 出典確認済み
-- 最終確認日: 2026-12-25
+- 最終確認日: 2026-12-29
 
 ## 概要（Overview）
 
@@ -27,7 +27,9 @@
 
 ## 反証と終息（Refutation）
 
-2011年の研究は、細胞画像で異常の割合が50%の条件と2%または5%の条件を比べた。異常の見逃しはボストンの群で17%から30%、南ウェールズの群で27%から42%になった。[1]
+2011年の研究で、ボストンの細胞検査の専門家10人と、英国のカーディフの12人は、それぞれ2100枚の画像を判定した。100枚では半数に異常があり、残り2000枚では異常があるのはボストンで5％、カーディフで2％だった。[1]
+
+異常のある画像のうち見落とした割合を比べると、結果欄では、異常が多い条件からまれな条件へ、ボストンで17％から28％、カーディフで27％から42％に増えた。一方、正常なものを異常とする誤りは減った。判定基準には差があり、異常を見分ける能力を表す指標の差は統計的に有意ではなかった。[1]
 
 ## 社会的影響（Impact）
 
@@ -47,11 +49,15 @@
 
 ## 出典（Sources）
 
-1. 〔要旨〕Evans KK et al. (2011), Prevalence of abnormalities influences cytologists' error rates in screening for cervical cancer. [Europe PMC](https://europepmc.org/article/MED/22129183)。収載要旨を確認。
-2. 〔要旨〕Wolfe JM et al. (2005), Cognitive psychology: rare items often missed in visual searches. [Europe PMC](https://europepmc.org/article/MED/15917795)。収載要旨を確認。
-3. 〔要旨〕Wolfe JM et al. (2007), Low target prevalence is a stubborn source of errors in visual search tasks. [Europe PMC](https://europepmc.org/article/MED/17999575)。収載要旨を確認。
-4. 〔要旨〕Wolfe JM, Van Wert MJ. (2010), Varying target prevalence reveals two dissociable decision criteria in visual search. [Europe PMC](https://europepmc.org/article/MED/20079642)。収載要旨を確認。
+1. 〔原著本文〕Evans KK et al. (2011), Prevalence of abnormalities influences cytologists' error rates in screening for cervical cancer. [公開本文](https://pmc.ncbi.nlm.nih.gov/articles/PMC3966132/) / [書誌・要旨](https://europepmc.org/article/MED/22129183)。参加者、異常の出現頻度、結果欄の見逃し率と判定基準の分析を確認。ボストンの低頻度条件は要旨と結果欄で数値が異なる。
+2. 〔原著本文〕Wolfe JM et al. (2005), Cognitive psychology: rare items often missed in visual searches. [公開本文](https://pmc.ncbi.nlm.nih.gov/articles/PMC4224304/) / [書誌・要旨](https://europepmc.org/article/MED/15917795)。図2と、標的の出現頻度別の見逃し・誤検出の説明を確認。
+3. 〔原著本文〕Wolfe JM et al. (2007), Low target prevalence is a stubborn source of errors in visual search tasks. [公開本文](https://pmc.ncbi.nlm.nih.gov/articles/PMC2662480/) / [書誌・要旨](https://europepmc.org/article/MED/17999575)。実験6・7で標的の頻度と正誤を知らせる条件を変えた比較を確認。
+4. 〔原著本文〕Wolfe JM, Van Wert MJ. (2010), Varying target prevalence reveals two dissociable decision criteria in visual search. [公開本文](https://pmc.ncbi.nlm.nih.gov/articles/PMC2818748/) / [書誌・要旨](https://europepmc.org/article/MED/20079642)。個々の対象を判定する基準と探索を切り上げる基準を分けた説明を確認。
 
 ## 留保・未確認事項（Limitations）
 
-2群で画像や課題が異なるため地域間の成績は比較できない。実際の検診全体の見逃し率でもない。[1]
+ボストンの低頻度条件の見逃し率は、公開された著者原稿の要旨では30％、結果欄では28％と記載が異なる。理由は確認できていない。どちらも高頻度条件の17％を上回る。両地域で画像や手順が異なるため、地域間の成績は比較できない。実際の検診全体の見逃し率でもない。[1]
+
+## 再評価履歴（Review History）
+
+- 2026-12-29 著者原稿の要旨と結果欄で数値の違いを確認した。比較の分母と偽陽性の変化、判定と探索の二つの基準を記した。[1][2][3][4]

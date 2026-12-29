@@ -10,8 +10,9 @@
 - 比較の焦点: 選ばれた回答から設問の読み方まで推定できるか
 - 年表: 2014 信頼区間の理解を調査[1] | 2016 回答の意味をめぐる批判と応答[2][3]
 - 年差: 1→2 報告から再検討
+- 関連地域: NL[1]
 - 検証状態: 出典確認済み
-- 最終確認日: 2026-12-25
+- 最終確認日: 2026-12-29
 
 ## 概要（Overview）
 
@@ -19,7 +20,7 @@
 
 ## 当時信じられていた主張（Claims）
 
-Hoekstraらは心理学研究者120人と学生442人に、著者らがすべて誤りとした六つの解釈を提示した。両群とも平均で三つを超える説明を正しいとした。[1]
+Hoekstraらの論文の方法欄には、オランダの大学で調べた心理学の学部1年生442人、修士課程の学生34人、博士課程の学生や教員などの研究者120人が挙がる。著者らがすべて誤りとした六つの説明のうち、「正しい」と判断した数の平均は、順に3.51、3.24、3.45だった。[1]
 
 ## 誤認の原因構造（Cause Analysis）
 
@@ -27,7 +28,7 @@ Hoekstraらは心理学研究者120人と学生442人に、著者らがすべて
 
 ## 反証と終息（Refutation）
 
-批判者は調査から強い結論を出せないと論じた。[3] 応答論文によると、批判者は回答者が設問を別の意味で正しく解釈した可能性を挙げた。Moreyらは2016年、その読み方を回答者が実際に採ったことを示すデータはないと応答した。[2]
+MillerとUlrichは、回答者が設問にある確率を別の意味に解釈できることなどから、調査だけでは強い結論を出せないと論じた。[2][3] Moreyらは2016年の応答で、意図と違う読み方があり得ることは認めた。だが、批判者の提案した読み方を回答者が実際に使ったとは確認できず、六問の正誤の組み合わせにも多様な回答があったと指摘した。[2]
 
 ## 社会的影響（Impact）
 
@@ -47,10 +48,14 @@ Hoekstraらは心理学研究者120人と学生442人に、著者らがすべて
 
 ## 出典（Sources）
 
-1. 〔要旨〕Hoekstra R et al. (2014), Robust misinterpretation of confidence intervals. [Europe PMC](https://europepmc.org/article/MED/24420726)。収載要旨の該当記述を確認。
-2. 〔要旨〕Morey RD et al. (2016), Continued misinterpretation of confidence intervals: response to Miller and Ulrich. [Europe PMC](https://europepmc.org/article/MED/26620955)。収載要旨の該当記述を確認。
+1. 〔原著本文〕Hoekstra R et al. (2014), Robust misinterpretation of confidence intervals. [公開本文](https://www.ejwagenmakers.com/inpress/HoekstraEtAlPBR.pdf) / [書誌・要旨](https://europepmc.org/article/MED/24420726)。著者が公開した版の方法、結果、表1・2で人数、除外と回答の平均を確認。総人数の記載には不一致がある。
+2. 〔総説・論評本文〕Morey RD et al. (2016), Continued misinterpretation of confidence intervals: response to Miller and Ulrich. [公開本文](https://europepmc.org/articles/PMC4742490) / [書誌・要旨](https://europepmc.org/article/MED/26620955)。確率の読み方をめぐる応答と表1の回答パターンを確認。
 3. 〔要旨〕Miller J et al. (2016), Interpreting confidence intervals: A comment on Hoekstra, Morey, Rouder, and Wagenmakers (2014). [Europe PMC](https://europepmc.org/article/MED/26558758)。収載要旨の該当記述を確認。
 
 ## 留保・未確認事項（Limitations）
 
-批判と応答の双方の要旨を確認。六問の訳文を再構成したり、全研究者の誤解率に換算したりしていない。
+[1]の著者公開版では、方法欄の3群を足すと596人になる一方、結果欄の冒頭には562人とあり、二重回答と未回答の各1人を除外したと記す。表1・2の人数は学部生442人、修士課程34人、研究者118人で、計594人となる。本文中の合計が違う理由は確認できていない。ここでは群別の結果を示し、全体の誤解率は計算しない。批判論文[3]は要旨まで確認した。
+
+## 再評価履歴（Review History）
+
+- 2026-12-29 原報の方法・結果・表で人数を照合し、要旨で省かれた修士課程の集団と総数の不一致を明記した。応答の本文で別解釈に関する留保を確認した。[1][2]

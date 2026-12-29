@@ -9,8 +9,9 @@
 - 比較軸: 信号と背景
 - 比較の焦点: 視線を向けた物なら必ず気づくか
 - 年表: 1999 特定の課題に集中する影響を研究[1] | 2013 専門医の画像判読で検討[2]
+- 関連地域: US[2]
 - 検証状態: 出典確認済み
-- 最終確認日: 2026-12-25
+- 最終確認日: 2026-12-29
 
 ## 概要（Overview）
 
@@ -26,7 +27,7 @@
 
 ## 反証と終息（Refutation）
 
-放射線科医24人が結節を探す課題の最後の症例に、平均的な結節の48倍の大きさのゴリラを入れた。83％が気づかず、視線計測では見落とした人の過半数がその位置を直接見ていた。[2]
+ボストンで9人、ルイビルで15人の放射線科医が、5例の肺のCT画像から結節を探した。最後の症例に、体積で平均的な結節の48倍を超えるゴリラの絵が加えられた。課題の後で尋ねると、24人中20人（約83％）は見たと答えなかった。その20人のうち12人は、絵が見えるときにその場所へ視線を向けていた。[2]
 
 ## 社会的影響（Impact）
 
@@ -34,7 +35,7 @@
 
 ## 現在の評価（Current Assessment）
 
-画像の解像度だけでは説明しにくい、課題に応じた注意の偏りを示す。83％はゴリラを見落とした割合である。
+実験終了後、該当の図を見せて何かおかしいところがないかを尋ねると、24人全員がゴリラに気づいた。画像の解像度だけでは説明しにくい、課題に応じた注意の偏りを示す。[2]
 
 ## 教訓（Lessons）
 
@@ -47,8 +48,12 @@
 ## 出典（Sources）
 
 1. 〔要旨〕Simons DJ, Chabris CF (1999), Gorillas in our midst: sustained inattentional blindness for dynamic events. [Europe PMC](https://europepmc.org/article/MED/10694957)。収載要旨の該当記述を確認。
-2. 〔要旨〕Drew T et al. (2013), The invisible gorilla strikes again: sustained inattentional blindness in expert observers. [Europe PMC](https://europepmc.org/article/MED/23863753)。収載要旨の該当記述を確認。
+2. 〔原著本文〕Drew T et al. (2013), The invisible gorilla strikes again: sustained inattentional blindness in expert observers. [公開本文](https://pmc.ncbi.nlm.nih.gov/articles/PMC3964612/) / [書誌・要旨](https://europepmc.org/article/MED/23863753)。第1実験の実施地、最後の症例に加えた画像の体積、質問に対する回答と視線の記録を確認。
 
 ## 留保・未確認事項（Limitations）
 
-論文要旨に基づく実験例。実際の診療で結節や他の病変を見逃す頻度を示していない。
+83％は結節を探す間に予期しない図を見落とした医師の割合である。異常がある画像のうち病変を見逃した割合や、実際の診療での見逃し率を示していない。[2]
+
+## 再評価履歴（Review History）
+
+- 2026-12-29 課題中に見落とした20人と、うち視線を向けていた12人を区別し、課題後の全員の回答を追記した。[2]

@@ -8,10 +8,11 @@
 - 類型: 未決着
 - 比較軸: 相関と因果
 - 比較の焦点: 体格と気温の相関を進化の経緯に結び付けられるか
-- 年表: 2013 比較する緯度と気温の幅を再検討[1] | 2022 人の体格への適用を批判[3]
-- 年差: 1→2 報告から再検討
+- 年表: 1848 ベルクマンが異なる種の比較を論じた著作を刊行[3] | 2013 人の集団で比較する緯度と気温の幅を再検討[1] | 2019 体の組成と気候の関連を検討[2] | 2022 人の体格への適用を批判[3]
+- 年差: 2→4 報告から再検討
+- 関連地域: CH[3], ID[3]
 - 検証状態: 出典確認済み
-- 最終確認日: 2026-12-25
+- 最終確認日: 2026-12-29
 
 ## 概要（Overview）
 
@@ -19,7 +20,7 @@
 
 ## 当時信じられていた主張（Claims）
 
-2013年の研究によると、人にも当てはまるとする主要な調査には、温暖な土地や北半球の集団が多く含まれていた。[1]
+2022年の論考によると、ベルクマンの1848年の著作が比べたのは異なる種だった。ここで問題にするのは、その考えを人という一つの種の中の集団差に広げた説である。[3] 2013年の研究によると、この説を支持した主要な調査には、温暖な土地や北半球の集団が多く含まれていた。[1]
 
 ## 誤認の原因構造（Cause Analysis）
 
@@ -27,7 +28,7 @@
 
 ## 反証と終息（Refutation）
 
-半球を分けると北だけで支持された。研究者らは南の標本で比較できた気温や緯度の幅が狭いことに注目し、広い範囲での関係と解釈した。[1]
+2013年の研究で半球を分けると、予想どおりの関係が見えたのは北だけだった。だが、比較できた緯度の幅は北が赤道から北緯70度まで、南が南緯40度までだった。緯度や気温の幅を変えて比較した著者らは、差が十分大きい集団を含めたときに関係が表れると解釈した。[1]
 
 ## 社会的影響（Impact）
 
@@ -35,7 +36,7 @@
 
 ## 現在の評価（Current Assessment）
 
-2022年には栄養、感染症や社会環境を重視し、法則の人体への適用自体を退ける論考も出た。気温の寄与の評価に幅がある。[2][3]
+2022年の論考は、ほぼ同年齢の男性の平均体重が、スイスでは140年間、インドネシアでは64年間にわたる資料の中で、緯度が同じでも時代によって変化した点を挙げた。著者らは栄養、感染症や社会環境を重視し、法則の人体への適用を退けた。[3] 同じ地域での時代差と、異なる地域の集団間の差とでは、比べる条件が異なる。[1][2][3]
 
 ## 教訓（Lessons）
 
@@ -47,10 +48,14 @@
 
 ## 出典（Sources）
 
-1. 〔要旨〕Foster F, Collard M. (2013), A reassessment of Bergmann's rule in modern humans. [Europe PMC](https://europepmc.org/article/MED/24015229)。収載要旨を確認。
+1. 〔原著本文〕Foster F, Collard M. (2013), A reassessment of Bergmann's rule in modern humans. [公開本文](https://europepmc.org/articles/PMC3756069) / [書誌・要旨](https://europepmc.org/article/MED/24015229)。半球別の標本範囲と、表7の緯度・年平均気温の幅を変えた再分析を確認。
 2. 〔要旨〕Wells JC et al. (2019), Beyond Bergmann's rule: Global variability in human body composition is associated with annual average precipitation and annual temperature volatility. [Europe PMC](https://europepmc.org/article/MED/31318051)。収載要旨を確認。
-3. 〔要旨〕Bogin B et al. (2022), Bergmann's rule is a "just-so" story of human body size. [Europe PMC](https://europepmc.org/article/MED/35414036)。収載要旨を確認。
+3. 〔総説・論評本文〕Bogin B et al. (2022), Bergmann's rule is a "just-so" story of human body size. [公開本文](https://europepmc.org/articles/PMC9003984) / [書誌・要旨](https://europepmc.org/article/MED/35414036)。1848年の著作の対象を論じた箇所と、図5のスイス、インドネシアの体重の時代差を確認。
 
 ## 留保・未確認事項（Limitations）
 
 条件の違う集団の比較から個人の体格を予測するものではない。他の動物での法則の成否もここでは判定しない。
+
+## 再評価履歴（Review History）
+
+- 2026-12-29 種間比較から人の集団差への拡張、半球で異なる標本範囲、同じ地域での体重の時代差を照合した。[1][3]
