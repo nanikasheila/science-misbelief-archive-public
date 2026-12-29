@@ -57,7 +57,7 @@
     hint.hidden=!hit?.hints.length&&!hit?.anchors?.length;
     hint.textContent=hit?.hints.length?'近い語で一致「'+hit.hints.join('」「')+'」':'';
     if(!hit?.anchors?.length) return;
-    hint.append(hit.hints.length?' ・ 識別子の一致 ':'識別子の一致 ');
+    hint.append((hit.hints.length?' ・ ':'')+(hit.indirect?'書誌上の別番号から ':'識別子の一致 '));
     for(const anchor of hit.anchors) {
       const link=document.createElement('a');
       link.href='cases/'+hit.slug+'.html#'+anchor;

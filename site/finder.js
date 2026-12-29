@@ -102,7 +102,7 @@ const archiveFinder = (() => {
       // AI must not match the middle of the English heading "Claims".
       const shortWords=new Set([slug,item.text,item.title,item.meta,...item.aliases,...(item.subjects??[])]
         .join(' ').normalize('NFKC').toLowerCase().match(/(?<![a-z0-9])[a-z]{1,3}(?![a-z0-9])/g)??[]);
-      return {slug,locations,shortWords,title:normalize(item.title),aliases:item.aliases.map(normalize),
+      return {slug,locations,indirect:new Set(item.indirect),shortWords,title:normalize(item.title),aliases:item.aliases.map(normalize),
         meta:normalize(item.meta+' '+(item.subjects??[]).join(' ')),text:item.text.split('\n').map(normalize).join('\n'),slugKey:normalize(slug),
         terms:terms.filter(t=>t.key.length>=4 && t.key.length<=32 && !/\d/.test(t.key))};
     });
@@ -151,10 +151,12 @@ const archiveFinder = (() => {
       const results=[];
       for (const row of rows) {
         const anchors=[];
+        let indirect=false;
         let score=0;
         for(const id of ids) {
           if(!row.locations.has(id)) {score=-1;break;}
           anchors.push(...row.locations.get(id));
+          if(row.indirect.has(id)) indirect=true;
           score+=150;
         }
         if(score<0) continue;
@@ -165,7 +167,8 @@ const archiveFinder = (() => {
           score+=hit.score;
           if (hit.label) hints.push(hit.label);
         }
-        if (score>=0) results.push({slug:row.slug,score,hints,...(anchors.length?{anchors:[...new Set(anchors)]}:{})});
+        if (score>=0) results.push({slug:row.slug,score,hints,
+          ...(anchors.length?{anchors:[...new Set(anchors)]}:{}),...(indirect?{indirect}:{})});
       }
       return results.sort((a,b)=>a.hints.length-b.hints.length || b.score-a.score);
     };

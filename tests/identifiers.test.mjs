@@ -3,6 +3,10 @@ import assert from 'node:assert/strict';
 import {fileURLToPath} from 'node:url';
 import {loadArchive} from '../scripts/archive.mjs';
 import {identifierLinks,searchData} from '../scripts/discovery.mjs';
+import {matchCandidates} from '../scripts/identity.mjs';
+import {header,parseTable,readTable} from '../scripts/identifier-table.mjs';
+import {verifyIdentifiers} from '../scripts/verify-identifiers.mjs';
+import {readJSON,pubmedSummary} from '../scripts/literature.mjs';
 import finder from '../site/finder.js';
 import X from '../site/compare.js';
 
@@ -58,7 +62,8 @@ test('one notice can target a source and multiple papers, without counting the s
 });
 
 test('every indexed identifier round-trips through search including identifiers shared by cases',()=>{
-  const data=searchData(loadArchive(fileURLToPath(new URL('..',import.meta.url))).cases);
+  const root=fileURLToPath(new URL('..',import.meta.url));
+  const data=searchData(loadArchive(root).cases,readTable(root));
   const find=finder.prepare(data),expected=new Map();
   for(const [slug,{identifiers}] of Object.entries(data)) {
     for(const [id,anchors] of Object.entries(identifiers)) {
@@ -70,4 +75,84 @@ test('every indexed identifier round-trips through search including identifiers 
     assert.equal(finder.identifier(id),id);
     assert.deepEqual(find(id).map(({slug,anchors})=>({slug,anchors})),targets,id);
   }
+});
+
+const tableText=header+'\n123456\tPMC98765\t10.1234/test-1\n123457\t-\t10.1234//paper\n';
+const article={slug:'alpha',title:'テスト用文献',aliases:[],meta:{検証状態:'出典確認済み'},
+  references:[{number:1,description:'Original',urls:['https://pubmed.ncbi.nlm.nih.gov/123456/']}],
+  publications:{items:[{title:'Something else',number:2,url:'https://doi.org/10.1234//paper'}]}};
+test('the public alias table is restricted to distinct IDs, never URLs or free text',()=>{
+  const table=parseTable(tableText);
+  assert.equal(table.size,5);
+  assert.deepEqual(table.get('pmid:123456'),['pmid:123456','pmcid:PMC98765','doi:10.1234/test-1']);
+  assert.equal(table.has('doi:10.1234/paper'),false);
+  for(const row of ['123458\t-\t-', '123458\tPMC12345\t10.2000/../file','0\tPMC123\t-',
+    '123457\tPMC12345\t-', '123459\tPMC98765\t-', '123459\t-\t10.1234/test-1',
+    '123459\t-\t10.1000/x<script>', '123459\t-\thttps://doi.org/10.1000/x','123459\tPMC789\t-\textra'])
+    assert.throws(()=>parseTable(tableText+row+'\n'),/対応表/);
+});
+
+test('only URL-backed aliases enter the index and duplicate checks retain source and paper numbers',()=>{
+  const table=parseTable(tableText);
+  const via=new Set();
+  const ids=identifierLinks(article,table,via);
+  assert.deepEqual(ids['doi:10.1234/test-1'],['source-1']);
+  assert.deepEqual(ids['pmid:123457'],['paper-2']);
+  const find=finder.prepare({test:{title:'Title',aliases:[],meta:'',text:'',identifiers:ids,indirect:[...via]}});
+  assert.equal(find('PMID:123457')[0]?.indirect,true);
+  assert.equal(find('10.1234//paper')[0]?.indirect,undefined);
+  const mention={references:[{number:9,description:'PMID:123456',urls:[]}]};
+  assert.deepEqual(identifierLinks(mention,table),{'pmid:123456':['source-9']});
+  const hits=matchCandidates([article],[{doi:'10.1234/test-1'},{pmcid:'PMC98765'},{pmid:'123457'}],table);
+  assert.deepEqual(hits[0].checkExisting[0].sources,[1]);
+  assert.deepEqual(hits[1].similarItems,[1]);
+  assert.deepEqual(hits[2].checkExisting[0].papers,[2]);
+  assert.deepEqual(hits[0].identifiers,['doi:10.1234/test-1']);
+  assert.deepEqual(matchCandidates([article],[{pmid:'123457'}])[0].checkExisting,[]);
+});
+
+const report=(ids,number=1)=>({errors:[],noMatch:[],...(number===2?{referenceKind:'paper'}:{}),
+  matched:[{identifiers:ids,references:[{slug:'alpha',number}]}]});
+const reports=[report(['pmid:123456','pmcid:PMC98765','doi:10.1234/test-1']),
+  report(['pmid:123457','doi:10.1234//paper'],2)];
+const fixture=async url=>{
+  assert.ok(url.startsWith(pubmedSummary));
+  const uids=url.slice(pubmedSummary.length).split(',');
+  const result={uids};
+  for(const uid of uids) result[uid]={uid,articleids:[{idtype:'pubmed',value:uid},
+    {idtype:'pmc',value:'PMC98765'},{idtype:'doi',value:uid==='123456'?'10.1234/Test-1':'10.1234//paper'}]};
+  return {result};
+};
+
+test('update proposals require complete current reports and agreement in PubMed',async()=>{
+  const run=(input,request=fixture)=>verifyIdentifiers([article],input,parseTable(tableText),{request});
+  const ok=await run(reports);
+  assert.equal(ok.tsv,tableText);
+  assert.deepEqual(ok.removed,[]);
+  assert.deepEqual(ok.added,[]);
+  const multiple=await run([reports[0],report(['pmid:1','pmid:123457','doi:10.1234//paper'],2)]);
+  assert.equal(multiple.deferred[0].reason,'ambiguous-or-unsupported');
+  assert.equal(multiple.removed.length,1);
+  const conflict=await run([reports[0],report(['pmid:123456','doi:10.1234//paper'],2)]);
+  assert.equal(conflict.deferred.length,2);
+  const missing=await run(reports,async url=>{
+    const data=await fixture(url);
+    data.result['123456'].articleids.pop();
+    return data;
+  });
+  assert.equal(missing.deferred[0].reason,'not-confirmed-in-pubmed');
+  const partial=await run(reports,async()=>({result:{uids:[]}}));
+  assert.equal(partial.counts.requestErrors,1);
+  assert.equal(partial.tsv,undefined);
+  await assert.rejects(run([reports[0]]),/全件/);
+  await assert.rejects(run([{...reports[0],errors:[{}]},reports[1]]),/通信エラー/);
+  await assert.rejects(run([report(['pmid:999999']),reports[1]]),/参照/);
+  await assert.rejects(run([{...reports[0],matched:[]},reports[1]]),/現行/);
+});
+
+test('PubMed summary requests are restricted to bounded numeric ID lists',async()=>{
+  const request=async()=>new Response('{"ok":true}');
+  assert.deepEqual(await readJSON(pubmedSummary+'123,456',{request}),{ok:true});
+  for(const ids of ['123&other=1','001','12#34','10.1000/x','abc','1,'.repeat(80)+'1'])
+    await assert.rejects(readJSON(pubmedSummary+ids,{request}),/endpoint/);
 });

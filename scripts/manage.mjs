@@ -5,6 +5,7 @@ import {fileURLToPath} from 'node:url';
 import {spawnSync} from 'node:child_process';
 import {loadArchive,readInput,nonPublic} from './archive.mjs';
 import {graph,searchData} from './discovery.mjs';
+import {readTable} from './identifier-table.mjs';
 import finder from '../site/finder.js';
 import {research,researchCommands,researchHelp} from './research.mjs';
 
@@ -81,8 +82,8 @@ export function manage(directory,command,args) {
   if (command==='find') {
     const query=args.join(' ');
     requireValue(query.trim(),'検索語が必要です');
-    return finder.prepare(searchData(archive.cases))(query).map(({slug,hints,anchors})=>({
-      ...summary(get(slug).article),hints,...(anchors?{anchors}:{})
+    return finder.prepare(searchData(archive.cases,readTable(directory)))(query).map(({slug,hints,anchors,indirect})=>({
+      ...summary(get(slug).article),hints,...(anchors?{anchors}:{}),...(indirect?{indirect}:{})
     }));
   }
   if (command==='info' && args.length===1) {
@@ -136,7 +137,7 @@ if (process.argv[1] && path.resolve(process.argv[1])===fileURLToPath(import.meta
       if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,summary+'\n');
     } else if (researchCommands.includes(command)) {
       const report=await research(root,command,args);
-      if(command==='monitor'||command==='citations') report.checkedAt=new Date().toISOString();
+      if(command==='monitor'||command==='citations'||command==='identifiers') report.checkedAt=new Date().toISOString();
       console.log(JSON.stringify(report,null,2));
       if (report.errors?.length) process.exitCode=2;
     } else console.log(JSON.stringify(manage(root,command,args),null,2));

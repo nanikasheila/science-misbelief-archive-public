@@ -4,19 +4,19 @@ import {identifierLinks,plain} from './discovery.mjs';
 
 // This script works from a downloaded site as well as from a Pages subdirectory.
 // Keep the full research record in archive.json, not in the interaction layer.
-export function explorerData(records) {
+export function explorerData(records,table) {
   const {articles,definitions,counts}=records;
   const included=new Set(articles.filter(a=>a.status==='出典確認済み'&&a.comparison).map(a=>a.slug));
   return {counts,definitions,articles:articles.filter(a=>included.has(a.slug)).map(a=>({
     slug:a.slug,title:a.title,subjects:a.subjects,tags:a.categories,aliases:a.aliases,
-    ...a.comparison,history:a.history,identifiers:Object.keys(identifierLinks(a)),
+    ...a.comparison,history:a.history,identifiers:Object.keys(identifierLinks(a,table)),
     refs:a.references.map(r=>({number:r.number,scope:r.scope,description:plain(r.description)})),
     editorial:a.links.editorial.filter(r=>included.has(r.slug)),
     automatic:a.links.automatic.filter(r=>included.has(r.slug))
   }))};
 }
-export function explorerScript(records) {
-  return 'window.archiveCompare = '+JSON.stringify(explorerData(records)).replaceAll('<','\\u003c')+';\n';
+export function explorerScript(records,table) {
+  return 'window.archiveCompare = '+JSON.stringify(explorerData(records,table)).replaceAll('<','\\u003c')+';\n';
 }
 export const exploreViews = [
   ['timeline','年表'],['map','世界地図'],['network','関連図'],

@@ -1,5 +1,6 @@
 import {explorerScript,explorerPage,exploreShortcuts} from './explore.mjs';
 import {plain, graph, searchData} from './discovery.mjs';
+import {readTable} from './identifier-table.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -13,6 +14,7 @@ import {markdownLink, readBytes, loadArchive, readInput, catalogMarkdown, nonPub
 const root = path.resolve(process.argv[2] ?? fileURLToPath(new URL('..', import.meta.url)));
 const out = path.join(root, '_site');
 const archive = loadArchive(root);
+const table = readTable(root);
 const allowed = new Set(archive.cases.map(c=>c.slug));
 const read = f => readInput(root, f);
 function href(raw) {
@@ -174,7 +176,7 @@ for(const file of ['observatory.webp','plates.webp']) outputs.set(file,readBytes
 outputs.set('data.html',page('公開データ',dataPage(records),'','<script src="search.js" defer></script>'));
 outputs.set('explore.html',page('事例を比べる',explorerPage(records),'',
   ['finder.js','compare.js','explore-data.js','explore.js'].map(file=>`<script src="${file}" defer></script>`).join('')));
-outputs.set('explore-data.js',explorerScript(records));
+outputs.set('explore-data.js',explorerScript(records,table));
 for (const name of ['compare.js','explore.js','explore.css','land.svg']) outputs.set(name,read('site/'+name));
 for (const [name,content] of exportData(records)) outputs.set(name,content);
 function connections(c) {
@@ -200,7 +202,7 @@ for(const c of cases) {
 }
 const about=read('site/about.md');
 outputs.set('about.html',page('この資料集について',`<main id="main" class="wrap"><article class="about prose"><h1>この資料集について</h1>${render(about.replace(/^# .+\n/,'')).html}</article></main>`));
-const data=searchData(cases);
+const data=searchData(cases,table);
 outputs.set('search-data.js','window.archiveSearch = '+JSON.stringify(data).replaceAll('<','\\u003c')+';\n');
 // Only this fixed output map is publishable. Never copy the repository recursively.
 for(const [file,text] of outputs) {

@@ -105,7 +105,7 @@ function similarity(a,b) {
   return 2*shared/(a.size+b.size);
 }
 const longEnough=s=>s.length>=(/^[a-z0-9]+$/.test(s)?8:4);
-export function matchCandidates(cases,records) {
+export function matchCandidates(cases,records,table) {
   const index=sourceIndex(cases);
   const papers=sourceIndex(publicationSources(cases));
   const byId=new Map(cases.map(c=>[c.slug,c]));
@@ -133,6 +133,11 @@ export function matchCandidates(cases,records) {
     }
     for(const id of keys) for(const {slug,number} of index.get(id)??[]) add(slug,'同一出典の識別子',100,number);
     for(const id of keys) for(const {slug,number} of papers.get(id)??[]) add(slug,'論文別の記録と識別子が一致',100,null,number);
+    const alternate=uniq(keys.flatMap(k=>table?.get(k)??[])).filter(id=>!keys.includes(id));
+    for(const id of alternate) {
+      for(const {slug,number} of index.get(id)??[]) add(slug,'出典の書誌上の別番号が一致',98,number);
+      for(const {slug,number} of papers.get(id)??[]) add(slug,'論文別の記録の書誌上の別番号が一致',98,null,number);
+    }
     for(const c of prepared) {
       for(const [n,paper] of c.papers) if (longEnough(title)&&paper===title) add(c.slug,'論文別の記録と題名が一致',97,null,n);
       if (title && title===c.title) add(c.slug,'題名の一致',100);
@@ -146,7 +151,7 @@ export function matchCandidates(cases,records) {
       if (record.topic && c.topic===record.topic) add(c.slug,'同じ比較軸',20);
     }
     const ranked=[...matching.values()].sort((a,b)=>b.priority-a.priority||a.slug.localeCompare(b.slug));
-    const sameBatch=uniq([...keys,...(title?['title:'+title]:[])]);
+    const sameBatch=uniq([...keys,...alternate,...(title?['title:'+title]:[])]);
     const earlier=[...new Set(sameBatch.flatMap(k=>seen.has(k)?[seen.get(k)]:[]))];
     for (const k of sameBatch) if (!seen.has(k)) seen.set(k,i+1);
     const candidates=ranked.filter(x=>x.priority>=70);

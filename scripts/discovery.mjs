@@ -5,10 +5,12 @@ import finder from '../site/finder.js';
 
 export {plain};
 
-// Index only identifiers present in the article, never unpublished metadata
-// or local monitor results. A notice may lead to several different papers.
-export function identifierLinks(article) {
+// First index the article's own links and printed identifiers. Add public
+// alternative IDs only for URLs present in this article. One notice can span
+// several papers, and an ID in prose may describe a different paper.
+export function identifierLinks(article,table,indirect=new Set()) {
   const found=new Map();
+  const other=[];
   function index(value,fragment) {
     const id=finder.identifier(value);
     if(!id) return;
@@ -18,6 +20,7 @@ export function identifierLinks(article) {
   function url(value,fragment) {
     const key=sourceKey(value);
     index(key.startsWith('url:')?value:key,fragment);
+    for(const alias of table?.get(key)??[]) if(alias!==key) other.push([alias,fragment]);
   }
   for(const r of article.references) {
     const target='source-'+r.number;
@@ -39,16 +42,26 @@ export function identifierLinks(article) {
     url(p.url,'paper-'+p.number);
     if(p.noticeUrl) url(p.noticeUrl,'paper-'+p.number);
   }
+  for(const [alias,fragment] of other) {
+    const id=finder.identifier(alias);
+    if(id&&!found.get(id)?.has(fragment)) indirect.add(id);
+    index(alias,fragment);
+  }
   return Object.fromEntries([...found].map(([id,set])=>[id,[...set]]));
 }
 
-export function searchData(cases) {
+function searchIdentifiers(article,table) {
+  const indirect=new Set();
+  const identifiers=identifierLinks(article,table,indirect);
+  return {identifiers,...(indirect.size?{indirect:[...indirect]}:{})};
+}
+export function searchData(cases,table) {
   return Object.fromEntries(cases.map(c=>[c.slug,{
     title:c.title, aliases:c.aliases, tags:c.tags, status:c.meta['検証状態'],
     subjects:classify(c.meta['分野']).subjects,
     types:c.comparison?.types??[],topic:c.comparison?.topic??'',
     places:c.comparison?.places.map(p=>p.code)??[],
-    identifiers:identifierLinks(c),
+    ...searchIdentifiers(c,table),
     scopes:[...new Set(c.references.map(r=>r.scope).filter(Boolean))],
     meta:[c.meta['分野'],c.meta['年代'],c.meta['事例区分'],...c.tags,...(c.comparison?.types??[]),
       c.comparison?.topic,...(c.comparison?.places.map(p=>p.name)??[])].join(' '),

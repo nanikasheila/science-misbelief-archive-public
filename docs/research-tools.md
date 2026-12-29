@@ -151,6 +151,32 @@ node scripts/manage.mjs review --stdin < .drafts/both.json
 
 論文別の点検がない場合や複数回分ある場合、論文別の取得にエラーがある場合はこの集約を行わない。別の訂正、懸念表明、前回からの通知の変化は個別に残る。新しい通知を発見したら、掲載誌の本文で対象や日付、結論への影響を調べる。
 
+### 同じ文献の別番号を検索できるようにする
+
+一覧・比較・`find` では識別子を直接検索できる。`find` の `indirect: true` は対応表を通じた一致を含む。`anchors` に直接開ける出典・論文の番号を返す。`collect`、`citations`、`gaps` でも同じ文献の別番号を重複チェックに使う。原稿のURL、通知の種類、検証状態、公開データの出典は変更しない。`monitor` は引き続き原稿のURLから照合する。
+
+対応表を更新するには、同じ原稿を使った全件の照合結果を用意する。`.drafts/both.json` をすでに作成していれば最後の2行から実行できる。
+
+```sh
+node scripts/manage.mjs monitor > .drafts/notices.json
+node scripts/manage.mjs monitor --papers > .drafts/papers.json
+node -e "console.log(JSON.stringify([require('./.drafts/notices.json'),require('./.drafts/papers.json')]))" > .drafts/both.json
+node scripts/manage.mjs identifiers --stdin < .drafts/both.json > .drafts/ids.json
+node -e "const {counts,deferred,added,removed}=require('./.drafts/ids.json'); console.log({counts,deferred,added,removed})"
+```
+
+1. `identifiers` は入力の識別子・記事・参照番号を現行の原稿と比較する。未照合の文献、通信エラー、対象の欠落、参照先のずれがあれば再調査する。出典だけを選んだ部分的な結果で全体を上書きしない。
+2. 対応候補のPMIDを [NCBI ESummary](https://www.ncbi.nlm.nih.gov/books/NBK25499/#chapter4.ESummary) に最大80件ずつ問い合わせ、照合結果とPubMedの書誌で同じ識別子を確認できた組だけを採用する。複数の記録に同じ番号が付いているときや一致を確認できないときは `deferred` に分ける。片側にだけある番号は追加しない。データベースは情報を共有する場合がある。
+3. `added` と `removed`、`deferred` を点検する。通信エラーがあれば表は生成しない。確認後、下の手順で [site/identifiers.tsv](../site/identifiers.tsv) を更新する。PMID昇順、該当しない欄は `-`。原稿や照合結果の自由記述は含めない。
+
+```sh
+node -e "const {tsv}=require('./.drafts/ids.json'); if(typeof tsv !== 'string') throw Error('照合結果を確認'); require('node:fs').writeFileSync('site/identifiers.tsv',tsv)"
+git diff -- site/identifiers.tsv
+node scripts/manage.mjs check
+```
+
+初回の2026年12月29日は969組を点検して964組を収録した。PMID 2651556、8028141、16858361、19156972 は照合したPubMedの応答にDOIがなく、DOI `10.1126/science.1208877` は同じ編集者注の別の書誌にPMIDが二つあった。これらは自動で別番号を補わず、原稿にある番号を検索できるようにしている。
+
 ### Retraction Watch の記録を照合する
 
 [Crossref が配布するデータ](https://www.crossref.org/documentation/retrieve-metadata/retraction-watch/)で別の経路から通知を探す。例えば、掲載後のコメントと同じ表題でも、データベースでは「懸念表明」に分類されていることがある。Crossrefの書誌にも同じデータが取り込まれる。双方の一致を独立した根拠として数えない。

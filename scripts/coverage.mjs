@@ -4,7 +4,7 @@ import {matchCandidates} from './identity.mjs';
 
 const pairKey=(subject,topic)=>subject+' / '+topic;
 const decisions=['新規候補','既存記事の補強','保留'];
-export function coverage(cases,records) {
+export function coverage(cases,records,table) {
   const pairs=new Map();
   const confirmed=cases.filter(c=>c.meta['検証状態']==='出典確認済み');
   for(const c of confirmed) {
@@ -22,7 +22,7 @@ export function coverage(cases,records) {
   }
   const missing=new Map();
   let candidates=0,uncoveredItems=0;
-  const items=matchCandidates(cases,records).map(({item,record,checkExisting,compareWith,similarItems})=>{
+  const items=matchCandidates(cases,records,table).map(({item,record,checkExisting,compareWith,similarItems})=>{
     const {id,title,subject,topic,decision,rank}=record;
     const key=pairKey(subject,topic);
     const current=pairs.get(key)??[];

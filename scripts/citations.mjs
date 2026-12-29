@@ -76,7 +76,7 @@ async function details(page,request) {
   return {records,errors};
 }
 
-export async function citations(cases,raw,options={}, {request=readJSON,previous}={}) {
+export async function citations(cases,raw,options={}, {request=readJSON,previous,table}={}) {
   const {seed,since,until,limit,offset,prior}=selection(raw,options,previous);
   const result={provider:'opencitations',guidance:guide,seed,since,until,limit,offset};
   let rows,graph;
@@ -95,7 +95,7 @@ export async function citations(cases,raw,options={}, {request=readJSON,previous
     ((!since&&!until)||(w.year!==null&&(!since||w.year>=since)&&(!until||w.year<=until))));
   const page=eligible.slice(offset,offset+limit);
   const {records,errors}=await details(page,request);
-  const [origin,...items]=matchCandidates(cases,[sourceRecord(origins),...records]);
+  const [origin,...items]=matchCandidates(cases,[sourceRecord(origins),...records],table);
   // Keep collect's one-based numbering within the results, excluding the seed.
   for(const entry of items) {
     entry.item--;

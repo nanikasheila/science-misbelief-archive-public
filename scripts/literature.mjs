@@ -12,6 +12,7 @@ export const citationId=value=>typeof value==='string'&&value.length<=220&&
   /^(?:pmid:[1-9]\d{0,9}|doi:10\.\d{4,9}\/[\w.+():=-]+(?:\/[\w.+():=-]+)*)$/.test(value)&&
   !value.split('/').some(segment=>segment==='.'||segment==='..');
 const idConverter='https://pmc.ncbi.nlm.nih.gov/tools/idconv/api/v1/articles/';
+export const pubmedSummary='https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&retmode=json&tool=ScienceMisbeliefArchive&id=';
 const clean=value=>String(value??'').replace(/<[^>]*>/g,' ').replaceAll('&amp;','&')
   .replaceAll('&lt;','<').replaceAll('&gt;','>').replaceAll('&quot;','"').replace(/\s+/g,' ').trim();
 const isImportant=label=>/retract|erratum|correct|concern|withdraw|update|republi|replac/i.test(label);
@@ -61,6 +62,8 @@ export async function readJSON(url,{request=fetch,pause=delay}={}) {
   if (target.protocol!=='https:' || target.username || target.password ||
     !((target.origin===new URL(europe).origin&&target.pathname===new URL(europe).pathname) ||
       (target.href.startsWith(citationRoot)&&citationId(target.href.slice(citationRoot.length))&&String(url)===target.href) ||
+      (target.href.startsWith(pubmedSummary)&&String(url)===target.href&&
+       /^[1-9]\d{0,9}(?:,[1-9]\d{0,9}){0,79}$/.test(target.href.slice(pubmedSummary.length))) ||
       (target.origin+target.pathname===idConverter&&target.searchParams.getAll('ids').length===1&&
        /^PMC[1-9]\d{0,9}(?:,PMC[1-9]\d{0,9}){0,24}$/.test(target.searchParams.get('ids'))) ||
       (target.origin===new URL(crossref).origin&&/^\/works(?:\/10\.\d{4,9}\/[^?#]+)?$/.test(target.pathname))))
