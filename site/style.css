@@ -153,6 +153,16 @@ label .icon { position:absolute; pointer-events:none; color:#455959 }
 .papers li strong { color:#924612 }
 .papers li div a { white-space:nowrap; font-weight:700 }
 .papers li:target { background:#fff5da }
+.paper-totals { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(8em,100%),1fr)); gap:1px; margin:1.2em 0 .6em; border-radius:10px; border:1px solid var(--rule); background:var(--rule); overflow:hidden }
+.paper-totals div { background:#ecf4ef; padding:.85rem 1rem; line-height:1.5 }
+.paper-totals dt,.paper-totals span { font-size:.87rem; color:var(--muted) }
+.paper-totals dd { margin:0; font:700 1.6rem/1.4 Georgia,serif; color:var(--accent) }
+.prose .paper-index { list-style:none; margin:0 0 1em; padding:0; font-variant-numeric:tabular-nums }
+.paper-index li { margin:0; padding:.8rem 0; line-height:1.65; border-bottom:1px solid var(--rule) }
+.paper-index a { display:flex; align-items:baseline; justify-content:space-between; gap:.8em; text-decoration:none; font-size:.98rem }
+.paper-index a:hover b,.paper-index a:focus-visible b { text-decoration:underline; text-underline-offset:.26em }
+.paper-index a>span { font-size:.9rem; white-space:nowrap; font-weight:700 }
+.paper-index li div { display:flex; flex-wrap:wrap; gap:.1rem 1rem; margin-top:.4em; color:var(--muted); font-size:.84rem }
 .citation { font-size:.8em; vertical-align:super; line-height:1; margin-inline:.1em; font-weight:bold }
 .prose li[id] { scroll-margin:2em }
 .prose li:target { background:#ffedbf }

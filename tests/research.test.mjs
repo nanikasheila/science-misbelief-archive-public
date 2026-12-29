@@ -6,6 +6,8 @@ import {cleanDoi,sourceKey,recordKeys,matchCandidates} from '../scripts/identity
 import {readJSON,collectOnline,monitor,crossrefRecord,europeRecord,noticeCounts} from '../scripts/literature.mjs';
 import {monitorReports,reportURL} from '../scripts/check-reports.mjs';
 import {reviewQueue} from '../scripts/review.mjs';
+import {noteIndex} from '../scripts/notice-notes.mjs';
+import {readFileSync} from 'node:fs';
 import {research} from '../scripts/research.mjs';
 const repo=fileURLToPath(new URL('..',import.meta.url));
 
@@ -576,6 +578,63 @@ test('review only groups warnings that match the recorded stage on each paper',(
   assert.deepEqual(matches()[0].papers,[1,2]);
   papers.alerts[0].links[0].type='Erratum in';
   assert.deepEqual(matches(),[]);
+});
+
+test('previous checks require a complete result with the same source, notice and date range',()=>{
+  const {target,ordinary}=jointReports();
+  const run=(notes=[],asOf='2026-06-01')=>reviewQueue([target],{reports:[ordinary],notes,asOf});
+  const first=run(),[{key}]=first.noticeChecks;
+  assert.match(key,/^[0-9a-f]{64}$/);
+  const note={key,slug:target.slug,kind:'source',number:2,identifier:'pmid:60',
+    checked:'2026-06-01',status:'書誌確認',finding:'二つの原報への撤回通知。'};
+  const notes=[note];
+  const before=structuredClone(ordinary);
+  const reviewed=run(notes);
+  assert.equal(reviewed.counts.previousNotes,1);
+  assert.equal(reviewed.noticeChecks[0].previous.finding,note.finding);
+  assert.deepEqual(reviewed.queue,first.queue);
+  assert.deepEqual(ordinary,before);
+  ordinary.alerts[0].links.reverse();
+  assert.equal(run(notes).counts.previousNotes,1);
+  assert.equal(run(notes,'2026-05-31').counts.previousNotes,0);
+  for(const fields of [{number:1},{kind:'paper'},{slug:'other'},{identifier:'pmid:61'}]) {
+    assert.equal(run([{...note,...fields}]).counts.previousNotes,0);
+  }
+  ordinary.errors=[{ids:['pmid:60']}];
+  assert.equal(run(notes).noticeChecks[0].key,null);
+  ordinary.errors=[];
+  for(const fields of [{reference:'new page'},{type:'Erratum for'},{relation:'received'},
+    {doi:'10.1234/extra'},{pmid:'40'},{citedAs:[3]}]) {
+    ordinary.alerts=structuredClone(before.alerts);
+    Object.assign(ordinary.alerts[0].links[0],fields);
+    assert.equal(run(notes).counts.previousNotes,0);
+  }
+  ordinary.alerts=structuredClone(before.alerts);
+  target.references[1].urls=[med(61)];
+  assert.equal(run(notes).noticeChecks[0].key,null);
+  assert.throws(()=>noteIndex([note,note]),/点検記録/);
+  assert.throws(()=>noteIndex([{...note,checked:'2026-02-29'}]),/点検記録/);
+  assert.throws(()=>noteIndex([{...note,status:'自動承認'}]),/点検記録/);
+});
+
+test('paper checks stay open and a change to the recorded outcome invalidates the old note',()=>{
+  const {target,papers}=jointReports();
+  papers.alerts[0].review=true;
+  const run=(notes=[])=>reviewQueue([target],{reports:[papers],notes,asOf:'2026-06-01'});
+  const [{key}]=run().noticeChecks;
+  const notes=[{key,slug:target.slug,kind:'paper',number:1,identifier:'pmid:1',
+    checked:'2026-06-01',status:'内容確認',finding:'原報と撤回を確認。'}];
+  assert.equal(run(notes).counts.previousNotes,1);
+  assert.deepEqual(run(notes).queue,run().queue);
+  target.publications.items[0].outcome='訂正';
+  assert.equal(run(notes).counts.previousNotes,0);
+  assert.equal(run(notes).counts.noticeChecks,1);
+});
+
+test('the editorial log contains valid notes without duplicate keys',()=>{
+  const notes=JSON.parse(readFileSync(new URL('../docs/notice-review.json',import.meta.url),'utf8'));
+  assert.equal(noteIndex(notes).size,notes.length);
+  assert.ok(notes.some(n=>n.kind==='source')&&notes.some(n=>n.kind==='paper'));
 });
 
 test('review leaves a notice open when a source, paper, or reciprocal link is missing or conflicting',()=>{

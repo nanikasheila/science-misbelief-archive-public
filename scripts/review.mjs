@@ -2,6 +2,7 @@ import {validDate} from './comparison.mjs';
 import {classify} from './presentation.mjs';
 import {sourceKey,recordKeys} from './identity.mjs';
 import {noticeKinds} from './publications.mjs';
+import {checkNotice,noteIndex} from './notice-notes.mjs';
 
 function counts(list) {
   const values=new Map();
@@ -71,13 +72,16 @@ function pageReason(row) {
   if(row.textChanged===true) return '公開資料の抽出テキストに変化';
   return row.textChanged===false?sameText:'公開資料に変化';
 }
-export function reviewQueue(cases,{asOf=new Date().toISOString().slice(0,10),days=180,limit=25,reports=[]}={}) {
+export function reviewQueue(cases,{asOf=new Date().toISOString().slice(0,10),days=180,limit=25,reports=[],notes=[]}={}) {
   if(!validDate(asOf)||!Number.isInteger(days)||days<1||!Number.isInteger(limit)||limit<1) {
     throw new Error('日付・日数・表示件数を確認してください');
   }
   const notifications=new Map();
   const reconcile=matchPublicationNotices(cases,reports);
   const linkedPaperNotices=[];
+  const noticeChecks=[];
+  const prior=noteIndex(notes);
+  const articles=new Map(cases.map(c=>[c.slug,c]));
   const addNote=(slug,why,number)=>{
     if(!notifications.has(slug)) notifications.set(slug,new Map());
     const notes=notifications.get(slug);
@@ -90,7 +94,11 @@ export function reviewQueue(cases,{asOf=new Date().toISOString().slice(0,10),day
     for (const row of report.alerts??[]) if (row.review) {
       const match=report.referenceKind==='paper'?null:reconcile(row);
       if(match) linkedPaperNotices.push(match);
-      else note(row.slug,'関連書誌の確認',row.number);
+      else {
+        note(row.slug,'関連書誌の確認',row.number);
+        const kind=report.referenceKind==='paper'?'paper':'source';
+        noticeChecks.push(checkNotice(articles.get(row.slug),row,kind,prior,asOf,!report.errors?.length));
+      }
     }
     for (const row of report.changes??[]) note(row.slug,'訂正・撤回などの通知に変化',row.number);
     for (const row of report.errors??[]) for (const work of report.matched??[]) {
@@ -142,8 +150,9 @@ export function reviewQueue(cases,{asOf=new Date().toISOString().slice(0,10),day
   return {asOf,days,counts:{confirmed:checked.length,candidates:candidates.length,
     oneSource:one,abstractOrBibliographyOnly:onlyAbstract,singleAbstract:oneAbstract,
     oneBeyondAbstract,linkedPaperNotices:linkedPaperNotices.length,
+    noticeChecks:noticeChecks.length,previousNotes:noticeChecks.filter(n=>n.previous).length,
     stale,withHistory:checked.filter(a=>a.history.length).length,flagged:queue.length},
-    linkedPaperNotices,
+    linkedPaperNotices,noticeChecks,
     subjects:counts(checked.flatMap(c=>classify(c.meta['分野']).subjects)),
     topics:counts(checked.map(c=>c.comparison?.topic).filter(Boolean)),
     types:counts(checked.flatMap(c=>c.comparison?.types??[])),

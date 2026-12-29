@@ -23,11 +23,11 @@ export function publicationPanel({checked,sources,items}) {
     return '<details'+(rows.length<=6?' open':'')+'><summary>'+label+'<span>（'+rows.length+'編）</span></summary><ol>'+list+'</ol></details>';
   }).join('');
   return '<div class="papers"><p>'+esc(checked)+' 確認 · 全'+items.length+'編。照合に使った出典'+cite(sources)+
-    '。左の番号はこの記事の論文番号です。題名から掲載記録を、右のリンクから処理の根拠を開けます。</p>'+
+    '。左の番号はこの記事の論文番号です。題名から掲載記録を、処理のリンクからその根拠を開けます。</p>'+
     (items.some(p=>p.outcome==='懸念表明')?
       '<p>懸念表明は、掲載誌が論文の内容に疑問があると読者に知らせるものです。その後の訂正や撤回は、別の通知が確認できた場合に記載します。</p>':'')+
     '<p>「書誌」は原報や通知の書誌情報、「告知」は掲載誌などの説明、「報告」は調査機関の記載を確認したものです。処理未確認の場合、撤回や訂正の有無は分かりません。</p>'+
-    groups+'</div>';
+    groups+'<a href="../data.html#publications">ほかの事例の論文別記録を見る</a></div>';
 }
 
 export function comparisonPanel(c) {
@@ -57,6 +57,28 @@ export function sourceHTML(text,inline) {
 const dictionary=(id,definitions,counts)=>`<dl class="glossary">${Object.entries(definitions).map(([name,desc],i)=>
   `<div id="${id}-${i+1}"><dt>${esc(name)}${counts?` <span>${counts(name).toLocaleString('ja-JP')}</span>`:''}</dt><dd>${esc(desc)}</dd></div>`).join('')}</dl>`;
 
+function publicationIndex(articles) {
+  if(!articles.length) return '';
+  const all=articles.flatMap(a=>a.publications.items);
+  const kinds=publicationOutcomes.filter(k=>all.some(p=>p.outcome===k))
+    .sort((a,b)=>Number(a==='処理未確認')-Number(b==='処理未確認'));
+  const tally=kinds.map(k=>`<div><dt>${k}</dt><dd>${all.filter(p=>p.outcome===k).length}<span> 編</span></dd></div>`).join('');
+  const list=articles.map(a=>{
+    const {items}=a.publications;
+    const counts=kinds.map(k=>{
+      const n=items.filter(p=>p.outcome===k).length;
+      return n?`<span>${k} ${n}編</span>`:'';
+    }).join('');
+    return `<li><a href="${esc(a.url)}#publications"><b>${esc(a.title)}</b><span>全${items.length}編</span></a>
+      <div>${counts}</div></li>`;
+  }).join('');
+  return `<h2 id="publications">論文別の確認記録</h2>
+  <p>複数の論文を調べた ${articles.length} 記事から、延べ ${all.length} 編の掲載記録と通知をたどれます。訂正後に撤回された論文は撤回に数えます。懸念表明は、掲載誌が読者に疑問点を知らせた段階です。</p>
+  <dl class="paper-totals">${tally}</dl>
+  <ul class="paper-index" role="list">${list}</ul>
+  <p class="notes">処理未確認には、撤回の勧告があっても掲載誌の対応を確認できなかったものを含みます。調査対象を選んだ集計で、研究分野全体の撤回率は分かりません。<a href="https://github.com/nanikasheila/science-misbelief-archive-public/blob/main/docs/notice-review.md">調査の範囲と未確認の資料</a></p>`;
+}
+
 export function dataPage(data) {
   const {counts,definitions,articles}=data;
   const confirmed=articles.filter(c=>c.comparison);
@@ -65,6 +87,8 @@ export function dataPage(data) {
   const spans=confirmed.filter(c=>c.comparison.interval);
   const located=confirmed.filter(c=>c.comparison.places.length);
   const histories=articles.flatMap(c=>c.history);
+  const papers=confirmed.filter(a=>a.publications)
+    .sort((a,b)=>b.publications.items.length-a.publications.items.length);
   return `<main id="main" class="wrap report-page">
   <div class="report-title"><p class="kicker">DATA &amp; METHODS</p><h1>公開データと読み方</h1>
   <p>出典確認済み ${counts.confirmed} 件と未検証候補 ${counts.candidates} 件を収録。確認状態は編集時に読めた資料を示します。未検証候補は歴史上の事実として引用しないでください。</p></div>
@@ -84,6 +108,7 @@ export function dataPage(data) {
   <h2 id="sources">出典の確認範囲</h2>
   <p>全記事の出典 ${refs.length.toLocaleString('ja-JP')} 項目を、読んだ資料と範囲で区別しています。同じ資料の再掲も数えています。資料の区分や数だけで結論の確かさや出典間の独立性は判断できません。<a href="explore.html?view=sources">確認範囲ごとに出典を読む</a></p>
   ${dictionary('scope',definitions.scopes,name=>refs.filter(r=>r.scope===name).length)}
+  ${publicationIndex(papers)}
   <h2 id="comparison">年表・年差・地域</h2>
   <p>西暦を確認できた ${timed.length} 件に年表があり、${spans.length} 件では比較する二つの出来事を明示しています。例えば、提案が後に支持された年と、論文が撤回された年では意味が違います。年差は暦年の差で、同年は0、比較の根拠がない場合は空欄です。</p>
   <p>関連地域を確認できた ${located.length} 件について、資料が示す現象、調査、発表、規制などの主な場所を記録しています。現在の国や地域名を目安にしており、一件が複数地域に含まれます。地域の件数には資料の得やすさや選定の偏りが影響します。</p>
@@ -94,6 +119,6 @@ export function dataPage(data) {
   <h2 id="reuse">利用について</h2>
   <p>本文のライセンスは未決定です。公開データの提供による新たなライセンスの付与はありません。引用先の資料の権利は各提供元に従います。</p>
   </article><aside class="toc" aria-label="このページの目次"><details open><summary>このページの目次</summary>
-    <a href="#download">ダウンロード</a><a href="#outcomes">類型の定義</a><a href="#sources">出典の確認範囲</a><a href="#comparison">年表・年差・地域</a><a href="#reviews">再評価履歴</a><a href="#reuse">利用について</a>
+    <a href="#download">ダウンロード</a><a href="#outcomes">類型の定義</a><a href="#sources">出典の確認範囲</a>${papers.length?'<a href="#publications">論文別の確認記録</a>':''}<a href="#comparison">年表・年差・地域</a><a href="#reviews">再評価履歴</a><a href="#reuse">利用について</a>
   </details></aside></div></main>`;
 }

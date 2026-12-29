@@ -14,6 +14,8 @@ Science Misbelief & Pseudoscience Boundary Archive
 
 [500件の次に何を集めるか](docs/after-500.md)に、収録の偏り、[追加調査104件とその出典](docs/collection-pilot.md)、[優先した20件の再調査](docs/priority-review.md)と既存記事を補強した例をまとめました。
 
+[出典と訂正・撤回の点検](docs/notice-review.md)には、500件の根拠をどこまで確認したか、再調査が必要な資料を記録しました。[論文別の確認記録](https://nanikasheila.github.io/science-misbelief-archive-public/data.html#publications)から、個別の原報と掲載誌の対応をたどれます。
+
 - [年表](https://nanikasheila.github.io/science-misbelief-archive-public/explore.html)・[世界地図](https://nanikasheila.github.io/science-misbelief-archive-public/explore.html?view=map)・[関連図](https://nanikasheila.github.io/science-misbelief-archive-public/explore.html?view=network)・[年差](https://nanikasheila.github.io/science-misbelief-archive-public/explore.html?view=intervals)・[出典](https://nanikasheila.github.io/science-misbelief-archive-public/explore.html?view=sources)・[再評価](https://nanikasheila.github.io/science-misbelief-archive-public/explore.html?view=reviews)から、同じ事例を異なる視点でたどれます。
 - [後に支持された説](https://nanikasheila.github.io/science-misbelief-archive-public/index.html?type=後に支持#browse)や[未決着の論点](https://nanikasheila.github.io/science-misbelief-archive-public/index.html?type=未決着#browse)を含め、評価の変化を12の類型から探せます。
 - [大陸移動説とピロリ菌を比較する](https://nanikasheila.github.io/science-misbelief-archive-public/explore.html?view=network&case=continental-drift&pair=helicobacter-pylori)と、それぞれの提案から新しい証拠が得られるまでをたどれます。

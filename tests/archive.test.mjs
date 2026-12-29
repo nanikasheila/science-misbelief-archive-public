@@ -406,6 +406,12 @@ test('a journal warning has its own label, evidence and export value',t=>{
   assert.match(html,/懸念表明を確認した論文<span>（1編）/);
   assert.match(html,/懸念表明は、掲載誌/);
   assert.doesNotMatch(html,/撤回を確認した論文/);
+  assert.match(html,/href="\.\.\/data\.html#publications"/);
+  const index=read(root,'_site/data.html');
+  assert.match(index,/1 記事から、延べ 3 編/);
+  assert.match(index,/href="cases\/alpha\.html#publications"/);
+  assert.match(index,/<dt>懸念表明<\/dt><dd>1<span> 編/);
+  assert.match(index,/処理未確認 1編/);
   const {articles}=JSON.parse(read(root,'_site/data/archive.json'));
   assert.equal(articles[0].publications.items[0].outcome,'懸念表明');
   assert.match(read(root,'_site/data/publications.csv'),/"懸念表明","懸念表明の告知"/);

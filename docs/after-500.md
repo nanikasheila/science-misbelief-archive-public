@@ -6,6 +6,8 @@
 
 ## 500件から分かる偏り
 
+基準点の後に[出典と訂正・撤回を点検した](notice-review.md)。出典が1項目の記事85件と、要旨・書誌しかなかった記事107件は、いずれも0件になった。個々の論文には要旨だけで確認したものが残る。下表は追加調査の方針を決めた時点の数字を残している。
+
 以下の基準点は[追加調査のうち10件を反映した時点](https://github.com/nanikasheila/science-misbelief-archive-public/tree/c8daaf8e650eae3f5c39e349f32801c62bf9c5e1)。同じ記事に複数の分類・分野・類型が付く。未検証候補3件は除いた。最新の状況は[データページ](https://nanikasheila.github.io/science-misbelief-archive-public/data.html)と管理コマンドで確認できる。
 
 | 観点 | 収録状況 | 次に重視すること |

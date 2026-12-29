@@ -1,0 +1,462 @@
+[
+  {
+    "slug": "aist-scale-bars",
+    "kind": "paper",
+    "number": 14,
+    "identifier": "pmid:29682658",
+    "checked": "2026-12-29",
+    "status": "書誌確認",
+    "finding": "2018年の訂正と2024年の撤回を原報からも照合。論文の集計は後の撤回に1編。",
+    "key": "b278ea3b2bc6a46f24c0d4cee325cbf8385bdefdba4dd6dd496b49948eaa8fdc"
+  },
+  {
+    "slug": "ayurveda-metals",
+    "kind": "source",
+    "number": 2,
+    "identifier": "pmid:18728265",
+    "checked": "2026-12-29",
+    "status": "書誌確認",
+    "finding": "JAMA 300巻1652頁に複数の訂正あり。原報に対応する題名はIncorrect Numbers in Text。どの数値を直したかは本文未確認。",
+    "key": "9ae2c7a89754cd4af135473a1572c1ec9e1a05697bebf158fb50be3872f8d117"
+  },
+  {
+    "slug": "choice-latency-models",
+    "kind": "source",
+    "number": 1,
+    "identifier": "pmid:24079307",
+    "checked": "2026-12-29",
+    "status": "内容確認",
+    "finding": "2014年1月の訂正は補足資料へのリンクの欠落。原報の注記と書誌を確認。同年10月の理論への反論とは別。",
+    "key": "92ab8b1ed4d2c070bb0f81dd6541aeb731587b24607ed37fff13d355dbfa4659"
+  },
+  {
+    "slug": "cranberry-uti",
+    "kind": "source",
+    "number": 4,
+    "identifier": "pmid:18253990",
+    "checked": "2026-12-29",
+    "status": "旧版照合",
+    "finding": "コクランレビューCD001321。2004年版（PMID 15106157）から2008年版（PMID 18253990）への改訂を双方向で照合。",
+    "key": "b06577769577f9cb338043b816c8b10df22eb9fe43935a5d19a99e2cdd24ffb3"
+  },
+  {
+    "slug": "crystal-anxiety",
+    "kind": "source",
+    "number": 2,
+    "identifier": "pmid:20091554",
+    "checked": "2026-12-29",
+    "status": "旧版照合",
+    "finding": "コクランレビューCD003974。2004年版（PMID 15266510）から2010年版（PMID 20091554）への改訂を双方向で照合。",
+    "key": "f6a7712e447f76b352a1828df305b6119cfb307b8e07cf61e896d8412e3bfb2f"
+  },
+  {
+    "slug": "duke-lung-instrument",
+    "kind": "source",
+    "number": 6,
+    "identifier": "pmid:27248597",
+    "checked": "2026-12-29",
+    "status": "内容確認",
+    "finding": "2016年の懸念表明の後、2018年に訂正。著者らは結論を維持。2015年の2編への懸念表明は別の通知。",
+    "key": "96d35d1f874f95da468d8d642fb054996ae1dcd9c327458d625f61b058e27c98"
+  },
+  {
+    "slug": "duke-lung-instrument",
+    "kind": "source",
+    "number": 7,
+    "identifier": "pmid:28920926",
+    "checked": "2026-12-29",
+    "status": "内容確認",
+    "finding": "2017年の懸念表明と2018年の訂正の本文を確認。再現できた条件と再現できなかった条件がある。",
+    "key": "bf2f2c84473f47f0ca9a20caba03be37e5d29cdb801e927c842c93cff6a254f9"
+  },
+  {
+    "slug": "duke-lung-instrument",
+    "kind": "source",
+    "number": 8,
+    "identifier": "pmid:26611673",
+    "checked": "2026-12-29",
+    "status": "参照相違",
+    "finding": "書誌のリンクは別論文（PMID 23915714）。訂正本文の文献1、DOI、図の番号から4番（PMID 22502799）への訂正と確認。",
+    "key": "baca1ba90ab6b5502ab15fd36e61781767c5479408b2af686f3492295e29d84e"
+  },
+  {
+    "slug": "duke-lung-instrument",
+    "kind": "source",
+    "number": 10,
+    "identifier": "pmid:29220837",
+    "checked": "2026-12-29",
+    "status": "内容確認",
+    "finding": "2014年に図と統計表記を訂正。2016年の撤回通知のDOI末尾は0155387。",
+    "key": "d547d4c35690dfa14c9341f31446c5ea8c715bd8b0f3642782e46319237ea1c2"
+  },
+  {
+    "slug": "duke-lung-instrument",
+    "kind": "source",
+    "number": 11,
+    "identifier": "pmid:27507817",
+    "checked": "2026-12-29",
+    "status": "内容確認",
+    "finding": "官報訂正の第6項が指定するのは別の論文（2011年301巻L327頁）。最初の32編の外にある。",
+    "key": "10bda3602e4044bd242b724879033a8db7d80cf915462526289e4d6766243f1a"
+  },
+  {
+    "slug": "duke-lung-instrument",
+    "kind": "source",
+    "number": 13,
+    "identifier": "pmid:17878331",
+    "checked": "2026-12-29",
+    "status": "書誌確認",
+    "finding": "原報には巻・頁のみの訂正参照。Journal of Immunology 196巻2425頁とCrossrefの訂正先DOIで照合。",
+    "key": "7e18981830064c3db89f039d3ca5c0b314c66829cc85abd97b553ac57244f281"
+  },
+  {
+    "slug": "duke-lung-instrument",
+    "kind": "paper",
+    "number": 4,
+    "identifier": "pmid:26611673",
+    "checked": "2026-12-29",
+    "status": "参照相違",
+    "finding": "書誌のリンクは別論文（PMID 23915714）。訂正本文の文献1、DOI、図の番号から4番（PMID 22502799）への訂正と確認。",
+    "key": "303539e6b1b5dc19c2b18ba1ba0b5dff76c0f66a74f49f0b01add97893c7084e"
+  },
+  {
+    "slug": "duke-lung-instrument",
+    "kind": "paper",
+    "number": 13,
+    "identifier": "pmid:21285515",
+    "checked": "2026-12-29",
+    "status": "内容確認",
+    "finding": "2017年の懸念表明と2018年の訂正の本文を確認。再現できた条件と再現できなかった条件がある。",
+    "key": "3e1f3673758c73517a68aeed0b7c53fa09c6a3ebc9862bf0df319b9a5d43f01a"
+  },
+  {
+    "slug": "duke-lung-instrument",
+    "kind": "paper",
+    "number": 23,
+    "identifier": "pmid:19324975",
+    "checked": "2026-12-29",
+    "status": "内容確認",
+    "finding": "2016年の懸念表明の後、2018年に訂正。著者らは結論を維持。2015年の2編への懸念表明は別の通知。",
+    "key": "efff7cdd7c4a87f50842d2214e6bf71b29f65372f8189d6b347d845b0feb2504"
+  },
+  {
+    "slug": "duke-lung-instrument",
+    "kind": "paper",
+    "number": 30,
+    "identifier": "pmid:17878331",
+    "checked": "2026-12-29",
+    "status": "書誌確認",
+    "finding": "原報には巻・頁のみの訂正参照。Journal of Immunology 196巻2425頁とCrossrefの訂正先DOIで照合。",
+    "key": "ffc40a6d429c5e4389f3efd4eaa3c60695c35b520d22ad65462ea076e69fa912"
+  },
+  {
+    "slug": "duke-lung-instrument",
+    "kind": "paper",
+    "number": 31,
+    "identifier": "pmid:23029172",
+    "checked": "2026-12-29",
+    "status": "内容確認",
+    "finding": "2014年に図と統計表記を訂正。2016年の撤回通知のDOI末尾は0155387。",
+    "key": "778a5b87ba1df5c91835910995f21707833c3408d490d9e558bb4506e02bd41a"
+  },
+  {
+    "slug": "fernandez-compounds",
+    "kind": "source",
+    "number": 9,
+    "identifier": "doi:10.1016/j.drudis.2013.09.006",
+    "checked": "2026-12-29",
+    "status": "書誌確認",
+    "finding": "追補の対象は論文11番と別の1編。Crossrefで対象を照合。追補だけでは撤回・訂正に計上しない。",
+    "key": "8fecac36bbc3153c1bb25ae79474452f84b16580c580414bbe60e999bb3affb7"
+  },
+  {
+    "slug": "fernandez-compounds",
+    "kind": "paper",
+    "number": 5,
+    "identifier": "pmid:17483313",
+    "checked": "2026-12-29",
+    "status": "書誌確認",
+    "finding": "2013年の訂正先を巻・頁とCrossrefで照合。2026年の通知予定に先行する。",
+    "key": "317ad6d3c071f9d26332f43a320b261bf17dca906cdf20371f4b2369afe9a9e8"
+  },
+  {
+    "slug": "fernandez-compounds",
+    "kind": "paper",
+    "number": 8,
+    "identifier": "pmid:18278867",
+    "checked": "2026-12-29",
+    "status": "書誌確認",
+    "finding": "2008年に1件、2010年に2件の訂正欄への参照。補足資料・追補の記載と2026年の撤回を区別。",
+    "key": "45ac7a24e54a531efee9e5ec0d8c2d98b1a1f3bb71b8aaa3a0994080113c8518"
+  },
+  {
+    "slug": "fernandez-compounds",
+    "kind": "paper",
+    "number": 10,
+    "identifier": "pmid:19206548",
+    "checked": "2026-12-29",
+    "status": "書誌確認",
+    "finding": "2012年の訂正はACS Nano 6巻6525頁。2026年11月の撤回が後に続く。",
+    "key": "b815a42c24051f7a4074f3e6de09b3d1e062e73f3114e47246e4bb4a2b4a8bd1"
+  },
+  {
+    "slug": "ganzfeld-meta-analysis",
+    "kind": "source",
+    "number": 1,
+    "identifier": "pmid:20565164",
+    "checked": "2026-12-29",
+    "status": "内容確認",
+    "finding": "2010年の要旨の比較結果の訂正を、2015年の訂正要旨と書誌で確認。後者の式の訂正と区別。",
+    "key": "050c0a9899469ce6fd3be97fab02726c287fe244c85a86e8971b404ada9380b0"
+  },
+  {
+    "slug": "ginkgo-dementia",
+    "kind": "source",
+    "number": 1,
+    "identifier": "pmid:19017911",
+    "checked": "2026-12-29",
+    "status": "書誌確認",
+    "finding": "JAMA 300巻2730頁。題名で対象を照合。Incorrect Statementの具体的な修正箇所は未確認。",
+    "key": "884fc9c0f0cb4fbd237bac9aece7d4994a80e80e412c00e814a41fdc012f0171"
+  },
+  {
+    "slug": "health-news-amplification",
+    "kind": "source",
+    "number": 1,
+    "identifier": "pmid:25498121",
+    "checked": "2026-12-29",
+    "status": "内容確認",
+    "finding": "BMJ g7666の本文で図2・3の見出しの誤字（casual → causal）を確認。",
+    "key": "6947e9c7f63bdf0b61709871b137bfca808059784a5bb23e5a6141595b5b565c"
+  },
+  {
+    "slug": "helicobacter-pylori",
+    "kind": "source",
+    "number": 5,
+    "identifier": "pmid:16625592",
+    "checked": "2026-12-29",
+    "status": "旧版照合",
+    "finding": "コクランレビューCD003840。2004年版（PMID 15495066）から2006年版（PMID 16625592）への改訂を双方向で照合。",
+    "key": "d6328325dbe8d2b8d9b6b70f6bf7c65fe4960334baca8e8154be30ef9f1108cd"
+  },
+  {
+    "slug": "homeopathy-trials",
+    "kind": "source",
+    "number": 1,
+    "identifier": "pmid:9310601",
+    "checked": "2026-12-29",
+    "status": "対象未特定",
+    "finding": "Lancet 1998年1月17日号220頁に同名の通知が複数ある。どの訂正文が該当するか要確認。",
+    "key": "e0037b3e28f52dbf8f30e9b88ea287a17d133903b64a744481ac8676abe39627"
+  },
+  {
+    "slug": "homocysteine",
+    "kind": "source",
+    "number": 1,
+    "identifier": "pmid:16531613",
+    "checked": "2026-12-29",
+    "status": "書誌確認",
+    "finding": "NEJM 355巻746頁。2006年の試験に対する訂正の書誌を照合。数値への影響は未確認。",
+    "key": "f6f6fa55e56c1906112dd715f0b241e588a1618f9deb6e4b8fab144cece67539"
+  },
+  {
+    "slug": "homocysteine",
+    "kind": "source",
+    "number": 3,
+    "identifier": "pmid:25590290",
+    "checked": "2026-12-29",
+    "status": "旧版照合",
+    "finding": "コクランレビューCD006612。2013年版（PMID 23440809）から2015年版（PMID 25590290）への改訂を双方向で照合。",
+    "key": "35702aed3be1738a522d577da7402956650ef3feb185f977120eca3d0bb699ed"
+  },
+  {
+    "slug": "hwang-stem-cells",
+    "kind": "source",
+    "number": 2,
+    "identifier": "pmid:14963337",
+    "checked": "2026-12-29",
+    "status": "書誌確認",
+    "finding": "原報2編がScience 2005年12月16日号1769頁の訂正欄を参照。訂正文は未確認。後の懸念表明と撤回は別の通知。",
+    "key": "d7e352aa910fe241dbf3ffac97455c1b60ddcd7343778d907e749f1143163fc1"
+  },
+  {
+    "slug": "hwang-stem-cells",
+    "kind": "source",
+    "number": 3,
+    "identifier": "pmid:15905366",
+    "checked": "2026-12-29",
+    "status": "書誌確認",
+    "finding": "原報2編がScience 2005年12月16日号1769頁の訂正欄を参照。訂正文は未確認。後の懸念表明と撤回は別の通知。",
+    "key": "b868e3eed6bf2a5cfb678f082665f3378f998dc47d9aeaeed0d5ca7325862115"
+  },
+  {
+    "slug": "hwang-stem-cells",
+    "kind": "paper",
+    "number": 1,
+    "identifier": "pmid:14963337",
+    "checked": "2026-12-29",
+    "status": "書誌確認",
+    "finding": "原報2編がScience 2005年12月16日号1769頁の訂正欄を参照。訂正文は未確認。後の懸念表明と撤回は別の通知。",
+    "key": "7811d99cac7ecd227a499ffba0b4fe5a2e2512de1804619a08a69873e63d8cb3"
+  },
+  {
+    "slug": "hwang-stem-cells",
+    "kind": "paper",
+    "number": 2,
+    "identifier": "pmid:15905366",
+    "checked": "2026-12-29",
+    "status": "書誌確認",
+    "finding": "原報2編がScience 2005年12月16日号1769頁の訂正欄を参照。訂正文は未確認。後の懸念表明と撤回は別の通知。",
+    "key": "eb6421b1a76b910a5ed6728955dfa890a17885ab866af07a2ff19b3773b51023"
+  },
+  {
+    "slug": "intercessory-prayer",
+    "kind": "source",
+    "number": 1,
+    "identifier": "pmid:10547166",
+    "checked": "2026-12-29",
+    "status": "書誌確認",
+    "finding": "1999年の試験に2000年6月の訂正あり。本文未確認。後のレビュー本文での死亡数の修正は別件。",
+    "key": "b2e66958c24d1c0e9a8f4ff2396bc4e5158b0be93dad7655bd7b119f4c7e4e17"
+  },
+  {
+    "slug": "intercessory-prayer",
+    "kind": "source",
+    "number": 4,
+    "identifier": "pmid:19370557",
+    "checked": "2026-12-29",
+    "status": "旧版照合",
+    "finding": "コクランレビューCD000368。2007年版（PMID 17253449）から2009年版（PMID 19370557）への改訂を双方向で照合。",
+    "key": "1615a15c629a3dcb2391246bc6371997c13f588ba0f2fadee0584a7d8eeb085b"
+  },
+  {
+    "slug": "knee-arthroscopy",
+    "kind": "source",
+    "number": 2,
+    "identifier": "pmid:18784099",
+    "checked": "2026-12-29",
+    "status": "書誌確認",
+    "finding": "2008年の試験にNEJM 361巻2004頁の訂正がある。本文の変更箇所は未確認。",
+    "key": "e74f3091f65d08ec1a14048b0ad7af24b9a22212ed8cc646fe662185f1b90cbf"
+  },
+  {
+    "slug": "laetrile-vitamin-name",
+    "kind": "source",
+    "number": 4,
+    "identifier": "pmid:22071824",
+    "checked": "2026-12-29",
+    "status": "旧版照合",
+    "finding": "コクランレビューCD005476。2006年版（PMID 16625640）から2011年版（PMID 22071824）への改訂を双方向で照合。",
+    "key": "94e2bc933f03dd48a9db35f2af0a67884bcb9e0e03def574fd8e497634b93664"
+  },
+  {
+    "slug": "mmr-wakefield",
+    "kind": "source",
+    "number": 1,
+    "identifier": "pmid:9500320",
+    "checked": "2026-12-29",
+    "status": "参照相違",
+    "finding": "2011年の懸念表明（PMID 21971344）は1998年と2005年の両方を参照するが、表題は2005年の別論文（PMID 16003132）に対応。1998年の撤回日を変更しない。",
+    "key": "20b83413a1505d49617d5ef8bfc5f2df38dab609fa7908408c8eabed2d78752b"
+  },
+  {
+    "slug": "morton-crania",
+    "kind": "source",
+    "number": 2,
+    "identifier": "pmid:21666803",
+    "checked": "2026-12-29",
+    "status": "内容確認",
+    "finding": "PLoS Biologyの訂正本文では担当編集者の記載を補った。論文と通知の両方に点検印が付く。",
+    "key": "8f3af298da1a375295e573aa74c467c8e99b7b0f4c52cb16f91a19fdbd4b0062"
+  },
+  {
+    "slug": "morton-crania",
+    "kind": "source",
+    "number": 3,
+    "identifier": "pmcid:PMC3131253",
+    "checked": "2026-12-29",
+    "status": "内容確認",
+    "finding": "PLoS Biologyの訂正本文では担当編集者の記載を補った。論文と通知の両方に点検印が付く。",
+    "key": "d2ff3921c657b5fa18ec5557e6ee2eb814899fd900d24ff568b701761bed95c8"
+  },
+  {
+    "slug": "mungo-wlh3",
+    "kind": "source",
+    "number": 1,
+    "identifier": "pmid:11209053",
+    "checked": "2026-12-29",
+    "status": "内容確認",
+    "finding": "PNAS 99巻541頁の訂正で表と本文の誤記を確認。著者らは系統解析に影響しないと説明。後年の再検査は別研究。",
+    "key": "e15061a9a449e779f6f3aa24c276f96e7a7f96f742b535fa49076edc4cb981d0"
+  },
+  {
+    "slug": "mungo-wlh3",
+    "kind": "source",
+    "number": 2,
+    "identifier": "pmcid:PMC117498",
+    "checked": "2026-12-29",
+    "status": "内容確認",
+    "finding": "PNAS 99巻541頁の訂正で表と本文の誤記を確認。著者らは系統解析に影響しないと説明。後年の再検査は別研究。",
+    "key": "e5a650d23b131d6cee3b722db20237dbf04b92bf654e63f91693439e5dbeb059"
+  },
+  {
+    "slug": "potti-treatment-labels",
+    "kind": "source",
+    "number": 1,
+    "identifier": "pmid:17057710",
+    "checked": "2026-12-29",
+    "status": "書誌確認",
+    "finding": "2007・2008年の訂正先は2006年の論文。巻・頁と識別子を照合。撤回通知とは区別する。",
+    "key": "7b0cebdadc8f96341b66132d69f152a8e5b70082b5cec50abba03eb1bf32de07"
+  },
+  {
+    "slug": "schon-fabrication",
+    "kind": "paper",
+    "number": 8,
+    "identifier": "pmid:11607026",
+    "checked": "2026-12-29",
+    "status": "書誌確認",
+    "finding": "Nature 2001年11月22日号470頁の訂正への参照あり。2003年の撤回とは別。",
+    "key": "8e22aa834cafb8250cad4987133e5ba91cec9869a49f1a5f18e7f4adc767bd3c"
+  },
+  {
+    "slug": "shark-cartilage",
+    "kind": "source",
+    "number": 2,
+    "identifier": "pmid:15574750",
+    "checked": "2026-12-29",
+    "status": "書誌確認",
+    "finding": "Cancer Research 65巻374頁。2004年の論評に対応する訂正への参照。訂正本文は未確認。",
+    "key": "5ad65c056758d2579d5aa11d049b55ecb71812ad0d92dffa1b8d45b80650a702"
+  },
+  {
+    "slug": "vertebroplasty",
+    "kind": "source",
+    "number": 5,
+    "identifier": "pmid:27567278",
+    "checked": "2026-12-29",
+    "status": "書誌確認",
+    "finding": "通知（PMID 27567278）はVAPOURと別の2編（PMID 27515684、27616593）を参照。VAPOURの訂正箇所は本文未確認。",
+    "key": "5408a7b8feaf3070939055ad20f3eef8716e98a80e330a4319a146485039d8da"
+  },
+  {
+    "slug": "vitamin-d-falls",
+    "kind": "source",
+    "number": 1,
+    "identifier": "pmid:20460620",
+    "checked": "2026-12-29",
+    "status": "書誌確認",
+    "finding": "2010年6月のIncorrect Dataの対象を題名から確認。修正箇所は未確認。数値は現在の収載要旨による。",
+    "key": "fc97e80c7af5d91956dc97908a0f81c8b8830adb7872164c921c5f9968d53b4b"
+  },
+  {
+    "slug": "water-memory",
+    "kind": "source",
+    "number": 2,
+    "identifier": "pmid:2455869",
+    "checked": "2026-12-29",
+    "status": "書誌確認",
+    "finding": "1988年8月4日号368頁の訂正を参照しているのは訪問報告。修正箇所は未確認。",
+    "key": "3e91bbb2cd04f5e5b4bbd4cc37186655d0fe36a06385842efa11c45b34813beb"
+  }
+]

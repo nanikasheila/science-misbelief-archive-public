@@ -1,3 +1,5 @@
+import {existsSync,readFileSync} from 'node:fs';
+import {join} from 'node:path';
 import {loadArchive} from './archive.mjs';
 import {matchCandidates,recordKeys,sourceKey} from './identity.mjs';
 import {collectOnline,monitor,noticeCounts} from './literature.mjs';
@@ -162,6 +164,8 @@ export async function research(root,command,args,{stream=process.stdin,...servic
   }
   requireValue(command==='review'&&!positionals.length,researchHelp);
   const input=options.stdin?await inputJSON(stream):[];
+  const path=join(root,'docs','notice-review.json');
+  const notes=options.stdin&&existsSync(path)?JSON.parse(readFileSync(path,'utf8')):[];
   return reviewQueue(archive.cases,{days:options.days,limit:options.limit,asOf:options['as-of'],
-    reports:Array.isArray(input)?input:[input]});
+    reports:Array.isArray(input)?input:[input],notes});
 }
