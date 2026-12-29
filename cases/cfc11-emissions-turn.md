@@ -9,10 +9,10 @@
 - 比較軸: 測定と定義
 - 比較の焦点: 大気中濃度の低下と年間排出量の増加は両立するか
 - 関連地域: CN[2], JP[2], KR[2]
-- 年表: 2018 世界の排出増加を報告[1] | 2019 中国東部の寄与を推定[2] | 2021 中国東部の推定排出量の低下を報告[3]
-- 年差: 1→3 報告から再検討
+- 年表: 2002 大気中濃度の低下速度の基準期間が始まる[1] | 2010 モントリオール議定書による生産全廃の期限[1] | 2012 この年以降に低下の速度が鈍る[1] | 2018 世界の排出増加を報告[1] | 2019 中国東部の寄与を推定[2] | 2021 中国東部で2019年に排出量が減ったと報告[3]
+- 年差: 4→6 報告から再検討
 - 検証状態: 出典確認済み
-- 最終確認日: 2026-12-25
+- 最終確認日: 2026-12-29
 
 ## 概要（Overview）
 
@@ -28,15 +28,15 @@
 
 ## 反証と終息（Refutation）
 
-2012年以降は減少の速さが約半分になった。南北半球の濃度差や他の気体との関連も変わり、過去の生産分だけでは説明しにくい排出増が推定された。[1]
+大気中の濃度は2002〜2012年に年平均で約2.1 ppt（1兆分の2.1）下がった。2015年半ば〜2017年半ばの低下幅は年約1.0 pptに縮んだ。南北半球の濃度差や他の気体との関連も変わり、過去の生産分だけでは説明しにくい排出の増加が推定された。[1]
 
 ## 社会的影響（Impact）
 
-韓国のコサンと日本の波照間島などの観測を使った分析では、中国東部からの増加分が世界の増加のかなりの部分を占めると推定された。[2]
+韓国・済州島のコサンと日本の波照間島などの観測に基づく2019年の研究では、2008〜2012年と比べて2014〜2017年の中国東部の排出量が年平均で約7000トン多かった。世界の増加分の約4〜6割かそれ以上に当たると推定された。[2]
 
 ## 現在の評価（Current Assessment）
 
-2021年の研究は中国東部の排出量が2019年に増加前の水準に戻ったとした。既に生産されてまだ放出されていない量についても推計が残る。[3]
+2021年の再評価は、増加量の推定を年7000±3000トンから7000±4000トンに見直した。2019年の推定排出量は年5000±1000トンで、増加前の年7200±1500トンと不確かさを考えると重なる。生産済みでまだ放出されていない量も別に推定された。[2][3]
 
 ## 教訓（Lessons）
 
@@ -49,10 +49,14 @@
 
 ## 出典（Sources）
 
-1. 〔要旨〕Montzka SA et al. (2018), An unexpected and persistent increase in global emissions of ozone-depleting CFC-11. [Europe PMC](https://europepmc.org/article/MED/29769666)。収載要旨を確認。
-2. 〔要旨〕Rigby M et al. (2019), Increase in CFC-11 emissions from eastern China based on atmospheric observations. [Europe PMC](https://europepmc.org/article/MED/31118523)。収載要旨を確認。
-3. 〔要旨〕Park S et al. (2021), A decline in emissions of CFC-11 and related chemicals from eastern China. [Europe PMC](https://europepmc.org/article/MED/33568814)。収載要旨を確認。
+1. 〔原著本文〕Montzka SA et al. (2018), An unexpected and persistent increase in global emissions of ozone-depleting CFC-11. [公開本文](https://research-information.bris.ac.uk/ws/files/155735096/318003_2_merged_1521470846.pdf) / [書誌・要旨](https://europepmc.org/article/MED/29769666)。大学公開の採択原稿で濃度の低下速度を比べた期間、全球排出量の推定と成層圏の影響を確認。
+2. 〔原著本文〕Rigby M et al. (2019), Increase in CFC-11 emissions from eastern China based on atmospheric observations. [公開本文](https://www.dora.lib4ri.ch/empa/islandora/object/empa%3A19273/datastream/PDF2/Rigby-2019-Increase_in_CFC-11_emissions_from-%28accepted_version%29.pdf) / [書誌・要旨](https://europepmc.org/article/MED/31118523)。採択原稿で2観測所の位置、排出量推定の比較期間と年あたりの増加量を確認。
+3. 〔原著本文〕Park S et al. (2021), A decline in emissions of CFC-11 and related chemicals from eastern China. [公開本文](https://www.dora.lib4ri.ch/empa/dload/empa:24406/PDF2/view) / [書誌・要旨](https://europepmc.org/article/MED/33568814)。採択原稿で以前の推定幅の見直し、2019年の値と増加前の推定値の比較、未放出量の試算を確認。
 
 ## 留保・未確認事項（Limitations）
 
-新たな生産を示唆する大気観測とモデルによる推定である。観測点の少ない地域への割り振りや個別の生産者の特定には限界がある。[1][2]
+大気観測とモデルから新たな生産が示唆された。成層圏の変化は全球推定に影響し、観測点の少ない地域への割り振りや個々の生産者の特定にも限界がある。[1][2] 数字の±は各研究が示した推定の不確かさで、排出量と生産量は同じ年に同じだけ変わるとは限らない。[2][3]
+
+## 再評価履歴（Review History）
+
+- 2026-12-29 濃度の低下速度と地域ごとの年間排出量を比較期間つきで示し、再評価で増加量の推定の幅が変わった点を補った。[1][2][3]

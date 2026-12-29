@@ -9,10 +9,10 @@
 - 比較軸: 長期の影響
 - 比較の焦点: 氷河に取り込まれた物質はその後どこへ移るか
 - 関連地域: CH[1]
-- 年表: 2009 氷河からの再放出仮説を湖底記録から報告[1] | 2011 氷河の有無が異なる二つの流域で比較[2]
+- 年表: 2009 氷河からの再放出仮説を湖底記録から報告[1] | 2011 氷河の有無が異なる二つの流域で比較[2] | 2012 シルヴレッタの流域で2年にわたる流水調査を開始[3] | 2016 湖底と流水での違いを公表[3] | 2016 氷河に取り込まれたPCBの移動をモデルで検討[4]
 - 年差: 1→2 報告から再検討
 - 検証状態: 出典確認済み
-- 最終確認日: 2026-12-25
+- 最終確認日: 2026-12-29
 
 ## 概要（Overview）
 
@@ -32,11 +32,11 @@
 
 ## 社会的影響（Impact）
 
-排出が減った後も山岳の湖に届き得る経路が示された。一方、シルヴレッタ氷河の調査では湖底で見えた影響をほかの場所の流水で明瞭には捉えられなかった。[3]
+シルヴレッタ氷河のすぐ近くの湖でも、底にたまったPCBに再放出の痕跡が見られた。一方、2012年と2013年に流域の水を調べると、氷河の末端から離れるほどPCBが少なくなる傾向はなく、氷河から水が来る川と来ない川にも有意な濃度差が見つからなかった。[3]
 
 ## 現在の評価（Current Assessment）
 
-量を推定した研究はアルプスの氷河を小さいながら長く影響の残る供給源と評価した。[4]
+湖底には長年の流入が記録される。そこに残った変化が調査時点の下流の水にも見えるとは限らない。研究者らは、流下に伴う希釈や、PCBの多かった氷が既に解けた可能性を挙げた。[3] 放出量を推定した別の研究は、アルプスの氷河を小さいながら長く影響の残る供給源と評価した。[4]
 
 ## 教訓（Lessons）
 
@@ -50,9 +50,13 @@
 
 1. 〔要旨〕Bogdal C et al. (2009), Blast from the past: melting glaciers as a relevant source for persistent organic pollutants. [Europe PMC](https://europepmc.org/article/MED/19924940)。収載要旨を確認。
 2. 〔要旨〕Schmid P et al. (2011), The missing piece: sediment records in remote Mountain lakes confirm glaciers being secondary sources of persistent organic pollutants. [Europe PMC](https://europepmc.org/article/MED/21077604)。収載要旨を確認。
-3. 〔要旨〕Pavlova PA et al. (2016), Release of PCBs from Silvretta glacier (Switzerland) investigated in lake sediments and meltwater. [Europe PMC](https://europepmc.org/article/MED/26638969)。収載要旨を確認。
+3. 〔原著本文〕Pavlova PA et al. (2016), Release of PCBs from Silvretta glacier (Switzerland) investigated in lake sediments and meltwater. [公開本文](https://www.dora.lib4ri.ch/empa/dload/empa:7663/PDF/view) / [書誌・要旨](https://europepmc.org/article/MED/26638969)。シルヴレッタ氷河の流域での調査年、湖底堆積物と氷河からの距離が異なる流水の比較、結論の地理的な範囲を確認。
 4. 〔要旨〕Steinlin C et al. (2016), A Temperate Alpine Glacier as a Reservoir of Polychlorinated Biphenyls: Model Results of Incorporation, Transport, and Release. [Europe PMC](https://europepmc.org/article/MED/27164482)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 
 氷河からの放出量に関する将来の値はモデルによる。山岳域全体の濃度が上がり続けるという結論ではない。[4]
+
+## 再評価履歴（Review History）
+
+- 2026-12-29 シルヴレッタの湖底に残った変化と、流域の川を比較した結果を区別し、調査時期と説明の候補を加えた。[3]
