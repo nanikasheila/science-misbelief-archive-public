@@ -10,12 +10,13 @@
 - 比較の焦点: 曝露を減らすために用意した食品自体が曝露源になるか
 - 年表: 2011 食事変更で尿中指標が下がった研究[1] | 2013 別の無作為化試験で予想外の上昇を報告[2]
 - 年差: 1→2 報告から再検討
+- 関連地域: US[1]
 - 検証状態: 出典確認済み
-- 最終確認日: 2026-12-25
+- 最終確認日: 2026-12-29
 
 ## 概要（Overview）
 
-2011年、5家族20人を対象に生鮮食品中心の食事に変えた研究では、プラスチックの可塑剤DEHPの代謝物とビスフェノールAの尿中濃度が低下した。[1]
+米国サンフランシスコ湾岸の5家族20人が、普段の食事から3日間だけ生鮮食品中心の食事に変えた。2011年の報告では、尿中濃度の幾何平均がビスフェノールAで66％、プラスチックの可塑剤DEHPの代謝物3種で53〜56％低下した。[1]
 
 ## 当時信じられていた主張（Claims）
 
@@ -47,9 +48,13 @@
 
 ## 出典（Sources）
 
-1. 〔要旨〕Rudel RA et al. (2011), Food packaging and bisphenol A and bis(2-ethyhexyl) phthalate exposure: findings from a dietary intervention. [Europe PMC](https://europepmc.org/article/MED/21450549)。収載要旨を確認。
+1. 〔原著本文〕Rudel RA et al. (2011), Food packaging and bisphenol A and bis(2-ethylhexyl) phthalate exposure: findings from a dietary intervention. [公開本文](https://europepmc.org/articles/PMC3223004) / [書誌・要旨](https://europepmc.org/article/MED/21450549)。対象世帯、食事を替えた期間、図2・表3に対応する幾何平均の変化を確認。
 2. 〔要旨〕Sathyanarayana S et al. (2013), Unexpected results in a randomized dietary trial to reduce phthalate and bisphenol A exposures. [Europe PMC](https://europepmc.org/article/MED/23443238)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 
-小規模で別々の家族を調べた研究である。特定の食品一般の安全性や、どの工程で混入したかまでは示していない。
+別々の家族を調べた小規模な研究である。最初の研究は幾何平均、後の研究でここに挙げた値は中央値で、変化の大きさを直接比べるには注意がいる。特定の食品一般の安全性や、どの工程で混入したかまでは示していない。[1][2]
+
+## 再評価履歴（Review History）
+
+- 2026-12-29 2011年の試験で食事を替えた期間と尿中濃度の幾何平均を確認し、2013年の試験の中央値と区別した。[1][2]

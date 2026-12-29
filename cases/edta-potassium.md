@@ -8,10 +8,10 @@
 - 類型: 範囲・解釈の修正
 - 比較軸: 混入と由来
 - 比較の焦点: 異常値の組合せだけで試料への混入を確定できるか
-- 年表: 2008 混入の調査[1] | 2010 複数施設での調査[2]
+- 年表: 2008 混入の調査[1] | 2010 複数施設での調査[2] | 2021 採血の順序とカリウム値の差を検討[3]
 - 年差: 1→2 報告から再検討
 - 検証状態: 出典確認済み
-- 最終確認日: 2026-12-25
+- 最終確認日: 2026-12-29
 
 ## 概要（Overview）
 
@@ -35,7 +35,7 @@
 
 ## 現在の評価（Current Assessment）
 
-別の2021年の調査でも、同じ人から続けて得た検体でカリウム値に差が出ても、疑われたEDTAの混入は確認されなかった。[3]
+2021年の比較では、EDTA入りの採血管を使う前後の検体でカリウム値に一定以上の差があった人は約24％だった。差の大きい検体を調べてもEDTAは検出されなかった。間にEDTA入りの管を使わなかった群でも、同程度の差があった人は約24％だった。[3]
 
 ## 教訓（Lessons）
 
@@ -49,8 +49,12 @@
 
 1. 〔要旨〕Cornes MP et al. (2008), Spurious hyperkalaemia due to EDTA contamination: common and not always easy to identify. [Europe PMC](https://europepmc.org/article/MED/18768536)。収載要旨を確認。
 2. 〔要旨〕Cornes MP et al. (2010), Multi-centre observational study of spurious hyperkalaemia due to EDTA contamination. [Europe PMC](https://europepmc.org/article/MED/21141447)。収載要旨を確認。
-3. 〔要旨〕Ercan Ş et al. (2021), Order of draw of blood samples affect potassium results without K-EDTA contamination during routine workflow. [Europe PMC](https://europepmc.org/article/MED/33927554)。収載要旨を確認。
+3. 〔原著本文〕Ercan Ş et al. (2021), Order of draw of blood samples affect potassium results without K-EDTA contamination during routine workflow. [公開本文](https://pmc.ncbi.nlm.nih.gov/articles/PMC8047790/) / [書誌・要旨](https://europepmc.org/article/MED/33927554)。2群の構成、結果と考察でカリウム値の差とEDTAの検出を確認。
 
 ## 留保・未確認事項（Limitations）
 
 4.1％の分母は調査条件を満たす高値の検体である。全採血の頻度や、個々の検査値が正しい確率には使えない。
+
+## 再評価履歴（Review History）
+
+- 2026-12-29 差の大きい検体でEDTAが検出されなかったことと、間にEDTA入りの管を使わなかった群にも同程度の差が出たことを本文で確認した。[3]
