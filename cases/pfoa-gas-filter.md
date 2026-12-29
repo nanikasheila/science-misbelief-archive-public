@@ -1,6 +1,6 @@
 # フィルターに付いたPFOAは、空中でも粒子だったのか
 
-- 年代: 2017年の検証、2023年の観測報告
+- 年代: 2017年の検証、2023〜2025年の観測報告と総説
 - 分野: 大気化学、環境分析
 - 検索語: ペルフルオロオクタン酸, PFAS, 有機フッ素化合物, ガス態, 粒子態, 分配, 空気採取
 - カテゴリ: 実験汚染, 技術的誤伝・概念誤解
@@ -8,9 +8,10 @@
 - 類型: 範囲・解釈の修正
 - 比較軸: 混入と由来
 - 比較の焦点: 捕集器に付いた成分が空気中でも粒子だったと言えるか
-- 年表: 2017 粒子のない空気を使った検証を公表[1]
+- 年表: 2017 粒子のない空気を使った検証を公表[1] | 2023 中国南東部の都市の観測を報告[2] | 2024 総説が捕集法の限界を整理[3] | 2025 カナダ北極圏の観測で両捕集部の合計を報告[4]
+- 関連地域: CN[2], CA[4]
 - 検証状態: 出典確認済み
-- 最終確認日: 2026-12-25
+- 最終確認日: 2026-12-29
 
 ## 概要（Overview）
 
@@ -34,7 +35,9 @@
 
 ## 現在の評価（Current Assessment）
 
-検証した方法だけで両者を正確に分けるのは難しく、どちらが優勢かについても測定方法の影響を考慮する必要がある。[1]
+空気の採取法を比較した総説は、ガラス繊維フィルターを処理しても気体の吸着を完全には防げず、空気中の本来の比率には不確かさが残ると整理している。[1][3]
+
+この制約はデータの示し方も変える。カナダ北極圏のアラートで2014年3月から2023年10月に集めた大気試料204点の研究では、粒子に付いた分を多く見積もるおそれを考慮し、フィルターとその後ろの吸着材で捕集した分を合わせて報告した。[4]
 
 ## 教訓（Lessons）
 
@@ -48,7 +51,13 @@
 
 1. 〔要旨〕Johansson JH et al. (2017), Can the use of deactivated glass fibre filters eliminate sorption artefacts associated with active air sampling of perfluorooctanoic acid? [Europe PMC](https://europepmc.org/article/MED/28279582)。収載要旨を確認。
 2. 〔要旨〕Wu J et al. (2023), Occurrence, partitioning and transport of perfluoroalkyl acids in gas and particles from the southeast coastal and mountainous areas of China. [Europe PMC](https://europepmc.org/article/MED/36464742)。収載要旨を確認。
+3. 〔総説・論評本文〕Wallace MAG et al. (2024), A review of sample collection and analytical methods for detecting per- and polyfluoroalkyl substances in indoor and outdoor air. [公開本文](https://pmc.ncbi.nlm.nih.gov/articles/PMC11513671/) / [書誌・要旨](https://europepmc.org/article/MED/38679180)。空気採取の方法を比較した節で、ガラス繊維フィルターへの吸着と表面処理の限界を確認。
+4. 〔原著本文〕Kasperkiewicz A et al. (2025), Extending the Monitoring of Perfluoroalkyl Substances in Arctic Air Reveals a High Abundance of Both Short Acids and Neutral Compounds. [公開本文](https://europepmc.org/articles/PMC12355948) / [書誌・要旨](https://europepmc.org/article/MED/40745943)。採取地、期間、試料数と、両捕集部の測定値を合算した理由を確認。
 
 ## 留保・未確認事項（Limitations）
 
 粒子側への偏りの検証であり、あらゆる場所で気体が多いと証明したわけではない。後の都市調査の誤差を直接測った実験でもない。
+
+## 再評価履歴（Review History）
+
+- 2026-12-29 捕集法を比較した総説と、気体と粒子の比率を示す代わりに合計を報告した北極圏の観測を加えた。[3][4]

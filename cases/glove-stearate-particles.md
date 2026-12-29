@@ -8,10 +8,10 @@
 - 類型: 範囲・解釈の修正
 - 比較軸: 混入と由来
 - 比較の焦点: 汚染を防ぐ手袋自体が分析を妨げていないか
-- 年表: 2020 手袋から出る成分の誤同定を報告[1] | 2026 乾いた手袋の接触と既存データを検証[2]
+- 年表: 2020 手袋から出る成分の誤同定を報告[1] | 2026 乾いた手袋の接触と既存データを検証[2] | 2026 熱分解を用いる別の分析法で器材の影響を点検[3]
 - 年差: 1→2 報告から再検討
 - 検証状態: 出典確認済み
-- 最終確認日: 2026-12-25
+- 最終確認日: 2026-12-29
 
 ## 概要（Overview）
 
@@ -37,6 +37,8 @@
 
 その研究が手袋由来の成分を区別して過去の環境試料データを再検討すると、特に10マイクロメートル未満の範囲で偽陽性が減った。[2]
 
+ビクトリア湖の表層水を調べた別の研究では、試料を熱分解し、生成物を分けて測る方法も使った。この方法の点検では、試したニトリル手袋や空の容器から対象成分の信号は出ず、フィルター材などで紛らわしい信号が出た。[3]
+
 ## 教訓（Lessons）
 
 汚染を防ぐために使う物も、測定値に影響し得る物の一覧に含める。
@@ -44,12 +46,18 @@
 ## 関連事件（Related Cases）
 
 - [実験器具の添加剤](plasticware-protein.md) — 測定対象に触れる物から別の成分が入る影響を比べる。
+- [試料がなくても降ってくる粒子](airborne-plastic-blanks.md) — 器材を個別に点検する場合と、試料を抜いて工程全体を点検する場合の違い。
 
 ## 出典（Sources）
 
 1. 〔要旨〕Witzig CS et al. (2020), When Good Intentions Go Bad-False Positive Microplastic Detection Caused by Disposable Gloves. [Europe PMC](https://europepmc.org/article/MED/32882126)。収載要旨を確認。
 2. 〔要旨〕Clough ME et al. (2026), Avoiding and reducing microplastic false positives from dry glove contact. [Europe PMC](https://europepmc.org/article/MED/41885040)。収載要旨を確認。
+3. 〔原著本文〕Omara T et al. (2026), Not one-size-fits-all: µ-FTIR and pyrolysis GC-MS for complementary analysis of microplastics in eutrophic surface water. [公開本文](https://pmc.ncbi.nlm.nih.gov/articles/PMC13423919/) / [書誌・要旨](https://europepmc.org/article/MED/41865081)。ビクトリア湖の表層水の分析で、熱分解ガスクロマトグラフィー質量分析の妨害を調べた結果を確認。
 
 ## 留保・未確認事項（Limitations）
 
-特定の手袋と分析法の結果である。過去に報告されたポリエチレンの全てを手袋由来とは判断できない。
+試した手袋、測る成分、分析法が異なる。ある方法で妨害が見られなくても、別の方法で起きた誤認を否定する材料にはならない。過去に報告されたポリエチレンの全てを手袋由来とも判断できない。[1][2][3]
+
+## 再評価履歴（Review History）
+
+- 2026-12-29 熱分解を用いた研究で手袋とフィルター材の結果が分かれた点を加えた。[3]
