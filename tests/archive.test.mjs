@@ -321,8 +321,15 @@ test('judgement changes link each step, preserve existing anchors and export onl
   const alpha=withNotes('alpha').replace('- 年代:', '- 追加収録: 1 2026-09-30 Z81\n- 年代:');
   write(root,'cases/alpha.md',alpha);
   assert.throws(()=>loadArchive(root),/beta.*判断の変化/);
-  write(root,'cases/beta.md',withNotes('beta').replace('後に支持, 対照例','未決着')
-    .replace('- 経緯: 異論の後に支持\n',''));
+  const beta=withNotes('beta').replace('後に支持, 対照例','未決着')
+    .replace('- 経緯: 異論の後に支持\n','');
+  write(root,'cases/beta.md',beta);
+  assert(!loadArchive(root).cases[1].evidence.issue); // Before this field was introduced.
+  write(root,'cases/alpha.md',alpha.replace('対照例','未決着')
+    .replace('- 照合:', '- 争点: 効果の範囲｜どこまでか。[2]\n- 照合:'));
+  assert.throws(()=>loadArchive(root),/beta.*未決着.*争点/);
+  write(root,'cases/alpha.md',alpha);
+  write(root,'cases/beta.md',beta.replace('- 照合:', '- 争点: 年代と由来｜A & B の年代は。[2][1]\n- 照合:'));
   build(root);
   const page=read(root,'_site/cases/alpha.html');
   assert.equal((page.match(/id="evidence"/g)??[]).length,1);
@@ -337,6 +344,9 @@ test('judgement changes link each step, preserve existing anchors and export onl
   assert.deepEqual(articles[0].evidence.turn.sources,[2,1]);
   assert.deepEqual(manage(root,'info',['alpha']).evidence,articles[0].evidence);
   assert(!Object.hasOwn(articles[1].evidence,'path'));
+  assert.equal(articles[1].evidence.issue.kind,'年代と由来');
+  assert(read(root,'_site/cases/beta.html').includes('A &amp; B の年代は。'));
+  assert(read(root,'_site/data/issues.csv').includes('"beta","年代と由来","\'+適用範囲。","1","A & B の年代は。","2 1"'));
   assert.equal(csv.trim().split('\r\n').length,9);
   assert(csv.includes('"alpha","異論の後に支持","転機","","観測を追加した。","2 1"'));
   assert(csv.includes('"beta","","照合","根拠の重なり"'));

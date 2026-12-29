@@ -77,7 +77,7 @@
 
 ## 判断の変化
 
-「後に支持」「研究不正の認定」では必ず記入する。他の類型でも、相反する主張や裏付けの関係を比較できるときに使う。未検証候補には付けない。各段階は当時の判断と根拠の要約で、再評価履歴は編集者が記事を見直した記録。記事の末尾に次の順で書く。これは形式を示す架空例。
+「後に支持」「研究不正の認定」「未決着」では必ず記入する。他の類型でも、相反する主張や裏付けの関係を比較できるときに使う。未検証候補には付けない。各段階は当時の判断と根拠の要約で、再評価履歴は編集者が記事を見直した記録。記事の末尾に次の順で書く。これは形式を示す架空例。
 
 ```md
 ## 判断の変化（Evidence）
@@ -86,6 +86,7 @@
 - 当初: 観測された明るさの変化は装置の癖だという指摘があった。[1][2]
 - 転機: 別の観測所でも同じ周期で明るさが変わった。[3]
 - 現在: 周期的な変化は支持された。変化の原因はまだ絞れない。[1][3]
+- 争点: 機序と因果｜光の強さ自体が変わるのか、別の天体が光を遮るのか。[1][3]
 - 照合: 独立した観測｜異なる研究者が別々の望遠鏡で測った明るさの周期が一致した。[1][3]
 - 照合: 根拠の重なり｜装置の誤差を論じた論文は当初の測定記録を使っている。[1][2]
 ```
@@ -111,9 +112,17 @@
 
 2件の比較に `stage=before`（当初）、`stage=turn`（転機）、`stage=assessment`（現在）、`stage=checks`（出典の照合と、記録があれば故意の扱い）を付けるとその箇所を並べて読める。[大陸移動説とピロリ菌の転機を比べる](https://nanikasheila.github.io/science-misbelief-archive-public/explore.html?view=evidence&case=continental-drift&pair=helicobacter-pylori&stage=turn#ex-output)。指定を外すと全項目を表示する。
 
+### 未決着の争点
+
+「未決着」の記事では、`現在` の直後に `- 争点: 区分｜問い。[出典番号]` を1行記す。上の例は「後に支持」と「未決着」が並ぶ場合。既に支持されたことを `現在` に書き、`争点` にはなお見解が分かれる部分だけを具体的な問いとして記す。どちらも記事中の番号を使い、別々に出典を付ける。「書誌のみ」は使わない。研究不正の調査も扱うときは `争点` の後に `故意の扱い` を置く。
+
+- 例として[恐竜の絶滅](../cases/chicxulub-extinction.md)では、衝突が大量絶滅を引き起こしたという判断と、衝突前から多様性が低下していたかという問いを分ける。反論が一つ出ただけで支持と反対を同等に扱わない。調査や翻訳の未完了は「留保・未確認事項」に記す。
+- 争点が複数あるときは比較の焦点に沿って[区分の定義](https://nanikasheila.github.io/science-misbelief-archive-public/data.html#issues)から一つ選び、他の論点は本文で説明する。定義は [scripts/evidence.mjs](../scripts/evidence.mjs) の `issueKinds`。争点が解消した場合は類型と記録を一緒に更新し、変更の根拠を再評価履歴に残す。
+- [比較画面](https://nanikasheila.github.io/science-misbelief-archive-public/explore.html?view=evidence&case=chicxulub-extinction&pair=cosmological-constant&stage=assessment)で現在の評価と争点を並べられる。JSONは `definitions.issueKinds` と `evidence.issue`（`kind`、`note`、`sources`）。`issues.csv` には `assessment` と `issue` の両方を収録。`assessmentSources` と `issueSources` はそれぞれ空白区切りで、`slug` と番号を使い `sources.csv` を引く。
+
 ### 調査での故意の扱い
 
-「研究不正の認定」では、同じ記事に不正を認定された行為と認定に至らなかった行為が並ぶことがある。[STAP細胞](../cases/stap-cells.md)や[Schönの事例](../cases/schon-fabrication.md)を参照。`現在` の後、最初の `照合` の前に一つの判断につき1行を記す。
+「研究不正の認定」では、同じ記事に不正を認定された行為と認定に至らなかった行為が並ぶことがある。[STAP細胞](../cases/stap-cells.md)や[Schönの事例](../cases/schon-fabrication.md)を参照。`現在`（`争点` があればその行）の後、最初の `照合` の前に一つの判断につき1行を記す。
 
 ```markdown
 - 故意の扱い: 故意を認定｜委員会は図を意図的に差し替えたと認定した。[1]
@@ -129,4 +138,4 @@
 
 `node scripts/manage.mjs info mars-canals` で解析結果を確認し、`node scripts/manage.mjs check` で全テスト、生成、公開対象とリンクの検査を実行する。範囲と時点の妥当性、出典間の独立性は人や編集担当のエージェントが資料を読んで判断する。
 
-[公開データと読み方](https://nanikasheila.github.io/science-misbelief-archive-public/data.html) からJSONとCSVを取得できる。JSONは `schemaVersion`、件数、用語の定義、記事ごとの識別子、概要、メタデータ、出典、比較情報、履歴、参照関係を含む。論文別の確認記録がある記事は `publications` に照合日、出典番号、各行を持つ。CSVは記事、出来事、地域、出典、再評価履歴、リンク、論文別の記録、判断の変化、故意の扱いの9表に分ける。いずれも記事識別子 `slug` で結合できる。署名や私的な作業ファイルは取り込まない。
+[公開データと読み方](https://nanikasheila.github.io/science-misbelief-archive-public/data.html) からJSONとCSVを取得できる。JSONは `schemaVersion`、件数、用語の定義、記事ごとの識別子、概要、メタデータ、出典、比較情報、履歴、参照関係を含む。論文別の確認記録がある記事は `publications` に照合日、出典番号、各行を持つ。CSVは記事、出来事、地域、出典、再評価履歴、リンク、論文別の記録、判断の変化、故意の扱い、未決着の争点の10表に分ける。いずれも記事識別子 `slug` で結合できる。署名や私的な作業ファイルは取り込まない。

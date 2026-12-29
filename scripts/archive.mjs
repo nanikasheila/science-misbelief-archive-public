@@ -138,12 +138,15 @@ export function loadArchive(root) {
   if (cases.some(c=>c.comparison)) {
     const hasPaths=cases.some(c=>c.evidence?.path);
     const hasFindings=cases.some(c=>c.evidence?.findings);
+    const hasIssues=cases.some(c=>c.evidence?.issue);
     for (const c of cases) {
       if (c.meta['検証状態']==='出典確認済み'&&!c.comparison) fail(c.file,'missing comparison metadata');
       if (hasPaths&&c.comparison?.types.includes('後に支持')&&!c.evidence)
         fail(c.file,'後に支持には '+evidenceTitle+' が必要です');
       if (hasFindings&&c.comparison?.types.includes('研究不正の認定')&&!c.evidence?.findings)
         fail(c.file,'研究不正の認定には '+evidenceTitle+' の故意の扱いが必要です');
+      if (hasIssues&&c.comparison?.types.includes('未決着')&&!c.evidence?.issue)
+        fail(c.file,'未決着には '+evidenceTitle+' の争点が必要です');
       if (c.references.some(r=>!r.scope)) fail(c.file,'missing source scope');
     }
   }

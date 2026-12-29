@@ -184,6 +184,39 @@ test('network distinguishes editorial directions, automatic links and subject ch
     for(const e of related) assert(e.out||e.back||e.reasons?.length,a.slug+' comparison reason');
   }
 });
+test('open questions narrow the list without hiding the current assessment or the other pin', async()=>{
+  const open=articles.filter(a=>a.types.includes('未決着'));
+  assert(open.length>0);
+  assert.deepEqual(articles.filter(a=>a.evidence?.issue),open);
+  const listed=state=>X.evidenceList(articles,articles,state,definitions);
+  for(const issue of Object.keys(definitions.issueKinds)) {
+    const {filtered,issueOptions}=listed({issue});
+    assert.deepEqual(filtered,open.filter(a=>a.evidence.issue.kind===issue));
+    assert.equal(new Map(issueOptions).get(issue)??0,filtered.length);
+  }
+  const left=byId.get('chicxulub-extinction'),right=byId.get('cosmological-constant');
+  const {issue,assessment,path}=left.evidence;
+  const result=listed({issue:issue.kind,path,stage:'assessment',case:left.slug,pair:right.slug});
+  assert.equal(result.left,left);
+  assert.equal(result.right,right);
+  assert.equal(result.stage,'assessment');
+  assert(result.filtered.includes(left)&&!result.filtered.includes(right));
+  assert.deepEqual(listed({issue:'constructor'}),listed({}));
+  const none=X.evidenceList([],articles,{issue:issue.kind},definitions);
+  assert.deepEqual(none.issueOptions,[[issue.kind,0]]);
+  assert(X.searchIndex([left])[left.slug].text.includes(issue.note));
+  assert(X.select(articles,{q:issue.kind},find).includes(left));
+  const {exportData}=await import('../scripts/public-data.mjs');
+  const csv=exportData(records).get('data/issues.csv');
+  assert.equal(csv.trim().split('\r\n').length,open.length+1);
+  assert(csv.includes([left.slug,issue.kind,assessment.note,assessment.sources.join(' '),issue.note,issue.sources.join(' ')]
+    .map(s=>'"'+s+'"').join(',')));
+  const {dataPage,evidencePanel}=await import('../scripts/annotations.mjs');
+  assert(dataPage(records).includes('<h3 id="issues">'));
+  const block=evidencePanel(archive.cases.find(a=>a.slug===left.slug));
+  assert(block.includes('issue='+encodeURIComponent(issue.kind)+'&amp;case='+left.slug+'#ex-output'));
+  assert(block.includes(assessment.note)&&block.includes(issue.note));
+});
 test('misconduct filters select the article without dropping the other findings or either pin', async()=>{
   const cases=articles.filter(a=>a.types.includes('研究不正の認定'));
   assert(cases.length>0);

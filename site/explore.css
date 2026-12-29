@@ -340,6 +340,7 @@
   .ex-pinned .ex-item-title { flex-basis:100% }
   .ex-example { flex-basis:100%; margin-left:0 }
   .ex-tools.ex-evidence-tools .ex-choice { flex:1 1 11rem }
+  .ex-evidence-tools:has(>.ex-choice:nth-child(4)) .ex-choice { flex-basis:max(11rem,45%) }
   .ex-stages { width:100% }
   .ex-stages button { flex:1 0 auto; padding:.25rem .4rem }
   .ex-tabs a { min-height:42px; font-size:.88rem }

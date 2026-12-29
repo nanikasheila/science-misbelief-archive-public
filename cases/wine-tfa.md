@@ -9,9 +9,9 @@
 - 比較軸: 長期の影響
 - 比較の焦点: 長期の濃度変化から健康影響をどこまで推論できるか
 - 年表: 2025 ドイツの醸造所の保存試料の分析を発表[2] | 2026 ワインを通じた摂取量を総説で試算[1] | 2026 市販の複数種類のワインでも検出を報告[3]
-- 関連地域: DE[2]
+- 関連地域: DE[2], AU[3], FR[3], IT[3], NZ[3], US[3]
 - 検証状態: 出典確認済み
-- 最終確認日: 2026-12-25
+- 最終確認日: 2026-12-29
 
 ## 概要（Overview）
 
@@ -27,7 +27,9 @@
 
 ## 反証と終息（Refutation）
 
-総説が取り上げた長期記録の中心は、ドイツのバーデン地方の一つの醸造所で保存された1946〜2024年産のワインだった。1970年より前の試料では検出されず、2010年以降に増加が目立ち、最大で1リットル当たり260マイクログラムだった。[1][2] 別の調査でも、調べた赤、白、ロゼ、発泡の各種類でTFAが検出された。[3]
+総説が取り上げた長期記録の中心は、ドイツのバーデン地方の一つの醸造所で保存された1946〜2024年産のワインだった。1970年より前の試料では検出されず、2010年以降に増加が目立ち、最大で1リットル当たり260マイクログラムだった。[1][2] 同じ論文が別に調べた近年の各国のワインには、1リットル当たり最大620マイクログラムの例がある。ドイツの保存試料の上限とは母集団が違う。[2]
+
+別の調査では、市販の赤10点、白・ロゼ・発泡各5点の全25点からTFAが検出された。濃度は1リットル当たり約21〜406マイクログラムで、オーストラリア、フランス、イタリア、ニュージーランド、米国などの製品を含んでいた。[3]
 
 ## 社会的影響（Impact）
 
@@ -49,7 +51,7 @@
 
 1. 〔総説・論評本文〕Moscato A et al. (2026), [Occurrence of Trifluoroacetic Acid in Wine and Its Relevance for Dietary Exposure and Human Health: A Narrative Review](https://www.mdpi.com/2305-6304/14/6/454)。保存試料の記述、摂取量の試算、研究の限界の節を確認。
 2. 〔要旨〕Freeling F, Mira de Orduña Heidinger R (2025), Tracking Trifluoroacetate (TFA) through Time: A 78-Year Record from Archived Wines. [Europe PMC](https://europepmc.org/article/MED/41346056)。収載要旨を確認。
-3. 〔要旨〕Liang SH, Steimling JA (2026), Ultrashort-Chain and Short-Chain Per- and Polyfluoroalkyl Substances Are Universal Contaminants in Wines: A Comprehensive Survey of Red, White, Rosé, and Sparkling Samples. [Europe PMC](https://europepmc.org/article/MED/42783614)。収載要旨を確認。
+3. 〔原著本文〕Liang SH, Steimling JA (2026), Ultrashort-Chain and Short-Chain Per- and Polyfluoroalkyl Substances Are Universal Contaminants in Wines: A Comprehensive Survey of Red, White, Rosé, and Sparkling Samples. [PMC公開版](https://pmc.ncbi.nlm.nih.gov/articles/PMC13608146/) / [書誌・要旨](https://europepmc.org/article/MED/42783614)。市販品の種類・産地、25点での検出と濃度範囲（1リットル当たり20,777〜406,350ナノグラム）を確認。
 
 ## 留保・未確認事項（Limitations）
 
@@ -58,3 +60,13 @@
 ## 再評価履歴（Review History）
 
 - 2026-12-25 総説の摂取量の仮定と、引用された醸造所の長期記録、別の市販品調査を照合。地域差と経年変化を区別した。[1][2][3]
+- 2026-12-29 別の研究による市販品25点の内訳と濃度を本文で確認した。ドイツの保存試料、各国の近年の試料、市販品調査の範囲を区別した。[2][3]
+
+## 判断の変化（Evidence）
+
+- 当初: 水だけでなく植物由来の食品から取り込む量も、無視できないのではないかという問いが出た。[1]
+- 転機: ドイツの一つの醸造所の保存試料で近年の濃度上昇が報告された。別の調査では、複数の国の市販品25点全てから検出された。[2][3]
+- 現在: 総説の1日18マイクログラムという摂取量は、濃度と飲む量を仮定した計算例である。ワイン中の濃度だけで人の健康への影響は決まらない。[1]
+- 争点: 効果の範囲｜産地や飲む量の違い、飲料水や他の食品からの摂取も考えると、ワインが長期の曝露に占める割合と健康への影響はどの程度か。[1][2][3]
+- 照合: 根拠の重なり｜総説で過去の傾向を示す中心的な資料は、ドイツの醸造所が保存した同じ年代別試料の分析である。[1][2]
+- 照合: 問いの違い｜同じ醸造所の年代別の変化と、複数の産地の市販品でどれほど広く検出されるかを分けた。[2][3]

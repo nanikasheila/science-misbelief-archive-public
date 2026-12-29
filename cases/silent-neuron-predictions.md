@@ -11,7 +11,7 @@
 - 年表: 2022 検証の論理的な障害を指摘[1] | 2026 報告を担う機構を区別して反論[2]
 - 年差: 1→2 報告から再検討
 - 検証状態: 出典確認済み
-- 最終確認日: 2026-12-25
+- 最終確認日: 2026-12-29
 
 ## 概要（Overview）
 
@@ -35,7 +35,7 @@
 
 ## 現在の評価（Current Assessment）
 
-試験の構想が示された段階で、この状態の意識を実際に検出したという報告ではない。[2]
+応答論文は、二つ目の予測で報告が変わる理由にも複数の説明を挙げる。例えば、神経細胞が発火しなくても、発火に至らない範囲で電位が変わり、それが報告に影響するかもしれない。著者らも説明を完全に切り分ける難しさを認めている。検査の構想を論じた段階で、この状態の意識を検出した実験結果は示していない。[2]
 
 ## 教訓（Lessons）
 
@@ -48,8 +48,20 @@
 ## 出典（Sources）
 
 1. 〔原著本文〕G. Bartlett（2022年）、[Does integrated information theory make testable predictions about the role of silent neurons in consciousness?](https://pmc.ncbi.nlm.nih.gov/articles/PMC9574698/)。PMC公開版の要旨、冒頭のトノーニらの議論の紹介と二つの予測の定義を確認。
-2. 〔要旨〕Ponce de Leon S, Yoshimi J. (2026), Integrated information theory (IIT) and the testability of the silent neuron predictions. [Europe PMC](https://europepmc.org/article/MED/42571580)。収載要旨を確認。
+2. 〔原著本文〕Ponce de Leon S, Yoshimi J. (2026), Integrated information theory (IIT) and the testability of the silent neuron predictions. [PMC公開版](https://pmc.ncbi.nlm.nih.gov/articles/PMC13452459/) / [書誌・要旨](https://europepmc.org/article/MED/42571580)。報告機構と意識を担う部分の区別、発火しない細胞をめぐる二つの説明と結論の留保を確認。
 
 ## 留保・未確認事項（Limitations）
 
 初期の提案は[1]による。神経細胞の活動をめぐる理論上の論争で、臨床での意識や脳死の判定を扱うものではない。
+
+## 再評価履歴（Review History）
+
+- 2026-12-29 2026年の応答本文で、意識を担うと仮定した部分の外に報告機構を置く案と、発火しない範囲で状態が変わる可能性を分けて確認した。[2]
+
+## 判断の変化（Evidence）
+
+- 当初: 統合情報理論では、意識を担う部分の細胞が全て発火していなくても体験があり、一部が発火できなくなるだけで体験が変わる場合があるという。[1]
+- 転機: 体験の報告があれば沈黙していなかったとも考えられるという批判に、報告を担う仕組みをその部分の外に置けるとの反論が出た。[1][2]
+- 現在: 発火しない範囲での電位の変化なども報告に影響し得る。理論上どう試せるかが論じられており、体験を実際に検出した段階ではない。[2]
+- 争点: 反証の条件｜体験を示す応答が得られたとき、意識を担うと仮定した部分が沈黙したままだったことと、その応答が体験に由来することを両方確かめられるか。[1][2]
+- 照合: 史料の照合｜批判と応答を比べると、どの範囲が沈黙するか、報告を担う仕組みもその範囲に含むかで前提が違う。[1][2]

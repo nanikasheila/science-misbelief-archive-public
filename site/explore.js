@@ -8,7 +8,7 @@
   const tabs=Array.from(panel.querySelectorAll('[data-view]'));
   const fields=['q','subject','category','type','topic','place','period'];
   const options={timeline:['band','year','newest'],map:[],network:['case','pair','kind','cross'],
-    intervals:['span','length','asc'],evidence:['path','intent','relation','case','pair','stage'],sources:['scope'],reviews:[]};
+    intervals:['span','length','asc'],evidence:['path','intent','issue','relation','case','pair','stage'],sources:['scope'],reviews:[]};
   const {articles,definitions,readingPairs=[]}=data;
   const find=archiveFinder.prepare(X.searchIndex(articles));
   let state,view,mapObserver;
@@ -259,25 +259,32 @@
     return make('dl','evidence-steps',...Object.entries(definitions.stages).map(([key,label])=>{
       if(stage&&key!==stage) return null;
       const part=a.evidence[key];
-      return div('step-'+key,make('dt','',label),make('dd','',part.note,citations(a,part.sources)));
+      const issue=key==='assessment'&&a.evidence.issue;
+      const question=issue&&span('evidence-issue',link(url({view:'evidence',issue:issue.kind,
+        case:state.case||a.slug,pair:state.pair,stage:state.stage})+'#ex-output','争点　'+issue.kind),
+        issue.note,citations(a,issue.sources));
+      return div('step-'+key,make('dt','',label),make('dd','',part.note,citations(a,part.sources),question));
     }));
   }
   function evidenceTitle(a) {
     return div('ex-item-title',sub(a),a.evidence.path?tag(a.evidence.path):typeTags(a),article(a,'#evidence'));
   }
   function evidence(rows) {
-    const {path,intent,relation,filtered,left,right,stage}=X.evidenceList(rows,articles,state,definitions);
+    const {path,intent,issue,issueOptions,relation,filtered,left,right,stage}=X.evidenceList(rows,articles,state,definitions);
     const paths=definitions.supportPaths,kinds=definitions.evidenceRelations;
     heading('何を根拠に判断が変わったか',filtered.length+' / '+rows.length+'事例',
       small('出典を照合した事例を掲載。番号から各記事の資料へ移れます。',
         link('data.html#evidence','経緯と出典の読み方')));
     const tools=div('ex-tools ex-evidence-tools');
-    if(path||(!intent&&rows.some(a=>a.evidence?.path))) tools.append(
+    if(path||(!intent&&!issue&&rows.some(a=>a.evidence?.path))) tools.append(
       choice('path','後に支持された経緯',[['','支持の経緯で絞る'],['objections','異論の記録あり'],
         ...Object.keys(paths).map(k=>[k,k])],path,(path,id)=>update({path},id)));
-    if(intent||(!path&&rows.some(a=>a.evidence?.findings))) tools.append(
+    if(intent||(!path&&!issue&&rows.some(a=>a.evidence?.findings))) tools.append(
       choice('intent','調査での故意の扱い',[['','故意の扱いで絞る'],...Object.keys(definitions.intentFindings).map(k=>[k,k])],
         intent,(intent,id)=>update({intent},id)));
+    if(issueOptions.length) tools.append(
+      choice('issue','未決着の争点',[['','未決着の争点で絞る'],...issueOptions.map(([k,n])=>[k,k+'（'+n+'）'])],
+        issue,(issue,id)=>update({issue},id)));
     tools.append(choice('relation','出典どうしの関係',[['','出典の関係すべて'],...Object.keys(kinds).map(k=>[k,k])],
         relation,(relation,id)=>update({relation},id)));
     output.append(tools);
@@ -285,6 +292,8 @@
     if(intent||state.type==='研究不正の認定') output.append(small(
       intent?definitions.intentFindings[intent]:'一つの調査でも、行為や関係者によって故意の判断が異なることがあります。',
       ' ',link('data.html#findings','区分の定義と件数')));
+    if(issue||state.type==='未決着') output.append(small(
+      issue?definitions.issueKinds[issue]:'「現在」の欄にある争点から、同じ種類の問いを比べられます。',' ',link('data.html#issues','争点の区分と件数')));
     if(relation) output.append(small(kinds[relation]));
     const jump=(p,label,cls)=>{
       const example={...state,case:p.left,pair:p.right,stage:'',p:''};
@@ -623,7 +632,8 @@
     const keep=view==='evidence'?{...state,p:''}:{};
     const fields=currentFields();
     if(fields.type!==state.type&&fields.type) {
-      if(fields.type==='研究不正の認定') delete keep.path;
+      if(fields.type==='研究不正の認定') { delete keep.path; delete keep.issue; }
+      if(fields.type==='未決着') delete keep.intent;
       if(fields.type==='後に支持') delete keep.intent;
     }
     change({...keep,view,...fields},{replace:true});

@@ -21,8 +21,9 @@ Science Misbelief & Pseudoscience Boundary Archive
 - [12の問いから選ぶ](https://nanikasheila.github.io/science-misbelief-archive-public/data.html#outcomes)と、例えば[予防策が効けば、病気の原因まで分かるか](https://nanikasheila.github.io/science-misbelief-archive-public/explore.html?view=evidence&case=takaki-navy-beriberi&pair=semmelweis-handwashing)を海軍の脚気と産褥熱で比べられます。
 - [判断の変化を比べる](https://nanikasheila.github.io/science-misbelief-archive-public/explore.html?view=evidence&case=continental-drift&pair=helicobacter-pylori)では、大陸移動説とピロリ菌のように、分野を越えて当初の見方、転機、現在の評価と出典を並べられます。[異論が記録された後に支持された事例](https://nanikasheila.github.io/science-misbelief-archive-public/explore.html?view=evidence&path=objections)に絞ることもできます。
 - [産総研の調査対象42編](https://nanikasheila.github.io/science-misbelief-archive-public/cases/aist-scale-bars.html#publications)では、取下げ勧告の後に撤回を確認できた論文と、処理を確認できなかった論文を分けています。
+- [未決着の争点](https://nanikasheila.github.io/science-misbelief-archive-public/data.html#issues)から、[年代と由来](https://nanikasheila.github.io/science-misbelief-archive-public/explore.html?view=evidence&issue=年代と由来)など同じ問いを持つ記事に絞れます。「現在」には分かっていることと残る問いを別々の出典番号付きで表示します。
 - [研究不正の認定と故意](https://nanikasheila.github.io/science-misbelief-archive-public/data.html#findings)から、行為ごとに調査機関が認定した内容や留保をたどれます。
-- [公開データと読み方](https://nanikasheila.github.io/science-misbelief-archive-public/data.html)に、JSONと9種類のCSV、判定の範囲と限界をまとめています。[編集者向けの記入方法](docs/comparison.md)も参照してください。
+- [公開データと読み方](https://nanikasheila.github.io/science-misbelief-archive-public/data.html)に、JSONと10種類のCSV、判定の範囲と限界をまとめています。[編集者向けの記入方法](docs/comparison.md)も参照してください。
 
 ## 収録方針とこれまでの整備
 

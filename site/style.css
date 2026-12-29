@@ -393,6 +393,8 @@ label .icon { position:absolute; pointer-events:none; color:#455959 }
 .evidence-steps>div:nth-child(2) dt { color:#8a4511 }
 .evidence-steps>div:nth-child(3) dt { color:#095e56 }
 .evidence-steps dd,.evidence-notes dd { margin:0; overflow-wrap:anywhere }
+.evidence-issue { display:block; border-top:1px solid #bed6cc; margin-top:.55em; padding-top:.55em }
+.evidence-issue>a { display:block; width:fit-content; font-size:.84rem; font-weight:600; margin-bottom:.2em; color:#095e56 }
 .evidence-notes { margin:0; font-size:.9rem; line-height:1.8 }
 .evidence-notes>div { display:grid; grid-template-columns:7.4em minmax(0,1fr); gap:.15em .65em; padding:.62em .2em }
 .evidence-notes>div+div { border-top:1px dotted #bdcec7 }

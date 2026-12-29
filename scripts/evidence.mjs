@@ -19,6 +19,17 @@ export const evidenceRelations={
   '独立性を保留':'資料の範囲では標本や記録の重なりを十分に判断できない。'
 };
 export const stages={before:'当初',turn:'転機',assessment:'現在'};
+// Name the open part of the claim separately from the assessment. An
+// unresolved detail need not put a well-established result in doubt.
+export const issueKinds={
+  '検出と再現':'信号や現象が、別の測定でも背景の変動と区別できるか。',
+  '年代と由来':'試料の一部や痕跡が、いつ、どこで、何から生じたか。',
+  '測り方と集計':'尺度、対照、標本の選択、集計の仕方で結論がどこまで変わるか。',
+  '機序と因果':'観測された変化を何が引き起こし、どのように作用したか。',
+  '定義と判定基準':'何を測れば、ある性質が備わった、あるいは説明がついたと言えるか。',
+  '反証の条件':'どの観察なら予測を退けたり、競合する説明を区別したりできるか。',
+  '効果の範囲':'対象、期間、評価項目が変わっても、効果や影響について同じことが言えるか。'
+};
 
 // One inquiry can reach different conclusions for different figures or people.
 // These describe the language of the decision, never a score for an individual.
@@ -53,6 +64,15 @@ export function parseEvidence(comparison,refs,section,fail) {
   for(const [key,label] of Object.entries(stages)) {
     const line=lines.shift(),prefix='- '+label+': ';
     if(!line?.startsWith(prefix)||!(result[key]=claim(line.slice(prefix.length)))) return invalid(label);
+  }
+  if(lines[0]?.startsWith('- 争点:')) {
+    if(!comparison.types.includes('未決着')) return invalid('争点は未決着に記録');
+    const [,kind,body]=lines.shift().match(/^- 争点: ([^｜]+)｜(.+)$/)??[];
+    const entry=claim(body);
+    if(!Object.hasOwn(issueKinds,kind)||!entry||entry.note===result.assessment.note)
+      return invalid('争点の区分・現在の評価と区別した問い・出典');
+    result.issue={kind,...entry};
+    if(lines[0]?.startsWith('- 争点:')) return invalid('争点は1件だけ記録');
   }
   const findings=[],seen=new Set();
   while(lines[0]?.startsWith('- 故意の扱い:')) {

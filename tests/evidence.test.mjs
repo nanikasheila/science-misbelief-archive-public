@@ -25,6 +25,19 @@ test('stages retain citation order, and only later-supported cases specify a pat
   assert.equal(Object.hasOwn(read(without,open),'path'),false);
   for(const path of ['constructor','__proto__','予定','']) assert.throws(()=>read(original.replace('本人の転換',path)),/経緯/);
 });
+test('an open question has its own citations and can coexist with a supported result',()=>{
+  const open={types:['後に支持','未決着']};
+  const row='測り方と集計｜どの集団で差が残るか。[3][1]';
+  const add=text=>original.replace('- 照合:', '- 争点: '+text+'\n- 照合:');
+  const value=read(add(row),open);
+  assert.deepEqual(value.issue,{kind:'測り方と集計',note:'どの集団で差が残るか。',sources:[3,1]});
+  assert.deepEqual(value.assessment,read(original).assessment);
+  assert.equal(value.path,'本人の転換');
+  assert.throws(()=>read(add(row)),/争点は未決着/);
+  for(const invalid of ['constructor｜何か。[1]','分類外｜何か。[1]','検出と再現｜[2]','検出と再現｜何か。',
+    '検出と再現｜一部で成立する。[2]','検出と再現｜何か。[1][1]','検出と再現｜何か。[1][9]',
+    '検出と再現｜何か。[4]',row+'\n- 争点: '+row]) assert.throws(()=>read(add(invalid),open),/争点/);
+});
 test('every statement requires a non-bibliographic citation and one comparison needs two distinct sources',()=>{
   for(const fact of ['', '[1]', '引用なし', '説明。[0]', '説明。[04]', '説明。[1][1]', '説明。[4]',
     '説明。[1][9]', '説明。[3]後半', '未確認[X]。[1]', '<a>断定。[1]', '説明。[2](https://invalid/)']) {
