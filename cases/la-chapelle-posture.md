@@ -9,10 +9,10 @@
 - 比較軸: 競合する説明
 - 比較の焦点: 復元の誤りは病変によるものか骨の解釈によるものか
 - 関連地域: FR[1]
-- 年表: 1911 ブールの復元研究の刊行開始[1] | 1985 誤りの原因を再検討[1] | 2019 骨格から姿勢を再検討[3]
-- 年差: 1→2 報告から再検討
+- 年表: 1911 ブールの復元研究の刊行開始[1][3] | 1957 病変が復元に与えた影響を論じた研究[1] | 1985 誤りの原因を再検討[1] | 2017 前弯の程度と姿勢の保持を検討[2] | 2019 骨格から姿勢を再検討[3]
+- 年差: 1→3 報告から再検討
 - 検証状態: 出典確認済み
-- 最終確認日: 2026-12-25
+- 最終確認日: 2026-12-29
 
 ## 概要（Overview）
 
@@ -36,7 +36,7 @@
 
 ## 現在の評価（Current Assessment）
 
-2017年の研究は腰の前弯が小さくても効率よく姿勢を保てたとし、2019年の1号の復元は前弯が十分あったとする。いずれも初期の姿勢像とは異なる。[2][3]
+2017年の研究は腰の前方への湾曲（前弯）が小さくても効率よく姿勢を保てたとした。[2] 2019年の復元研究では、1号の骨盤で股関節と仙骨の位置関係を表す角度が56度で、比較した現生人類131人の範囲（27〜82度）に収まった。著者らは腰椎と仙骨をつなぎ合わせた結果も踏まえ、十分な前弯があったと解釈した。[3]
 
 ## 教訓（Lessons）
 
@@ -50,8 +50,12 @@
 
 1. 〔要旨〕Trinkaus E. (1985), Pathology and the posture of the La Chapelle-aux-Saints Neandertal. [Europe PMC](https://europepmc.org/article/MED/3904471)。収載要旨を確認。
 2. 〔要旨〕Gómez-Olivencia A et al. (2017), The Neandertal vertebral column 2: The lumbar spine. [Europe PMC](https://europepmc.org/article/MED/28434542)。収載要旨を確認。
-3. 〔要旨〕Haeusler M et al. (2019), Morphology, pathology, and the vertebral posture of the La Chapelle-aux-Saints Neandertal. [Europe PMC](https://europepmc.org/article/MED/30804177)。収載要旨を確認。
+3. 〔原著本文〕Haeusler M et al. (2019), Morphology, pathology, and the vertebral posture of the La Chapelle-aux-Saints Neandertal. [公開本文](https://europepmc.org/articles/PMC6421410?pdf=render) / [書誌・要旨](https://europepmc.org/article/MED/30804177)。図1と骨盤の復元結果、腰椎と仙骨の組み合わせ、病変と姿勢に関する考察を確認。
 
 ## 留保・未確認事項（Limitations）
 
-初期の研究は[1]の回顧に基づく。1人の背骨の形から集団全体の個人差までは分からない。
+骨盤で測った56度は、腰椎そのものの曲がり具合を直接測った角度とは違う。関節の変化は1号の復元にも関わり、1人の骨格から集団全体の個人差までは分からない。[3] 初期の姿勢復元への評価は[1]の回顧に基づく。
+
+## 再評価履歴（Review History）
+
+- 2026-12-29 2019年の図1と結果を照合し、復元した骨盤で測った角度と、そこから推定した腰椎の前弯を区別した。[3]

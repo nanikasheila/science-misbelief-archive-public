@@ -1,6 +1,6 @@
 # 足跡の年代は水草のせいで古く出たのか——ホワイトサンズでの再検証
 
-- 年代: 2021〜2025年
+- 年代: 2021〜2026年
 - 分野: 考古学、第四紀地質学
 - 検索語: ニューメキシコ州, 古代人の足跡, 最終氷期最盛期, リザーバー効果, 花粉, White Sands
 - カテゴリ: 原因帰属・モデルの不完全さ, 解析ミス・統計錯誤
@@ -9,10 +9,10 @@
 - 比較軸: 独立した証拠
 - 比較の焦点: 水草が古い炭素を取り込む影響を別の資料で点検したか
 - 関連地域: US[1]
-- 年表: 2021 足跡を挟む種子の年代を発表[1] | 2022 年代への異論と応答[2][3] | 2023 独立の方法で検証[4] | 2025 古湖の地層から追加検証[5]
+- 年表: 2021 足跡を挟む種子の年代を発表[1] | 2022 年代への異論と応答[2][3] | 2023 独立の方法で検証[4] | 2025 古湖の地層から追加検証[5] | 2026 より下の足跡と古い炭素の影響を含む年代モデルを公表[6]
 - 年差: 1→3 提案から支持
 - 検証状態: 出典確認済み
-- 最終確認日: 2026-12-25
+- 最終確認日: 2026-12-29
 
 ## 概要（Overview）
 
@@ -32,11 +32,13 @@
 
 ## 社会的影響（Impact）
 
-2025年には足跡のある層へと続く古い湖の地層をたどり、別の2研究室で湿地の泥の年代を26点追加した。[5]
+2025年には足跡のある層へと続く古い湖の地層をたどり、別の2研究室で湿地の泥の年代を26点追加した。[5] 湖と湿地の記録全体には2万3600年より古い部分から約1万7000年前までが含まれる。このうち、足跡を挟む堆積物と対応するとされた別地点の層から出た年代は、約2万2400〜2万700年前だった。[5]
 
 ## 現在の評価（Current Assessment）
 
-異なる証拠は最終氷期最盛期に人がいたとの解釈を支持した。懸念の仕組みが実在することと、ここで結論を覆すほど影響したことは別だ。[4][5]
+2026年の報告は、従来より下の4層を含めて、人の足跡を残す計20の層や層のまとまりを記載した。水草の種子と花粉の年代を比べ、古い炭素の影響は湖から川の堆積物へ移る付近で大きく、上に行くほど小さくなると推定した。こうした変化を織り込んだモデルで、第2地点の人の足跡を約2万3500〜2万1700年前と見積もった。[6]
+
+古い炭素によるずれが実際にあっても、それを考慮した年代は最終氷期最盛期の人間活動という解釈を支持した。[4][5][6]
 
 ## 教訓（Lessons）
 
@@ -52,8 +54,13 @@
 2. 〔要旨〕Madsen DB et al. (2022), Comment on "Evidence of humans in North America during the Last Glacial Maximum". [Europe PMC](https://europepmc.org/article/MED/35025634)。収載要旨を確認。
 3. 〔要旨〕Pigati JS et al. (2022), Response to Comment on "Evidence of humans in North America during the Last Glacial Maximum". [Europe PMC](https://europepmc.org/article/MED/35025662)。収載要旨を確認。
 4. 〔要旨〕Pigati JS et al. (2023), Independent age estimates resolve the controversy of ancient human footprints at White Sands. [Europe PMC](https://europepmc.org/article/MED/37797035)。収載要旨を確認。
-5. 〔要旨〕Holliday VT et al. (2025), Paleolake geochronology supports Last Glacial Maximum (LGM) age for human tracks at White Sands, New Mexico. [Europe PMC](https://europepmc.org/article/MED/40531991)。収載要旨を確認。
+5. 〔原著本文〕Holliday VT et al. (2025), Paleolake geochronology supports Last Glacial Maximum (LGM) age for human tracks at White Sands, New Mexico. [公開本文](https://pmc.ncbi.nlm.nih.gov/articles/PMC12175891/) / [書誌・要旨](https://europepmc.org/article/MED/40531991)。図5と地層の対応の記述から、湖と湿地の記録全体、足跡を挟む堆積物に対応する部分の年代を確認。
+6. 〔原著本文〕Springer KB et al. (2026), Humans experienced abrupt environmental changes at White Sands during the Last Glacial Maximum. [公開本文](https://pmc.ncbi.nlm.nih.gov/articles/PMC13666055/) / [書誌・要旨](https://europepmc.org/article/MED/42873862)。図1・3、年代と深さの関係を表すモデル4、足跡の層と花粉を使った補正について本文を確認。
 
 ## 留保・未確認事項（Limitations）
 
-足跡そのものを放射性炭素で測ったわけではない。2025年の地層全体の年代幅と足跡の推定年代も区別する。
+足跡そのものを放射性炭素で測ったわけではない。追加された足跡や層の対応、年代の補正方法が違うため、2021年と2026年の幅を同じ足跡の単純な再測定として比べない。[1][5][6]
+
+## 再評価履歴（Review History）
+
+- 2026-12-29 2025年の湖と湿地の地層が示す年代幅を確認。2026年の発掘範囲と、水草に含まれる古い炭素の影響の変化を考慮した推定を加えた。[5][6]

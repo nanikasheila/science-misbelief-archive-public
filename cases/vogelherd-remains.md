@@ -1,6 +1,6 @@
 # 洞窟で見つかった人骨は旧石器時代の作品の作り手か
 
-- 年代: 2004年の直接測定
+- 年代: 1931年の発掘と2004〜2025年の再検討
 - 分野: 考古学、年代測定
 - 検索語: フォーゲルヘルト洞窟, フォーゲルヘルド, Vogelherd, オーリニャック文化, シュヴァーベン, ドナウ回廊
 - カテゴリ: 原因帰属・モデルの不完全さ
@@ -9,9 +9,9 @@
 - 比較軸: 一般化の範囲
 - 比較の焦点: 同じ場所の遺物と人骨が同時代だと確かめたか
 - 関連地域: DE[1]
-- 年表: 2004 主要な人骨の直接測定を公表[1]
+- 年表: 1931 洞窟の大部分を発掘[3] | 2004 主要な人骨の直接測定を公表[1] | 2005 旧発掘の排土の再調査を開始[3] | 2025 石器製作と資料の選択の影響を報告[3]
 - 検証状態: 出典確認済み
-- 最終確認日: 2026-12-25
+- 最終確認日: 2026-12-29
 
 ## 概要（Overview）
 
@@ -33,6 +33,8 @@
 
 この洞窟の人骨を使った早期移動説の裏づけは弱まった。獣骨、装身具や石器から当時の活動を調べる研究は続いている。[1][2][3]
 
+1931年の発掘で掘り出された土も、2005〜2012年と2022〜2023年に再び調べられた。2025年の石器の研究は、当初の収集で小さな石片や加工の跡が乏しいものが残りにくく、形を整えた道具の割合が高く見える可能性を指摘している。[3]
+
 ## 現在の評価（Current Assessment）
 
 資料から外れたのは特定の人骨と遺物の組み合わせである。測定結果だけで別の人類が作品を作ったとは決まらない。
@@ -49,8 +51,12 @@
 
 1. 〔要旨〕Conard NJ et al. (2004), Unexpectedly recent dates for human remains from Vogelherd. [Europe PMC](https://europepmc.org/article/MED/15241412)。収載要旨を確認。
 2. 〔要旨〕Niven L. (2007), From carcass to cave: large mammal exploitation during the Aurignacian at Vogelherd, Germany. [Europe PMC](https://europepmc.org/article/MED/17663999)。収載要旨を確認。
-3. 〔要旨〕Schürch B et al. (2025), Reconstructing flexible pathways of Aurignacian blade and bladelet production at Vogelherd. [Europe PMC](https://europepmc.org/article/MED/40956851)。収載要旨を確認。
+3. 〔原著本文〕Schürch B et al. (2025), Reconstructing flexible pathways of Aurignacian blade and bladelet production at Vogelherd. [公開本文](https://europepmc.org/articles/PMC12440199) / [書誌・要旨](https://europepmc.org/article/MED/40956851)。遺跡の調査史、排土の再調査と1931年に収集した石器の偏りについて、表4を説明する箇所を確認。
 
 ## 留保・未確認事項（Limitations）
 
-2004年以前の解釈は[1]に基づく。ここでの放射性炭素年代をそのまま暦年には置き換えない。
+2004年以前の解釈は[1]に基づく。ここでの放射性炭素年代をそのまま暦年には置き換えない。石器の収集の偏りは、人骨を直接測った年代とは別の問題である。[1][3]
+
+## 再評価履歴（Review History）
+
+- 2026-12-29 1931年の発掘と排土の再調査の時期を確認し、人骨と遺物の年代差、石器の選び方の偏りを分けた。[1][3]
