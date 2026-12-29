@@ -26,7 +26,9 @@
 
 ## 反証と終息（Refutation）
 
-研究者は試料の大多数で細菌の存在を支持する証拠を得ず、信号のほとんどが陣痛・分娩時の付着か試薬の混入に関係するとした。一方、陣痛開始前の試料の約5％でB群溶血性レンサ球菌に由来する例外を認めた。[1]
+研究者らは、上の三つのうちいずれかに該当した318人と対照の219人、計537人の胎盤を調べた。大多数では細菌の存在を支持する証拠を得ず、信号のほとんどが陣痛・分娩時の付着か試薬などの混入に関係するとした。[1]
+
+例外として、陣痛開始前の試料の約5％でB群溶血性レンサ球菌に由来する信号を認めた。ただし、この菌の有無と、調べた三つの妊娠・出産上の問題との間に統計的に有意な関連は認められなかった。[1]
 
 ## 社会的影響（Impact）
 
@@ -46,14 +48,15 @@
 
 ## 出典（Sources）
 
-1. 〔要旨〕de Goffau MC et al. (2019), Human placenta has no microbiome but can contain potential pathogens. [Europe PMC](https://europepmc.org/article/MED/31367035)。収載要旨の該当記述を確認。
-2. 〔要旨〕Salter SJ et al. (2014), Reagent and laboratory contamination can critically impact sequence-based microbiome analyses. [Europe PMC](https://europepmc.org/article/MED/25387460)。収載要旨の該当記述を確認。
+1. 〔原著本文〕de Goffau MC et al. (2019), Human placenta has no microbiome but can contain potential pathogens. [公開本文](https://europepmc.org/articles/PMC6697540) / [書誌・要旨](https://europepmc.org/article/MED/31367035)。2集団の比較、考察に示された総数と対象の内訳、陣痛開始前の所見と妊娠の結果との関係を確認。
+2. 〔原著本文〕Salter SJ et al. (2014), Reagent and laboratory contamination can critically impact sequence-based microbiome analyses. [公開本文](https://europepmc.org/articles/PMC4228153) / [書誌・要旨](https://europepmc.org/article/MED/25387460)。背景の差によって解釈が変わる別の研究の事例と図4を確認。
 3. 〔書誌のみ〕de Goffau MC ほか（2019年10月）、[Natureの著者訂正](https://europepmc.org/article/MED/31570886)。574巻E15。Europe PMCの書誌とCrossrefの対象DOI、オンライン公表月を確認。
 
 ## 留保・未確認事項（Limitations）
 
-胎盤についての数値は研究報告の要旨に基づく。[1] 著者訂正は書誌と対象論文を照合したが、訂正箇所は確認できていない。[3] あらゆる妊娠で細菌が存在しないという結論には広げない。
+約5％の分母は陣痛開始前の試料で、537人全体の割合ではない。調べた妊娠の結果との関連が見つからなかったことを、あらゆる妊娠で細菌の影響がないという結論に広げない。[1] 著者訂正は書誌と対象論文を照合したが、訂正箇所は確認できていない。[3]
 
 ## 再評価履歴（Review History）
 
 - 2026-12-29 2019年の論文と著者訂正を対象DOIで照合。公表の順序と、訂正について確認できた範囲を明記した。[1][3]
+- 2026-12-29 本文の537人の内訳と約5％の対象を確認し、特定の菌の検出と妊娠の結果との関連を分けた。[1][2]

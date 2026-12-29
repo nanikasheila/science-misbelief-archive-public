@@ -8,18 +8,19 @@
 - 類型: 範囲・解釈の修正
 - 比較軸: 一般化の範囲
 - 比較の焦点: 代金箱での支払いと他者への分配に同じ説明が使えるか
-- 年表: 2006 大学で代金箱への支払いを調査[1] | 2015 他者を助けるうそを検討[2] | 2021 分配を用いた事前登録研究を公表[3]
+- 年表: 2006 大学で代金箱への支払いを調査[1] | 2015 寄付額を左右する自己申告を検討[2] | 2021 分配を用いた事前登録研究を公表[3] | 2026 オンラインの交渉での比較を報告[4]
 - 年差: 1→3 報告から再検討
+- 関連地域: GB[1], CA[3]
 - 検証状態: 出典確認済み
-- 最終確認日: 2026-12-25
+- 最終確認日: 2026-12-29
 
 ## 概要（Overview）
 
-2006年の研究では、大学の休憩室で飲み物の代金を各自で入れる箱に、目の画像を掲示したときの方が比較画像のときより3倍近い金額が支払われた。[1]
+2006年、英国ニューカッスル大学の休憩室で、飲み物の料金表に人の目の画像と花の画像を週替わりで掲げた。10週間の記録では、牛乳1リットルの消費当たりの回収額は、目の週に平均0.417ポンド、花の週に0.151ポンドで、2.76倍の開きがあった。[1]
 
 ## 当時信じられていた主張（Claims）
 
-見られているという手掛かりが評判への関心を引き出し、協力につながると考えられた。[1]
+研究者らは、見られているという手掛かりが評判への関心を引き出し、協力につながると考えた。週により飲まれた量が違うため、牛乳の消費量を紅茶やコーヒーの消費量の目安にした。[1]
 
 ## 誤認の原因構造（Cause Analysis）
 
@@ -27,11 +28,13 @@
 
 ## 反証と終息（Refutation）
 
-2015年の研究では人を助けるためにうそをつく傾向が、目の絵のある条件では消えた。2021年の事前登録研究では目の絵を見せても分配課題で相手に渡す額は増えなかった。[2][3]
+2015年の研究では、サイコロの出目を自分だけが見て申告し、大きい数ほど寄付額が増えた。解析した日本人学生188人では、対照条件で高い目の申告に偏りが見られたが、目の絵を見せた条件ではこの偏りが明確でなかった。分布は条件間でも異なった。誰がうそをついたかは分からない。[2]
+
+カナダのグエルフ大学とレジャイナ大学で行われた2021年公表の事前登録研究では、目の画像を表示しても、分配課題で相手に渡す額は増えなかった。[3]
 
 ## 社会的影響（Impact）
 
-2026年にもオンラインで分配を交渉する課題で一貫した裏づけが乏しいと報告された。[4]
+2026年のオンラインの分配交渉では、二つの研究で主に検討した30の検定のうち、均等に分ける提案の頻度に関する1件だけが補正前に有意だった。検定数を考慮するとこの差にも確かな裏付けは得られなかった。[4]
 
 ## 現在の評価（Current Assessment）
 
@@ -47,11 +50,15 @@
 
 ## 出典（Sources）
 
-1. 〔要旨〕Bateson M et al. (2006), Cues of being watched enhance cooperation in a real-world setting. [Europe PMC](https://europepmc.org/article/MED/17148417)。収載要旨を確認。
-2. 〔要旨〕Oda R et al. (2015), The Watching-Eye Effect on Prosocial Lying. [Europe PMC](https://europepmc.org/article/MED/37924187)。収載要旨を確認。
-3. 〔要旨〕Rotella A et al. (2021), No effect of 'watching eyes': An attempted replication and extension investigating individual differences. [Europe PMC](https://europepmc.org/article/MED/34613975)。収載要旨を確認。
-4. 〔要旨〕Lv J et al. (2026), Revisiting the Watching-Eyes Effect in the Ultimatum Game: The Role of Public Self-Awareness. [Europe PMC](https://europepmc.org/article/MED/42510298)。収載要旨を確認。
+1. 〔原著本文〕Bateson M et al. (2006), Cues of being watched enhance cooperation in a real-world setting. [公開本文](https://pmc.ncbi.nlm.nih.gov/articles/PMC1686213/) / [書誌・要旨](https://europepmc.org/article/MED/17148417)。週ごとの集計方法、図1と本文の牛乳1リットル当たりの金額を確認。
+2. 〔原著本文〕Oda R et al. (2015), The Watching-Eye Effect on Prosocial Lying. [公開本文](https://europepmc.org/articles/PMC10480987) / [書誌・要旨](https://europepmc.org/article/MED/37924187)。サイコロの出目に応じた寄付、解析対象の選択と図2の申告分布を確認。
+3. 〔原著本文〕Rotella A et al. (2021), No effect of 'watching eyes': An attempted replication and extension investigating individual differences. [公開本文](https://europepmc.org/articles/PMC8494318) / [書誌・要旨](https://europepmc.org/article/MED/34613975)。参加大学、匿名性の説明、事前に登録した分配の比較と結果を確認。
+4. 〔原著本文〕Lv J et al. (2026), Revisiting the Watching-Eyes Effect in the Ultimatum Game: The Role of Public Self-Awareness. [公開本文](https://europepmc.org/articles/PMC13405611) / [書誌・要旨](https://europepmc.org/article/MED/42510298)。2研究の計30検定の補正と、提案を均等に分けた割合の再分析を確認。
 
 ## 留保・未確認事項（Limitations）
 
-代金の支払い、うそ、金額の分配は異なる課題である。元の休憩室での結果の再現性そのものはこれだけで決まらない。
+最初の調査は週ごとの合計を基にした。2.76倍という比から、1人当たりの支払額や正しい代金を払った人の割合は分からない。[1] 代金の支払い、申告、金額の分配では課題が異なり、元の休憩室で同じ結果が再現するかは別に調べる必要がある。[2][3][4]
+
+## 再評価履歴（Review History）
+
+- 2026-12-29 2.76倍が牛乳の消費量当たりの週別回収額の比較であると明記し、寄付額の申告・分配・交渉を扱う研究の比較条件を点検した。[1][2][3][4]

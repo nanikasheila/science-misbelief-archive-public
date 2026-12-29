@@ -11,15 +11,15 @@
 - 年表: 2012 身体保護のための疲労モデルを解説[1] | 2016 精神疲労への応用をめぐる提案と批判[2][3]
 - 年差: 1→2 報告から再検討
 - 検証状態: 出典確認済み
-- 最終確認日: 2026-12-25
+- 最終確認日: 2026-12-29
 
 ## 概要（Overview）
 
-ノークスは、運動で疲れる仕組みを、筋肉の状態だけに帰さず、身体に害が及ぶ前に脳が運動量を調節する働きと捉えた。[1]
+ノークスは、運動で疲れる仕組みを、筋肉の状態だけに帰さず、身体に害が及ぶ前に脳が運動量を調節する働きと捉えた。[1] 例えば、レース終盤に再び速度を上げられる人がいる。ノークスは、運動する人には余力があっても、それを使い切る前に疲れを感じると説明した。[1]
 
 ## 当時信じられていた主張（Claims）
 
-エバンズらは、資源が残っていても疲れうるという身体のモデルを、やりたいことを我慢するなどの自己制御が続きにくくなる現象に生かそうとした。[2]
+エバンズらは、資源が残っていても疲れうるという身体のモデルを、やりたいことを我慢するなどの自己制御が続きにくくなる現象に生かそうとした。[2] 目標を達成する利益が大きいと見込めば、疲れを感じていても行動を続けられると考えた。[2]
 
 ## 誤認の原因構造（Cause Analysis）
 
@@ -27,7 +27,7 @@
 
 ## 反証と終息（Refutation）
 
-インズリヒトとマルコラは、小さな動機づけでも行動が変わる点や、心的な努力で特別に大きなエネルギーを消費する根拠の乏しさを指摘した。モデルの変更で原理的な反証が難しくなるとも批判した。[3]
+インズリヒトとマルコラによれば、初期の説明には、身体を保護する仕組みを意識して乗り越えることはできない、という予測があった。それなら、自分を励ますといった小さな動機づけで運動を続けられるという結果は、予測と衝突する。動機に応じて続行も中止もできると説明を広げた後、何が起きればこのモデルを退けるのかが曖昧になったと批判した。[3]
 
 ## 社会的影響（Impact）
 
@@ -47,10 +47,14 @@
 
 ## 出典（Sources）
 
-1. 〔要旨〕Noakes TD. (2012), Fatigue is a Brain-Derived Emotion that Regulates the Exercise Behavior to Ensure the Protection of Whole Body Homeostasis. [Europe PMC](https://europepmc.org/article/MED/22514538)。収載要旨を確認。
-2. 〔要旨〕Evans DR et al. (2016), The Nature of Self-Regulatory Fatigue and "Ego Depletion": Lessons From Physical Fatigue. [Europe PMC](https://europepmc.org/article/MED/26228914)。収載要旨を確認。
-3. 〔要旨〕Inzlicht M, Marcora SM. (2016), The Central Governor Model of Exercise Regulation Teaches Us Precious Little about the Nature of Mental Fatigue and Self-Control Failure. [Europe PMC](https://europepmc.org/article/MED/27199874)。収載要旨を確認。
+1. 〔総説・論評本文〕Noakes TD. (2012), Fatigue is a Brain-Derived Emotion that Regulates the Exercise Behavior to Ensure the Protection of Whole Body Homeostasis. [公開本文](https://pmc.ncbi.nlm.nih.gov/articles/PMC3323922/) / [書誌・要旨](https://europepmc.org/article/MED/22514538)。終盤の加速と、余力を残すという解釈を確認。
+2. 〔総説・論評本文〕Evans DR et al. (2016), The Nature of Self-Regulatory Fatigue and "Ego Depletion": Lessons From Physical Fatigue. [公開本文](https://pmc.ncbi.nlm.nih.gov/articles/PMC4788579/) / [書誌・要旨](https://europepmc.org/article/MED/26228914)。目標を追う利益と予想される負担、動機による変化を扱う議論を確認。
+3. 〔総説・論評本文〕Inzlicht M, Marcora SM. (2016), The Central Governor Model of Exercise Regulation Teaches Us Precious Little about the Nature of Mental Fatigue and Self-Control Failure. [公開本文](https://pmc.ncbi.nlm.nih.gov/articles/PMC4854881/) / [書誌・要旨](https://europepmc.org/article/MED/27199874)。動機づけの例と、意識的な調整の可否をめぐる初期の説明との違いを確認。
 
 ## 留保・未確認事項（Limitations）
 
 対象は三つの論考の比較である。個人が疲れを感じたときの安全な運動量を判断する資料ではない。
+
+## 再評価履歴（Review History）
+
+- 2026-12-29 三つの論考の本文から、運動終盤の加速の解釈、目標の利益を考慮する提案、反証可能性をめぐる批判を分けた。[1][2][3]

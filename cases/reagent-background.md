@@ -9,8 +9,9 @@
 - 比較軸: 混入と由来
 - 比較の焦点: 比べる集団の違いと試薬の違いが重なっていないか
 - 年表: 2014 試薬に由来する背景の違いを報告[1] | 2023 胎児の微生物群をめぐり検出の意味を学際的に再検討[2]
+- 関連地域: TH[1]
 - 検証状態: 出典確認済み
-- 最終確認日: 2026-12-25
+- 最終確認日: 2026-12-29
 
 ## 概要（Overview）
 
@@ -28,13 +29,15 @@
 
 研究者は広く使われている試薬などに由来するDNAの構成が製品や製造ロットで異なり、複数の方式に影響することを示した。[1]
 
+例えば、タイで子ども20人を追った資料では、鼻の奥で見つかった微生物の構成が、乳児期の早い時期とその後とで二つに分かれて見えた。ところが、どの製造ロットを使ったかがその分かれ方によく対応し、混入に由来すると考えた成分を除いて比べると、当初の二群の分かれ方は消えた（図4）。[1]
+
 ## 社会的影響（Impact）
 
 この区別は、健康な妊娠で胎児に安定した微生物の集団が存在するかという議論にも関わる。2023年に複数分野の研究者が既存の報告を検討し、観察された信号の由来として混入の可能性が高いと論じた。[2]
 
 ## 現在の評価（Current Assessment）
 
-群間の差と使用製品の差が重なっていれば、生態的な違いのように見える。検出の正しさと由来の正しさは分けて扱う。
+この結果は、成長とともに微生物の構成が変化する可能性全般を否定しない。ここで見直されたのは、この資料で最初に見えた二群を年齢差と解釈することだ。[1]
 
 ## 教訓（Lessons）
 
@@ -46,8 +49,8 @@
 
 ## 出典（Sources）
 
-1. 〔要旨〕Salter SJ et al. (2014), Reagent and laboratory contamination can critically impact sequence-based microbiome analyses. [Europe PMC](https://europepmc.org/article/MED/25387460)。収載要旨の該当記述を確認。
-2. 〔要旨〕Kennedy KM et al. (2023), Questioning the fetal microbiome illustrates pitfalls of low-biomass microbial studies. [Europe PMC](https://europepmc.org/article/MED/36697862)。収載要旨を確認。
+1. 〔原著本文〕Salter SJ et al. (2014), Reagent and laboratory contamination can critically impact sequence-based microbiome analyses. [公開本文](https://europepmc.org/articles/PMC4228153) / [書誌・要旨](https://europepmc.org/article/MED/25387460)。タイの子どもについて、図4とその前後で年齢と製品ロットの重なりを調べた結果を確認。
+2. 〔総説・論評本文〕Kennedy KM et al. (2023), Questioning the fetal microbiome illustrates pitfalls of low-biomass microbial studies. [公開本文](https://pmc.ncbi.nlm.nih.gov/articles/PMC11333990/) / [書誌・要旨](https://europepmc.org/article/MED/36697862)。胎児について過去の報告を比較した箇所と、健康な妊娠での常在をめぐる論点を確認。
 
 ## 留保・未確認事項（Limitations）
 
@@ -56,3 +59,4 @@
 ## 再評価履歴（Review History）
 
 - 2026-12-25 検出と由来の区別が問題になる事例として、胎児の微生物群に関する学際的論評の評価を紹介した。[1][2]
+- 2026-12-29 原報の図4から年齢と製造ロットが重なった例を補い、タイの調査と2023年の論評の対象を分けた。[1][2]
