@@ -9,7 +9,7 @@
   const fields=['q','subject','category','type','topic','place','period'];
   const options={timeline:['band','year','newest'],map:[],network:['case','pair','kind','cross'],
     intervals:['span','length','asc'],evidence:['path','intent','relation','case','pair'],sources:['scope'],reviews:[]};
-  const {articles,definitions}=data;
+  const {articles,definitions,readingPairs=[]}=data;
   const find=archiveFinder.prepare(X.searchIndex(articles));
   let state,view,mapObserver;
   const count=n=>n.toLocaleString('ja-JP');
@@ -286,20 +286,32 @@
       ' ',link('data.html#findings','区分の定義と件数')));
     if(relation) output.append(small(kinds[relation]));
     if(!left) {
-      const examples=['continental-drift','helicobacter-pylori'];
-      if(examples.every(id=>filtered.some(a=>a.slug===id))) {
-        const example={...state,case:examples[0],pair:examples[1],p:''};
-        const shortcut=link(url(example),'大陸移動説とピロリ菌を比べる →','ex-example');
+      const available=new Set(filtered.map(a=>a.slug));
+      const pairs=readingPairs.filter(p=>available.has(p.left)&&available.has(p.right));
+      const jump=(p,label,cls)=>{
+        const example={...state,case:p.left,pair:p.right,p:''};
+        const shortcut=link(url(example),label,cls);
         shortcut.addEventListener('click',event=>{
           if(event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey) return;
           event.preventDefault();
           change(example,{focus:'#selected-evidence',scroll:true});
         });
-        tools.append(shortcut);
+        return shortcut;
+      };
+      const first=pairs.find(p=>p.type==='後に支持')??pairs[0];
+      if(first) tools.append(jump(first,first.leftLabel+'と'+first.rightLabel+'を比べる →','ex-example'));
+      if(pairs.length>1) {
+        const cards=div('ex-pair-links',...pairs.map(p=>jump(p,
+          div('',tag(p.type),b(p.question+'？'),span('',p.leftLabel+' と '+p.rightLabel+' →')),'ex-pair-link')));
+        output.append(make('details','ex-pairs',
+          make('summary','','問いから選ぶ',span('',pairs.length+'組')),
+          small('各組の最初の事例は、表示した類型の例です。比較先には異なる結論になったものも含みます。'),cards));
       }
     } else {
+      const pair=right&&readingPairs.find(p=>
+        (p.left===left.slug&&p.right===right.slug)||(p.left===right.slug&&p.right===left.slug));
       const chosen=[left,right].filter(Boolean);
-      const box=make('section','ex-chosen'),h=make('h3','',right?'選んだ2件を比べる':'比較する事例');
+      const box=make('section','ex-chosen'),h=make('h3','',pair?pair.question+'？':right?'選んだ2件を比べる':'比較する事例');
       h.id='selected-evidence';h.tabIndex=-1;
       box.append(div('ex-pinned',h,action('選択を解除',()=>update({case:'',pair:''}),'ex-inline')));
       if(!right) box.append(small('下の一覧からもう1件選んでください。絞り込み条件を変えてもこの事例は残ります。'));

@@ -6,6 +6,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {escapeHTML as esc,comparisonPanel,sourceHTML,dataPage,publicationPanel,evidencePanel} from './annotations.mjs';
 import {evidenceTitle,checkEvidenceLinks} from './evidence.mjs';
+import {readingPairs} from './reading-pairs.mjs';
 import {sourceKey} from './identity.mjs';
 import {publicationTitle} from './publications.mjs';
 import {publicRecords,exportData} from './public-data.mjs';
@@ -19,6 +20,7 @@ const root = path.resolve(process.argv[2] ?? fileURLToPath(new URL('..', import.
 const out = path.join(root, '_site');
 const archive = loadArchive(root);
 const table = readTable(root);
+const pairs = readingPairs(archive.cases);
 checkEvidenceLinks(archive.cases,table,sourceKey);
 const allowed = new Set(archive.cases.map(c=>c.slug));
 const read = f => readInput(root, f);
@@ -78,7 +80,7 @@ function render(markdown,record=null) {
     const marker='<h2 id="'+second.id+'">';
     toc.splice(1,0,{id:'comparison',label:'比較の視点'});
     if(record.evidence) toc.splice(1,0,{id:'evidence',label:'判断の変化'});
-    return {html:html.replace(marker,()=>evidencePanel(record)+comparisonPanel(record)+marker),toc};
+    return {html:html.replace(marker,()=>evidencePanel(record,pairs)+comparisonPanel(record)+marker),toc};
   }
   return {html,toc};
 }

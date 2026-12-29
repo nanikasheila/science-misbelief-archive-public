@@ -166,3 +166,29 @@ test('misconduct filters select the article without dropping the other findings 
   assert.equal(csv.trim().split('\r\n').length,cases.flatMap(a=>a.evidence.findings).length+1);
   assert(csv.includes('"stap-cells","認定に至らず","'+stap.evidence.findings[1].note+'","7"'));
 });
+test('each reading pair leads from a real judgement to a second case with evidence in either order',async()=>{
+  const {readingPairs}=await import('../scripts/reading-pairs.mjs');
+  const {dataPage,evidencePanel}=await import('../scripts/annotations.mjs');
+  const pairs=records.readingPairs;
+  assert.deepEqual(explorerData(records).readingPairs,pairs);
+  assert.deepEqual(pairs.map(r=>r.type).sort(),Object.keys(definitions.outcomes).sort());
+  const data=dataPage(records);
+  assert.equal(new Set(pairs.flatMap(r=>[r.left,r.right])).size,pairs.length*2);
+  for(const {left,right,type,question,leftLabel,rightLabel} of pairs) {
+    assert(question&&leftLabel&&rightLabel);
+    assert(byId.get(left).types.includes(type));
+    assert(data.includes(question+'？'));
+    assert(data.includes('view=evidence&amp;case='+left+'&amp;pair='+right));
+    for(const [a,b] of [[left,right],[right,left]]) {
+      const c=byId.get(a);
+      assert(c.evidence);
+      assert(data.includes('href="cases/'+a+'.html#evidence"'));
+      assert(evidencePanel(c,pairs).includes('view=evidence&amp;case='+a+'&amp;pair='+b));
+    }
+  }
+  const a=records.articles.find(a=>a.slug===pairs[0].left);
+  const b=records.articles.find(a=>a.slug===pairs[0].right);
+  assert.deepEqual(readingPairs([a,{...b,evidence:null}]),[]);
+  assert.deepEqual(readingPairs([b]),[]);
+  assert.deepEqual(readingPairs([{...a,comparison:{types:[]}},b]),[]);
+});

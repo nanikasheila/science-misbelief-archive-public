@@ -2,6 +2,7 @@
 import {outcomes,scopes,topics,intervals} from './comparison.mjs';
 import {regions} from './geography.mjs';
 import {supportPaths,evidenceRelations,stages,intentFindings} from './evidence.mjs';
+import {readingPairs} from './reading-pairs.mjs';
 import {classify} from './presentation.mjs';
 import {plain} from './discovery.mjs';
 
@@ -54,7 +55,7 @@ export function publicRecords(archive,network) {
     counts:{total:articles.length,confirmed:confirmed.length,candidates:articles.length-confirmed.length},
     definitions:{outcomes,scopes,topics,intervals,supportPaths,evidenceRelations,intentFindings,stages,categories:archive.categories,
       regions:[...regions.values()].filter(r=>used.has(r.code))},
-    articles
+    readingPairs:readingPairs(confirmed),articles
   };
 }
 

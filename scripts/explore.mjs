@@ -8,7 +8,7 @@ import {periods,firstPeriod} from './maturity.mjs';
 export function explorerData(records,table) {
   const {articles,definitions,counts}=records;
   const included=new Set(articles.filter(a=>a.status==='出典確認済み'&&a.comparison).map(a=>a.slug));
-  return {counts,definitions,articles:articles.filter(a=>included.has(a.slug)).map(a=>({
+  return {counts,definitions,readingPairs:records.readingPairs,articles:articles.filter(a=>included.has(a.slug)).map(a=>({
     slug:a.slug,title:a.title,subjects:a.subjects,tags:a.categories,aliases:a.aliases,
     ...a.comparison,period:firstPeriod(a.comparison.events),history:a.history,identifiers:Object.keys(identifierLinks(a,table)),
     ...(a.evidence?{evidence:a.evidence}:{}),
@@ -63,7 +63,7 @@ export function explorerPage(records) {
     <a class="ex-top" href="#compare">↑ 比較方法・条件に戻る</a>
    </section>
    <section id="ex-fallback"><h2>記事ごとの記録と集計</h2>
-     <p>比較図の操作にはJavaScriptが必要です。<a href="index.html#browse">事例一覧</a>から各記事の年表、比較の問い、関連事例、出典をたどれます。<a href="data.html#download">JSON・CSVと集計</a>も利用できます。</p>
+     <p>比較図の操作にはJavaScriptが必要です。<a href="data.html#outcomes">類型ごとの比較例</a>で、二つの記事を選んで読めます。<a href="index.html#browse">事例一覧</a>から各記事の年表、比較の問い、関連事例、出典をたどれます。<a href="data.html#download">JSON・CSVと集計</a>も利用できます。</p>
      ${articles.some(a=>a.evidence)?`<h2>判断の変化を読む</h2><ul>${articles.filter(a=>a.evidence).map(a=>`<li><a href="cases/${a.slug}.html#evidence">${esc(a.title)}</a></li>`).join('')}</ul>`:''}
    </section>
   </main>`;

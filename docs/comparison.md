@@ -97,6 +97,12 @@
 
 `node scripts/manage.mjs info continental-drift` や [実例](../cases/continental-drift.md)を参照。公開JSONの `evidence` には、任意の経緯 `path`、三段階 `before`、`turn`、`assessment` と、照合の配列 `checks` を収める。各行は `note` と `sources` を持ち、照合には `relation` も付く。記録がない場合は `evidence` を省く。`evidence.csv` は一段階または一組につき一行。`sourceNumbers` を空白で区切り、`slug` と出典番号で `sources.csv` に結合する。論文別の確認記録内にある同名の `evidence` は処理を確認した資料の区分を表す。
 
+### 問いから2件を選ぶ
+
+[12の類型の比較例](https://nanikasheila.github.io/science-misbelief-archive-public/data.html#outcomes)は [reading-pairs.mjs](../scripts/reading-pairs.mjs) で編集する。最初の記事はその類型の例で、もう一方は異なる評価の例でもよい。どちらもこの節の記録を必要とする。比較の問いは共通点だけで断定せず、両方の記録で確かめられるものにする。自動推薦の有無とは独立している。
+
+公開JSONの `readingPairs` に類型 `type`、記事の識別子 `left`・`right`、短い呼称 `leftLabel`・`rightLabel`、問い `question` を収録する。比較画面での表示順が逆でも同じ問いを使う。いずれかが未収録か判断の記録を欠く組は公開しない。
+
 ### 調査での故意の扱い
 
 「研究不正の認定」では、同じ記事に不正を認定された行為と認定に至らなかった行為が並ぶことがある。[STAP細胞](../cases/stap-cells.md)や[Schönの事例](../cases/schon-fabrication.md)を参照。`現在` の後、最初の `照合` の前に一つの判断につき1行を記す。

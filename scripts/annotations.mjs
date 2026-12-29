@@ -31,10 +31,14 @@ export function publicationPanel({checked,sources,items}) {
     groups+'<a href="../data.html#publications">ほかの事例の論文別記録を見る</a></div>';
 }
 
-export function evidencePanel(c) {
+export function evidencePanel(c,pairs=[]) {
   const e=c.evidence;
   if(!e) return '';
   const url=values=>'../explore.html?'+esc(new URLSearchParams({view:'evidence',...values}));
+  const pair=pairs.find(p=>p.left===c.slug||p.right===c.slug);
+  const guide=pair?'<div class="pair-guide"><span>'+esc(pair.question)+'？</span><a href="'+
+    url({case:c.slug,pair:pair.left===c.slug?pair.right:pair.left})+'">'+
+    esc(pair.left===c.slug?pair.rightLabel:pair.leftLabel)+'と比べる →</a></div>':'';
   const steps=Object.entries(stages).map(([key,label])=>
     '<div><dt>'+label+'</dt><dd>'+esc(e[key].note)+cite(e[key].sources)+'</dd></div>').join('');
   const findings=e.findings?'<h3>調査での故意の扱い</h3><dl class="evidence-notes evidence-findings">'+
@@ -46,7 +50,7 @@ export function evidencePanel(c) {
   return '<section class="evidence-box" aria-labelledby="evidence"><div class="evidence-heading">'+
     '<h2 id="evidence">判断の変化</h2>'+(e.path?'<a href="'+url({path:e.path})+'" title="'+esc(supportPaths[e.path])+'">'+esc(e.path)+'</a>':'')+
     '</div><dl class="evidence-steps">'+steps+'</dl>'+findings+'<dl class="evidence-notes" aria-label="出典どうしの関係">'+checks+'</dl>'+
-    '<a href="'+url({case:c.slug})+'">別の記事と判断の根拠を比べる →</a></section>';
+    guide+'<a href="'+url({case:c.slug})+'">別の記事と判断の根拠を比べる →</a></section>';
 }
 
 export function comparisonPanel(c) {
@@ -73,8 +77,8 @@ export function sourceHTML(text,inline) {
   const id=Object.keys(scopes).indexOf(type)+1;
   return `<a class="scope-label" href="../data.html#scope-${id}" title="${esc(scopes[type])}">${esc(type)}</a> ${inline(text.slice(match[0].length))}`;
 }
-const dictionary=(id,definitions,counts)=>`<dl class="glossary">${Object.entries(definitions).map(([name,desc],i)=>
-  `<div id="${id}-${i+1}"><dt>${esc(name)}${counts?` <span>${counts(name).toLocaleString('ja-JP')}</span>`:''}</dt><dd>${esc(desc)}</dd></div>`).join('')}</dl>`;
+const dictionary=(id,definitions,counts,after=()=>'')=>`<dl class="glossary">${Object.entries(definitions).map(([name,desc],i)=>
+  `<div id="${id}-${i+1}"><dt>${esc(name)}${counts?` <span>${counts(name).toLocaleString('ja-JP')}</span>`:''}</dt><dd>${esc(desc)}${after(name)}</dd></div>`).join('')}</dl>`;
 
 function findingsIndex(items) {
   const records=items.filter(a=>a.evidence.findings);
@@ -128,6 +132,14 @@ function publicationIndex(articles) {
   <p class="notes">処理未確認には、撤回の勧告があっても掲載誌の対応を確認できなかったものを含みます。調査対象を選んだ集計で、研究分野全体の撤回率は分かりません。<a href="https://github.com/nanikasheila/science-misbelief-archive-public/blob/main/docs/notice-review.md">調査の範囲と未確認の資料</a></p>`;
 }
 
+function pairExample(pair) {
+  if(!pair) return '';
+  const {left,right,leftLabel,rightLabel,question}=pair;
+  const article=(slug,label)=>`<a href="cases/${slug}.html#evidence">${esc(label)}</a>`;
+  return `<div class="pair-guide"><a href="explore.html?view=evidence&amp;case=${left}&amp;pair=${right}">${esc(question)}？ →</a>
+    <span>${article(left,leftLabel)} と ${article(right,rightLabel)}</span></div>`;
+}
+
 export function dataPage(data) {
   const {counts,definitions,articles}=data;
   const confirmed=articles.filter(c=>c.comparison);
@@ -155,7 +167,9 @@ export function dataPage(data) {
    <p>調査や授業で使う際は <code>status</code> が「出典確認済み」の行を選んでください。リンクは両端の記事の状態を確認してください。最終確認日の最新値は ${esc(data.latestReview)} です。</p></details>
   <h2 id="outcomes">評価がどう変わったか</h2>
   <p>類型は一つの記事に複数付くことがあります。数字は出典確認済みの事例数です。分類は誤認や検証の仕組みを示す別の項目です。</p>
-  ${dictionary('outcome',definitions.outcomes,name=>confirmed.filter(c=>c.comparison.types.includes(name)).length)}
+  ${data.readingPairs?.length?'<p>問いを選ぶと2件の判断を並べられます。最初の記事がその類型の例です。2件目には異なる結論になった事例も含みます。</p>':''}
+  ${dictionary('outcome',definitions.outcomes,name=>confirmed.filter(c=>c.comparison.types.includes(name)).length,
+    name=>pairExample(data.readingPairs?.find(p=>p.type===name)))}
   ${evidenceIndex(confirmed)}
   <h2 id="sources">出典の確認範囲</h2>
   <p>全記事の出典 ${refs.length.toLocaleString('ja-JP')} 項目を、読んだ資料と範囲で区別しています。同じ資料の再掲も数えています。資料の区分や数だけで結論の確かさや出典間の独立性は判断できません。<a href="explore.html?view=sources">確認範囲ごとに出典を読む</a></p>
