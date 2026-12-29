@@ -774,6 +774,12 @@ test('historical sources and agency publications use bounded, matching paths',()
     'home.cern/science/accelerators/large-hadron-collider','phys-astro.sonoma.edu/brucemedalists/ira-bowen',
     'sites.astro.caltech.edu/~srk/Ay102/Lecture9/Nebulium.pdf','proceedings.mlr.press/v119/engstrom20a/engstrom20a.pdf',
     'aclanthology.org/2024.tacl-1.9/','journals.openedition.org/bibnum/499','www.econstor.eu/bitstream/10419/45314/1/655942777.pdf',
+    'aclanthology.org/N19-1061.pdf','aclanthology.org/2023.findings-emnlp.467.pdf',
+    'proceedings.neurips.cc/paper_files/paper/2016/file/a486cd07e4ac3d270571622f4f316ec5-Paper.pdf',
+    'dam-prod.media.mit.edu/x/2019/01/24/AIES-19_paper_223.pdf','dspace.mit.edu/entities/publication/25684286-3243-4215-af72-fa2626b3847f',
+    'blogs.microsoft.com/on-the-issues/2022/06/21/microsofts-framework-for-building-ai-systems-responsibly/',
+    'learn.microsoft.com/en-us/azure/ai-services/face/overview-identity','blogs.bing.com/search-quality-insights/2023/2/Building-the-New-Bing/',
+    'www.anthropic.com/research/reasoning-models-dont-say-think',
     'eprints.gla.ac.uk/170404/13/170404.pdf','escholarship.org/content/qt6h92v832/qt6h92v832.pdf?t=q5l8ac',
     'www.cdc.gov/mmwr/PDF/wk/mm4626.pdf','acmelab.yale.edu/sites/default/files/1996_automaticity_of_social_behavior.pdf',
     'www.fsc.go.jp/fsciis/attachedFile/download?fileId=02-001&retrievalId=cho20060331050'
@@ -787,6 +793,8 @@ test('historical sources and agency publications use bounded, matching paths',()
     'www.legislation.gov.uk/ukpga/Edw7/8/42/pdfs/ukpga_19080043_en.pdf','www.eso.org/public/archives/releases/sciencepapers/eso2204/eso2222a.pdf',
     'www.imf.org/-/media/websites/imf/imported-full-text-pdf/external/pubs/ft/wp/2014/_wp1334.pdf','eprints.gla.ac.uk/170404/13/170504.pdf',
     'proceedings.mlr.press/v119/engstrom20a/other.pdf','escholarship.org/content/qt6h92v832/qt6h92v821.pdf',
+    'aclanthology.org/N19-1061.bib','aclanthology.org/other.pdf','dspace.mit.edu/entities/publication/latest',
+    'blogs.bing.com/search-quality-insights/2023/2/redirect%2Fnext/','www.anthropic.com/research/login/new',
     'archive.org/metadata/a','archive.org/download/a/x%2Fy.pdf','archive.org/download/a/other/file.pdf','archive.org/details/scan?url=test'];
   for(const path of bad) assert.equal(reportURL('https://'+path),'',path);
 });

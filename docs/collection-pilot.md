@@ -4,7 +4,7 @@
 
 調査時点の記録。題名は調べる問いで、分野と比較軸は仮置き。分類番号は調べる出発点を示す。新規候補も記事にする前に[採用基準](../CONTRIBUTING.md)に沿って原報と再検証を照合する。資料の件数には同じ研究の別版や紹介も含む。
 
-初回の判定はそのまま残す。後に独立した記事として収録した60件には掲載先を付けた。現在の調査状況は `node scripts/pilot.mjs --queue` で取得できる。
+初回の判定はそのまま残す。後に独立した記事として収録した67件には掲載先を付けた。現在の調査状況は `node scripts/pilot.mjs --queue` で取得できる。
 
 ## 初回調査で優先した20件
 
@@ -196,6 +196,7 @@
 
 形と模様を食い違わせた画像での選択と、特徴を一つずつ弱めた場合の成績低下で見解が分かれた。既存記事の試験画像の再収集とは別の問い。対象領域と測定法の違いを併記する。
 
+- 収録先　[ゾウの肌をしたネコをAIがゾウと答えたら、何を見たと言えるか](../cases/imagenet-shape-texture.md)
 - 比較先　[同じ手順で集め直した画像で正解率が落ちた——ImageNetの再評価](../cases/imagenet-new-test.md)
 - [1 原著本文・arxiv.org](https://arxiv.org/pdf/1811.12231) ・ [2 原著本文・arxiv.org](https://arxiv.org/pdf/2509.20234)
 
@@ -205,6 +206,7 @@
 
 特定の試験で専用の探索法と早期打ち切りを使った無作為探索の差が小さかった。計算予算と試行間のばらつきを照合し、別論文の長期再現性の提案は検証手順の参考にする。
 
+- 収録先　[AIの設計図を探す競争——くじ引きにどれだけ勝てたか](../cases/neural-architecture-random-search.md)
 - 比較先　[規模を大きくすると能力が突然現れるのか——採点方法で変わる「創発」](../cases/llm-emergence-metrics.md)
 - [1 原著本文・arxiv.org](https://arxiv.org/pdf/1902.07638) ・ [2 原著本文・arxiv.org](https://arxiv.org/pdf/2207.04821)
 
@@ -233,6 +235,7 @@
 
 答えを偏らせる手掛かりが説明で語られない例と、説明の一部を変えて答えへの影響を検査した研究を対照できる。既存記事が扱う単語の重みとは判定方法が異なる。
 
+- 収録先　[生成AIが答えを変えたとき、そのきっかけは説明に出てくるか](../cases/answer-explanation-hints.md)
 - 比較先　[AIが注目した単語を見れば、答えの理由が分かるか](../cases/attention-explanation.md)
 - [1 原著本文・arxiv.org](https://arxiv.org/pdf/2305.04388) ・ [2 原著本文・arxiv.org](https://arxiv.org/pdf/2307.13702)
 
@@ -252,6 +255,7 @@
 
 出典の実在性と、引用先が主張を支える範囲は違う。ALCEで文単位の裏付けと余分な引用を別々に評価した。自動採点と人の判定の一致、データ別の限界を調べる。
 
+- 収録先　[AI検索で開ける出典は、答えのどこまでを裏付けるか](../cases/search-citation-coverage.md)
 - 比較先　[書誌の形をした答えに、実在しない論文と実在する論文の誤記が混じる](../cases/chatgpt-citation-audit.md)
 - [1 原著本文・arxiv.org](https://arxiv.org/pdf/2305.14627)
 
@@ -261,6 +265,7 @@
 
 先行研究は再現できた12手法中11手法で単純な方法が上回り得ると報告。拡散モデルを扱った別の分析も比較対象の調整を問い直した。原報と再検討の評価条件を同じデータごとに整理する。
 
+- 収録先　[おすすめの精度は上がったか——同じ点数を再現しても順位が変わる理由](../cases/recommendation-baselines.md)
 - 比較先　[規模を大きくすると能力が突然現れるのか——採点方法で変わる「創発」](../cases/llm-emergence-metrics.md)
 - [1 原著本文・arxiv.org](https://arxiv.org/pdf/1911.07698) ・ [2 原著本文・arxiv.org](https://arxiv.org/pdf/2505.09364)
 
@@ -270,6 +275,7 @@
 
 初期の評価で偏りが小さくなった手法を再検討すると、単語同士の近さに元の偏りが残っていた。測った指標と、下流の利用での影響の違いを示せる。
 
+- 収録先　[「彼」と「彼女」から等距離なら、単語の偏りは消えたのか](../cases/word-embedding-debias.md)
 - 比較先　[人が書いた英作文をAI作と判定——7種類の検出器で偏りを調べる](../cases/gpt-detectors-toefl.md)
 - [1 原著本文・arxiv.org](https://arxiv.org/pdf/1607.06520) ・ [2 原著本文・arxiv.org](https://arxiv.org/pdf/1903.03862)
 
@@ -279,6 +285,7 @@
 
 肌の色と性別の組合せ別に分類誤差を調べた原報と、同じ評価用画像で更新後の3製品を再点検した報告がある。本人照合と性別の二値分類を区別し、再点検だけから改善の原因を断定しない。
 
+- 収録先　[全体の誤りは12％、ある集団では35％——顔画像の分類を測り直す](../cases/gender-shades-audit.md)
 - 比較先　[顔認識の「偏りゼロ」——画像を増やした枚数と写っている人数](../cases/intellivision-face-count.md)
 - [1 原著本文・proceedings.mlr.press](https://proceedings.mlr.press/v81/buolamwini18a/buolamwini18a.pdf) ・ [2 原著本文・dam-prod.media.mit.edu](https://dam-prod.media.mit.edu/x/2019/01/24/AIES-19_paper_223.pdf)
 

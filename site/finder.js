@@ -36,10 +36,10 @@ const archiveFinder = (() => {
     ['米国','アメリカ','アメリカ合衆国'],['英国','イギリス'],
     ['事故調査','調査報告書'], ['津波','つなみ'],['地震','じしん'],['隕石','いん石','いんせき']
   ];
-  const normalize = value => value.normalize('NFKC').toLowerCase()
+  const fold = value => value.normalize('NFKC').toLowerCase()
     .replace(/[ァ-ヶ]/gu,letter=>String.fromCharCode(letter.charCodeAt(0)-96))
-    .normalize('NFD').replace(/[\u0300-\u036f]/gu,'').normalize('NFC')
-    .replace(/[\s・･_‐‑‒–—―−-]+/gu,'');
+    .normalize('NFD').replace(/[\u0300-\u036f]/gu,'').normalize('NFC');
+  const normalize = value => fold(value).replace(/[\s・･_‐‑‒–—―−-]+/gu,'');
 
   // Bibliographic identifiers use exact matches. Stripping punctuation or
   // applying spelling corrections here could point to an unrelated paper.
@@ -104,15 +104,19 @@ const archiveFinder = (() => {
       const terms=[...new Set(candidates)].map(label=>({label,key:normalize(label)}));
       // Keep word boundaries before stripping spaces. A short acronym such as
       // AI must not match the middle of the English heading "Claims".
-      const shortWords=new Set([slug,item.text,item.title,item.meta,...item.aliases,...(item.subjects??[])]
-        .join(' ').normalize('NFKC').toLowerCase().match(/(?<![a-z0-9])[a-z]{1,3}(?![a-z0-9])/g)??[]);
-      return {slug,locations,indirect:new Set(item.indirect),shortWords,title:normalize(item.title),aliases:item.aliases.map(normalize),
+      const words=fold([slug,item.text,item.title,item.meta,...item.aliases,...(item.subjects??[])].join('\n'));
+      const shortWords=new Set(words.match(/(?<![a-z0-9])[a-z]{1,3}(?![a-z0-9])/g)??[]);
+      // A four-letter fragment can be part of a word (ChatGPT) but the
+      // end of one word and start of the next ("Test Part") are not STPA.
+      const longWords=(words.match(/[a-z]{4,}/g)??[]).join(' ');
+      return {slug,locations,indirect:new Set(item.indirect),shortWords,longWords,title:normalize(item.title),aliases:item.aliases.map(normalize),
         meta:normalize(item.meta+' '+(item.subjects??[]).join(' ')),text:item.text.split('\n').map(normalize).join('\n'),slugKey:normalize(slug),
         terms:terms.filter(t=>t.key.length>=4 && t.key.length<=32 && !/\d/.test(t.key))};
     });
     function exact(row,key) {
       if (row.slugKey===key || row.title===key) return 130;
       if (/^[a-z]{1,3}$/.test(key)&&!row.shortWords.has(key)&&!row.aliases.includes(key)) return 0;
+      if (/^[a-z]{4}$/.test(key)&&!row.longWords.includes(key)&&!row.aliases.includes(key)) return 0;
       if (row.title.includes(key)) return 110;
       if (row.aliases.includes(key)) return 105;
       if (row.aliases.some(alias=>alias.includes(key))) return 90;

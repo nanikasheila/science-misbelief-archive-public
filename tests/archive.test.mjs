@@ -603,3 +603,11 @@ test('short English searches respect word boundaries without losing Japanese ali
     assert.deepEqual(find(word).map(x=>x.slug),['alpha'],word+' should not match Claims');
   }
 });
+
+test('a four-letter search can match within one word but cannot splice two unrelated words',()=>{
+  const row=(text,aliases=[])=>({title:'事例',meta:'資料',text,aliases});
+  const find=finder.prepare({report:row('Test Part 3, ChatGPT, 研究者 Schön'),case:row('細胞',['STAP']),other:row('固有名',['F-X-Y-Z'])});
+  assert.deepEqual(find('ＳＴＰＡ').map(hit=>[hit.slug,hit.hints]),[['case',['STAP']]]);
+  for (const query of ['chat','schö','ｆｘｙｚ']) assert.equal(find(query)[0]?.slug,query==='ｆｘｙｚ'?'other':'report');
+  assert.deepEqual(find('test part').map(hit=>hit.slug),['report']);
+});
