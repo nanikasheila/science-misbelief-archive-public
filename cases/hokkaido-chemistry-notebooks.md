@@ -64,3 +64,13 @@
 ## 再評価履歴（Review History）
 
 - 2026-12-29 大学報告で総説を含む5報の撤回時期と申出の主体を確認し、3報の撤回書誌と研究費の措置を照合した。[2][3][4][5][6]
+
+## 論文別の確認記録（Publication Checks）
+
+2026-12-29 全5編[2]
+
+- 1｜2017｜Chemistry Letters｜[Enantioselective Rh- or Ir-catalyzed Directed C(sp³)-H Borylation with Phosphoramidite Chiral Ligands](https://doi.org/10.1246/cl.170853)｜[撤回の報告](https://www.hokudai.ac.jp/news/pdf/230920_news.pdf)
+- 2｜2019｜Journal of the American Chemical Society｜[Iridium-Catalyzed Asymmetric Borylation of Unactivated Methylene C(sp³)−H Bonds](https://doi.org/10.1021/jacs.9b01952)｜[撤回の書誌](https://doi.org/10.1021/jacs.2c05463)
+- 3｜2019｜Journal of the American Chemical Society｜[Asymmetric Synthesis of α-Aminoboronates via Rhodium-Catalyzed Enantioselective C(sp³)−H Borylation](https://doi.org/10.1021/jacs.9b12013)｜[撤回の書誌](https://doi.org/10.1021/jacs.2c05464)
+- 4｜2020｜Science｜[Asymmetric remote C–H borylation of aliphatic amides and esters with a modular iridium catalyst](https://doi.org/10.1126/science.abc8320)｜[撤回の書誌](https://doi.org/10.1126/science.abq4856)
+- 5｜2021｜KIMIKA｜[An Introductory Overview of C–H Bond Activation/Functionalization Chemistry with Focus on Catalytic C(sp³)–H Bond Borylation](https://doi.org/10.26534/kimika.v32i1.70-109)｜[撤回の報告](https://www.hokudai.ac.jp/news/pdf/230920_news.pdf)

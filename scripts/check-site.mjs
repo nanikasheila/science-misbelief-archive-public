@@ -6,6 +6,7 @@ import {fileURLToPath} from 'node:url';
 import {loadArchive, catalogMarkdown, nonPublic, links} from './archive.mjs';
 import {searchData, graph} from './discovery.mjs';
 import {exportNames,exportData,publicRecords} from './public-data.mjs';
+import {publicationTitle} from './publications.mjs';
 const root=path.resolve(process.argv[2]??fileURLToPath(new URL('..',import.meta.url)));
 const out=path.join(root,'_site');
 const archive=loadArchive(root);
@@ -76,13 +77,27 @@ for(const c of archive.cases){
  assert.equal(article.includes('explore.html?view=network&amp;case='+c.slug+'"'),Boolean(c.comparison),c.slug+' network');
  assert.equal(article.includes('id="comparison"'),Boolean(c.comparison),c.slug+' comparison');
  assert.equal(article.includes('id="review-history"'),Boolean(c.history.length),c.slug+' history');
+ assert.equal(article.includes('id="publications"'),Boolean(c.publications),c.slug+' publication list');
+ assert.equal((article.match(/id="paper-\d+"/g)??[]).length,c.publications?.items.length??0,c.slug+' paper count');
  assert.equal((article.match(/class="scope-label"/g)??[]).length,c.references.filter(r=>r.scope).length,c.slug+' source labels');
  assert.equal((article.match(/id="event-/g)??[]).length,c.comparison?.events.length??0,c.slug+' events');
  const {outgoing,incoming,suggestions}=network.get(c.slug);
  const actual=[...article.matchAll(/href="([a-z0-9-]+)\.html"/g)].map(m=>m[1]);
- const external=[...article.matchAll(/href="(https?:\/\/[^"]+)"/g)].map(m=>m[1]);
+ const external=html=>[...html.matchAll(/href="(https?:\/\/[^"]+)"/g)].map(m=>m[1]);
  const escapedURL=url=>url.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll("'",'&#39;').replaceAll('<','&lt;').replaceAll('>','&gt;');
- assert.deepEqual(external,links(c.body).filter(url=>/^https?:\/\//.test(url)).map(escapedURL),c.slug+' source URLs');
+ // The site groups rows by outcome. Check each pair by paper number, then
+ // check the original order and multiplicity of all other external links.
+ const rows=new Set();
+ const rest=article.replace(/<li id="paper-(\d+)"[^>]*>([\s\S]*?)<\/li>/g,(_,id,row)=>{
+   const paper=c.publications?.items[Number(id)-1];
+   assert(paper&&!rows.has(id),c.slug+' unexpected paper '+id);
+   rows.add(id);
+   assert.deepEqual(external(row),[paper.noticeUrl,paper.url].filter(Boolean).map(escapedURL),c.slug+' paper '+id);
+   return '';
+ });
+ assert.equal(rows.size,c.publications?.items.length??0,c.slug+' paper pairs');
+ const body=c.publications?c.body.replace(c.sections[publicationTitle],''):c.body;
+ assert.deepEqual(external(rest),links(body).filter(url=>/^https?:\/\//.test(url)).map(escapedURL),c.slug+' source URLs');
  const expectedLinks=new Set([...outgoing,...incoming,...suggestions.map(s=>s.slug)]);
  assert.deepEqual(new Set(actual),expectedLinks,c.slug+' reciprocal links');
  for(const slug of expectedLinks) if(!outgoing.includes(slug))

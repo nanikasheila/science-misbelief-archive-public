@@ -2,6 +2,7 @@
 // leads. One source can cover several cases, and several URLs can be one work.
 import finder from '../site/finder.js';
 import {plain} from './discovery.mjs';
+import {publicationSources} from './publications.mjs';
 
 export function cleanDoi(value='') {
   const text=String(value).trim().replace(/^(?:doi:\s*|https?:\/\/(?:dx\.)?doi\.org\/)/i,'').toLowerCase();
@@ -97,11 +98,13 @@ function similarity(a,b) {
 const longEnough=s=>s.length>=(/^[a-z0-9]+$/.test(s)?8:4);
 export function matchCandidates(cases,records) {
   const index=sourceIndex(cases);
+  const papers=sourceIndex(publicationSources(cases));
   const byId=new Map(cases.map(c=>[c.slug,c]));
   const prepared=cases.map(c=>{
     const title=key(c.title),aliases=c.aliases.map(key);
     return {slug:c.slug,title,aliases,grams:grams(title),
-      refs:c.references.map(r=>[r.number,key(plain(r.description))]),topic:c.comparison?.topic};
+      refs:c.references.map(r=>[r.number,key(plain(r.description))]),
+      papers:c.publications?.items.map(p=>[p.number,key(p.title)])??[],topic:c.comparison?.topic};
   });
   const seen=new Map();
   return records.map((record,i)=>{
@@ -110,16 +113,19 @@ export function matchCandidates(cases,records) {
     const terms=grams(title);
     const keys=recordKeys(record);
     const matching=new Map();
-    function add(slug,reason,score,number=null) {
+    function add(slug,reason,score,number=null,paper=null) {
       if(!matching.has(slug)) matching.set(slug,{slug,title:byId.get(slug).title,status:byId.get(slug).meta['検証状態'],
         sources:[],reasons:[],priority:0});
       const entry=matching.get(slug);
       entry.priority=Math.max(entry.priority,score);
       if (!entry.reasons.includes(reason)) entry.reasons.push(reason);
       if(number&&!entry.sources.includes(number)) entry.sources.push(number);
+      if(paper&&!(entry.papers??=[]).includes(paper)) entry.papers.push(paper);
     }
     for(const id of keys) for(const {slug,number} of index.get(id)??[]) add(slug,'同一出典の識別子',100,number);
+    for(const id of keys) for(const {slug,number} of papers.get(id)??[]) add(slug,'論文別の記録と識別子が一致',100,null,number);
     for(const c of prepared) {
+      for(const [n,paper] of c.papers) if (longEnough(title)&&paper===title) add(c.slug,'論文別の記録と題名が一致',97,null,n);
       if (title && title===c.title) add(c.slug,'題名の一致',100);
       else if (longEnough(title) && c.aliases.includes(title)) add(c.slug,'別名と題名の一致',93);
       else if (longEnough(title) && (title.includes(c.title)||c.title.includes(title))) add(c.slug,'題名の部分一致',77);

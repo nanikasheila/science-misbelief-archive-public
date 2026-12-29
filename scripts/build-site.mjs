@@ -3,7 +3,8 @@ import {plain, graph, searchData} from './discovery.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {escapeHTML as esc,comparisonPanel,sourceHTML,dataPage} from './annotations.mjs';
+import {escapeHTML as esc,comparisonPanel,sourceHTML,dataPage,publicationPanel} from './annotations.mjs';
+import {publicationTitle} from './publications.mjs';
 import {publicRecords,exportData} from './public-data.mjs';
 import {outcomes,scopes,topics,historyTitle} from './comparison.mjs';
 import {icon, classify} from './presentation.mjs';
@@ -36,16 +37,19 @@ function inline(text) {
 }
 function render(markdown,record=null) {
   const blocks = markdown.trim().split(/\n\s*\n/);
-  const toc = []; let sourceSection = false;
+  const toc = []; let sourceSection = false, papers = false;
   const html = blocks.map(block => {
     if (/^## /.test(block)) {
       const title = block.slice(3).trim();
-      const id = title===historyTitle ? 'review-history' : 'section-'+(toc.length+1);
+      papers = title===publicationTitle;
+      const id = papers ? 'publications' : title===historyTitle ? 'review-history' : 'section-'+(toc.length+1);
       sourceSection = title === '出典（Sources）';
       const label = title.replace(/（[A-Za-z ]+）$/, '');
       toc.push({id,label});
+      if(papers) return '<h2 id="publications">'+esc(label)+'</h2>'+publicationPanel(record.publications);
       return `<h2 id="${id}">${esc(label)}</h2>`;
     }
+    if (papers) return '';
     if (/^> /.test(block)) return `<blockquote><p>${inline(block.replace(/^> ?/gm,'').replaceAll('\n',' '))}</p></blockquote>`;
     if (/^- /.test(block)) return '<ul>'+block.split(/\n(?=- )/).map(l=>`<li>${inline(l.replace(/^- /,'').replaceAll('\n',' '))}</li>`).join('')+'</ul>';
     if (/^\d+\. /.test(block)) return '<ol>'+block.split(/\n(?=\d+\. )/).map(l=>{

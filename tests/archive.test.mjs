@@ -10,6 +10,8 @@ import {loadArchive,requiredSections} from '../scripts/archive.mjs';
 import finder from '../site/finder.js';
 import {graph,searchData} from '../scripts/discovery.mjs';
 import {manage} from '../scripts/manage.mjs';
+import {research} from '../scripts/research.mjs';
+import {Readable} from 'node:stream';
 
 const repo=fileURLToPath(new URL('..',import.meta.url));
 const temp=fs.realpathSync(os.tmpdir());
@@ -293,6 +295,78 @@ function describedFixture(t) {
   for(const name of ['alpha','beta']) write(root,'cases/'+name+'.md',described(name));
   return root;
 }
+function withPapers() {
+  return described('alpha')+'\n## 論文別の確認記録（Publication Checks）\n\n'+[
+    '2026-09-30 全3編[1]','',
+    '- 1｜2019｜Journal A｜[Sample study & validation](https://doi.org/10.1234/main)｜[撤回の書誌](https://doi.org/10.1234/note)',
+    '- 2｜2020｜Journal B｜[追試の結果](https://example.invalid/title)｜処理未確認',
+    '- 3｜2021｜Journal B｜[別の追試](https://doi.org/10.1234/rep)｜[訂正の告知](https://example.invalid/update)'
+  ].join('\n')+'\n';
+}
+test('publication pairs survive grouped rendering, machine-readable export and identifier matching',async t=>{
+  const root=describedFixture(t);
+  write(root,'cases/alpha.md',withPapers());
+  build(root);
+  const html=read(root,'_site/cases/alpha.html');
+  assert.match(html,/href="#publications"/);
+  assert.match(html,/Sample study &amp; validation/);
+  assert.equal((html.match(/id="paper-/g)??[]).length,3);
+  assert(html.indexOf('id="paper-2"')<html.indexOf('id="paper-1"'));
+  const json=JSON.parse(read(root,'_site/data/archive.json'));
+  assert.equal(json.counts.total,2);
+  assert.equal(json.articles[0].references.length,1);
+  assert(!json.articles[1].publications);
+  const {items,sources}=json.articles[0].publications;
+  assert.deepEqual(sources,[1]);
+  assert.deepEqual(items.map(p=>p.outcome),['撤回','処理未確認','訂正']);
+  assert.equal(items[1].noticeUrl,null);
+  const csv=read(root,'_site/data/publications.csv');
+  assert(csv.includes('"https://doi.org/10.1234/main","撤回","撤回の書誌","https://doi.org/10.1234/note"'));
+  const stream=Readable.from([JSON.stringify([{doi:'10.1234/NOTE'},{title:'追試の結果'}])]);
+  const result=await research(root,'collect',['--stdin'],{stream});
+  assert.deepEqual(result.items.map(r=>r.checkExisting[0].papers),[[1],[2]]);
+  assert.deepEqual(result.items[0].checkExisting[0].sources,[]);
+  write(root,'_site/cases/alpha.html',html.replace('10.1234/note','10.1234/main'));
+  assert.match(run(root,'check-site.mjs').stderr,/alpha paper 1/);
+});
+test('publication list rejects missing or repeated identifiers, ambiguous dates and invented outcomes',t=>{
+  const root=describedFixture(t);
+  for(const [old,value] of [
+    ['2026-09-30 全','2026-10-01 全'],['3編','4編'],['3編[1]','3編[2]'],['3編[1]','3編[1][1]'],
+    ['- 3｜','- 2｜'],['2020｜','2027｜'],['10.1234/rep','10.1234/MAIN'],
+    ['[撤回の書誌]','[要請だけで撤回]'],['処理未確認','撤回'],['https://example.invalid/title','javascript:void(0)'],
+    ['Journal A','<em>unsafe</em>'],['[追試の結果]','[ ]']
+  ]) {
+    write(root,'cases/alpha.md',withPapers().replace(old,value));
+    assert.throws(()=>loadArchive(root),/論文別の確認記録|missing source|invalid public/);
+  }
+});
+test('paper monitoring uses a separate namespace, reports journal-only rows and checks notice types',async t=>{
+  const root=describedFixture(t);
+  write(root,'cases/alpha.md',withPapers());
+  const request=async url=>{
+    if(url.includes('europepmc')) return {resultList:{result:[]}};
+    const DOI=decodeURIComponent(url.split('/works/')[1]);
+    const item={DOI,title:['Example']};
+    if(DOI==='10.1234/main') item['updated-by']=[{type:'retraction',DOI:'10.1234/note'}];
+    if(DOI==='10.1234/note') item['update-to']=[{type:'retraction',DOI:'10.1234/main'}];
+    if(DOI==='10.1234/rep') item['updated-by']=[{type:'retraction',DOI:'10.1234/rep'}];
+    return {message:item};
+  };
+  const run=(args,previous)=>research(root,'monitor',args,{request,pause:async()=>{},stream:Readable.from([JSON.stringify(previous??{})])});
+  const out=await run(['--papers','alpha']);
+  assert.equal(out.referenceKind,'paper');
+  assert.equal(out.counts.totalReferences,3);
+  assert.deepEqual(out.unlinkedRows,[{slug:'alpha',number:2}]);
+  assert.deepEqual(out.alerts.filter(a=>a.review).map(a=>a.number),[3]);
+  assert.deepEqual((await run(['--papers','--baseline'],out)).changes,[]);
+  await assert.rejects(run(['--baseline'],out),/別々に/);
+  await assert.rejects(run(['--papers','--baseline'],await run([])),/別々に/);
+  await assert.rejects(run(['--web','--papers']),/別々に/);
+  await assert.rejects(run(['--papers','beta']),/ありません/);
+  const result=await research(root,'review',['--stdin'],{stream:Readable.from([JSON.stringify(out)])});
+  assert.match(JSON.stringify(result),/論文番号別の関連書誌の確認 \[3\]/);
+});
 test('one annotated article drives linked events, source scopes, filters, reviews, JSON and CSV',t=>{
   const root=describedFixture(t);
   build(root);

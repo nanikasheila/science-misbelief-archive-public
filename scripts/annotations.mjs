@@ -7,6 +7,26 @@ export const yearText=y => (y<0?'紀元前':'')+Math.abs(y)+'年';
 const cite=ids=>ids.map(i=>`<a class="citation" aria-label="出典 ${i}" href="#source-${i}">[${i}]</a>`).join('');
 const facet=(key,value)=>'../index.html?'+new URLSearchParams({[key]:value})+'#browse';
 
+export function publicationPanel({checked,sources,items}) {
+  const groups=['処理未確認','撤回','訂正'].map(outcome=>{
+    const rows=items.filter(p=>p.outcome===outcome);
+    if(!rows.length) return '';
+    const label=outcome==='処理未確認'?'処理未確認の論文':outcome+'を確認した論文';
+    const list=rows.map(p=>{
+      const result=p.noticeUrl?'<a href="'+esc(p.noticeUrl)+'" rel="noreferrer" aria-label="'+
+        p.number+'番の'+esc(p.evidence)+'">'+esc(p.evidence)+'</a>':'<strong>処理未確認</strong>';
+      return '<li id="paper-'+p.number+'" value="'+p.number+'"><div><span>'+p.year+'年 · '+
+        esc(p.journal)+'</span>'+result+'</div><a href="'+esc(p.url)+'" rel="noreferrer" lang="'+
+        (/[ぁ-ヿ一-龯]/.test(p.title)?'ja':'en')+'">'+esc(p.title)+'</a></li>';
+    }).join('');
+    return '<details'+(rows.length<=6?' open':'')+'><summary>'+label+'<span>（'+rows.length+'編）</span></summary><ol>'+list+'</ol></details>';
+  }).join('');
+  return '<div class="papers"><p>'+esc(checked)+' 確認 · 全'+items.length+'編。番号は出典'+cite(sources)+
+    'の一覧に対応します。題名から掲載記録を、撤回や訂正のリンクから処理の根拠を開けます。</p>'+
+    '<p>「書誌」は論文と通知の対応、「告知」は掲載誌などの説明、「報告」は調査機関の記載を確認したものです。処理未確認の場合、撤回や訂正の有無は分かりません。</p>'+
+    groups+'</div>';
+}
+
 export function comparisonPanel(c) {
   const d=c.comparison;
   if (!d) return '';
@@ -53,6 +73,7 @@ export function dataPage(data) {
    <details class="notes"><summary>データ形式・結合方法</summary>
    <p>記事のURLはサイトのトップを基準にした相対パスです。CSVはUTF-8（BOM付き）で、複数の値は <code> | </code> で区切ります。数式と誤認され得る文字列の先頭には安全のためアポストロフィを加えています。元の値はJSONで確認できます。</p>
    <p>年表の <code>event</code> と出典の <code>number</code> は記事ごとの番号です。<code>sourceNumbers</code> は対応する出典番号を空白で区切っています。手動リンクは矢印の方向に1行、自動推薦は双方向の1組を1行にしています。</p>
+   <p><code>publications</code> は、複数の論文を調べた一部の事例に付けた確認記録です。<code>number</code> は調査資料内の論文番号、<code>outcome</code> は確認できた処理、<code>evidence</code> はその根拠の種類です。論文数を事例数には含めません。</p>
    <p>調査や授業で使う際は <code>status</code> が「出典確認済み」の行を選んでください。リンクは両端の記事の状態を確認してください。最終確認日の最新値は ${esc(data.latestReview)} です。</p></details>
   <h2 id="outcomes">評価がどう変わったか</h2>
   <p>類型は一つの記事に複数付くことがあります。数字は出典確認済みの事例数です。分類は誤認や検証の仕組みを示す別の項目です。</p>

@@ -74,6 +74,22 @@ BMJ、Nature、PLOS、米国経済学会などの[対応する論文ページ](.
 
 `monitor --web` は [対象ホスト・パス](../scripts/check-reports.mjs) と一致する既存記事の公開URLだけを取得する。自動で転送先やページ内リンクを開かず、同じホストへの連続アクセスには間隔を置く。国会会議録は発言IDから国立国会図書館の会議録APIを引いて日付・発言者・発言本文を、arXivは要旨ページを照合する。容量制限、接続エラー、転送、取得保留は「未確認」に残す。HTTPの成功だけでは引用内容を検証できない。
 
+### 調査報告に並ぶ論文を個別に照合する
+
+[論文別の確認記録](comparison.md)が付いた記事は、`info` の `publications` から一覧を取得できる。`collect` の一致理由では `sources` が番号付き出典、`papers` が調査資料内の論文番号を指す。表題・識別子の一致だけで不正や撤回を判定しない。
+
+```sh
+mkdir -p .drafts
+node scripts/manage.mjs info aist-scale-bars
+node scripts/manage.mjs monitor --papers aist-scale-bars > .drafts/papers.json
+node scripts/manage.mjs monitor --papers --baseline aist-scale-bars < .drafts/papers.json > .drafts/papers-next.json
+node scripts/manage.mjs review --stdin < .drafts/papers-next.json
+```
+
+`--papers` は原報と通知のリンクに含まれる対応識別子を調べる。通常の出典とは件数・番号の単位が異なるため、前回結果は同じモードのものを使う。`referenceKind` が `paper` の結果では `number` は論文番号を指し、`unlinkedRows` は対応する識別子が一つもない行を示す。通知の種類や参照先の論文番号が合わない場合も `review` の対象になる。
+
+書誌に通知が見当たらなくても、掲載誌の記事ページや機関の報告に処理が明記されていることがある。掲載誌が原報のページに追記して同一のDOIを使う場合や、訂正の後に撤回する場合もある。変更時は処理を示す箇所を読み、論文別の行、照合日、本文の件数や留保、再評価履歴を一緒に更新する。記事の番号付き出典と論文別の一覧は同じ資料を含むことがあるので合算しない。
+
 ### 試験登録のどこが変わったか
 
 ClinicalTrials.gov の場合は、記事で引用した `https://clinicaltrials.gov/api/v2/studies/NCT` に8桁の数字が続くURLだけが対象になる。JSON内の登録番号とURLを照合する。別の試験やエラーページが返った場合は確認が必要な項目として残し、更新の有無を判定しない。

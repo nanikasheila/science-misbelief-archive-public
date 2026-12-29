@@ -64,3 +64,13 @@
 ## 再評価履歴（Review History）
 
 - 2026-12-29 5報の通知を照合し、撤回3報と訂正2報を区別した。2019年の試験では登録時と解析時の人数を分けた。[1][2][3][4][5][6]
+
+## 論文別の確認記録（Publication Checks）
+
+2026-12-29 全5編[1]
+
+- 1｜2019｜Biological Psychiatry｜[Effects of L-DOPA Monotherapy on Psychomotor Speed and ［11C］Raclopride Binding in High-Risk Older Adults With Depression](https://europepmc.org/article/MED/31178096)｜[撤回の告知](https://pmc.ncbi.nlm.nih.gov/articles/PMC10258678/)
+- 2｜2020｜Journal of Affective Disorders｜[Neuroanatomical predictors of L-DOPA response in older adults with psychomotor slowing and depression: A pilot study](https://europepmc.org/article/MED/32090770)｜[撤回の告知](https://pmc.ncbi.nlm.nih.gov/articles/PMC10830147/)
+- 3｜2021｜Neuropsychopharmacology｜[Association between neuromelanin-sensitive MRI signal and psychomotor slowing in late-life depression](https://europepmc.org/article/MED/32919398)｜[撤回の告知](https://pmc.ncbi.nlm.nih.gov/articles/PMC11109102/)
+- 4｜2021｜American Journal of Geriatric Psychiatry｜[Slowed Processing Speed Disrupts Patient Expectancy in Late Life Depression](https://europepmc.org/article/MED/33250338)｜[訂正の告知](https://pmc.ncbi.nlm.nih.gov/articles/PMC9701168/)
+- 5｜2021｜American Journal of Geriatric Psychiatry｜[Association of White Matter Integrity With Executive Function and Antidepressant Treatment Outcome in Patients With Late-Life Depression](https://europepmc.org/article/MED/33551234)｜[訂正の告知](https://pmc.ncbi.nlm.nih.gov/articles/PMC9762497/)

@@ -4,12 +4,14 @@ import {collectOnline,monitor} from './literature.mjs';
 import {monitorReports} from './check-reports.mjs';
 import {reviewQueue} from './review.mjs';
 import {coverage} from './coverage.mjs';
+import {publicationSources} from './publications.mjs';
 
 export const researchCommands=['collect','gaps','monitor','review'];
 export const researchHelp=`  collect <語句> [--from=both|europepmc|crossref] [--limit=6]  公開書誌から候補を収集
   collect --stdin                JSONの候補と出典を既存記事と比較（通信なし）
   gaps --stdin                   候補の分野と比較軸を照合し、未収録の組み合わせを抽出
   monitor [slug...] [--baseline] PubMed・PMC・DOIの関連書誌を照合し、前回と比較
+  monitor --papers [slug...] [--baseline]  論文別の確認記録の原報・通知を照合
   monitor --web [slug...] [--baseline|--resume]  前回JSONと比較、または未取得・新規の資料だけ点検
   review [--days=180] [--limit=25] [--as-of=YYYY-MM-DD] [--stdin]  再確認の順番を提案`;
 function requireValue(valid,message) {
@@ -31,11 +33,11 @@ async function inputJSON(stream) {
 function parseArgs(command,args) {
   const options={};
   const positionals=[];
-  const keys={collect:['from','limit','stdin'],gaps:['stdin'],monitor:['web','baseline','resume'],review:['stdin','days','limit','as-of']};
+  const keys={collect:['from','limit','stdin'],gaps:['stdin'],monitor:['web','papers','baseline','resume'],review:['stdin','days','limit','as-of']};
   for (const arg of args) {
     if (!arg.startsWith('--')) {positionals.push(arg);continue;}
     const [name,...rest]=arg.slice(2).split('=');
-    const isFlag=['stdin','web','baseline','resume'].includes(name);
+    const isFlag=['stdin','web','papers','baseline','resume'].includes(name);
     requireValue(keys[command]?.includes(name)&&!Object.hasOwn(options,name)&&
       (isFlag?!rest.length:rest.length===1&&rest[0]),'オプションを確認してください '+arg);
     options[name]=isFlag?true:rest[0];
@@ -90,6 +92,7 @@ export async function research(root,command,args,{stream=process.stdin,...servic
     const slugs=new Set(positionals);
     const cases=slugs.size?archive.cases.filter(c=>slugs.has(c.slug)):archive.cases;
     requireValue(!slugs.size||cases.length===slugs.size,'該当しないslugがあります');
+    requireValue(!options.web||!options.papers,'--papers と --web は別々に実行してください');
     requireValue(!options.resume||(options.web&&!options.baseline),'--resume は monitor --web で --baseline と分けて指定します');
     const previous=options.baseline||options.resume?await inputJSON(stream):null;
     if(options.web) {
@@ -98,6 +101,27 @@ export async function research(root,command,args,{stream=process.stdin,...servic
       return monitorReports(cases,{...services,previous,resume:options.resume});
     }
     if(options.baseline) requireValue(previous!==null,'前回の monitor のJSONを指定してください');
+    if(options.baseline) requireValue((previous.referenceKind==='paper')===Boolean(options.papers),
+      '論文別の確認記録と通常の出典は別々に比較してください');
+    if(options.papers) {
+      const list=publicationSources(cases);
+      requireValue(list.length,'指定の範囲に論文別の確認記録がありません');
+      const out=await monitor(list,{...services,previous});
+      // A link to a different row of this case is not evidence for this pair.
+      // Crossref sometimes points back to the original DOI for a withdrawal.
+      const papers=new Map(cases.map(c=>[c.slug,c.publications?.items]));
+      for(const row of out.alerts) {
+        const item=papers.get(row.slug)[row.number-1];
+        const expected=item.outcome==='撤回'?/retract|withdraw/i:/correction|corrigendum|erratum/i;
+        if(!item.evidence||row.links.some(l=>!expected.test(l.type)||!l.citedAs.includes(row.number))) row.review=true;
+      }
+      out.counts.review=out.alerts.filter(a=>a.review).length;
+      out.referenceKind='paper';
+      out.guidance='number は論文番号です。原報や通知に識別子がある場合だけ照合します。記録した処理や論文番号と通知が合わない場合も review に含めます。別途、掲載誌の告知と調査報告を確認してください。';
+      out.unlinkedRows=list.flatMap(c=>c.references.filter(r=>!recordKeys(r).some(k=>/^(doi|pmid|pmcid):/.test(k)))
+        .map(r=>({slug:c.slug,number:r.number})));
+      return out;
+    }
     return monitor(cases,{...services,previous});
   }
   requireValue(command==='review'&&!positionals.length,researchHelp);

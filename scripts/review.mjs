@@ -27,7 +27,7 @@ export function reviewQueue(cases,{asOf=new Date().toISOString().slice(0,10),day
     throw new Error('日付・日数・表示件数を確認してください');
   }
   const notifications=new Map();
-  const note=(slug,why,number)=>{
+  const addNote=(slug,why,number)=>{
     if(!notifications.has(slug)) notifications.set(slug,new Map());
     const notes=notifications.get(slug);
     if(!notes.has(why)) notes.set(why,new Set());
@@ -35,6 +35,7 @@ export function reviewQueue(cases,{asOf=new Date().toISOString().slice(0,10),day
   };
   for (const report of reports) {
     if(!report||(!Array.isArray(report.alerts)&&!Array.isArray(report.pages))) throw new Error('monitor のJSONが必要です');
+    const note=(slug,why,number)=>addNote(slug,report.referenceKind==='paper'?'論文番号別の'+why:why,number);
     for (const row of report.alerts??[]) if (row.review) note(row.slug,'関連書誌の確認',row.number);
     for (const row of report.changes??[]) note(row.slug,'訂正・撤回などの通知に変化',row.number);
     for (const row of report.errors??[]) for (const work of report.matched??[]) {

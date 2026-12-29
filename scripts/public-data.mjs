@@ -6,7 +6,8 @@ import {plain} from './discovery.mjs';
 
 export const csvFiles = {
   'articles.csv':'事例一覧', 'events.csv':'出典付き年表', 'sources.csv':'出典と確認範囲',
-  'links.csv':'手動リンクと自動推薦', 'history.csv':'再評価履歴', 'places.csv':'関連地域の根拠'
+  'links.csv':'手動リンクと自動推薦', 'history.csv':'再評価履歴', 'places.csv':'関連地域の根拠',
+  'publications.csv':'論文別の確認記録'
 };
 export const exportNames=['archive.json',...Object.keys(csvFiles)].map(name=>'data/'+name);
 
@@ -35,6 +36,7 @@ export function publicRecords(archive,network) {
       kind:c.meta['事例区分']??null,categories:c.tags,aliases:c.aliases,
       summary:plain(c.sections['概要（Overview）']),
       comparison:c.comparison,history:c.history,references:c.references,
+      ...(c.publications?{publications:c.publications}:{}),
       links:{
         editorial:node.outgoing.map(slug=>({slug,note:relatedNote(c,slug)})),
         incoming:node.incoming,automatic:node.suggestions
@@ -74,6 +76,10 @@ export function exportData(data) {
     a.flatMap(c=>c.references.map(r=>[c.slug,c.status,r.number,r.scope,plain(r.description),join(r.urls)]))));
   files.set('data/history.csv',csv(['slug','status','date','note','sourceNumbers'],
     a.flatMap(c=>c.history.map(r=>[c.slug,c.status,r.date,r.note,ids(r.sources)]))));
+  files.set('data/publications.csv',csv(
+    ['slug','status','checked','sourceNumbers','number','year','journal','title','url','outcome','evidence','noticeUrl'],
+    a.flatMap(c=>c.publications?.items.map(r=>[c.slug,c.status,c.publications.checked,ids(c.publications.sources),
+      r.number,r.year,r.journal,r.title,r.url,r.outcome,r.evidence,r.noticeUrl])??[])));
   files.set('data/links.csv',csv(['from','to','kind','note'],
     a.flatMap(c=>[
       ...c.links.editorial.map(r=>[c.slug,r.slug,'editorial',r.note]),
