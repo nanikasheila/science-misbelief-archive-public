@@ -1,6 +1,6 @@
 # CAST試験——期外収縮を抑えた薬と心筋梗塞後の死亡
 
-- 年代: 1989–1991年
+- 年代: 1987〜1992年の臨床試験と報告
 - 分野: 循環器医学、臨床試験
 - 検索語: キャスト試験, 不整脈, 抗不整脈薬
 - カテゴリ: 原因帰属・モデルの不完全さ
@@ -8,10 +8,10 @@
 - 類型: 主張の否定
 - 比較軸: 代理指標
 - 比較の焦点: 不整脈を抑えると生存率も上がるか
-- 年表: 1989 死亡の増加を速報[1] | 1991 死因別の結果を公表[2]
-- 年差: 1→2 報告から再検討
+- 年表: 1987 CASTの無作為割り付けを開始[4] | 1989 2薬の比較を中止して結果を速報[1][4] | 1991 死因別の結果を公表[2] | 1991 残る薬の試験も早期中止[3][4] | 1992 CAST IIの結果を報告[5]
+- 年差: 2→3 報告から再検討
 - 検証状態: 出典確認済み
-- 最終確認日: 2026-12-25
+- 最終確認日: 2026-12-29
 
 ## 概要（Overview）
 
@@ -23,7 +23,7 @@
 
 ## 誤認の原因構造（Cause Analysis）
 
-初期の薬物調整で2309人中1727人の不整脈が抑えられ、無作為割り付けに進んだ。心電図への効果を確認した集団でも、薬が生存に与える影響は別に測る必要があった。[1]
+最初の薬物調整で2,309人中1,727人の不整脈が抑えられ、無作為割り付けに進んだ。例えば期外収縮の頻度が80％以上減ることが条件の一つだった。心電図で効果を確かめた人を選んでも、生存に与える影響は別に測る必要があった。[1][3]
 
 ## 反証と終息（Refutation）
 
@@ -31,7 +31,9 @@
 
 ## 社会的影響（Impact）
 
-この結果を受け、試験のうち両薬を扱う部分が中止された。[1]
+1989年4月に中止されたのは、この2薬の比較だった。モリシジンは試験計画を変更してCAST IIで調べ、1991年8月に早期中止した。[3][4]
+
+CAST IIの初めの14日間で、死亡または心停止は投与群665人中17人、無治療またはプラセボ群660人中3人だった。長期の解析で比較した不整脈による死亡または心停止は49人対42人で有意な差はなかった。期間と評価項目の両方が異なる。[5]
 
 ## 現在の評価（Current Assessment）
 
@@ -49,7 +51,14 @@
 
 1. 〔要旨〕Cardiac Arrhythmia Suppression Trial (CAST) Investigators. (1989), Preliminary report: effect of encainide and flecainide on mortality in a randomized trial of arrhythmia suppression after myocardial infarction. [Europe PMC](https://europepmc.org/article/MED/2473403)。収載要旨の該当記述を確認。
 2. 〔要旨〕Echt DS et al. (1991), Mortality and morbidity in patients receiving encainide, flecainide, or placebo. The Cardiac Arrhythmia Suppression Trial. [Europe PMC](https://europepmc.org/article/MED/1900101)。収載要旨の該当記述を確認。
+3. 〔機関解説〕[米国立心肺血液研究所 BioLINCCのCAST試験資料](https://biolincc.nhlbi.nih.gov/studies/cast/)。薬物調整と割り付けの条件、CAST IIへの移行を確認。
+4. 〔原資料〕[ClinicalTrials.govのCAST登録記録（NCT00000526、JSON）](https://clinicaltrials.gov/api/v2/studies/NCT00000526)。試験開始、二つの中止時期と記録の公開時期を確認。
+5. 〔要旨〕Cardiac Arrhythmia Suppression Trial II Investigators (1992), Effect of the antiarrhythmic agent moricizine on survival after myocardial infarction. [Europe PMC](https://europepmc.org/article/MED/1377359)。CAST IIの要旨で初期と長期の評価項目と結果を確認。
 
 ## 留保・未確認事項（Limitations）
 
-死亡増加の機序は[2]でも未解明。ほかの不整脈や薬剤、別の患者群へ結果を一律には適用できない。
+死亡増加の機序は1991年の報告でも確定していない。結果は別の不整脈、薬剤、患者群へ一律には適用できない。試験登録の初回公開は1999年で、当時の事前登録とはみなせない。[2][4]
+
+## 再評価履歴（Review History）
+
+- 2026-12-29 試験資料と登録記録で薬の効果を先に確かめる設計と中止時期を確認。CAST IIで初期と長期に何を数えたかを分けた。[3][4][5]
