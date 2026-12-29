@@ -46,9 +46,12 @@
   const typeTags=a=>span('ex-tags',...a.types.map(t=>tag(t)));
   const titleRow=a=>div('ex-item-title',sub(a),article(a));
   const clear=()=>link('?view='+view,'条件をすべて解除','ex-clean');
-  function url(params) {
+  function url(params,local=false) {
     const query=new URLSearchParams({view:params.view});
-    for(const key of [...fields,...options[params.view],'p']) if (params[key]) query.set(key,params[key]);
+    for(const key of [...fields,...options[params.view],'p']) {
+      const value=key==='q'&&!local?find.shareable(params[key]??''):params[key];
+      if(value) query.set(key,value);
+    }
     return '?'+query;
   }
   function currentFields() {
@@ -59,7 +62,7 @@
     if (location.protocol!=='file:' && query!==location.search) {
       history[replace?'replaceState':'pushState'](null,'',query);
     }
-    render(query);
+    render(url(next,true));
     if (focus) {
       const el=$(focus);
       if (el) {

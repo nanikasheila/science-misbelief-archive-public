@@ -8,7 +8,7 @@ export {plain};
 // First index the article's own links and printed identifiers. Add public
 // alternative IDs only for URLs present in this article. One notice can span
 // several papers, and an ID in prose may describe a different paper.
-export function identifierLinks(article,table,indirect=new Set()) {
+export function identifierLinks(article,table,indirect=new Set(),sourceURLs=new Map()) {
   const found=new Map();
   const other=[];
   function index(value,fragment) {
@@ -19,7 +19,10 @@ export function identifierLinks(article,table,indirect=new Set()) {
   }
   function url(value,fragment) {
     const key=sourceKey(value);
-    index(key.startsWith('url:')?value:key,fragment);
+    if(key.startsWith('url:')&&!finder.identifier(value)) {
+      if(!sourceURLs.has(key)) sourceURLs.set(key,new Set());
+      sourceURLs.get(key).add(fragment);
+    } else index(key.startsWith('url:')?value:key,fragment);
     for(const alias of table?.get(key)??[]) if(alias!==key) other.push([alias,fragment]);
   }
   for(const r of article.references) {
@@ -39,10 +42,12 @@ export function identifierLinks(article,table,indirect=new Set()) {
   return Object.fromEntries([...found].map(([id,set])=>[id,[...set]]));
 }
 
-function searchIdentifiers(article,table) {
-  const indirect=new Set();
-  const identifiers=identifierLinks(article,table,indirect);
-  return {identifiers,...(indirect.size?{indirect:[...indirect]}:{})};
+export function searchIdentifiers(article,table,compact=false) {
+  const indirect=new Set(),urls=new Map();
+  const identifiers=identifierLinks(article,table,indirect,urls);
+  if(compact) return {identifiers:Object.keys(identifiers),...(urls.size?{sourceURLs:[...urls.keys()]}:{})};
+  return {identifiers,...(indirect.size?{indirect:[...indirect]}:{}),
+    ...(urls.size?{sourceURLs:Object.fromEntries([...urls].map(([id,set])=>[id,[...set]]))}:{})};
 }
 export function searchData(cases,table) {
   return Object.fromEntries(cases.map(c=>[c.slug,{

@@ -8,7 +8,7 @@ const archiveExplorer = (() => {
     const notes=e?[e.path,e.before.note,e.turn.note,e.assessment.note,e.issue?.kind,e.issue?.note,
       ...(e.findings?.flatMap(r=>[r.intent,r.note])??[]),...e.checks.flatMap(c=>[c.relation,c.note])]:[];
     return [a.slug,{title:a.title,aliases:a.aliases,meta:[a.focus,...(a.tags??[]),...(a.types??[])].join(' '),
-      text:[a.focus,...notes].join(' '),identifiers:a.identifiers}];
+      text:[a.focus,...notes].join(' '),identifiers:a.identifiers,sourceURLs:a.sourceURLs}];
   }));
   // A pinned pair can cross disciplines. Filters change the list used to
   // pick the next case, never the evidence displayed for either pinned case.

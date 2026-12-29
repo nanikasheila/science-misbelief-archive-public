@@ -41,30 +41,105 @@ const archiveFinder = (() => {
     .normalize('NFD').replace(/[\u0300-\u036f]/gu,'').normalize('NFC');
   const normalize = value => fold(value).replace(/[\s・･_‐‑‒–—―−-]+/gu,'');
 
+  // Some Wiley DOIs include a Serial Item and Contribution Identifier.
+  // The delimiters are literal in Crossref work records and escaped in URLs
+  // and Retraction Watch. A version with missing delimiters is not equivalent.
+  const wiley=/^10\.1002\/(?:\(sici\))?\d{4}-\d{3}[\dx]\(\d{6,8}\)\d+:\d+<\d+::aid-[a-z\d-]+>3\.\d\.co;2-[a-z\d]$/;
+  function doiLiteral(doi) {
+    const decoded=doi.replaceAll('%3c','<').replaceAll('%3e','>');
+    return wiley.test(decoded)?decoded:doi;
+  }
+  function cleanDoi(value='') {
+    const text=String(value).trim().replace(/^(?:doi:\s*|https?:\/\/(?:dx\.)?doi\.org\/)/i,'').toLowerCase();
+    if(wiley.test(text)) return text.replace('<','%3c').replace('>','%3e');
+    if (/^10\.\d{4,9}\/[^\s<>"?#]+$/u.test(text)) return text;
+    return '';
+  }
+  const pubmed=id=>/^[1-9]\d{0,9}$/.test(id)?'pmid:'+id:'';
+  const pubcentral=id=>/^PMC[1-9]\d{0,9}$/i.test(id)?'pmcid:'+id.toUpperCase():'';
+  function sourceKey(raw) {
+    if (typeof raw!=='string') return '';
+    if (/^(?:doi:|10\.)/i.test(raw)) {
+      const doi=cleanDoi(raw);
+      return doi?'doi:'+doi:'';
+    }
+    let u;
+    try { u=new URL(raw); } catch { return ''; }
+    if (!/^https?:$/.test(u.protocol)||u.username||u.password||u.port) return '';
+    const host=u.hostname;
+    let path;
+    try { path=decodeURIComponent(u.pathname); } catch { path=u.pathname; }
+    if (['doi.org','dx.doi.org'].includes(host)) {
+      const doi=cleanDoi(path.slice(1));
+      if (doi) return 'doi:'+doi;
+    }
+    // Only extract a publisher DOI from a canonical article path. Do not
+    // treat a search result, attachment or a DOI in an arbitrary query as the work.
+    if (u.searchParams.getAll('id').length===1) {
+      const doi=cleanDoi(u.searchParams.get('id'));
+      if (host==='journals.plos.org' && /^\/[a-z]+\/article\/?$/.test(path) && doi.startsWith('10.1371/')) return 'doi:'+doi;
+      if (host==='www.aeaweb.org' && /^\/articles\/?$/.test(path) && doi.startsWith('10.1257/')) return 'doi:'+doi;
+    }
+    const rule=publisherPaths.get(host);
+    if (rule) {
+      const match=path.match(rule[0]);
+      const doi=match&&cleanDoi((rule[1]??'')+match[1]);
+      if(doi) return 'doi:'+doi;
+    }
+    let id;
+    if (host==='pubmed.ncbi.nlm.nih.gov') id=path.match(/^\/(\d+)\/?$/)?.[1];
+    if (['europepmc.org','www.europepmc.org'].includes(host)) id=path.match(/^\/article\/MED\/(\d+)\/?$/i)?.[1];
+    const ncbi=['ncbi.nlm.nih.gov','www.ncbi.nlm.nih.gov'].includes(host);
+    if (ncbi) id=path.match(/^\/pubmed\/(\d+)\/?$/i)?.[1];
+    if (pubmed(id)) return pubmed(id);
+    let pmc;
+    if (['europepmc.org','www.europepmc.org'].includes(host))
+      pmc=path.match(/^\/(?:articles|article\/PMC)\/(PMC\d+)\/?$/i)?.[1];
+    if (host==='pmc.ncbi.nlm.nih.gov'||ncbi)
+      pmc=(ncbi?path.replace(/^\/pmc\//i,'/'):path).match(/^\/articles\/(PMC\d+)(?:\/pdf\/[\w.-]+\.pdf|\/)?$/i)?.[1];
+    if (pubcentral(pmc)) return pubcentral(pmc);
+    if (['arxiv.org','www.arxiv.org'].includes(host)) {
+      const arxiv=path.match(/^\/(?:abs|pdf|html)\/((?:\d{4}\.\d{4,5}|[a-z.-]+\/\d{7}))(?:v\d+)?(?:\.pdf)?\/?$/i);
+      if (arxiv) return 'arxiv:'+arxiv[1].toLowerCase();
+    }
+    u.hash='';
+    for (const key of [...u.searchParams.keys()]) if (/^(utm_.*|gclid|fbclid)$/i.test(key)) u.searchParams.delete(key);
+    // The language of the J-STAGE interface and the PDF/abstract view can
+    // differ for one work. Keep the journal, volume, issue and article ID.
+    if (host==='www.jstage.jst.go.jp'&&!u.port&&!u.search) {
+      const item=u.pathname.match(/^(\/article\/[\w.-]+\/[\w.-]+\/[\w.-]+\/[\w.-]+)\/_(?:article|pdf|html)(?:\/-char\/(?:en|ja))?\/?$/);
+      if(item) return 'url:https://www.jstage.jst.go.jp'+item[1]+'/_article';
+    }
+    u.searchParams.sort();
+    return 'url:'+u.href;
+  }
+  const publisherPaths=new Map([
+    ['www.bmj.com',[/^\/content\/\d+\/(bmj\.[a-z]\d+)\/?$/i,'10.1136/']],
+    ['www.nature.com',[/^\/articles\/(s\d{5}-\d{3}-\d{4,5}-[a-z0-9]|nature\d+|news\d{6}-\d+|\d{8}|\d{6}[a-z]\d?)(?:\.pdf|\/)?$/i,'10.1038/']],
+    ['api.crossref.org',[/^\/works\/(10\.\d{4,9}\/.+)$/i]],
+    ['iopscience.iop.org',[/^\/article\/(10\.\d{4,9}\/.+?)(?:\/(?:meta|pdf))?\/?$/i]],
+    ['www.annualreviews.org',[/^\/content\/journals\/(10\.1146\/[^/]+)\/?$/i]],
+    ['www.frontiersin.org',[/^\/journals\/[\w-]+\/articles\/(10\.3389\/[^/]+)(?:\/full)?\/?$/i]],
+    ['onlinelibrary.wiley.com',[/^\/doi\/(?:pdf\/|full\/|abs\/)?(10\.1111\/[^/]+)\/?$/i]]
+  ]);
+
   // Bibliographic identifiers use exact matches. Stripping punctuation or
   // applying spelling corrections here could point to an unrelated paper.
   function identifier(raw) {
     if(typeof raw!=='string') return '';
-    let token=raw.trim().normalize('NFKC').toLowerCase();
-    if(/^(?:dx\.)?doi\.org\//.test(token)) token='https://'+token;
-    if(/^https?:\/\//.test(token)) {
-      let u;
-      try {u=new URL(token);} catch {return '';}
-      if(u.username||u.password||u.port) return '';
-      const host=u.hostname.replace(/^www\./,''),path=u.pathname;
-      if(host==='doi.org'||host==='dx.doi.org') token='doi:'+path.slice(1);
-      else if(host==='api.crossref.org'&&path.startsWith('/works/')) token='doi:'+path.slice(7);
-      else if(host==='pubmed.ncbi.nlm.nih.gov'&&/^\/\d+\/?$/.test(path)) token='pmid:'+path.split('/')[1];
-      else if(host==='ncbi.nlm.nih.gov'&&/^\/pubmed\/\d+\/?$/.test(path)) token='pmid:'+path.split('/')[2];
-      else if(host==='europepmc.org'&&/^\/article\/med\/\d+\/?$/.test(path)) token='pmid:'+path.split('/')[3];
-      else if(host==='pmc.ncbi.nlm.nih.gov'&&/^\/articles\/pmc\d+\/?$/.test(path)) token=path.split('/')[2];
-      else if(host==='ncbi.nlm.nih.gov'&&/^\/pmc\/articles\/pmc\d+\/?$/.test(path)) token=path.split('/')[3];
-      else if(host==='europepmc.org'&&/^\/article\/pmc\/pmc\d+\/?$/.test(path)) token=path.split('/')[3];
-      else if(host==='arxiv.org'&&/^\/(abs|pdf|html)\//.test(path)) token='arxiv:'+path.split('/').slice(2).join('/').replace(/\/$/,'');
-      else if(host==='clinicaltrials.gov'&&/^\/(?:study|ct2\/show|api\/v2\/studies)\/nct\d+\/?$/.test(path))
-        token=path.split('/').filter(Boolean).pop();
-      else return '';
+    let token=raw.trim();
+    if(/^(?:dx\.)?doi\.org\//i.test(token)) token='https://'+token;
+    if(/^https?:\/\//i.test(token)) {
+      const key=sourceKey(token);
+      if(!key) return '';
+      if(key.startsWith('url:')) {
+        const u=new URL(key.slice(4));
+        if(!['clinicaltrials.gov','www.clinicaltrials.gov'].includes(u.hostname)) return '';
+        return u.pathname.match(/^\/(?:study|ct2\/show|api\/v2\/studies)\/(nct\d{8})\/?$/i)?.[1].toLowerCase()??'';
+      }
+      token=key;
     }
+    token=token.normalize('NFKC').toLowerCase();
     if(/^(?:doi\s*:?\s*)?10\.\d{4,9}\//.test(token)) {
       try {token=decodeURIComponent(token.replace(/^doi\s*:?\s*/,''));} catch {return '';}
       return /^10\.\d{4,9}\/[^\s"?#]+$/.test(token)?'doi:'+token.toLowerCase():'';
@@ -77,6 +152,15 @@ const archiveFinder = (() => {
     if(m) return 'arxiv:'+m[1];
     return /^nct\d{8}$/.test(token)?token:'';
   }
+  // A cited URL without a bibliographic identifier still has an exact
+  // lookup key. It is never fetched or used as the target of a result link.
+  function reference(raw) {
+    const id=identifier(raw);
+    if(id||!/^https?:\/\//i.test(raw)) return id;
+    const key=sourceKey(raw);
+    return key.startsWith('url:')?key:'';
+  }
+
   const alternatives = new Map();
   for (const group of groups) for (const word of group) {
     const key=normalize(word);
@@ -97,8 +181,11 @@ const archiveFinder = (() => {
   function prepare(data) {
     const known=new Set();
     const rows=Object.entries(data).map(([slug,item])=>{
-      const locations=Array.isArray(item.identifiers)?
-        new Map(item.identifiers.map(id=>[id,[]])):new Map(Object.entries(item.identifiers??{}));
+      const locations=new Map();
+      for(const index of [item.identifiers,item.sourceURLs]) {
+        if(Array.isArray(index)) for(const key of index) locations.set(key,[]);
+        else for(const [key,targets] of Object.entries(index??{})) locations.set(key,targets);
+      }
       for(const id of locations.keys()) known.add(id);
       const candidates=[...item.aliases,...item.title.split(/[\s（）、。のと「」—]+/u),...slug.split('-')];
       const terms=[...new Set(candidates)].map(label=>({label,key:normalize(label)}));
@@ -140,23 +227,26 @@ const archiveFinder = (() => {
       }
       return null;
     }
-    return query=>{
-      const tokens=query.normalize('NFKC').trim()
-        .replace(/\b(doi|pmid|pmcid|arxiv)\s*:\s*/gi,'$1:')
-        .replace(/\b(doi|pmid|pmcid|arxiv)\s+(?=pmc\d|\d|[a-z.-]+\/\d{7})/gi,'$1:').split(/\s+/u);
+    function find(query) {
+      // Preserve the path and query parameters of a URL exactly, including
+      // case, punctuation and Unicode characters which NFKC could alter.
+      const tokens=query.trim().split(/(https?:\/\/\S+)/i).map((part,i)=>i%2?part:
+        part.normalize('NFKC').replace(/\b(doi|pmid|pmcid|arxiv)\s*:\s*/gi,'$1:')
+          .replace(/\b(doi|pmid|pmcid|arxiv)\s+(?=pmc\d|\d|[a-z.-]+\/\d{7})/gi,'$1:')
+      ).join('').split(/\s+/u);
       const ids=new Set(),words=new Set();
       for(const token of tokens) {
-        let id=identifier(token);
+        let id=reference(token);
         if(!id&&/^\d{6,9}$/.test(token)&&known.has('pmid:'+token)) id='pmid:'+token;
         if(!id&&/^(?:\d{4}\.\d{4,5}|[a-z.-]+\/\d{7})(?:v\d+)?$/i.test(token)) {
           const arxiv=identifier('arxiv:'+token);
           if(known.has(arxiv)) id=arxiv;
         }
         if(id) ids.add(id);
-        else if(/^(?:(?:doi|pmid|pmcid|arxiv):|10\.\d{4,9}\/|pmc\d|nct\d)/i.test(token)) return [];
+        else if(/^(?:https?:\/\/|(?:doi|pmid|pmcid|arxiv):|10\.\d{4,9}\/|pmc\d|nct\d)/i.test(token)) return [];
         else if(normalize(token)) words.add(normalize(token));
       }
-      const results=[];
+      const results=[],urlMatch=[...ids].some(id=>id.startsWith('url:'));
       for (const row of rows) {
         const anchors=[];
         let indirect=false;
@@ -176,11 +266,26 @@ const archiveFinder = (() => {
           if (hit.label) hints.push(hit.label);
         }
         if (score>=0) results.push({slug:row.slug,score,hints,
-          ...(anchors.length?{anchors:[...new Set(anchors)]}:{}),...(indirect?{indirect}:{})});
+          ...(anchors.length?{anchors:[...new Set(anchors)]}:{}),
+          ...(urlMatch?{urlMatch:true}:{}),...(indirect?{indirect}:{})});
       }
       return results.sort((a,b)=>a.hints.length-b.hints.length || b.score-a.score);
+    }
+    // URL queries may contain tracking or private parameters. Keep only
+    // identifiers or canonical URLs actually present in this public index.
+    find.shareable=query=>{
+      if(!/https?:\/\//i.test(query)) return query;
+      const parts=[];
+      for(const token of query.split(/\s+/u)) {
+        if(!/https?:\/\//i.test(token)) {parts.push(token);continue;}
+        const key=reference(token);
+        if(!known.has(key)) return '';
+        parts.push(key.replace(/^url:/,''));
+      }
+      return parts.join(' ');
     };
+    return find;
   }
-  return {prepare,normalize,identifier,currentCategory};
+  return {prepare,normalize,identifier,currentCategory,sourceKey,cleanDoi,doiLiteral,pubmed,pubcentral};
 })();
 if (typeof module !== 'undefined') module.exports=archiveFinder;

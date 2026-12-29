@@ -74,7 +74,7 @@
     hint.hidden=!hit?.hints.length&&!hit?.anchors?.length;
     hint.textContent=hit?.hints.length?'近い語で一致「'+hit.hints.join('」「')+'」':'';
     if(!hit?.anchors?.length) return;
-    hint.append((hit.hints.length?' ・ ':'')+(hit.indirect?'書誌上の別番号から ':'識別子の一致 '));
+    hint.append((hit.hints.length?' ・ ':'')+(hit.indirect?'書誌上の別番号から ':hit.urlMatch?'出典URLの一致 ':'識別子の一致 '));
     for(const anchor of hit.anchors) {
       const link=document.createElement('a');
       link.href='cases/'+hit.slug+'.html#'+anchor;
@@ -118,12 +118,14 @@
     document.querySelector('#result-count').textContent =
       count === cards.length ? `全 ${count} 件` : `${count} 件 / 全 ${cards.length} 件`;
     document.querySelector('#empty').hidden = count !== 0;
+    document.querySelector('#url-help').hidden = count!==0 || !/https?:\/\//i.test(query);
     shuffle.disabled = !count;
     container.classList.toggle('compact', list);
     for (const button of buttons) button.setAttribute('aria-pressed', (button.dataset.mode === 'list') === list);
     const next = new URLSearchParams();
     for (const [key, field] of Object.entries(fields)) {
-      if (field.value.trim()) next.set(key, field.value.trim());
+      const value=key==='q'?find.shareable(query):field.value.trim();
+      if (value) next.set(key,value);
     }
     if (list) next.set('view', 'list');
     const hash = location.hash.startsWith('#case-') && document.getElementById(location.hash.slice(1))?.hidden

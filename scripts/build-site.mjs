@@ -156,7 +156,7 @@ const index = page('事例を探す',`
 <div id="browse" tabindex="-1">
 <form id="filters" role="search" hidden>
   <label class="query">${icon('search')}<span class="sr">キーワード検索（空白区切りですべての語を含む記事を検索）</span>
-    <input aria-describedby="search-help" id="search" type="search" placeholder="題名・本文・別名・DOIで検索" autocomplete="off"></label>
+    <input aria-describedby="search-help" id="search" type="search" placeholder="題名・本文・別名・出典URL・DOI" autocomplete="off"></label>
   ${select('subject','分野',subjects)}
   ${select('category','分類',allTags)}
   ${select('status','確認状態',['出典確認済み','未検証候補'])}
@@ -170,7 +170,7 @@ const index = page('事例を探す',`
   </div>
   <p>類型・比較軸・地域は確認済みの記事が対象です。<a href="data.html#outcomes">類型・確認範囲の意味</a></p>
   </details>
-  <div id="search-help" hidden>空白で複数の語を検索。別名や読み、近い語にも対応します。DOI、PMID、PMC番号、arXiv番号、試験登録番号（NCT）は完全一致で探せます。</div>
+  <div id="search-help" hidden>空白で複数の語を検索。別名や読み、近い語にも対応します。出典URLや番号（DOI・PMID・PMC・arXiv・NCT）からも探せます。</div>
 </form>
 <noscript>全件を表示しています。記事と出典はそのまま読めます。</noscript>
 <section aria-labelledby="list-title">
@@ -182,6 +182,7 @@ const index = page('事例を探す',`
     </div>
   </div>
   <div id="empty" hidden><p>条件に合う事例がありません。キーワードを減らすか、条件を変えてください。</p>
+    <p id="url-help" hidden>同じ資料に別のURLがある場合は、論文番号や題名の一部でもお試しください。</p>
     <button type="button">すべての事例を表示</button></div>
   <div class="cards">${cards}</div>
 </section>

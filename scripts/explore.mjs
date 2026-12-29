@@ -1,6 +1,6 @@
 import {escapeHTML as esc} from './annotations.mjs';
 import {icon} from './presentation.mjs';
-import {identifierLinks,plain} from './discovery.mjs';
+import {searchIdentifiers,plain} from './discovery.mjs';
 import {periods,firstPeriod} from './maturity.mjs';
 
 // This script works from a downloaded site as well as from a Pages subdirectory.
@@ -10,7 +10,7 @@ export function explorerData(records,table) {
   const included=new Set(articles.filter(a=>a.status==='出典確認済み'&&a.comparison).map(a=>a.slug));
   return {counts,definitions,readingPairs:records.readingPairs,articles:articles.filter(a=>included.has(a.slug)).map(a=>({
     slug:a.slug,title:a.title,subjects:a.subjects,tags:a.categories,aliases:a.aliases,
-    ...a.comparison,period:firstPeriod(a.comparison.events),history:a.history,identifiers:Object.keys(identifierLinks(a,table)),
+    ...a.comparison,period:firstPeriod(a.comparison.events),history:a.history,...searchIdentifiers(a,table,true),
     ...(a.evidence?{evidence:a.evidence}:{}),
     refs:a.references.map(r=>({number:r.number,scope:r.scope,description:plain(r.description)})),
     editorial:a.links.editorial.filter(r=>included.has(r.slug)),
@@ -52,7 +52,7 @@ export function explorerPage(records) {
     <div class="ex-tabs" role="navigation" aria-label="比較方法">${exploreViews.map(([key,label])=>
       `<a href="?view=${key}" data-view="${key}">${icon(key)}${label}</a>`).join('')}</div>
     <form id="compare-filter" aria-label="比較する事例の絞り込み">
-      <label class="ex-query">${icon('search')}<span class="sr">題名・別名・問い・判断の記録・DOIなどで検索</span><input type="search" name="q" placeholder="題名・別名・DOI" autocomplete="off"></label>
+      <label class="ex-query">${icon('search')}<span class="sr">題名・別名・問い・判断の記録・出典URL・DOIなどで検索</span><input type="search" name="q" placeholder="題名・別名・URL・DOI" autocomplete="off"></label>
       <button type="reset" id="ex-reset">${icon('reset')}リセット</button>
       <details id="ex-more" open><summary>比較する事例を絞る <span></span></summary>
         <div>${Object.entries(filters).map(select).join('')}</div>

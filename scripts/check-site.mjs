@@ -83,6 +83,7 @@ for (const [key] of exploreViews) assert(explorer.includes('data-view="'+key+'"'
 for (const a of extra.articles) {
   const ids=anchorIds(path.join(out,'cases',a.slug+'.html'));
   assert.deepEqual(a.identifiers,Object.keys(data[a.slug].identifiers),a.slug+' search identifiers');
+  assert.deepEqual(a.sourceURLs??[],Object.keys(data[a.slug].sourceURLs??{}),a.slug+' search URLs');
   for (const r of a.refs) assert(ids.has('source-'+r.number),a.slug+' source anchor');
   for (const item of [...a.editorial,...a.automatic]) assert(comparable.has(item.slug),a.slug+' comparison link');
 }
@@ -92,7 +93,7 @@ for (const [name,content] of exportData(records)) {
 assert.deepEqual(JSON.parse(fs.readFileSync(path.join(out,'data/archive.json'),'utf8')),records,'Complete machine-readable data');
 for(const c of archive.cases){
  const article=fs.readFileSync(path.join(out,'cases',c.slug+'.html'),'utf8');
- for(const targets of Object.values(data[c.slug].identifiers)) {
+ for(const targets of Object.values({...data[c.slug].identifiers,...data[c.slug].sourceURLs})) {
    assert(targets.length && targets.length===new Set(targets).size,c.slug+' identifier targets');
    for(const id of targets) {
      assert(/^(source|paper)-[1-9]\d*$/.test(id)&&anchorIds(path.join(out,'cases',c.slug+'.html')).has(id),

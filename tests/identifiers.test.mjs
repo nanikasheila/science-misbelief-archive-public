@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {fileURLToPath} from 'node:url';
 import {loadArchive} from '../scripts/archive.mjs';
-import {identifierLinks,searchData} from '../scripts/discovery.mjs';
+import {identifierLinks,searchIdentifiers,searchData} from '../scripts/discovery.mjs';
 import {matchCandidates} from '../scripts/identity.mjs';
 import {header,parseTable,readTable} from '../scripts/identifier-table.mjs';
 import {verifyIdentifiers} from '../scripts/verify-identifiers.mjs';
@@ -16,10 +16,13 @@ test('identifier search accepts citation and resolver forms, retaining DOI punct
       'https://api.crossref.org/works/10.1000/J.7-1','doi.org/10.1000/J.7-1'],
     ['doi:10.1002/1521-3951(200108)226:2<257::aid-pssb257>3.0.co;2-c',
       'https://doi.org/10.1002/1521-3951(200108)226:2%3C257::AID-PSSB257%3E3.0.CO;2-C'],
+    ['doi:10.1038/423688a','https://www.nature.com/articles/423688a.pdf','https://www.nature.com/articles/423688a'],
+    ['doi:10.1371/journal.pone.0201424','https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0201424'],
     ['pmid:123456','ＰＭＩＤ： １２３４５６','https://pubmed.ncbi.nlm.nih.gov/123456/#ref',
       'https://europepmc.org/article/MED/123456','https://www.ncbi.nlm.nih.gov/pubmed/123456'],
     ['pmcid:pmc654321','PMCID: PMC654321','PMC654321','https://pmc.ncbi.nlm.nih.gov/articles/PMC654321/',
-      'https://www.ncbi.nlm.nih.gov/pmc/articles/PMC654321','https://europepmc.org/article/PMC/PMC654321'],
+      'https://www.ncbi.nlm.nih.gov/pmc/articles/PMC654321','https://europepmc.org/article/PMC/PMC654321',
+      'https://europepmc.org/articles/PMC654321?pdf=render','https://pmc.ncbi.nlm.nih.gov/articles/PMC654321/pdf/a.pdf'],
     ['arxiv:2210.12345','arXiv:2210.12345v2','https://arxiv.org/pdf/2210.12345v2.pdf'],
     ['arxiv:hep-ex/9807003','arXiv:hep-ex/9807003v1','https://arxiv.org/abs/hep-ex/9807003/'],
     ['nct00000526','NCT00000526','https://clinicaltrials.gov/study/NCT00000526?rank=1']
@@ -27,7 +30,50 @@ test('identifier search accepts citation and resolver forms, retaining DOI punct
   for(const [id,...forms] of cases) for(const form of [id,...forms]) assert.equal(finder.identifier(form),id,form);
   for(const raw of ['1984','https://doi.org@fake.invalid/10.1000/A','https://example.org/?pmid=123456',
     'https://doi.org/pmid:123456','https://pubmed.ncbi.nlm.nih.gov/123/foo','10.1234/abc%zz',
-    'https://doi.org/10.1234/%20','PMID:0','PMC0','NCT0000052']) assert.equal(finder.identifier(raw),'',raw);
+    'https://doi.org/10.1234/%20','PMID:0','PMC0','NCT0000052','https://europepmc.org/articles/PMC654321/bin/figure.jpg',
+    'https://www.nature.com/articles/423688a.pdf/other','https://www.nature.com:1234/articles/423688a',
+    'https://journals.plos.org/plosone/article?id=10.1371/a&id=10.1371/b']) assert.equal(finder.identifier(raw),'',raw);
+});
+
+test('report URLs keep case and meaningful parameters, and never become arbitrary share links',()=>{
+  const report='https://example.org/A.pdf?part=1&y=2019';
+  const paper='https://europepmc.org/articles/PMC654321?pdf=render';
+  const item={title:'衛星',aliases:[],text:'調査',meta:'宇宙',
+    ...searchIdentifiers({references:[{number:1,urls:[report,report+'#a'],description:'Agency'},
+      {number:2,urls:[paper],description:'Journal'}]})};
+  const find=finder.prepare({a:item});
+  const copied='https://example.org/A.pdf?y=2019&utm_source=test&part=1#page=4';
+  assert.equal(find.shareable(copied),report);
+  assert.equal(find.shareable(paper+' 宇宙'),'pmcid:pmc654321 宇宙');
+  assert.deepEqual(find(copied+' 宇宙')[0].anchors,['source-1']);
+  assert.equal(find(copied)[0].urlMatch,true);
+  assert.deepEqual(find(copied+' '+paper)[0].anchors,['source-1','source-2']);
+  for(const q of [report.replace('A','a'),report.replace('part=1','part=2'),report+'&secret=data',
+    report.replace('example','user@example'),report.replace('example','unknown'),paper+' https://unknown.org/']) {
+    assert.deepEqual(find(q),[],q);
+    assert.equal(find.shareable(q),'',q);
+  }
+});
+
+test('pasting any cited source, publication or notice URL finds its local anchor and the same results when shared',()=>{
+  const root=fileURLToPath(new URL('..',import.meta.url));
+  const {cases}=loadArchive(root);
+  const data=searchData(cases,readTable(root));
+  const find=finder.prepare(data);
+  for(const c of cases) {
+    function verify(link,target) {
+      const matches=find(link);
+      assert.ok(matches.find(r=>r.slug===c.slug)?.anchors.includes(target),c.slug+' '+target+' '+link);
+      const query=find.shareable(link);
+      assert.ok(query,link);
+      if(query!==link) assert.deepEqual(find(query),matches,link);
+    }
+    for(const r of c.references) for(const link of r.urls) verify(link,'source-'+r.number);
+    for(const p of c.publications?.items??[]) {
+      verify(p.url,'paper-'+p.number);
+      if(p.noticeUrl) verify(p.noticeUrl,'paper-'+p.number);
+    }
+  }
 });
 
 test('one notice can target a source and multiple papers, without counting the same source twice',()=>{

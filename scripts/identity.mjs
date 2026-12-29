@@ -4,85 +4,9 @@ import finder from '../site/finder.js';
 import {markdownLink,plain} from './archive.mjs';
 import {publicationSources} from './publications.mjs';
 
-// Some Wiley DOIs include a Serial Item and Contribution Identifier.
-// The delimiters are literal in Crossref work records and escaped in URLs
-// and Retraction Watch. A version with missing delimiters is not equivalent.
-const wiley=/^10\.1002\/(?:\(sici\))?\d{4}-\d{3}[\dx]\(\d{6,8}\)\d+:\d+<\d+::aid-[a-z\d-]+>3\.\d\.co;2-[a-z\d]$/;
-export function doiLiteral(doi) {
-  const decoded=doi.replaceAll('%3c','<').replaceAll('%3e','>');
-  return wiley.test(decoded)?decoded:doi;
-}
-export function cleanDoi(value='') {
-  const text=String(value).trim().replace(/^(?:doi:\s*|https?:\/\/(?:dx\.)?doi\.org\/)/i,'').toLowerCase();
-  if(wiley.test(text)) return text.replace('<','%3c').replace('>','%3e');
-  if (/^10\.\d{4,9}\/[^\s<>"?#]+$/u.test(text)) return text;
-  return '';
-}
-const pubmed=id=>/^[1-9]\d{0,9}$/.test(id)?'pmid:'+id:'';
-const pubcentral=id=>/^PMC[1-9]\d{0,9}$/i.test(id)?'pmcid:'+id.toUpperCase():'';
+export const {cleanDoi,doiLiteral,sourceKey}=finder;
+const {pubmed,pubcentral}=finder;
 export const uniq=list=>[...new Set(list.filter(Boolean))];
-export function sourceKey(raw) {
-  if (typeof raw!=='string') return '';
-  if (/^(?:doi:|10\.)/i.test(raw)) {
-    const doi=cleanDoi(raw);
-    return doi?'doi:'+doi:'';
-  }
-  let u;
-  try { u=new URL(raw); } catch { return ''; }
-  if (!/^https?:$/.test(u.protocol)||u.username||u.password) return '';
-  const host=u.hostname;
-  let path;
-  try { path=decodeURIComponent(u.pathname); } catch { path=u.pathname; }
-  if (['doi.org','dx.doi.org'].includes(host)) {
-    const doi=cleanDoi(path.slice(1));
-    if (doi) return 'doi:'+doi;
-  }
-  // Only extract a publisher DOI from a canonical article path. Do not
-  // treat a search result, attachment or a DOI in an arbitrary query as the work.
-  if (u.searchParams.getAll('id').length===1) {
-    const doi=cleanDoi(u.searchParams.get('id'));
-    if (host==='journals.plos.org' && /^\/[a-z]+\/article\/?$/.test(path) && doi.startsWith('10.1371/')) return 'doi:'+doi;
-    if (host==='www.aeaweb.org' && /^\/articles\/?$/.test(path) && doi.startsWith('10.1257/')) return 'doi:'+doi;
-  }
-  const rule=publisherPaths.get(host);
-  if (rule) {
-    const match=path.match(rule[0]);
-    const doi=match&&cleanDoi((rule[1]??'')+match[1]);
-    if(doi) return 'doi:'+doi;
-  }
-  let id;
-  if (host==='pubmed.ncbi.nlm.nih.gov') id=path.match(/^\/(\d+)\/?$/)?.[1];
-  if (['europepmc.org','www.europepmc.org'].includes(host)) id=path.match(/^\/article\/MED\/(\d+)\/?$/i)?.[1];
-  if (host==='www.ncbi.nlm.nih.gov') id=path.match(/^\/pubmed\/(\d+)\/?$/i)?.[1];
-  if (pubmed(id)) return pubmed(id);
-  if (['pmc.ncbi.nlm.nih.gov','www.ncbi.nlm.nih.gov','europepmc.org','www.europepmc.org'].includes(host)) {
-    const pmc=path.match(/\/(?:articles|article\/PMC)\/(PMC\d+)(?:\/|$)/i)?.[1];
-    if (pubcentral(pmc)) return pubcentral(pmc);
-  }
-  if (['arxiv.org','www.arxiv.org'].includes(host)) {
-    const arxiv=path.match(/^\/(?:abs|pdf|html)\/((?:\d{4}\.\d{4,5}|[a-z.-]+\/\d{7}))(?:v\d+)?(?:\.pdf)?\/?$/i);
-    if (arxiv) return 'arxiv:'+arxiv[1].toLowerCase();
-  }
-  u.hash='';
-  for (const key of [...u.searchParams.keys()]) if (/^(utm_.*|gclid|fbclid)$/i.test(key)) u.searchParams.delete(key);
-  // The language of the J-STAGE interface and the PDF/abstract view can
-  // differ for one work. Keep the journal, volume, issue and article ID.
-  if (host==='www.jstage.jst.go.jp'&&!u.port&&!u.search) {
-    const item=u.pathname.match(/^(\/article\/[\w.-]+\/[\w.-]+\/[\w.-]+\/[\w.-]+)\/_(?:article|pdf|html)(?:\/-char\/(?:en|ja))?\/?$/);
-    if(item) return 'url:https://www.jstage.jst.go.jp'+item[1]+'/_article';
-  }
-  u.searchParams.sort();
-  return 'url:'+u.href;
-}
-const publisherPaths=new Map([
-  ['www.bmj.com',[/^\/content\/\d+\/(bmj\.[a-z]\d+)\/?$/i,'10.1136/']],
-  ['www.nature.com',[/^\/articles\/(s\d{5}-\d{3}-\d{4,5}-[a-z0-9]|nature\d+|news\d{6}-\d+|\d{8}|\d{6}[a-z]\d?)(?:\.pdf|\/)?$/i,'10.1038/']],
-  ['api.crossref.org',[/^\/works\/(10\.\d{4,9}\/.+)$/i]],
-  ['iopscience.iop.org',[/^\/article\/(10\.\d{4,9}\/.+?)(?:\/(?:meta|pdf))?\/?$/i]],
-  ['www.annualreviews.org',[/^\/content\/journals\/(10\.1146\/[^/]+)\/?$/i]],
-  ['www.frontiersin.org',[/^\/journals\/[\w-]+\/articles\/(10\.3389\/[^/]+)(?:\/full)?\/?$/i]],
-  ['onlinelibrary.wiley.com',[/^\/doi\/(?:pdf\/|full\/|abs\/)?(10\.1111\/[^/]+)\/?$/i]]
-]);
 export function printedIdentifiers(description) {
   const out=[];
   // A PubMed link can be accompanied by an explicitly printed DOI. Preserve
