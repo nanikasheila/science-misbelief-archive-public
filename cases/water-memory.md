@@ -19,11 +19,11 @@ Benvenisteらのグループは1988年、抗IgE抗血清を極端に希釈して
 
 ## 当時信じられていた主張（Claims）
 
-原報が扱ったのは、抗体を含む溶液を非常に高い倍率まで希釈しても生物学的反応が残るという結果だった。1993年の追試は、1988年の主張を通常の理論と合わず、十分な説明のない結果として位置づけている。[1][3] ここから患者の病気が治る、任意の水が情報を保存するという結論へ進むことはできない。
+原報が扱ったのは、抗体を含む溶液を非常に高い倍率まで希釈しても生物学的反応が残るという結果だった。原報の要旨は水の分子の配列が情報の伝達に関わる可能性に触れるが、仕組みを特定したとは述べていない。1993年の追試は、1988年の主張を通常の理論と合わず、十分な説明のない結果として位置づけている。[1][3] ここから患者の病気が治る、任意の水が情報を保存するという結論へ進むことはできない。
 
 ## 誤認の原因構造（Cause Analysis）
 
-本件では、反応が希釈の程度に対してどのように変わるかを再現可能に測ることが必要になる。測定値の変動があること自体は、新たな機構の証拠にならない。解析タグはこの区別を比較するためのもので、今回確認した要旨だけから、原報のすべての変動の原因や不正を特定したという意味ではない。[3]
+本件では、反応が希釈の程度に対してどのように変わるかを再現可能に測ることが必要になる。測定値の変動があること自体は、新たな機構の証拠にならない。原報と追試の要旨だけでは、すべての変動の原因や不正の有無を判断できない。[1][3]
 
 ## 反証と終息（Refutation）
 
@@ -48,9 +48,9 @@ Maddox、Randi、Stewartによる1988年の訪問報告は、主張を支える�
 
 ## 出典（Sources）
 
-1. 〔書誌のみ〕Davenas, E. et al.（1988）[Human basophil degranulation triggered by very dilute antiserum against IgE](https://www.nature.com/articles/333816a0?error=cookies_not_supported), Nature 333, 816–818. DOI: 10.1038/333816a0。原報のタイトル・書誌を確認。実験内容の要約は[3]が記す対象主張とも照合。原報全文は未読。
+1. 〔要旨〕Davenas, E. et al.（1988）[Human basophil degranulation triggered by very dilute antiserum against IgE](https://www.nature.com/articles/333816a0?error=cookies_not_supported), Nature 333, 816–818. DOI: 10.1038/333816a0。[Europe PMCの収載要旨](https://europepmc.org/article/MED/2455231)で、報告された反応と、それを水の分子の配列に結び付ける仮説を確認。原報全文は未読。
 2. 〔原著本文〕Maddox, J., Randi, J., Stewart, W.（1988）[“High-dilution” experiments a delusion](https://www.nature.com/articles/334287a0?error=cookies_not_supported), Nature 334, 287–290. DOI: 10.1038/334287a0。訪問調査の一次報告の公開導入文と[訂正先を示す書誌](https://europepmc.org/article/MED/2455869)を確認。購読部分の手順詳細は未確認。
-3. 〔要旨〕Hirst, S. J. et al.（1993）[Human basophil degranulation is not triggered by very dilute antiserum against human IgE](https://www.nature.com/articles/366525a0?error=cookies_not_supported), Nature 366, 525–527. DOI: 10.1038/366525a0。独立追試の公開要旨を確認。非再現と残存変動を参照。
+3. 〔要旨〕Hirst, S. J. et al.（1993）[Human basophil degranulation is not triggered by very dilute antiserum against human IgE](https://www.nature.com/articles/366525a0?error=cookies_not_supported), Nature 366, 525–527. DOI: 10.1038/366525a0。[Europe PMCの収載要旨](https://europepmc.org/article/MED/8255290)でも、非再現と残存変動の両方を確認。
 
 ## 留保・未確認事項（Limitations）
 
@@ -59,3 +59,12 @@ Maddox、Randi、Stewartによる1988年の訪問報告は、主張を支える�
 ## 再評価履歴（Review History）
 
 - 2026-12-29 訪問報告の書誌にある訂正先を確認し、原報、訪問報告、独立追試のどれに関する参照かを明記した。訂正内容は保留した。[1][2][3]
+- 2026-12-29 原報の要旨で結果と仕組みについての推測を区別し、後の独立追試が支持しなかった主張の範囲を確認した。[1][3]
+
+## 判断の変化（Evidence）
+
+- 当初: 1988年、極端に薄めても特定の細胞の反応が続くと報告され、水の分子の配列との関係が仮説として示された。[1]
+- 転機: 掲載誌の訪問調査は根拠の不足を指摘した。1993年の独立追試でも、原報が示した変化の規則性は認められなかった。[2][3]
+- 現在: 追試にも説明できないばらつきは残ったが、そのことは原報の予測や水が情報を保つという解釈を裏付けない。[1][3]
+- 照合: 独立した観測｜別のチームが新たな測定で、原報が主張した規則性を検討した。治療効果を調べた比較ではない。[1][3]
+- 照合: 問いの違い｜掲載誌が発表時の根拠を調べた訪問報告と、別の研究者が同じ結果を得られるか試した論文を区別した。[2][3]
