@@ -18,9 +18,9 @@ Science Misbelief & Pseudoscience Boundary Archive
 
 - [年表](https://nanikasheila.github.io/science-misbelief-archive-public/explore.html)・[世界地図](https://nanikasheila.github.io/science-misbelief-archive-public/explore.html?view=map)・[関連図](https://nanikasheila.github.io/science-misbelief-archive-public/explore.html?view=network)・[年差](https://nanikasheila.github.io/science-misbelief-archive-public/explore.html?view=intervals)・[出典](https://nanikasheila.github.io/science-misbelief-archive-public/explore.html?view=sources)・[再評価](https://nanikasheila.github.io/science-misbelief-archive-public/explore.html?view=reviews)から、同じ事例を異なる視点でたどれます。
 - [後に支持された説](https://nanikasheila.github.io/science-misbelief-archive-public/index.html?type=後に支持#browse)や[未決着の論点](https://nanikasheila.github.io/science-misbelief-archive-public/index.html?type=未決着#browse)を含め、評価の変化を12の類型から探せます。
-- [大陸移動説とピロリ菌を比較する](https://nanikasheila.github.io/science-misbelief-archive-public/explore.html?view=network&case=continental-drift&pair=helicobacter-pylori)と、それぞれの提案から新しい証拠が得られるまでをたどれます。
+- [判断の変化を比べる](https://nanikasheila.github.io/science-misbelief-archive-public/explore.html?view=evidence&case=continental-drift&pair=helicobacter-pylori)では、大陸移動説とピロリ菌のように、分野を越えて当初の見方、転機、現在の評価と出典を並べられます。[異論が記録された後に支持された事例](https://nanikasheila.github.io/science-misbelief-archive-public/explore.html?view=evidence&path=objections)に絞ることもできます。
 - [産総研の調査対象42編](https://nanikasheila.github.io/science-misbelief-archive-public/cases/aist-scale-bars.html#publications)では、取下げ勧告の後に撤回を確認できた論文と、処理を確認できなかった論文を分けています。
-- [公開データと読み方](https://nanikasheila.github.io/science-misbelief-archive-public/data.html)に、JSONと7種類のCSV、判定の範囲と限界をまとめています。[編集者向けの記入方法](docs/comparison.md)も参照してください。
+- [公開データと読み方](https://nanikasheila.github.io/science-misbelief-archive-public/data.html)に、JSONと8種類のCSV、判定の範囲と限界をまとめています。[編集者向けの記入方法](docs/comparison.md)も参照してください。
 
 ## 収録方針とこれまでの整備
 

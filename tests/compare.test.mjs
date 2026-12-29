@@ -14,6 +14,34 @@ const {articles,definitions}=explorerData(records);
 const ids=new Set(articles.map(a=>a.slug));
 const byId=new Map(articles.map(a=>[a.slug,a]));
 const find=finder.prepare(X.searchIndex(articles));
+test('a later-supported case records what changed without assuming all such cases were rejected',()=>{
+  const supported=articles.filter(a=>a.types.includes('後に支持'));
+  assert(supported.length);
+  assert(supported.every(a=>a.evidence?.path&&a.evidence.checks.length));
+  const listed=state=>X.evidenceList(articles,articles,state,definitions);
+  const {filtered}=listed({path:'objections'});
+  assert(filtered.length&&filtered.length<supported.length);
+  for(const a of filtered) assert(['本人の転換','異論の後に支持'].includes(a.evidence.path));
+  for(const path of Object.keys(definitions.supportPaths)) {
+    assert.deepEqual(listed({path}).filtered,supported.filter(a=>a.evidence.path===path));
+  }
+  const path='異論の後に支持',relation='独立した観測';
+  assert.deepEqual(listed({path,relation}).filtered,filtered.filter(a=>a.evidence.path===path&&
+    a.evidence.checks.some(c=>c.relation===relation)));
+  assert.deepEqual(listed({path:'toString',relation:'__proto__'}).filtered,listed({}).filtered);
+});
+test('comparison keeps two different articles when narrowing or emptying the picking list',()=>{
+  const left=byId.get('continental-drift'),right=byId.get('helicobacter-pylori');
+  const choose=(a,b)=>X.evidenceList([],articles,{case:a,pair:b},definitions);
+  assert.equal(choose(left.slug,right.slug).left,left);
+  assert.equal(choose(left.slug,right.slug).right,right);
+  assert.equal(choose(left.slug,left.slug).right,undefined);
+  assert.equal(choose('missing',right.slug).right,undefined);
+  assert.equal(choose(left.slug,'constructor').right,undefined);
+  const index=X.searchIndex([left])[left.slug].text;
+  assert(index.includes(left.evidence.turn.note));
+  assert(index.includes(left.evidence.checks[0].note));
+});
 test('all comparative views have public routes, no-JS fallback and confirmed cases only',()=>{
   const page=explorerPage(records);
   for (const [view,title] of exploreViews) {

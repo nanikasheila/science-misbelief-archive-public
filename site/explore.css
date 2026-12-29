@@ -14,7 +14,7 @@
 .ex-heading b { color:var(--accent) }
 #compare,#ex-heading,#ex-results,#ex-region-status { scroll-margin-top:1rem }
 #ex-heading:focus,#ex-results:focus,#ex-region-status:focus { outline:none }
-.ex-tabs { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:.25rem; background:#e6ece8; padding:5px; border-radius:13px }
+.ex-tabs { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.35fr) repeat(2,minmax(0,1fr)); gap:.25rem; background:#e6ece8; padding:5px; border-radius:13px }
 .ex-tabs a {
   display:flex; gap:.55em; justify-content:center; align-items:center; text-decoration:none;
   line-height:1.5; font-weight:600; font-size:.97rem; color:#325552; min-height:47px; border-radius:9px;
@@ -63,6 +63,31 @@
 .ex-empty { text-align:center; padding:2.5rem 0 }
 .ex-empty button { margin:1rem auto }
 .ex-clean,.ex-top { display:block; width:fit-content; margin:1rem auto; font-weight:600; font-size:.93rem }
+.ex-example { font-size:.9rem; font-weight:600; margin-left:.4rem }
+.ex-evidence-tools { margin-bottom:.4rem }
+.ex-evidence-tools .ex-choice { min-width:0 }
+.ex-rows>li>.ex-evidence-row { gap:.6rem; padding:1.5rem 0 }
+.ex-evidence-row .evidence-steps { margin:.1rem 0; font-size:.95rem }
+.ex-pinned { display:flex; align-items:center; gap:.5em 1em; justify-content:space-between; flex-wrap:wrap }
+.ex-pinned .ex-item-title { flex:1 1 22em }
+.ex-pinned h3 { font-size:1.15rem; scroll-margin-top:1.5rem }
+.ex-pick,.ex-pinned>a { font-size:.87rem; font-weight:600; white-space:nowrap; color:var(--jade) }
+.ex-pick { min-height:42px; border-color:#8db6ad }
+.ex-chosen { margin:1.25rem 0; padding:1.25rem; border-radius:14px; background:white; border:1px solid var(--line) }
+.ex-evidence-pair { display:grid; grid-template-columns:minmax(0,1fr); margin-top:.85rem; gap:1.5rem }
+.ex-evidence-card { min-width:0; overflow-wrap:anywhere }
+.ex-evidence-card .ex-tools { margin-top:.55rem }
+.ex-evidence-card .ex-tools a { font-weight:500; font-size:.88rem }
+.ex-evidence-card .ex-article { flex-basis:100% }
+.ex-evidence-pair.comparing { grid-template-columns:repeat(2,minmax(0,1fr)) }
+.comparing .ex-evidence-card { display:grid; grid-row:span 6; grid-template-rows:subgrid; gap:.55rem; align-items:start }
+.comparing .evidence-steps { grid-template-columns:minmax(0,1fr); grid-template-rows:repeat(3,auto); margin:0; font-size:.94rem }
+@supports (grid-template-rows:subgrid) {
+  .comparing .evidence-steps { grid-row:span 3; grid-template-rows:subgrid; align-self:stretch }
+}
+.comparing .evidence-steps>div { display:grid; grid-template-columns:2.5rem minmax(0,1fr); padding:.8rem; gap:.25rem }
+.comparing .evidence-steps dt { line-height:1.9; letter-spacing:.05em }
+.comparing .evidence-notes>div { grid-template-columns:minmax(0,1fr); padding:.4em }
 .ex-top { margin-top:2.2rem }
 .ex-omitted { margin:2rem 0 .8rem; padding:1em 1.2em; border:1px solid var(--rule); border-radius:10px; font-size:.9rem; background:white }
 .ex-omitted summary { color:var(--muted) }
@@ -270,7 +295,16 @@
   .ex-heading { padding:1.25rem 0 .8rem; gap:.3rem }
   .ex-heading .kicker { font-size:.66rem }
   .ex-heading>p { font-size:.8rem }
-  .ex-tabs { grid-template-columns:repeat(3,minmax(0,1fr)); gap:2px; padding:4px }
+  .ex-tabs { grid-template-columns:repeat(4,minmax(0,1fr)); gap:2px; padding:4px }
+  .ex-tabs a[data-view="evidence"] { grid-column:span 2 }
+  .ex-chosen { padding:.9rem }
+  .ex-evidence-pair.comparing { display:block }
+  .comparing .ex-evidence-card { display:block }
+  .comparing .ex-evidence-card+.ex-evidence-card { padding-top:1em; margin-top:1.1em; border-top:1px solid var(--line) }
+  .comparing .evidence-steps { margin:.7rem 0; grid-template-rows:auto }
+  .ex-pinned .ex-item-title { flex-basis:100% }
+  .ex-example { flex-basis:100%; margin-left:0 }
+  .ex-evidence-tools .ex-choice { flex:1 1 7.8rem }
   .ex-tabs a { min-height:42px; font-size:.88rem }
   #ex-more summary { display:list-item; font-size:.86rem; font-weight:600; color:var(--accent); padding:.1em }
   #ex-more summary span { color:var(--rust) }
@@ -366,6 +400,9 @@
   .ex-point { font-size:.74rem }
   .ex-cluster { font-size:.71rem }
   .ex-list-title { font-size:.96rem }
+}
+@media (max-width:430px) {
+  .ex-tabs a .icon { display:none }
 }
 @media (max-width:370px) {
   .ex-query input::placeholder { font-size:.72rem }

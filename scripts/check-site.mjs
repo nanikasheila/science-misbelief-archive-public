@@ -8,10 +8,13 @@ import {searchData, graph} from './discovery.mjs';
 import {readTable} from './identifier-table.mjs';
 import {exportNames,exportData,publicRecords} from './public-data.mjs';
 import {publicationTitle} from './publications.mjs';
+import {checkEvidenceLinks,stages} from './evidence.mjs';
+import {sourceKey} from './identity.mjs';
 const root=path.resolve(process.argv[2]??fileURLToPath(new URL('..',import.meta.url)));
 const out=path.join(root,'_site');
 const archive=loadArchive(root);
 const table=readTable(root);
+checkEvidenceLinks(archive.cases,table,sourceKey);
 const slugs=archive.cases.map(c=>c.slug);
 const expected=['.nojekyll','explore.html','explore-data.js','compare.js','explore.js','explore.css','land.svg','data.html',...exportNames,'index.html','catalog.md','about.html','style.css','observatory.webp','plates.webp','finder.js','search.js','search-data.js',...slugs.map(s=>'cases/'+s+'.html')].sort();
 function walk(dir){return fs.readdirSync(path.join(out,dir),{withFileTypes:true}).flatMap(e=>{assert(!e.isSymbolicLink(),'No output symlinks');const p=path.posix.join(dir,e.name);return e.isDirectory()?walk(p):[p];});}
@@ -86,6 +89,14 @@ for(const c of archive.cases){
  assert.equal(comparable.has(c.slug),Boolean(c.comparison),c.slug+' comparison eligibility');
  assert.equal(article.includes('explore.html?view=network&amp;case='+c.slug+'"'),Boolean(c.comparison),c.slug+' network');
  assert.equal(article.includes('id="comparison"'),Boolean(c.comparison),c.slug+' comparison');
+ assert.equal(article.includes('id="evidence"'),Boolean(c.evidence),c.slug+' judgement');
+ if(c.evidence) {
+   const block=article.match(/<section class="evidence-box"[^>]*>([\s\S]*?)<\/section>/)?.[1]??'';
+   const cited=[...block.matchAll(/href="#source-(\d+)"/g)].map(m=>+m[1]);
+   const rows=[...Object.keys(stages).map(k=>c.evidence[k]),...c.evidence.checks];
+   assert.deepEqual(cited,rows.flatMap(row=>row.sources),c.slug+' evidence citations');
+   assert(block.includes('view=evidence&amp;case='+c.slug+'"'),c.slug+' evidence navigation');
+ }
  assert.equal(article.includes('id="review-history"'),Boolean(c.history.length),c.slug+' history');
  assert.equal(article.includes('id="publications"'),Boolean(c.publications),c.slug+' publication list');
  assert.equal((article.match(/id="paper-\d+"/g)??[]).length,c.publications?.items.length??0,c.slug+' paper count');

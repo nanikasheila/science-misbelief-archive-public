@@ -1,13 +1,14 @@
 // Only fields explicitly selected here are exported. No private working files.
 import {outcomes,scopes,topics,intervals} from './comparison.mjs';
 import {regions} from './geography.mjs';
+import {supportPaths,evidenceRelations,stages} from './evidence.mjs';
 import {classify} from './presentation.mjs';
 import {plain} from './discovery.mjs';
 
 export const csvFiles = {
   'articles.csv':'事例一覧', 'events.csv':'出典付き年表', 'sources.csv':'出典と確認範囲',
   'links.csv':'手動リンクと自動推薦', 'history.csv':'再評価履歴', 'places.csv':'関連地域の根拠',
-  'publications.csv':'論文別の確認記録'
+  'publications.csv':'論文別の確認記録', 'evidence.csv':'判断の変化と出典の照合'
 };
 export const exportNames=['archive.json',...Object.keys(csvFiles)].map(name=>'data/'+name);
 
@@ -36,6 +37,7 @@ export function publicRecords(archive,network) {
       kind:c.meta['事例区分']??null,categories:c.tags,aliases:c.aliases,
       summary:plain(c.sections['概要（Overview）']),
       comparison:c.comparison,history:c.history,references:c.references,
+      ...(c.evidence?{evidence:c.evidence}:{}),
       ...(c.publications?{publications:c.publications}:{}),
       links:{
         editorial:node.outgoing.map(slug=>({slug,note:relatedNote(c,slug)})),
@@ -49,7 +51,7 @@ export function publicRecords(archive,network) {
     schemaVersion:1,
     latestReview:articles.map(a=>a.reviewed).sort().at(-1),
     counts:{total:articles.length,confirmed:confirmed.length,candidates:articles.length-confirmed.length},
-    definitions:{outcomes,scopes,topics,intervals,categories:archive.categories,
+    definitions:{outcomes,scopes,topics,intervals,supportPaths,evidenceRelations,stages,categories:archive.categories,
       regions:[...regions.values()].filter(r=>used.has(r.code))},
     articles
   };
@@ -76,6 +78,11 @@ export function exportData(data) {
     a.flatMap(c=>c.references.map(r=>[c.slug,c.status,r.number,r.scope,plain(r.description),join(r.urls)]))));
   files.set('data/history.csv',csv(['slug','status','date','note','sourceNumbers'],
     a.flatMap(c=>c.history.map(r=>[c.slug,c.status,r.date,r.note,ids(r.sources)]))));
+  files.set('data/evidence.csv',csv(['slug','path','stage','relation','note','sourceNumbers'],
+    a.flatMap(({slug,evidence:e})=>e?[
+      ...Object.entries(stages).map(([key,label])=>[slug,e.path,label,'',e[key].note,ids(e[key].sources)]),
+      ...e.checks.map(row=>[slug,e.path,'照合',row.relation,row.note,ids(row.sources)])
+    ]:[])));
   files.set('data/publications.csv',csv(
     ['slug','status','checked','sourceNumbers','number','year','journal','title','url','outcome','evidence','noticeUrl'],
     a.flatMap(c=>c.publications?.items.map(r=>[c.slug,c.status,c.publications.checked,ids(c.publications.sources),

@@ -8,7 +8,7 @@
   const tabs=Array.from(panel.querySelectorAll('[data-view]'));
   const fields=['q','subject','category','type','topic','place'];
   const options={timeline:['band','year','newest'],map:[],network:['case','pair','kind','cross'],
-    intervals:['span','length','asc'],sources:['scope'],reviews:[]};
+    intervals:['span','length','asc'],evidence:['path','relation','case','pair'],sources:['scope'],reviews:[]};
   const {articles,definitions}=data;
   const find=archiveFinder.prepare(X.searchIndex(articles));
   let state,view,mapObserver;
@@ -245,6 +245,67 @@
     });
   }
 
+  function evidenceNotes(a) {
+    const list=make('dl','evidence-notes',...a.evidence.checks.map(r=>div('',
+      make('dt','',r.relation),make('dd','',r.note,citations(a,r.sources)))));
+    list.setAttribute('aria-label','出典どうしの関係');
+    return list;
+  }
+  function evidenceSteps(a) {
+    return make('dl','evidence-steps',...Object.entries(definitions.stages).map(([key,label])=>{
+      const part=a.evidence[key];
+      return div('',make('dt','',label),make('dd','',part.note,citations(a,part.sources)));
+    }));
+  }
+  function evidenceTitle(a) {
+    return div('ex-item-title',sub(a),a.evidence.path?tag(a.evidence.path):typeTags(a),article(a,'#evidence'));
+  }
+  function evidence(rows) {
+    const {path,relation,filtered,left,right}=X.evidenceList(rows,articles,state,definitions);
+    const paths=definitions.supportPaths,kinds=definitions.evidenceRelations;
+    heading('何を根拠に判断が変わったか',filtered.length+' / '+rows.length+'事例',
+      small('出典を照合した事例を掲載。番号から各記事の資料へ移れます。',
+        link('data.html#evidence','経緯と出典の読み方')));
+    const tools=div('ex-tools ex-evidence-tools',
+      choice('path','後に支持された経緯',[['','すべての経緯'],['objections','異論の記録あり'],
+        ...Object.keys(paths).map(k=>[k,k])],path,(path,id)=>update({path},id)),
+      choice('relation','出典どうしの関係',[['','出典の関係すべて'],...Object.keys(kinds).map(k=>[k,k])],
+        relation,(relation,id)=>update({relation},id)));
+    output.append(tools);
+    if(path) output.append(small(path==='objections'?'「本人の転換」と「異論の後に支持」の両方を表示します。':paths[path]));
+    if(relation) output.append(small(kinds[relation]));
+    if(!left) {
+      const examples=['continental-drift','helicobacter-pylori'];
+      if(examples.every(id=>filtered.some(a=>a.slug===id))) {
+        const example={...state,case:examples[0],pair:examples[1],p:''};
+        const shortcut=link(url(example),'大陸移動説とピロリ菌を比べる →','ex-example');
+        shortcut.addEventListener('click',event=>{
+          if(event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey) return;
+          event.preventDefault();
+          change(example,{focus:'#selected-evidence',scroll:true});
+        });
+        tools.append(shortcut);
+      }
+    } else {
+      const chosen=[left,right].filter(Boolean);
+      const box=make('section','ex-chosen'),h=make('h3','',right?'選んだ2件を比べる':'比較する事例');
+      h.id='selected-evidence';h.tabIndex=-1;
+      box.append(div('ex-pinned',h,action('選択を解除',()=>update({case:'',pair:''}),'ex-inline')));
+      if(!right) box.append(small('下の一覧からもう1件選んでください。絞り込み条件を変えてもこの事例は残ります。'));
+      if(chosen.some(a=>!filtered.includes(a))) box.append(small('選択中の事例に、現在の一覧の条件に合わないものがあります。'));
+      box.append(div('ex-evidence-pair'+(right?' comparing':''),...chosen.map(a=>
+        div('ex-evidence-card',evidenceTitle(a),evidenceSteps(a),evidenceNotes(a),
+          div('ex-tools',article(a,'#comparison','年表を見る'),link(url({view:'network',case:a.slug}),'関連図で読む'))))));
+      output.append(box);
+    }
+    pages(filtered,left?'比較先を選ぶ':'判断の記録を読む',a=>{
+      const pinned=left===a||right===a;
+      const button=pinned?link('#selected-evidence','選択中 ↑'):action(left?'この事例と比べる':'比較に選ぶ',
+        ()=>change({...state,case:left?.slug??a.slug,pair:left?a.slug:''},{focus:'#selected-evidence',scroll:true}),'ex-pick');
+      return div('ex-evidence-row',div('ex-pinned',evidenceTitle(a),button),
+        pinned?null:evidenceSteps(a),pinned?null:evidenceNotes(a));
+    },8);
+  }
   const edgeLabel={out:'記事内の関連',in:'この記事を参照',auto:'自動推薦'};
   function pairDetail(center,edge) {
     const right=edge.a;
@@ -275,8 +336,10 @@
       base.append(article(a,'#comparison','この記事の記録を見る →'));
       return base;
     };
-    section.append(title,div('ex-matched',why,div('ex-col-pair',column(center,'起点'),column(right,'比較先')),
-      div('ex-pair-actions',recenter,small('比較先が絞り込み条件の外にあるときは、条件を解除して移動します。'))));
+    const actions=div('ex-pair-actions',recenter,small('比較先が絞り込み条件の外にあるときは、条件を解除して移動します。'));
+    if(center.evidence&&right.evidence) actions.append(
+      link(url({view:'evidence',case:center.slug,pair:right.slug}),'2件の判断の変化を比べる →'));
+    section.append(title,div('ex-matched',why,div('ex-col-pair',column(center,'起点'),column(right,'比較先')),actions));
     return section;
   }
   function network(rows) {
@@ -480,11 +543,13 @@
     if (view==='map') {
       const context=filters.place?X.select(articles,{...filters,place:''},find):rows;
       worldMap(rows,context);
-    } else if (!rows.length) empty();
+    } else if (view==='evidence') evidence(rows);
+    else if (!rows.length) empty();
     else ({timeline,network,intervals,sources,reviews})[view](rows);
   }
   function filter() {
-    change({view,...currentFields()},{replace:true});
+    const keep=view==='evidence'?{...state,p:''}:{};
+    change({...keep,view,...currentFields()},{replace:true});
   }
   for (const tab of tabs) tab.addEventListener('click',event=>{
     if (event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey) return;

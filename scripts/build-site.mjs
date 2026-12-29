@@ -4,7 +4,9 @@ import {readTable} from './identifier-table.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {escapeHTML as esc,comparisonPanel,sourceHTML,dataPage,publicationPanel} from './annotations.mjs';
+import {escapeHTML as esc,comparisonPanel,sourceHTML,dataPage,publicationPanel,evidencePanel} from './annotations.mjs';
+import {evidenceTitle,checkEvidenceLinks} from './evidence.mjs';
+import {sourceKey} from './identity.mjs';
 import {publicationTitle} from './publications.mjs';
 import {publicRecords,exportData} from './public-data.mjs';
 import {outcomes,scopes,topics,historyTitle} from './comparison.mjs';
@@ -15,6 +17,7 @@ const root = path.resolve(process.argv[2] ?? fileURLToPath(new URL('..', import.
 const out = path.join(root, '_site');
 const archive = loadArchive(root);
 const table = readTable(root);
+checkEvidenceLinks(archive.cases,table,sourceKey);
 const allowed = new Set(archive.cases.map(c=>c.slug));
 const read = f => readInput(root, f);
 function href(raw) {
@@ -42,10 +45,12 @@ function inline(text) {
 }
 function render(markdown,record=null) {
   const blocks = markdown.trim().split(/\n\s*\n/);
-  const toc = []; let sourceSection = false, papers = false;
+  const toc = []; let sourceSection = false, papers = false, evidence = false;
   const html = blocks.map(block => {
     if (/^## /.test(block)) {
       const title = block.slice(3).trim();
+      evidence = title===evidenceTitle;
+      if(evidence) return '';
       papers = title===publicationTitle;
       const id = papers ? 'publications' : title===historyTitle ? 'review-history' : 'section-'+(toc.length+1);
       sourceSection = title === '出典（Sources）';
@@ -54,7 +59,7 @@ function render(markdown,record=null) {
       if(papers) return '<h2 id="publications">'+esc(label)+'</h2>'+publicationPanel(record.publications);
       return `<h2 id="${id}">${esc(label)}</h2>`;
     }
-    if (papers) return '';
+    if (papers||evidence) return '';
     if (/^> /.test(block)) return `<blockquote><p>${inline(block.replace(/^> ?/gm,'').replaceAll('\n',' '))}</p></blockquote>`;
     if (/^- /.test(block)) return '<ul>'+block.split(/\n(?=- )/).map(l=>`<li>${inline(l.replace(/^- /,'').replaceAll('\n',' '))}</li>`).join('')+'</ul>';
     if (/^\d+\. /.test(block)) return '<ol>'+block.split(/\n(?=\d+\. )/).map(l=>{
@@ -70,7 +75,8 @@ function render(markdown,record=null) {
     const second=toc[1];
     const marker='<h2 id="'+second.id+'">';
     toc.splice(1,0,{id:'comparison',label:'比較の視点'});
-    return {html:html.replace(marker,()=>comparisonPanel(record)+marker),toc};
+    if(record.evidence) toc.splice(1,0,{id:'evidence',label:'判断の変化'});
+    return {html:html.replace(marker,()=>evidencePanel(record)+comparisonPanel(record)+marker),toc};
   }
   return {html,toc};
 }
@@ -133,7 +139,7 @@ const index = page('事例を探す',`
     <h1>なぜ信じられ、<br>どう確かめられたのか。</h1>
     <p>科学史に残る誤認や学説の変化、科学・技術事故を、<br>当時の主張と検証の記録からたどる資料集です。</p>
     <div class="totals"><b>出典確認済み ${records.counts.confirmed}件</b><span>未検証候補 ${records.counts.candidates}件</span></div>
-    ${exploreShortcuts()}
+    ${exploreShortcuts(records)}
   </div>
   <img src="observatory.webp" width="1450" height="630" alt="" fetchpriority="high">
 </section>

@@ -1,6 +1,7 @@
 import {csvFiles} from './public-data.mjs';
 import {scopes} from './comparison.mjs';
 import {publicationOutcomes} from './publications.mjs';
+import {stages,evidenceRelations,supportPaths} from './evidence.mjs';
 
 export const escapeHTML = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const esc=escapeHTML;
@@ -30,6 +31,20 @@ export function publicationPanel({checked,sources,items}) {
     groups+'<a href="../data.html#publications">ほかの事例の論文別記録を見る</a></div>';
 }
 
+export function evidencePanel(c) {
+  const e=c.evidence;
+  if(!e) return '';
+  const url=values=>'../explore.html?'+esc(new URLSearchParams({view:'evidence',...values}));
+  const steps=Object.entries(stages).map(([key,label])=>
+    '<div><dt>'+label+'</dt><dd>'+esc(e[key].note)+cite(e[key].sources)+'</dd></div>').join('');
+  const checks=e.checks.map(row=>'<div><dt><a href="'+url({relation:row.relation})+'" title="'+
+    esc(evidenceRelations[row.relation])+'">'+esc(row.relation)+'</a></dt><dd>'+esc(row.note)+cite(row.sources)+'</dd></div>').join('');
+  return '<section class="evidence-box" aria-labelledby="evidence"><div class="evidence-heading">'+
+    '<h2 id="evidence">判断の変化</h2>'+(e.path?'<a href="'+url({path:e.path})+'" title="'+esc(supportPaths[e.path])+'">'+esc(e.path)+'</a>':'')+
+    '</div><dl class="evidence-steps">'+steps+'</dl><dl class="evidence-notes" aria-label="出典どうしの関係">'+checks+'</dl>'+
+    '<a href="'+url({case:c.slug})+'">別の記事と判断の根拠を比べる →</a></section>';
+}
+
 export function comparisonPanel(c) {
   const d=c.comparison;
   if (!d) return '';
@@ -56,6 +71,22 @@ export function sourceHTML(text,inline) {
 }
 const dictionary=(id,definitions,counts)=>`<dl class="glossary">${Object.entries(definitions).map(([name,desc],i)=>
   `<div id="${id}-${i+1}"><dt>${esc(name)}${counts?` <span>${counts(name).toLocaleString('ja-JP')}</span>`:''}</dt><dd>${esc(desc)}</dd></div>`).join('')}</dl>`;
+
+function evidenceIndex(articles) {
+  const items=articles.filter(a=>a.evidence);
+  if(!items.length) return '';
+  const pairings=items.flatMap(a=>a.evidence.checks);
+  return '<h2 id="evidence">判断の変化と出典の照合</h2>'+
+    '<p>'+items.length+'件について、当初の見方、転機、現在の評価を出典に結び付けました。'+
+    '「後に支持」には、異論が記録に残るものと、予測を後に検証できたものがあります。'+
+    '<a href="explore.html?view=evidence">判断が変わった理由を比べる</a></p>'+
+    dictionary('path',supportPaths,name=>items.filter(a=>a.evidence.path===name).length)+
+    '<p>下の数字は記事内で照合した出典の組数です。独立性は記した論点に限ります。記載がなければ未整理です。</p>'+
+    dictionary('relation',evidenceRelations,name=>pairings.filter(r=>r.relation===name).length)+
+    '<p><code>evidence.csv</code> は「当初」「転機」「現在」と、2項目ずつ照合した根拠を1行ずつ収録します。'+
+    '<code>path</code> は「後に支持」の経緯、<code>relation</code> は出典どうしの関係です。'+
+    '<code>slug</code> と各出典番号で <code>sources.csv</code> と照合できます。</p>';
+}
 
 function publicationIndex(articles) {
   if(!articles.length) return '';
@@ -105,6 +136,7 @@ export function dataPage(data) {
   <h2 id="outcomes">評価がどう変わったか</h2>
   <p>類型は一つの記事に複数付くことがあります。数字は出典確認済みの事例数です。分類は誤認や検証の仕組みを示す別の項目です。</p>
   ${dictionary('outcome',definitions.outcomes,name=>confirmed.filter(c=>c.comparison.types.includes(name)).length)}
+  ${evidenceIndex(confirmed)}
   <h2 id="sources">出典の確認範囲</h2>
   <p>全記事の出典 ${refs.length.toLocaleString('ja-JP')} 項目を、読んだ資料と範囲で区別しています。同じ資料の再掲も数えています。資料の区分や数だけで結論の確かさや出典間の独立性は判断できません。<a href="explore.html?view=sources">確認範囲ごとに出典を読む</a></p>
   ${dictionary('scope',definitions.scopes,name=>refs.filter(r=>r.scope===name).length)}
@@ -119,6 +151,6 @@ export function dataPage(data) {
   <h2 id="reuse">利用について</h2>
   <p>本文のライセンスは未決定です。公開データの提供による新たなライセンスの付与はありません。引用先の資料の権利は各提供元に従います。</p>
   </article><aside class="toc" aria-label="このページの目次"><details open><summary>このページの目次</summary>
-    <a href="#download">ダウンロード</a><a href="#outcomes">類型の定義</a><a href="#sources">出典の確認範囲</a>${papers.length?'<a href="#publications">論文別の確認記録</a>':''}<a href="#comparison">年表・年差・地域</a><a href="#reviews">再評価履歴</a><a href="#reuse">利用について</a>
+    <a href="#download">ダウンロード</a><a href="#outcomes">類型の定義</a>${confirmed.some(a=>a.evidence)?'<a href="#evidence">判断の変化と照合</a>':''}<a href="#sources">出典の確認範囲</a>${papers.length?'<a href="#publications">論文別の確認記録</a>':''}<a href="#comparison">年表・年差・地域</a><a href="#reviews">再評価履歴</a><a href="#reuse">利用について</a>
   </details></aside></div></main>`;
 }

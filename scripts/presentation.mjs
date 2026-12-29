@@ -36,6 +36,7 @@ const paths = {
   intervals:'<path d="M5 2h14M5 22h14M7 2v3q0 4 5 7-5 3-5 7v3M17 2v3q0 4-5 7 5 3 5 7v3M8 7h8M8 18h8"/>',
   sources:'<path d="M5 3h10l4 4v14H5zM14 3v5h5M9 12h6M9 16h4"/>',
   reviews:'<path d="M3 10a9 9 0 1 1 1.6 7M3 4v6h6M12 7v5l4 2"/>',
+  evidence:'<path d="M4 17h2a6 6 0 0 0 6-6 5 5 0 0 1 5-5h4m-4-4 4 4-4 4M3 6h4m7 11h7"/>',
   logo: '<circle cx="12" cy="12" r="7.6"/><ellipse cx="12" cy="12" rx="12.6" ry="4" transform="rotate(-36 12 12)"/><circle cx="7" cy="6.2" r="2.15" fill="currentColor" stroke="none"/><path d="M12 8.8v5m-2.5-2.5h5"/>',
   book:'<path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/>',
   shuffle:'<path d="M3 6h2c6 0 7 12 13 12h3m-3-3 3 3-3 3M3 18h2q2 0 4-3M14 9q2-3 4-3h3m-3-3 3 3-3 3"/>',

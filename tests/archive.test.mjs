@@ -295,6 +295,44 @@ function describedFixture(t) {
   for(const name of ['alpha','beta']) write(root,'cases/'+name+'.md',described(name));
   return root;
 }
+test('judgement changes link each step, preserve existing anchors and export only editorial evidence',t=>{
+  const root=describedFixture(t);
+  const withNotes=name=>described(name)
+    .replace('外部アクセスはしない。','外部アクセスはしない。\n2. 〔原資料〕[記録B](https://example.org/another)')
+    .replace('文章。[1]','文章。[1][2]')+
+    '\n## 判断の変化（Evidence）\n\n'+[
+      '- 経緯: 異論の後に支持','- 当初: A & B の異論。[2]',
+      '- 転機: 観測を追加した。[2][1]','- 現在: +適用範囲。[1]',
+      '- 照合: 根拠の重なり｜再分析した同じ対象。[1][2]'].join('\n')+'\n';
+  const alpha=withNotes('alpha').replace('- 年代:', '- 追加収録: 1 2026-09-30 Z81\n- 年代:');
+  write(root,'cases/alpha.md',alpha);
+  assert.throws(()=>loadArchive(root),/beta.*判断の変化/);
+  write(root,'cases/beta.md',withNotes('beta').replace('後に支持, 対照例','未決着')
+    .replace('- 経緯: 異論の後に支持\n',''));
+  build(root);
+  const page=read(root,'_site/cases/alpha.html');
+  assert.equal((page.match(/id="evidence"/g)??[]).length,1);
+  assert(page.includes('href="#evidence"')&&page.includes('A &amp; B の異論。'));
+  assert(page.indexOf('id="evidence"')<page.indexOf('id="comparison"'));
+  assert(page.includes('id="section-2"')&&page.includes('id="review-history"'));
+  assert(!page.includes('判断の変化（Evidence）')&&!page.includes('Z81'));
+  const json=read(root,'_site/data/archive.json'),csv=read(root,'_site/data/evidence.csv');
+  assert(!json.includes('Z81')&&!csv.includes('Z81'));
+  const {articles,definitions}=JSON.parse(json);
+  assert(definitions.evidenceRelations['根拠の重なり']);
+  assert.deepEqual(articles[0].evidence.turn.sources,[2,1]);
+  assert.deepEqual(manage(root,'info',['alpha']).evidence,articles[0].evidence);
+  assert(!Object.hasOwn(articles[1].evidence,'path'));
+  assert.equal(csv.trim().split('\r\n').length,9);
+  assert(csv.includes('"alpha","異論の後に支持","転機","","観測を追加した。","2 1"'));
+  assert(csv.includes('"beta","","照合","根拠の重なり"'));
+  assert(csv.includes('"\'+適用範囲。"'));
+  write(root,'_site/cases/alpha.html',page.replace('A &amp; B の異論。<a class="citation" aria-label="出典 2" href="#source-2"',
+    'A &amp; B の異論。<a class="citation" aria-label="出典 2" href="#source-1"'));
+  assert.match(run(root,'check-site.mjs').stderr,/alpha evidence citations/);
+  write(root,'cases/alpha.md',alpha.replace('判断の変化（Evidence）','判断の変化'));
+  assert.throws(()=>loadArchive(root),/invalid section name/);
+});
 function withPapers() {
   return described('alpha')+'\n## 論文別の確認記録（Publication Checks）\n\n'+[
     '2026-09-30 全3編[1]','',

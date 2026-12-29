@@ -3,9 +3,24 @@
 const archiveExplorer = (() => {
   const bySlug=(a,b)=>a.slug<b.slug?-1:a.slug>b.slug?1:0;
   const year=y=>(y<0?'紀元前':'')+Math.abs(y)+'年';
-  const searchIndex=articles=>Object.fromEntries(articles.map(a=>[a.slug,{
-    title:a.title,aliases:a.aliases,meta:a.focus,text:a.focus,identifiers:a.identifiers
-  }]));
+  const searchIndex=articles=>Object.fromEntries(articles.map(a=>{
+    const e=a.evidence;
+    const notes=e?[e.path,e.before.note,e.turn.note,e.assessment.note,...e.checks.flatMap(c=>[c.relation,c.note])]:[];
+    return [a.slug,{title:a.title,aliases:a.aliases,meta:a.focus,text:[a.focus,...notes].join(' '),identifiers:a.identifiers}];
+  }));
+  // A pinned pair can cross disciplines. Filters change the list used to
+  // pick the next case, never the evidence displayed for either pinned case.
+  function evidenceList(rows,articles,state,definitions) {
+    const index=new Map(articles.filter(a=>a.evidence).map(a=>[a.slug,a]));
+    const path=state.path==='objections'||Object.hasOwn(definitions.supportPaths,state.path)?state.path:'';
+    const relation=Object.hasOwn(definitions.evidenceRelations,state.relation)?state.relation:'';
+    const filtered=rows.filter(({evidence:e})=>e&&
+      (path==='objections'?['本人の転換','異論の後に支持'].includes(e.path):!path||path===e.path)&&
+      (!relation||e.checks.some(c=>c.relation===relation)));
+    const left=index.get(state.case);
+    const right=left&&state.case!==state.pair?index.get(state.pair):undefined;
+    return {path,relation,filtered,left,right};
+  }
   function select(articles,filters,find) {
     const {subject,category,type,topic,place,q}=filters;
     const ranking=q?new Map(find(q).map(({slug},i)=>[slug,i])):null;
@@ -85,6 +100,6 @@ const archiveExplorer = (() => {
     }
     return groups;
   }
-  return {year,searchIndex,select,timeline,bands,decade,lengths,duration,neighbors,regions,markers};
+  return {year,searchIndex,select,evidenceList,timeline,bands,decade,lengths,duration,neighbors,regions,markers};
 })();
 if (typeof module!=='undefined') module.exports=archiveExplorer;

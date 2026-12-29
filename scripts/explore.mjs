@@ -10,6 +10,7 @@ export function explorerData(records,table) {
   return {counts,definitions,articles:articles.filter(a=>included.has(a.slug)).map(a=>({
     slug:a.slug,title:a.title,subjects:a.subjects,tags:a.categories,aliases:a.aliases,
     ...a.comparison,history:a.history,identifiers:Object.keys(identifierLinks(a,table)),
+    ...(a.evidence?{evidence:a.evidence}:{}),
     refs:a.references.map(r=>({number:r.number,scope:r.scope,description:plain(r.description)})),
     editorial:a.links.editorial.filter(r=>included.has(r.slug)),
     automatic:a.links.automatic.filter(r=>included.has(r.slug))
@@ -20,12 +21,13 @@ export function explorerScript(records,table) {
 }
 export const exploreViews = [
   ['timeline','年表'],['map','世界地図'],['network','関連図'],
-  ['intervals','年差'],['sources','出典'],['reviews','再評価']
+  ['intervals','年差'],['evidence','判断の変化'],['sources','出典'],['reviews','再評価']
 ];
 
-export function exploreShortcuts() {
+export function exploreShortcuts(records) {
+  const hasSupport=records.articles.some(a=>a.evidence?.path);
   return `<div class="explore-links">${exploreViews.slice(0,3).map(([key,title])=>
-    `<a href="explore.html?view=${key}">${icon(key)}${title}</a>`).join('')}</div>`;
+    `<a href="explore.html?view=${key}">${icon(key)}${title}</a>`).join('')}${hasSupport?`<a href="explore.html?view=evidence&amp;type=後に支持">${icon('evidence')}後に支持された説</a>`:''}</div>`;
 }
 export function explorerPage(records) {
   const {articles,definitions}=explorerData(records);
@@ -48,7 +50,7 @@ export function explorerPage(records) {
     <div class="ex-tabs" role="navigation" aria-label="比較方法">${exploreViews.map(([key,label])=>
       `<a href="?view=${key}" data-view="${key}">${icon(key)}${label}</a>`).join('')}</div>
     <form id="compare-filter" aria-label="比較する事例の絞り込み">
-      <label class="ex-query">${icon('search')}<span class="sr">題名・別名・問い・DOIなどの識別子を検索</span><input type="search" name="q" placeholder="題名・別名・問い・DOIで検索" autocomplete="off"></label>
+      <label class="ex-query">${icon('search')}<span class="sr">題名・別名・問い・判断の記録・DOIなどで検索</span><input type="search" name="q" placeholder="題名・別名・問い・DOI" autocomplete="off"></label>
       <button type="reset" id="ex-reset">${icon('reset')}リセット</button>
       <details id="ex-more" open><summary>比較する事例を絞る <span></span></summary>
         <div>${Object.entries(filters).map(select).join('')}</div>
@@ -60,6 +62,7 @@ export function explorerPage(records) {
    </section>
    <section id="ex-fallback"><h2>記事ごとの記録と集計</h2>
      <p>比較図の操作にはJavaScriptが必要です。<a href="index.html#browse">事例一覧</a>から各記事の年表、比較の問い、関連事例、出典をたどれます。<a href="data.html#download">JSON・CSVと集計</a>も利用できます。</p>
+     ${articles.some(a=>a.evidence)?`<h2>判断の変化を読む</h2><ul>${articles.filter(a=>a.evidence).map(a=>`<li><a href="cases/${a.slug}.html#evidence">${esc(a.title)}</a></li>`).join('')}</ul>`:''}
    </section>
   </main>`;
 }

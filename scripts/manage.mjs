@@ -89,7 +89,7 @@ export function manage(directory,command,args) {
   if (command==='info' && args.length===1) {
     const {article:c,outgoing,incoming,suggestions,sources}=get(args[0]);
     const describe=slug=>summary(get(slug).article);
-    return {...summary(c),metadata:c.meta,sources,comparison:c.comparison,intake:c.intake,references:c.references,history:c.history,publications:c.publications,outgoing:outgoing.map(describe),incoming:incoming.map(describe),
+    return {...summary(c),metadata:c.meta,sources,comparison:c.comparison,evidence:c.evidence,intake:c.intake,references:c.references,history:c.history,publications:c.publications,outgoing:outgoing.map(describe),incoming:incoming.map(describe),
       suggestions:suggestions.map(({slug,reasons})=>({...describe(slug),reasons}))};
   }
   if (command==='link') {
