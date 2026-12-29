@@ -60,9 +60,10 @@ const sources=[
   ['ndlsearch.ndl.go.jp',/^\/books\/R\d+-I\d+$/],
   ['www.kyoshin.bosai.go.jp',/^\/ja\/knetascii\/$/],
   ['www.pref.toyama.jp',/^\/documents\/\d+\/[a-z_-]+\d{4}\.pdf$/],
-  ['www.jstage.jst.go.jp',/^\/article\/(?:jjpsy|jaesjb|jaem|jjseg1960|jriet1972|seikatsueisei1957|jhs|oleoscience|bunsekikagaku|yukigoseikyokaishi|membrane)\/(\d+)\/\d+\/\1_[a-zA-Z0-9_.]+\/(?:_pdf(?:\/-char\/ja)?|_article\/-char\/ja\/)$/],
+  ['www.jstage.jst.go.jp',/^\/article\/(?:jjpsy|jaesjb|jaem|jjseg1960|jriet1972|seikatsueisei1957|jhs|oleoscience|bunsekikagaku|yukigoseikyokaishi|membrane|ase1911|jaqua1957|chitoka|geosocabst|pacjpa)\/(\d+)\/\d+\/\1_[a-zA-Z0-9_.]+\/(?:_pdf(?:\/-char\/ja)?|_article\/-char\/ja\/)$/],
   ['jtsb.mlit.go.jp',/^\/(?:railway|aircraft|ship|jtsb|kaisetsu|fukuchiyama)\//],
   ['kokkai.ndl.go.jp',/^\/txt\/[A-Z0-9]+\/\d+\/?$/i],
+  ['www.ktv.jp',/^\/corp\/history\/$/],
   ['www.bpo.gr.jp',/^\/(?:wordpress\/wp-content\/themes\/codex\/pdf\/kensyo\/determination\/\d{4}\/\d+\/dec\/\d+\.pdf)?$/],
   ['www-sk.icrr.u-tokyo.ac.jp',/^\/sk\/(?:neutrino\/kajita\/vibration|about\/research)\/$/],
   ['www.ntsb.gov',/^\/investigations\//],
@@ -306,7 +307,9 @@ function compareTrial(trial,old) {
 }
 const archiveRoot='https://archive.org/metadata/';
 const spreadsheetType='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
-const pdfName=name=>typeof name==='string'&&/^(?:[\w.-]{1,250}|micro_IA\d{8}_\d{4} \d{2}\. Volume [IVX]{1,7} ?)\.pdf$/.test(name);
+// This inventory includes digitised volumes whose titles contain spaces.
+// These are catalogue fields only. They never supply a request URL.
+const pdfName=name=>typeof name==='string'&&/^[\w.-][\w .-]{0,249}\.pdf$/.test(name);
 function archiveListing(bytes,id,required) {
   let value;
   try {value=JSON.parse(bytes.toString('utf8'));} catch {return null;}

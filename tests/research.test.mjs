@@ -569,6 +569,12 @@ test('official notices, reports and archival sources use the expected identifier
     'www.data.jma.go.jp/env/ozonehp/report2026/o3assessment2026.pdf',
     'www.jsps.go.jp/j-kousei/sochi/2024-4-2.html',
     'www.jstage.jst.go.jp/article/jhs/56/6/56_6_717/_pdf',
+    'www.jstage.jst.go.jp/article/ase1911/94/3/94_3_325/_pdf/-char/ja',
+    'www.jstage.jst.go.jp/article/jaqua1957/28/4/28_4_269/_pdf/-char/ja',
+    'www.jstage.jst.go.jp/article/chitoka/43/0/43_KJ00005483557/_pdf/-char/ja',
+    'www.jstage.jst.go.jp/article/geosocabst/2007/0/2007_0_79/_pdf/-char/ja',
+    'www.jstage.jst.go.jp/article/pacjpa/74/0/74_2EV015/_pdf/-char/ja',
+    'www.ktv.jp/corp/history/',
     'www.jstage.jst.go.jp/article/membrane/35/4/35_160/_article/-char/ja/',
     'www.chem.ucla.edu/~craigim/pdfmanuals/misc/Lucent_researchreview.pdf',
     'www.kyoto-u.ac.jp/uni_int/kitei/reiki_honbun/w002RG00001171.html',
@@ -859,13 +865,14 @@ test('archived scans check the cited PDF inventory and ignore mirror and traffic
   for(const ref of [page,first,next]) assert.equal(reportURL(ref+'#page=7'),lookup);
   let calls=0;
   const listing={metadata:{identifier:'book_1864',title:'Book',date:'1864'},
-    files:[{name:'paper.pdf',size:'300',sha1:'a'.repeat(40)},{name:'extra.pdf'},{name:'ocr.txt'}]};
+    files:[{name:'paper.pdf',size:'300',sha1:'a'.repeat(40)},{name:'extra.pdf'},{name:'ocr.txt'},
+      {name:'Waterston 1913 nature9219131914lock.pdf'},{name:'nested/invalid.pdf'}]};
   const request=async url=>{calls++;assert.equal(url,lookup);return Response.json(listing);};
   const run=(refs,previous,resume=false)=>monitorReports([article('nebula',refs)],{request,pause:echo,previous,resume});
   const a=await run([page,first]);
   assert.equal(calls,1);
   assert.equal(a.pages[0].references.length,2);
-  assert.deepEqual(a.pages[0].indexedPDFs,['extra.pdf','paper.pdf']);
+  assert.deepEqual(a.pages[0].indexedPDFs,['extra.pdf','paper.pdf','Waterston 1913 nature9219131914lock.pdf']);
   listing.downloads=19;listing.server='example.invalid';listing.files.reverse();
   const stable=await run([first],a);
   assert.equal(stable.pages[0].changed,false);

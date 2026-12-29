@@ -487,6 +487,25 @@ for kind in ("Dug", "Unknown Other"):
 
 表S5の比較では、`Drilled` に対する `Dug` の検定でpは約0.0000583、`Unknown/Other` では約0.2953。二つの比較で表の値を再現できた。「不明・その他」にもさまざまな水源が含まれる。水源間の濃度差から農薬や岩盤が寄与した割合は求められない。点検コマンド `monitor --web` はこの補足資料のZIP自体の変更を追い、中身の展開や実行はしない。
 
+#### ヴィンランド地図の羊皮紙の年代を照合する
+
+[記事](../cases/vinland-map-ink.md)の出典6の表1にある測定2〜6を、出典7の方法で検討した例。測定ごとの標準誤差の二乗の逆数を重みとする。5測定の加重平均と誤差に対するばらつき（MSWD）、次に出典7で採った処理C、D、Eの3測定だけの値を計算する。
+
+```js
+const samples = [
+  [0.9588, 0.014], [0.9507, 0.0035], [0.9353, 0.006],
+  [0.9412, 0.003], [0.9310, 0.008]
+];
+for (const group of [samples, samples.slice(2)]) {
+  const total = group.reduce((s, [, error]) => s + 1 / error ** 2, 0);
+  const mean = group.reduce((s, [x, error]) => s + x / error ** 2, 0) / total;
+  const mswd = group.reduce((s, [x, error]) => s + ((x - mean) / error) ** 2, 0) / (group.length - 1);
+  console.log(group.length, mean.toFixed(4), mswd.toFixed(2));
+}
+```
+
+5測定では `0.9434` と `2.58`、3測定では `0.9391` と `0.96`。測ったのは羊皮紙の炭素であり、描線のインクの年代を示す値ではない。暦年への換算や試料選択の適否の検証はこの計算には含まれない。
+
 ### 確認と反映
 
 確認できた点と留保を分け、[比較情報と出典](comparison.md)を更新する。再評価履歴には読んだ日、結論や解釈への影響、出典番号を残す。これらのツールは原稿の加筆、検証状態の昇格、記事の統合、コミットを行わない。最後に `node scripts/manage.mjs check` と `git diff --check` を実行する。
