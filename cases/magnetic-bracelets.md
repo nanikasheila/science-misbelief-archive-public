@@ -1,6 +1,6 @@
 # 磁気ブレスレットの鎮痛効果——単独の試験と統合解析
 
-- 年代: 2004–2007年
+- 年代: 2001〜2007年
 - 分野: 疼痛研究、臨床疫学
 - 検索語: 磁気腕輪, 磁石, 磁気治療
 - カテゴリ: 原因帰属・モデルの不完全さ
@@ -8,10 +8,11 @@
 - 類型: 裏付け不足
 - 比較軸: 比較対照
 - 比較の焦点: 模擬品と区別しにくい条件でも痛みを軽くするか
-- 年表: 2004 磁気ブレスレットの試験[1] | 2007 静磁石と痛みの試験を統合[2]
-- 年差: 1→2 報告から再検討
+- 年表: 2001 英国デヴォンで参加者の募集を開始[1] | 2004 磁気ブレスレットの試験を報告[1] | 2007 静磁石と痛みの試験を統合[2]
+- 年差: 2→3 報告から再検討
+- 関連地域: GB[1]
 - 検証状態: 出典確認済み
-- 最終確認日: 2026-12-25
+- 最終確認日: 2026-12-29
 
 ## 概要（Overview）
 
@@ -19,15 +20,15 @@
 
 ## 当時信じられていた主張（Claims）
 
-Harlowらは股関節または膝の変形性関節症を対象に、市販の磁気ブレスレットを調べた。標準磁石群で模擬品群より痛みの点数が改善したと報告した。[1]
+英国で膝や股関節に変形性関節症がある194人を対象に、外見が同じ3種類の腕輪を比較した。標準の磁石を使う群は、磁石のない群より痛みの点数の改善幅が平均1.3点大きかった。弱い磁石を使う群との差は有意ではなかった。[1]
 
 ## 誤認の原因構造（Cause Analysis）
 
-試験の群間差には磁石固有の効果と、着用に伴う期待などの影響が含まれ得る。著者ら自身が両者の判別に留保を付けた。[1]
+弱い磁石には、装着者が磁力を確かめても模擬品だと見抜きにくくする狙いがあった。ところが試験後の測定で、この群の64個中、規格の範囲に入ったのは28個。製造上の問題で34個は想定より強く、2個は返却されなかった。[1]
 
 ## 反証と終息（Refutation）
 
-Pittlerらは痛みを100 mmの線上で評価した9試験をまとめた。痛みの軽減の群間差は加重平均2.1 mmで統計的に有意ではなかった。[2]
+規格に合うとみなした品に絞っても、標準の磁石と弱い磁石の間に有意差はなかった。[1] 別に、痛みを100 mmの線上で評価した9試験を統合すると、痛みの軽減の群間差は加重平均2.1 mm（95％信頼区間 −1.8〜5.9 mm）で、差がない場合も区間に含まれた。[2]
 
 ## 社会的影響（Impact）
 
@@ -47,9 +48,13 @@ Pittlerらは痛みを100 mmの線上で評価した9試験をまとめた。痛
 
 ## 出典（Sources）
 
-1. 〔要旨〕Harlow T et al. (2004), Randomised controlled trial of magnetic bracelets for relieving pain in osteoarthritis of the hip and knee. [Europe PMC](https://europepmc.org/article/MED/15604181)。収載要旨の該当記述を確認。
-2. 〔要旨〕Pittler MH et al. (2007), Static magnets for reducing pain: systematic review and meta-analysis of randomized trials. [Europe PMC](https://europepmc.org/article/MED/17893349)。収載要旨の該当記述を確認。
+1. 〔原著本文〕Harlow T et al. (2004), Randomised controlled trial of magnetic bracelets for relieving pain in osteoarthritis of the hip and knee. [公開本文](https://pmc.ncbi.nlm.nih.gov/articles/PMC535975/) / [書誌・要旨](https://europepmc.org/article/MED/15604181)。参加者の募集地、3群の比較、試験後に測った磁力と規格に沿う品に絞った解析を確認。
+2. 〔総説・論評本文〕Pittler MH et al. (2007), Static magnets for reducing pain: systematic review and meta-analysis of randomized trials. [公開本文](https://pmc.ncbi.nlm.nih.gov/articles/PMC1976658/) / [書誌・要旨](https://europepmc.org/article/MED/17893349)。図2の統合結果と、変形性関節症に限った検討、盲検性に関する考察を確認。
 
 ## 留保・未確認事項（Limitations）
 
 静磁石の研究に限定する。電磁刺激装置など作用条件の異なる医療機器には適用しない。
+
+## 再評価履歴（Review History）
+
+- 2026-12-29 弱い磁石を対照とした理由と試験後の規格外の内訳を確認し、単独の試験と9試験をまとめた結果の尺度を区別した。[1][2]

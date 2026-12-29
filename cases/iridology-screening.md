@@ -10,11 +10,11 @@
 - 比較の焦点: 正解率が高くても病気を見逃すことはあるか
 - 年表: 1999 盲検研究のレビュー[1] | 2006 虹彩による聴力の判定を比較[2] | 2026 眼科領域の見解を公表[3]
 - 検証状態: 出典確認済み
-- 最終確認日: 2026-12-25
+- 最終確認日: 2026-12-29
 
 ## 概要（Overview）
 
-目の虹彩から全身の状態を判定できるとする虹彩診断。聴力の判定を調べた試験では、全体の正解率が70％でも、難聴がある人の見逃し率は41％と報告された。[2]
+目の虹彩から全身の状態が分かるという虹彩診断。聴力の試験で報告された「正解率70％」は、100人分のうち、判定者が画質の問題で除外した47人分を除き、53人中37人で正解したことを指す。[2]
 
 ## 当時信じられていた主張（Claims）
 
@@ -26,7 +26,7 @@
 
 ## 反証と終息（Refutation）
 
-2006年の研究では15〜19歳の難聴群と対照群を各50人集め、聴力の情報を伏せて判定した。著者らは統計的関連を報告したが、感度59％、特異度81％で通常の聴力検査には及ばないと評価した。[2]
+2006年の研究では15〜19歳で両耳に中等度以上の感音難聴のある人と、聴力が正常な人を各50人集めた。聴力の情報を伏せて写真を判定したところ、判定できた難聴群27人中16人を検出し（感度59％）、11人を見逃した（41％）。正常群は26人中21人を正しく判定した（特異度81％）。[2]
 
 ## 社会的影響（Impact）
 
@@ -34,7 +34,7 @@
 
 ## 現在の評価（Current Assessment）
 
-関連が検出できたことと、見逃しを減らす手段として既存の検査を置き換えられることは異なる。
+著者らは判定結果と聴力の間に統計的な関連を認めた。一方、判定に使える写真の割合と、難聴のある人を見つけられる割合の両方を考える必要があり、通常の聴力検査を置き換えられるとはいえない。[2][3]
 
 ## 教訓（Lessons）
 
@@ -47,9 +47,13 @@
 ## 出典（Sources）
 
 1. 〔要旨〕Ernst E. (1999), Iridology: A systematic review. [Europe PMC](https://europepmc.org/article/MED/10213874)。収載要旨の該当記述を確認。
-2. 〔要旨〕Stearn N et al. (2006), Identifying hearing loss by means of iridology. [Europe PMC](https://europepmc.org/article/MED/20162093)。収載要旨の該当記述を確認。
-3. 〔要旨〕Iuliano L et al. (2026), Iridology: Biological plausibility, clinical evidence, and implications for ophthalmic practice : A position paper of the Associazione Pazienti Malattie Oculari (APMO). [Europe PMC](https://europepmc.org/article/MED/42347992)。収載要旨の該当記述を確認。
+2. 〔原著本文〕Stearn N et al. (2006), Identifying hearing loss by means of iridology. [公開本文](https://pmc.ncbi.nlm.nih.gov/articles/PMC2816452/) / [書誌・要旨](https://europepmc.org/article/MED/20162093)。対象の選定と撮影、結果の図1・図2に伴う記述で、画質による除外と感度・特異度の分母を確認。
+3. 〔総説・論評本文〕Iuliano L et al. (2026), Iridology: Biological plausibility, clinical evidence, and implications for ophthalmic practice : A position paper of the Associazione Pazienti Malattie Oculari (APMO). [公開本文](https://europepmc.org/articles/PMC13635041) / [書誌・要旨](https://europepmc.org/article/MED/42347992)。聴力に関する試験の引用と、診断への利用についての見解を確認。
 
 ## 留保・未確認事項（Limitations）
 
-数値は研究要旨の報告値であり、人数から個別の判定表を復元していない。眼科で虹彩そのものの疾患を調べる検査とは区別する。
+論文の結果欄には偽陽性が偽陰性の倍との記述もあるが、同じ段落の分数からは偽陽性5人、偽陰性11人となる。ここでは要旨の割合とも一致する分数を用いた。除外された写真を誤答には数えない。眼科で虹彩そのものの疾患を調べる検査とは区別する。[2]
+
+## 再評価履歴（Review History）
+
+- 2026-12-29 正解率の分母が写真の選別後の53人だったことを確認。感度・特異度の分数に基づく人数と、偽陽性・偽陰性の大小に関する本文の不一致を明記した。[2][3]

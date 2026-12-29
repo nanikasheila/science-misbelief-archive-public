@@ -11,7 +11,7 @@
 - 年表: 2018 固有の効果を支持する統合分析[1] | 2020 標準偏差などを訂正し再解析[2][3] | 2022 再解析をめぐる反論と応答[4][5] | 2024 根拠を再評価[6]
 - 年差: 1→2 報告から再検討
 - 検証状態: 出典確認済み
-- 最終確認日: 2026-12-25
+- 最終確認日: 2026-12-29
 
 ## 概要（Overview）
 
@@ -35,7 +35,7 @@
 
 ## 現在の評価（Current Assessment）
 
-ボネスらは2024年、想定するエネルギーの経絡を疑似科学的な概念と評価し、刺激する場所に固有の効果を示す証拠も不十分と批判した。[6]
+2024年にボネスらは、ツボへの刺激だけを取り出して比べられない研究が含まれることや、訂正で評価時点が治療終了時から追跡時へ変わったことを指摘した。経絡を流れるエネルギーという説明を疑似科学的と評し、たたく場所に固有の効果を示す証拠にも疑問を呈した。[6]
 
 ## 教訓（Lessons）
 
@@ -52,8 +52,12 @@
 3. 〔要旨〕Church D et al. (2020), Corrigendum to: Is Tapping on Acupuncture Points an Active Ingredient in Emotional Freedom Techniques: A Systematic Review and Meta-Analysis of Comparative Studies. [Europe PMC](https://europepmc.org/article/MED/32740561)。収載要旨を確認。
 4. 〔要旨〕Spielmans GI, Rosen GM. (2022), Corrigendum Compounds Errors and Again Fails to Support the Specificity of Acupoint Tapping. [Europe PMC](https://europepmc.org/article/MED/35080521)。収載要旨を確認。
 5. 〔要旨〕Church D et al. (2022), Corrigendum Supports Therapeutic Contribution of Acupoint Tapping to EFTs' Observed Effects: Response to Spielmans (2021). [Europe PMC](https://europepmc.org/article/MED/35080522)。収載要旨を確認。
-6. 〔要旨〕Boness CL et al. (2024), Acupressure in Psychotherapy as an Unsinkable Rubber Duck: A reply to. [Europe PMC](https://europepmc.org/article/MED/39006869)。収載要旨を確認。
+6. 〔総説・論評本文〕Boness CL et al. (2024), Acupressure in Psychotherapy as an Unsinkable Rubber Duck: A reply to Feinstein (2023). [公開本文](https://pmc.ncbi.nlm.nih.gov/articles/PMC11244757/) / [書誌・要旨](https://europepmc.org/article/MED/39006869)。著者原稿で、ツボへの刺激を独立に評価できる比較条件、訂正前後の測定時点と反対の結果を報告した研究への言及を確認。
 
 ## 留保・未確認事項（Limitations）
 
-[6]は関連する別の総説への論評である。この論争だけで組み込まれた他の心理的支援の効果を判定しない。
+[6]はファインスタインの2023年の総説への論評で、参加者を新たに集めた試験ではない。この論争だけで、組み込まれた他の心理的支援の効果は判定できない。
+
+## 再評価履歴（Review History）
+
+- 2026-12-29 2024年の論評の対象と書名を補い、比較条件と、訂正によって評価時点が変わったことへの批判を明記した。[6]
