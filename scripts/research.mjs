@@ -3,6 +3,7 @@ import {join} from 'node:path';
 import {loadArchive} from './archive.mjs';
 import {matchCandidates,recordKeys,sourceKey} from './identity.mjs';
 import {collectOnline,monitor,noticeCounts} from './literature.mjs';
+import {openProgress} from './monitor-progress.mjs';
 import {credits} from './japan.mjs';
 import {citations} from './citations.mjs';
 import {retractions} from './retractions.mjs';
@@ -23,6 +24,7 @@ export const researchHelp=`  collect <語句> [--from=both|europepmc|crossref|js
   gaps --stdin                   候補の分野と比較軸を照合し、未収録の組み合わせを抽出
   monitor [slug...] [--baseline] PubMed・PMC・DOIの関連書誌を照合し、前回と比較
   monitor --papers [slug...] [--baseline]  論文別の確認記録の原報・通知を照合
+  monitor [--papers] [slug...] --checkpoint=名前  24時間以内の同じ照会結果を再利用
   monitor --web [slug...] [--baseline|--resume]  前回JSONと比較、または未取得・新規の資料だけ点検
   identifiers --stdin            全件の照合結果をPubMedで確認し、検索用の識別子対応表を提案
   retractions <CSV> [--stdin]   Retraction WatchのCSVを原報・通知の両側から照合（通信なし）
@@ -48,7 +50,7 @@ function parseArgs(command,args) {
   const options={};
   const positionals=[];
   const keys={collect:['from','limit','stdin'],citations:['since','until','limit','offset','baseline'],
-    gaps:['stdin'],monitor:['web','papers','baseline','resume'],identifiers:['stdin'],retractions:['stdin'],
+    gaps:['stdin'],monitor:['web','papers','baseline','resume','checkpoint'],identifiers:['stdin'],retractions:['stdin'],
     review:['stdin','days','limit','as-of'],maturity:['days','as-of']};
   for (const arg of args) {
     if (!arg.startsWith('--')) {positionals.push(arg);continue;}
@@ -179,6 +181,7 @@ export async function research(root,command,args,{stream=process.stdin,...servic
     const cases=slugs.size?archive.cases.filter(c=>slugs.has(c.slug)):archive.cases;
     requireValue(!slugs.size||cases.length===slugs.size,'該当しないslugがあります');
     requireValue(!options.web||!options.papers,'--papers と --web は別々に実行してください');
+    requireValue(!options.checkpoint||!(options.web||options.baseline),'--checkpoint は --web、--baseline と分けて指定します');
     requireValue(!options.resume||(options.web&&!options.baseline),'--resume は monitor --web で --baseline と分けて指定します');
     const previous=options.baseline||options.resume?await inputJSON(stream):null;
     if(options.web) {
@@ -189,10 +192,12 @@ export async function research(root,command,args,{stream=process.stdin,...servic
     if(options.baseline) requireValue(previous!==null,'前回の monitor のJSONを指定してください');
     if(options.baseline) requireValue((previous.referenceKind==='paper')===Boolean(options.papers),
       '論文別の確認記録と通常の出典は別々に比較してください');
+    const settings={...services,previous};
+    if(options.checkpoint) settings.progress=openProgress(root,options.checkpoint);
     if(options.papers) {
       const list=publicationSources(cases);
       requireValue(list.length,'指定の範囲に論文別の確認記録がありません');
-      const out=await monitor(list,{...services,previous});
+      const out=await monitor(list,settings);
       checkPaperNotices(out,cases);
       out.referenceKind='paper';
       out.guidance='number は論文番号です。原報や通知に識別子がある場合だけ照合します。記録した処理や論文番号と通知が合わない場合も review に含めます。別途、掲載誌の告知と調査報告を確認してください。';
@@ -200,7 +205,7 @@ export async function research(root,command,args,{stream=process.stdin,...servic
         .map(r=>({slug:c.slug,number:r.number})));
       return out;
     }
-    return monitor(cases,{...services,previous});
+    return monitor(cases,settings);
   }
   requireValue(command==='review'&&!positionals.length,researchHelp);
   const input=options.stdin?await inputJSON(stream):[];

@@ -276,36 +276,46 @@ export function noticeCounts(alerts) {
     review:pending.length,reviewSources:sources(pending),reviewArticles:articles(pending)};
 }
 
-export async function monitor(cases,{request=readJSON,pause=delay,previous=null}={}) {
+export async function monitor(cases,{request=readJSON,pause=delay,previous=null,progress=null}={}) {
+  if(progress&&previous!==null) throw new Error('前回との比較では書誌を新たに取得してください');
   if(previous!==null) validatePrevious(previous);
   const index=sourceIndex(cases);
   const ids=[...index.keys()].filter(k=>/^(pmid|pmcid|doi):/.test(k)).sort();
   const errors=[],rows=[],failed=new Set();
-  for (let i=0;i<ids.length;i+=25) {
-    const batch=ids.slice(i,i+25);
-    const query=batch.map(k=>k.startsWith('pmid:')?'(SRC:MED AND EXT_ID:'+k.slice(5)+')':
-      k.startsWith('pmcid:')?'PMCID:'+k.slice(6):'DOI:"'+doiLiteral(k.slice(4))+'"').join(' OR ');
+  async function receive(provider,batch,lookup) {
+    const saved=progress?.load(provider,batch);
+    if(saved) {rows.push(...saved);return;}
+    let records;
     try {
-      if(i) await pause(400);
-      rows.push(...await searchEurope(request,query,batch.length*2));
+      records=await lookup();
     } catch(e) {
       batch.forEach(k=>failed.add(k));
-      errors.push({provider:'europepmc',ids:batch,message:errorText(e)});
+      errors.push({provider,ids:batch,message:errorText(e)});
+      return;
     }
+    progress?.save(provider,batch,records);
+    rows.push(...records);
+  }
+  // Bound long OR queries. Keep the same grouping across restarts.
+  for (let i=0;i<ids.length;i+=20) {
+    const batch=ids.slice(i,i+20);
+    const query=batch.map(k=>k.startsWith('pmid:')?'(SRC:MED AND EXT_ID:'+k.slice(5)+')':
+      k.startsWith('pmcid:')?'PMCID:'+k.slice(6):'DOI:"'+doiLiteral(k.slice(4))+'"').join(' OR ');
+    await receive('europepmc',batch,async()=>{
+      if(i) await pause(400);
+      return searchEurope(request,query,batch.length*2);
+    });
   }
   const resolvedPMC=await lookupMissingPMC(ids,rows,{request,pause,failed,errors});
   for(const id of ids.filter(k=>k.startsWith('doi:'))) {
-    try {
+    await receive('crossref',[id],async()=>{
       await pause(1800);
       const doi=id.slice(4);
       const path=doiLiteral(doi).split('/').map(encodeURIComponent).join('/');
       const d=await request(crossref+'/'+path);
       if (!d?.message?.DOI||cleanDoi(d.message.DOI)!==doi) throw new Error('DOI mismatch');
-      rows.push(crossrefRecord(d.message));
-    } catch(e) {
-      failed.add(id);
-      errors.push({provider:'crossref',ids:[id],message:errorText(e)});
-    }
+      return [crossrefRecord(d.message)];
+    });
   }
   const matches=new Map(),alerts=[],versions=[];
   const {records,conflicts}=separateConflicts(rows,index);
@@ -343,6 +353,7 @@ export async function monitor(cases,{request=readJSON,pause=delay,previous=null}
     ...noticeCounts(alerts),requestErrors:errors.length,metadataConflicts:conflicts.length},
     guidance:'訂正・撤回などの関連書誌が記事内に見当たらない場合は review が true です。通知の方向と本文への影響は各資料で確認してください。未照合には対象外の資料も含まれます。',
     alerts,versions,noMatch,errors,resolvedPMC,conflicts,matched:[...new Set(matches.values())]};
+  if(progress) result.checkpoint={...progress.stats};
   if (previous) {
     result.changes=compareNotices(result,previous);
     result.counts.changed=result.changes.length;

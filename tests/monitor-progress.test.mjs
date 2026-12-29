@@ -1,0 +1,120 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {copyFileSync,mkdirSync,mkdtempSync,readFileSync,readdirSync,rmSync,symlinkSync,writeFileSync} from 'node:fs';
+import {openProgress} from '../scripts/monitor-progress.mjs';
+import {monitor} from '../scripts/literature.mjs';
+import {research} from '../scripts/research.mjs';
+
+function temporary(t) {
+  const root=mkdtempSync(join(tmpdir(),'monitor-'));
+  t.after(()=>rmSync(root,{recursive:true,force:true}));
+  return root;
+}
+const paper='10.1234/paper',notice='10.1234/notice';
+const inputs=(slug,n=1)=>[{slug,references:[paper,notice].map((id,i)=>({
+  number:n+i,urls:['https://doi.org/'+id]
+}))}];
+const pause=async()=>{};
+const europe=()=>({resultList:{result:[{doi:paper,title:'Original',pmid:'2',abstractText:'not retained',
+  commentCorrectionList:{commentCorrection:[{source:'MED',type:'Erratum in',id:'3'}]}},
+  {doi:notice,title:'Correction',pmid:'3'}]}});
+const response=url=>url.includes('ebi.ac.uk')?europe():{message:{DOI:url.split('/works/')[1],
+  title:['Title'],abstract:'not retained',...(url.endsWith(paper)?{'updated-by':[{type:'correction',DOI:notice}]}:{})}};
+
+test('a restart repeats failed calls, recalculates citations and keeps the time of the first lookup',async t=>{
+  const root=temporary(t),start=Date.UTC(2026,11,1);
+  const resume=elapsed=>openProgress(root,'day1',()=>start+elapsed);
+  const first=await monitor(inputs('old'),{pause,progress:resume(0),request:async url=>{
+    if(url.endsWith(notice)) throw new Error('HTTP 503');
+    return response(url);
+  }});
+  assert.equal(first.errors.length,1);
+  assert.deepEqual(first.checkpoint,{name:'day1',reused:0,saved:2,oldestReusedAt:null});
+  const dir=join(root,'.drafts','monitor-day1');
+  for(const name of readdirSync(dir)) assert.doesNotMatch(readFileSync(join(dir,name),'utf8'),/not retained|old|https:/);
+  const requests=[];
+  const resumed=await monitor(inputs('revised',5),{pause,progress:resume(3000),request:async url=>{
+    requests.push(url);return response(url);
+  }});
+  assert.deepEqual(requests,['https://api.crossref.org/works/'+notice]);
+  const {checkpoint,...result}=resumed;
+  assert.deepEqual(checkpoint,{name:'day1',saved:1,reused:2,oldestReusedAt:new Date(start).toISOString()});
+  assert.deepEqual(result,await monitor(inputs('revised',5),{request:response,pause}));
+  assert.equal(result.alerts[0].slug,'revised');
+  assert.deepEqual(result.alerts[0].links.map(l=>l.citedAs),[[6],[6]]);
+  const timed=await monitor(inputs('next'),{pause,progress:resume(86400000),request:response});
+  assert.equal(timed.checkpoint.reused,1);
+  assert.equal(timed.checkpoint.saved,2);
+  assert.equal((await monitor(inputs('next'),{pause,progress:resume(0),request:response})).checkpoint.reused,0);
+});
+
+test('a changed query never reuses old rows and an incomplete or damaged response is retried',async t=>{
+  const root=temporary(t);
+  const run=(cases,request)=>monitor(cases,{request,pause,progress:openProgress(root,'test')});
+  const first=await run(inputs('x'),url=>url.includes('ebi.ac.uk')?{resultList:{result:[]}}:{message:{DOI:notice,title:['Correction']}});
+  assert.equal(first.errors.length,1);
+  assert.equal(first.checkpoint.saved,1);
+  const dir=join(root,'.drafts','monitor-test');
+  const file=join(dir,readdirSync(dir)[0]);
+  const original=JSON.parse(readFileSync(file,'utf8'));
+  for(const bad of ['{',JSON.stringify({...original,rows:[{...original.rows[0],doi:paper}]}),
+    JSON.stringify({...original,rows:[{...original.rows[0],notices:[{}]}]})]) {
+    writeFileSync(file,bad);
+    const res=await run(inputs('x'),response);
+    assert.equal(res.checkpoint.saved,bad==='{'?3:1);
+  }
+  const x=inputs('new');
+  x[0].references.pop();
+  const out=await run(x,()=>({resultList:{result:[{doi:paper,title:'Original',pmid:'2'}]}}));
+  assert.equal(out.checkpoint.reused,1);
+  assert.equal(out.matched.length,1);
+  assert.deepEqual(out.alerts[0].links[0].citedAs,[]);
+});
+
+test('unsafe locations, flags and mixing a saved response with a fresh comparison are rejected',async t=>{
+  const root=temporary(t);
+  for(const name of ['','../here','run/new','x'.repeat(61)]) assert.throws(()=>openProgress(root,name),/checkpoint/);
+  const progress=openProgress(root,'check-1');
+  await assert.rejects(monitor([],{progress,previous:{}}),/比較/);
+  const dir=join(root,'.drafts','monitor-check-1');
+  if(process.platform!=='win32') {
+    symlinkSync(dir,join(root,'.drafts','monitor-link'));
+    assert.throws(()=>openProgress(root,'link'),/ディレクトリ/);
+    const call=()=>monitor(inputs('x'),{pause,request:response,progress});
+    await call();
+    const file=join(dir,readdirSync(dir)[0]);
+    rmSync(file);
+    symlinkSync(join(root,'missing'),file);
+    await assert.rejects(call(),/作業ファイル/);
+  }
+});
+
+test('monitor --papers uses current article records on a restart and distinguishes a new check',async t=>{
+  const root=temporary(t);
+  mkdirSync(join(root,'cases'));
+  copyFileSync(new URL('../taxonomy.md',import.meta.url),join(root,'taxonomy.md'));
+  const source=readFileSync(new URL('../cases/aist-scale-bars.md',import.meta.url),'utf8')
+    .replace(/(## 関連事件.*\n)[\s\S]*?(?=## 出典)/,'$1\nなし\n\n');
+  writeFileSync(join(root,'cases','aist-scale-bars.md'),source);
+  const request=url=>{
+    if(url.includes('ebi.ac.uk')) return {resultList:{result:[]}};
+    const row=response(url);
+    if(url.endsWith('10.1039/d2qm00661h')) row.message['updated-by']=[{type:'retraction',DOI:'10.1039/d4qm90066a'}];
+    return row;
+  };
+  const run=args=>research(root,'monitor',args,{pause,request});
+  const args=['--checkpoint=papers','--papers'];
+  const initial=await run(args);
+  assert.equal(initial.referenceKind,'paper');
+  assert.equal(initial.alerts[0].number,1);
+  assert.equal(initial.alerts[0].review,false);
+  assert(initial.checkpoint.saved>0);
+  const next=await run(args);
+  assert.equal(next.checkpoint.reused,initial.checkpoint.saved);
+  assert.deepEqual(next.alerts,initial.alerts);
+  assert.deepEqual(next.counts,initial.counts);
+  for(const flag of ['--web','--baseline']) await assert.rejects(run([args[0],flag]),/checkpoint/);
+  assert.equal((await run(['--papers'])).checkpoint,undefined);
+});
