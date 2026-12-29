@@ -1,6 +1,6 @@
 # 閉経後ホルモン療法と冠疾患——観察研究からHERS・WHIへ
 
-- 年代: 1985〜2002年、2017年の追跡報告
+- 年代: 1985〜2017年の報告
 - 分野: 婦人科学、循環器疫学
 - 検索語: ホルモン補充療法, 更年期, 女性ホルモン
 - カテゴリ: 原因帰属・モデルの不完全さ
@@ -8,10 +8,11 @@
 - 類型: 範囲・解釈の修正
 - 比較軸: 相関と因果
 - 比較の焦点: 治療を選んだ人の比較と無作為割付で予防効果は一致したか
-- 年表: 1985 観察研究を報告[1] | 1998 HERSの結果を公表[2] | 2002 WHIの併用療法でリスクを評価[3] | 2017 長期追跡の全死亡を報告[4]
-- 年差: 1→3 報告から再検討
+- 年表: 1985 観察研究を報告[1] | 1993 米国40施設でWHIホルモン療法試験の募集開始[4] | 1998 HERSの結果を公表[2] | 2002 WHIの併用療法でリスクを評価[3] | 2014 年末までの死亡を集計[4] | 2017 長期追跡の全死亡を報告[4]
+- 年差: 1→4 報告から再検討
+- 関連地域: US[4]
 - 検証状態: 出典確認済み
-- 最終確認日: 2026-12-25
+- 最終確認日: 2026-12-29
 
 ## 概要（Overview）
 
@@ -35,9 +36,7 @@ WHIは1万人年あたり冠疾患が7件、脳卒中が8件多く、股関節�
 
 ## 現在の評価（Current Assessment）
 
-発症前の予防と再発予防のいずれでも、試験した併用療法を始める根拠が問われた。WHIの試験期間中、全死亡には差を認めなかった。[2][3]
-
-2017年に報告された累計18年間の追跡でも、併用療法群の全死亡のハザード比はプラセボ群に対し1.02（95％信頼区間0.96〜1.08）だった。併用療法の実施期間の中央値は5.6年である。[4] 発症のリスクと死亡のリスク、投与期間と追跡期間をそれぞれ区別する。
+併用療法を始めることで冠疾患の発症や再発を防ぐという期待は裏付けられなかった。[2][3] では、その後の死亡はどうだったか。WHIで子宮のある女性1万6608人を対象とした併用試験では、投与期間の中央値は5.6年、投与終了後も含む追跡期間は中央値18年だった。死亡した人の割合は併用群26.4％、プラセボ群26.0％で、全死亡のハザード比は1.02（95％信頼区間0.96〜1.08）だった。[4]
 
 ## 教訓（Lessons）
 
@@ -52,12 +51,13 @@ WHIは1万人年あたり冠疾患が7件、脳卒中が8件多く、股関節�
 1. 〔要旨〕Stampfer MJ et al. (1985), A prospective study of postmenopausal estrogen therapy and coronary heart disease. [Europe PMC](https://europepmc.org/article/MED/4047106)。収載要旨の該当記述を確認。
 2. 〔要旨〕Hulley S et al. (1998), Randomized trial of estrogen plus progestin for secondary prevention of coronary heart disease in postmenopausal women. Heart and Estrogen/progestin Replacement Study (HERS) Research Group. [Europe PMC](https://europepmc.org/article/MED/9718051)。収載要旨の該当記述を確認。
 3. 〔要旨〕Rossouw JE et al. (2002), Risks and benefits of estrogen plus progestin in healthy postmenopausal women: principal results From the Women's Health Initiative randomized controlled trial. [Europe PMC](https://europepmc.org/article/MED/12117397)。収載要旨の該当記述を確認。
-4. 〔要旨〕Manson JE et al. (2017), Menopausal Hormone Therapy and Long-term All-Cause and Cause-Specific Mortality: The Women's Health Initiative Randomized Trials. [Europe PMC](https://europepmc.org/article/MED/28898378)。収載要旨で試験ごとの投与期間と追跡中の全死亡を確認。
+4. 〔原著本文〕Manson JE et al. (2017), Menopausal Hormone Therapy and Long-term All-Cause and Cause-Specific Mortality: The Women's Health Initiative Randomized Trials. [公開本文](https://pmc.ncbi.nlm.nih.gov/articles/PMC5728370/) / [書誌・要旨](https://europepmc.org/article/MED/28898378)。WHIの2試験の対象、追跡の終点と死因確認、併用療法の全死亡割合とハザード比を個別に確認。
 
 ## 留保・未確認事項（Limitations）
 
-更年期症状の軽減、エストロゲン単剤の評価、開始年齢による違いを含めた個別の診療判断は対象外とした。
+子宮摘出後の女性を対象にしたエストロゲン単剤の試験とは分けて示した。[4] 更年期症状の軽減や開始年齢による違いを含め、個別の診療判断は対象外とした。
 
 ## 再評価履歴（Review History）
 
 - 2026-12-25 併用療法の累計18年間の死亡追跡を追加し、冠疾患の発症と全死亡を分けた。[4]
+- 2026-12-29 米国の2試験のうち併用療法の対象と累積死亡割合を確認し、投与期間と試験後も含む追跡期間を区別した。[4]

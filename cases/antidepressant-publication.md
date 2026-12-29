@@ -12,7 +12,7 @@
 - 年表: 2008 FDAの評価と発表論文を比較[1] | 2022 新しい薬を含む比較を報告[2]
 - 年差: 1→2 報告から再検討
 - 検証状態: 出典確認済み
-- 最終確認日: 2026-12-25
+- 最終確認日: 2026-12-29
 
 ## 概要（Overview）
 
@@ -32,11 +32,11 @@
 
 ## 社会的影響（Impact）
 
-2008年の分析で公刊論文から見積もった効果量はFDA資料による値を全体で32％上回った。[1] 2022年の更新では新しい4薬剤30試験で差は小さくなったものの、偏りは残った。[2]
+2008年の分析で公刊論文から見積もった効果量はFDA資料による値を全体で32％上回った。[1] 2022年の更新研究は新しい4薬剤の30試験を検討した。FDAが肯定的とした15試験はすべて評価に沿って公表された。否定的とした15試験のうち7件はその通りに報告され、6件は未公表、2件はまとめて肯定的な論文として公表された。[2]
 
 ## 現在の評価（Current Assessment）
 
-94％と51％は試験の評価に関する割合で、患者の改善率ではない。非公表に関する著者、資金提供者、雑誌側の寄与は元の比較から特定できない。[1]
+新しい薬剤では、否定的な結果がその通りに報告された割合は旧調査の11％から47％に上がった。それでも効果量はFDA資料で0.24、公刊論文で0.29と、論文の方が大きかった。[2] 試験の評価が肯定的だった割合を、患者が改善した割合と取り違えてはならない。
 
 ## 教訓（Lessons）
 
@@ -49,8 +49,12 @@
 ## 出典（Sources）
 
 1. 〔要旨〕Turner EH et al. (2008), Selective publication of antidepressant trials and its influence on apparent efficacy. [Europe PMC](https://europepmc.org/article/MED/18199864)。収載要旨の該当記述を確認。
-2. 〔要旨〕Turner EH et al. (2022), Selective publication of antidepressant trials and its influence on apparent efficacy: Updated comparisons and meta-analyses of newer versus older trials. [Europe PMC](https://europepmc.org/article/MED/35045113)。収載要旨の該当記述を確認。
+2. 〔原著本文〕Turner EH et al. (2022), Selective publication of antidepressant trials and its influence on apparent efficacy: Updated comparisons and meta-analyses of newer versus older trials. [公開本文](https://europepmc.org/articles/PMC8769343) / [書誌・要旨](https://europepmc.org/article/MED/35045113)。公表内容とFDA評価の対応、2試験を統合した論文の扱い、効果量と比較上の限界を確認。
 
 ## 留保・未確認事項（Limitations）
 
-両報の要旨を確認した。薬剤ごとの有効性や安全性を再判定したものではない。
+2008年の報告は要旨を、2022年の比較は本文を確認した。著者、資金提供者、雑誌側の寄与は元の比較から特定できない。新旧の薬剤も異なり、報告の改善を特定の制度変更に帰すことはできない。薬剤ごとの有効性や安全性を再判定したものではない。[1][2]
+
+## 再評価履歴（Review History）
+
+- 2026-12-29 更新研究で否定的とされた15試験の内訳を調べ、未公表と2試験をまとめた肯定的な公表とを分けた。[2]
