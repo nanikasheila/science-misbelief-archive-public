@@ -1,4 +1,5 @@
 import {csvFiles} from './public-data.mjs';
+import {cloudIndex} from './clouds.mjs';
 import {skyIndex} from './sky-panel.mjs';
 import {scopes} from './comparison.mjs';
 import {publicationOutcomes} from './publications.mjs';
@@ -300,6 +301,7 @@ function pairExample(pair) {
 export function dataPage(data) {
   const {counts,definitions,articles}=data;
   const confirmed=articles.filter(c=>c.comparison);
+  const clouds=cloudIndex(confirmed);
   const horizons=skyIndex(confirmed);
   const refs=articles.flatMap(c=>c.references);
   const timed=confirmed.filter(c=>c.comparison.events.length);
@@ -332,6 +334,7 @@ export function dataPage(data) {
   ${evidenceIndex(confirmed)}
   ${matrixIndex(confirmed)}
   ${groupIndex(confirmed)}
+  ${clouds}
   ${horizons}
   <h2 id="sources">出典の確認範囲</h2>
   <p>全記事の出典 ${refs.length.toLocaleString('ja-JP')} 項目を、読んだ資料と範囲で区別しています。同じ資料の再掲も数えています。資料の区分や数だけで結論の確かさや出典間の独立性は判断できません。<a href="explore.html?view=sources">確認範囲ごとに出典を読む</a></p>
@@ -350,6 +353,7 @@ export function dataPage(data) {
     <a href="#download">ダウンロード</a><a href="#outcomes">類型の定義</a>${confirmed.some(a=>a.evidence)?'<a href="#evidence">判断の変化と照合</a>':''}
     ${confirmed.some(a=>a.evidence?.matrices)?'<a href="#matrices">判定の内訳と分母</a>':''}
     ${confirmed.some(a=>a.evidence?.groupTables)?'<a href="#group-tables">多重比較の試算</a>':''}
+    ${clouds?'<a href="#clouds">雲と地震の時刻</a>':''}
     ${horizons?'<a href="#horizons">天体暦で確かめる</a>':''}
     ${confirmed.some(a=>a.evidence?.issue)?'<a href="#issues">未決着の争点</a>':''}${confirmed.some(a=>a.evidence?.findings)?'<a href="#findings">研究不正と故意</a>':''}<a href="#sources">出典の確認範囲</a>${papers.length?'<a href="#publications">論文別の確認記録</a>':''}<a href="#comparison">年表・年差・地域</a><a href="#reviews">再評価履歴</a><a href="#reuse">利用について</a>
   </details></aside></div></main>`;
