@@ -23,7 +23,7 @@ function panel(t){
   return `<section class="ms-card" id="${t.anchor}" tabindex="-1" data-measure="${esc(JSON.stringify({columns,unit,rows,benchmark,rangeIssues}))}">
     <h3>${esc(t.title)}</h3>
     <div class="ms-controls" hidden data-interactive>
-      <label>比べる対象<select class="ms-column">${columns.map((s,i)=>option(i+1,s+(rangeIssues?.[i]?'（原表に矛盾）':''),1)).join('')}</select></label>
+      ${columns.length>1?`<label>比べる対象<select class="ms-column">${columns.map((s,i)=>option(i+1,s+(rangeIssues?.[i]?'（原表に矛盾）':''),1)).join('')}</select></label>`:''}
       <label>倍率の基準<select class="ms-base">${benchmark?option(0,benchmark.name,view.ref):''}${names.map((s,i)=>option(i+1,s,view.ref)).join('')}</select></label>
     </div>
     ${columns.length>1?'<label class="ms-size" hidden data-interactive><input type="checkbox" class="ms-local"> 選んだ対象に目盛りを合わせる</label>':''}

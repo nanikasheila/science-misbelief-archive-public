@@ -13,6 +13,7 @@
 .ms-card p { margin:.75rem 0; font:inherit }
 .ms-controls,.ms-head { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.65rem }
 .ms-controls label { display:block; min-width:0; font-size:.9rem; font-weight:600 }
+.ms-controls label:only-child { grid-column:1/-1 }
 .ms-controls select {
   display:block; margin-top:.25rem; padding:.4rem .35rem; width:100%; min-height:44px;
   background:white; font-size:.96rem; font-weight:400; color:var(--ink);

@@ -66,7 +66,7 @@ if(typeof document!=='undefined'){
     const bars=[...el.querySelectorAll('.ms-line')];
     const update=query=>{
       const result=measurePlot.compare(table,query);
-      target.value=String(result.col+1);
+      if(target) target.value=String(result.col+1);
       reference.value=String(result.ref);
       if(local) local.checked=result.local;
       $('.ms-legend').textContent=result.scale;
@@ -88,7 +88,7 @@ if(typeof document!=='undefined'){
     };
     update(params.get(el.id));
     for(const control of [target,reference,local]) control?.addEventListener('change',()=>
-      update(target.value+'.'+reference.value+(local?.checked?'-local':'')));
+      update((target?.value??'1')+'.'+reference.value+(local?.checked?'-local':'')));
     $('.ms-reset').addEventListener('click',()=>update());
     for(const control of el.querySelectorAll('[data-interactive]')) control.hidden=false;
   }

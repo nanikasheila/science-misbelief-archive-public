@@ -13,6 +13,16 @@ function parse(line=input,scope='原資料'){
 }
 const [table]=parse().measurements;
 
+test('a single series offers only the baseline selector and keeps a stable link',()=>{
+  const [one]=parse('- 測定表: slope｜傾き｜V・s｜平均=4.131｜実測｜行1=4.11／行2=4.10｜表II。[1]').measurements;
+  const html=measureData(resolve('.'),[{slug:'one',evidence:{measurements:[one,table]}}]).panels.get('one');
+  for(const name of ['ms-column','ms-local']) assert.equal(html.split('class="'+name+'"').length-1,1);
+  assert.equal(html.split('class="ms-base"').length-1,2);
+  assert.equal(plot.compare(one,'1.2-local').query,'1.2');
+  assert.equal(plot.compare(one,'2.2').query,'1.0');
+  assert.equal(plot.compare(one,'1.2').label,'4.10');
+});
+
 test('measurements retain source precision and record missing observations explicitly',()=>{
   assert.equal(plot.format('157680.070'),'157,680.070');
   assert.equal(plot.format(null),'値なし');
