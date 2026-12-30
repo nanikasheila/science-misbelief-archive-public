@@ -305,6 +305,28 @@ test('DOAJ monitoring checks the article id and distinguishes abstract changes f
   }
 });
 
+test('WHO and Iranian trial pages must identify the record in the registry, not only in a link',async()=>{
+  const id='IRCT20251007067537N1',other='ISRCTN10480033';
+  const record='https://en.irct.ir/trial/86685';
+  const root='https://trialsearch.who.int/Trial2.aspx?TrialID=';
+  for(const invalid of [record+'/pdf',record+'0',record+'?tag=a',root,root+id+'X',root+id+'&TrialID='+other,
+    root+other+'2',root+'1',root+id.replace('N1','N0'),root.replace('who.int','who.int.example')+id]) {
+    assert.equal(reportURL(invalid),'',invalid);
+  }
+  for(const [url,number,markup] of [
+    [record,id,'<strong>'+id+'</strong>'],
+    [root+id,id,'<span id="DataList3_ctl01_TrialIDLabel">'+id+'</span>'],
+    [root+other,other,'<span id="DataList3_ctl02_TrialIDLabel">'+other+'</span>']
+  ]) {
+    assert.equal(reportURL(url+'#outcomes'),url);
+    const run=async text=>(await monitorReports([article('alpha',[url])],{pause:echo,
+      request:async()=>new Response(text,{headers:{'content-type':'text/html'}})})).pages[0];
+    assert.equal((await run(markup)).state,'retrieved');
+    assert.equal((await run(markup.replace(number,number+'0'))).state,'unexpected-content');
+    assert.equal((await run('<form action="'+url+'"></form>')).state,'unexpected-content');
+  }
+});
+
 test('trial registry checks require the cited identifier and a valid JSON record',async()=>{
   const url='https://clinicaltrials.gov/api/v2/studies/NCT00000526';
   assert.equal(reportURL(url+'#study'),url);
@@ -596,6 +618,8 @@ test('field reports, journal and university copies use document paths and requir
     'https://www.ojp.gov/pdffiles1/nij/grants/247180.pdf',
     'https://www.ojp.gov/pdffiles1/nij/grants/304645.pdf',
     'https://www.huduser.gov/portal/sites/default/files/publications/pdf/MTOFHD_fullreport_v2.pdf',
+    'https://www.princeton.edu/~ota/disk2/1990/9044/9044.PDF',
+    'https://www.gao.gov/assets/hehs-95-141.pdf',
     'https://faculty.washington.edu/agg/pdf/Gwald_Spang_Pratk_Esk_PsychSci_1991.OCR.pdf',
     'https://pure.bond.edu.au/ws/files/149049346/AM_Corrigendum_Supports_Therapeutic_Contribution_of_Acupoint_Tapping.pdf',
     'https://jyx.jyu.fi/bitstreams/dcaa73a4-311c-4190-8849-fad1e1187362/download',
@@ -630,6 +654,7 @@ test('field reports, journal and university copies use document paths and requir
     ssrn+'?abstract_id=5711653',
     plos+id,plos+comment,plos+'/file'+id+'&type=printable',
     'https://www.gla.ac.uk/news/archiveofnews/2024/june/headline_1086643_en.html',
+    'https://publications.gc.ca/site/eng/9.610673/publication.html',
     'https://publications.gc.ca/site/eng/9.942219/publication.html',
     'https://publications.gc.ca/site/eng/9.963381/publication.html',
     'https://www.dfo-mpo.gc.ca/fisheries-peches/decisions/fm-2024-gp/atl-30-eng.html',

@@ -76,7 +76,7 @@ git diff --check
 
 ## Webサイト
 
-[識別子で探す例](https://nanikasheila.github.io/science-misbelief-archive-public/?q=10.1002%2Fadma.200390130#browse)では、同じ通知に関係する出典と3編の論文に直接移動できます。DOI、PMID、PMC番号、arXiv番号、試験登録番号（NCT）で検索できます。
+[識別子で探す例](https://nanikasheila.github.io/science-misbelief-archive-public/?q=10.1002%2Fadma.200390130#browse)では、同じ通知に関係する出典と3編の論文に直接移動できます。DOI、PMID、PMC番号、arXiv番号、試験登録番号（NCT・ISRCTN・IRCT）で検索できます。
 
 記事一覧、本文検索、分類・確認状態の絞り込み、関連記事・出典を辿れる静的サイトを生成できます。別名・読み・軽い誤入力から検索でき、原稿のリンクに対する逆リンクと共通点に基づく相互推薦も自動表示します。公開範囲は `cases/*.md` と固定の一般向け説明・アセットに限定し、内部監査や調査用データを除きます。
 

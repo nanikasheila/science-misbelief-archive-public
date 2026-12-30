@@ -112,6 +112,8 @@ const sources=[
   ['www.atsdr.cdc.gov',/^\/(?:HAC\/hair_analysis\/hairanalysis|toxprofiles\/tp\d+(?:-c\d+)?|toxfaqs\/tfacts\d+)\.pdf$/],
   ['www.accessdata.fda.gov',/^\/(?:cdrh_docs\/pdf(\d\d)\/P\1\d{4}B\.pdf|drugsatfda_docs\/label\/20\d\d\/\d{6}(?:s\d{3}){0,3}lbl\.pdf)$/],
   ['clinicaltrials.gov',/^\/api\/v2\/studies\/NCT\d{8}$/],
+  ['en.irct.ir',/^\/trial\/86685$/],
+  ['trialsearch.who.int',/^\/Trial2\.aspx$/],
   ['biolincc.nhlbi.nih.gov',/^\/studies\/[a-z0-9_]+\/$/],
   ['safetosleep.nichd.nih.gov',/^\/campaign\/history$/],
   ['www.nlm.nih.gov',/^\/exhibition\/[a-z-]+\/index\.html$/],
@@ -255,7 +257,7 @@ const sources=[
   ['semspub.epa.gov',/^\/work\/02\/704674\.pdf$/],
   ['api.parliament.uk',/^\/historic-hansard\/(?:written-answers\/1953\/jan\/21\/hospitals-deaths-and-admissions|commons\/(?:1934\/nov\/15\/industrial-diseases-asbestosis|1955\/feb\/04\/clean-air-bill|1967\/jul\/10\/asbestos-regulations))$/],
   ['www.dfo-mpo.gc.ca',/^\/fisheries-peches\/decisions\/fm-(?:2024-gp\/atl-30|2025-gp\/atl-20|2026-gp\/atl-32)-eng\.html$/],
-  ['publications.gc.ca',/^\/site\/eng\/9\.(?:942219|963381)\/publication\.html$/],
+  ['publications.gc.ca',/^\/site\/eng\/9\.(?:610673|942219|963381)\/publication\.html$/],
   ['pure.iiasa.ac.at',/^\/id\/eprint\/7368\/1\/IR-04-082\.pdf$/],
   ['repository.library.noaa.gov',/^\/view\/noaa\/62878\/noaa_62878_DS1\.pdf$/],
   ['www.gla.ac.uk',/^\/news\/archiveofnews\/2024\/june\/headline_1086643_en\.html$/],
@@ -273,6 +275,8 @@ const sources=[
   ['researcharchive.lincoln.ac.nz',/^\/items\/[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/],
   ['www.iqwig.de',/^\/download\/a05-20c_abschlussbericht(?:_1-1)?_bupropion_mirtazapin_und_reboxetin_bei_depressionen\.pdf$/],
   ['faculty.washington.edu',/^\/agg\/pdf\/Gwald_Spang_Pratk_Esk_PsychSci_1991\.OCR\.pdf$/],
+  ['www.gao.gov',/^\/assets\/hehs-95-141\.pdf$/],
+  ['www.princeton.edu',/^\/~ota\/disk2\/1990\/9044\/9044\.PDF$/],
   ['arxiv.org',/^\/(?:abs|html|pdf)\/(?:\d{4}\.\d{4,5}|[a-z.-]+\/\d{7})(?:v\d+)?(?:\.pdf)?\/?$/i]
 ];
 const paths=new Map(sources);
@@ -292,6 +296,8 @@ export function reportURL(raw) {
   if(u.hostname==='europepmc.org') {
     if(u.search!=='?pdf=render') return '';
     return 'https://europepmc.org/api/getPdf?pmcid='+u.pathname.split('/')[2];
+  } else if(u.hostname==='trialsearch.who.int') {
+    if(!/^\?TrialID=(?:IRCT\d{14}N[1-9]\d{0,3}|ISRCTN\d{8}|NCT\d{8})$/.test(u.search)) return '';
   } else if(universityPapers.has(u.hostname)) {
     if(!universityPapers.get(u.hostname).test(u.search)) return '';
   } else if(u.hostname==='papers.ssrn.com') {
@@ -541,6 +547,15 @@ async function inspect(url,request,required) {
     hash.update(chunk);
   }
   const bytes=Buffer.concat(sample);
+  // Neither a search page nor a registration number echoed by a form
+  // establishes that the requested entry was returned.
+  if(url.startsWith('https://en.irct.ir/')||url.startsWith('https://trialsearch.who.int/')) {
+    const irct=url.startsWith('https://en.irct.ir/');
+    const expected=irct?'IRCT20251007067537N1':new URL(url).searchParams.get('TrialID');
+    const field=irct?/<strong>\s*(IRCT\d+N\d+)\s*<\/strong>/i
+      : /<span id="DataList3_ctl\d+_TrialIDLabel">\s*([a-z0-9]+)\s*<\/span>/i;
+    if(!html||field.exec(bytes.toString('utf8'))?.[1]!==expected) return {status,state:'unexpected-content',mime};
+  }
   if(mit||figshare||doaj) {
     const fingerprint=doaj?doajFingerprint:mit?mitListing:figshareListing;
     const sha256=fingerprint(bytes,url.split('/').at(-1));

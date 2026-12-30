@@ -332,6 +332,8 @@ node scripts/manage.mjs retractions .drafts/retraction_watch.csv --stdin < .draf
 
 ClinicalTrials.gov の場合は、記事で引用した `https://clinicaltrials.gov/api/v2/studies/NCT` に8桁の数字が続くURLだけが対象になる。JSON内の登録番号とURLを照合する。別の試験やエラーページが返った場合は確認が必要な項目として残し、更新の有無を判定しない。
 
+WHOの試験登録検索では、`TrialID` にNCT・ISRCTN・IRCTのいずれか一つを指定した収録記録を扱う。イランの英語版登録簿は[眼鏡の試験](../cases/blue-light-glasses.md)で照合した個別ページに限る。どちらも本文の登録番号と期待する番号が一致することを確かめる。WHOへの転載は独立した裏付けに数えない。登録の概要と評価項目欄、論文で使った指標の関係は人が照合する。
+
 同じURL・登録番号・比較方式の記録を `--baseline` に渡すと、`pages[].trialChanges` に前回から変化した区分が入る。登録データ自体は点検結果に複製しない。
 
 | 区分 | 最初に確認すること |

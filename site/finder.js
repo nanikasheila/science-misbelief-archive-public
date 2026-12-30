@@ -128,6 +128,7 @@ const archiveFinder = (() => {
 
   // Bibliographic identifiers use exact matches. Stripping punctuation or
   // applying spelling corrections here could point to an unrelated paper.
+  const trialNumber=/^(?:nct\d{8}|isrctn\d{8}|irct\d{14}n[1-9]\d{0,3})$/;
   function identifier(raw) {
     if(typeof raw!=='string') return '';
     let token=raw.trim();
@@ -137,6 +138,14 @@ const archiveFinder = (() => {
       if(!key) return '';
       if(key.startsWith('url:')) {
         const u=new URL(key.slice(4));
+        if(u.port) return '';
+        if(u.hostname==='trialsearch.who.int'&&u.pathname==='/Trial2.aspx') {
+          const id=u.search.match(/^\?TrialID=([a-z0-9]+)$/i)?.[1].toLowerCase()??'';
+          return trialNumber.test(id)?id:'';
+        }
+        if(['www.isrctn.com','isrctn.com'].includes(u.hostname)&&!u.search) {
+          return u.pathname.match(/^\/(isrctn\d{8})\/?$/i)?.[1].toLowerCase()??'';
+        }
         if(!['clinicaltrials.gov','www.clinicaltrials.gov'].includes(u.hostname)) return '';
         return u.pathname.match(/^\/(?:study|ct2\/show|api\/v2\/studies)\/(nct\d{8})\/?$/i)?.[1].toLowerCase()??'';
       }
@@ -153,7 +162,8 @@ const archiveFinder = (() => {
     if(m) return 'pmcid:'+m[1];
     m=token.match(/^arxiv\s*:?\s*(\d{4}\.\d{4,5}|[a-z.-]+\/\d{7})(?:v\d+)?(?:\.pdf)?$/);
     if(m) return 'arxiv:'+m[1];
-    return /^nct\d{8}$/.test(token)?token:'';
+    token=token.replace(/^(nct|isrctn|irct)\s*:?\s*(?=\d)/,'$1');
+    return trialNumber.test(token)?token:'';
   }
   // A cited URL without a bibliographic identifier still has an exact
   // lookup key. It is never fetched or used as the target of a result link.
@@ -297,6 +307,7 @@ const archiveFinder = (() => {
       // case, punctuation and Unicode characters which NFKC could alter.
       const tokens=query.trim().split(/(https?:\/\/\S+)/i).map((part,i)=>i%2?part:
         part.normalize('NFKC').replace(/(紀元前|西暦)\s*([1-9]\d{0,3})\s*年/gu,'$1$2年')
+          .replace(/\b(nct|isrctn|irct)\s*:?\s*(?=\d)/gi,'$1')
           .replace(/\b(doi|pmid|pmcid|arxiv)\s*:\s*/gi,'$1:')
           .replace(/\b(doi|pmid|pmcid|arxiv)\s+(?=pmc\d|\d|[a-z.-]+\/\d{7})/gi,'$1:')
       ).join('').split(/\s+/u);
@@ -309,7 +320,7 @@ const archiveFinder = (() => {
           if(known.has(arxiv)) id=arxiv;
         }
         if(id) ids.add(id);
-        else if(/^(?:https?:\/\/|(?:doi|pmid|pmcid|arxiv):|10\.\d{4,9}\/|pmc\d|nct\d)/i.test(token)) return [];
+        else if(/^(?:https?:\/\/|(?:doi|pmid|pmcid|arxiv):|10\.\d{4,9}\/|pmc\d|(?:nct|isrctn|irct)\d)/i.test(token)) return [];
         else {
           const word=/[\p{Script=Han}ぁ-んァ-ヶ]/u.test(token)?token.replace(/[?。]+$/u,''):token;
           const key=normalize(word);
