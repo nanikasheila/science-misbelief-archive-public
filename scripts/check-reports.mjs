@@ -305,15 +305,16 @@ const sources=[
   ['devonian.stratigraphy.org',/^\/archive\/SDS-Newsletter-11\.pdf$/],
   ['palaeontologicalsociety.in',/^\/vol58_14\/11\.pdf$/],
   ['upload.wikimedia.org',/^\/wikiversity\/en\/1\/13\/The_Himalayan_fossil_hoax\.pdf$/],
+  ['www.penn.museum',/^\/(?:about\/statements-and-policies\/morton-cranial-collection|documents\/MortonCommitteeReport\.pdf)$/],
   ['arxiv.org',/^\/(?:abs|html|pdf)\/(?:\d{4}\.\d{4,5}|[a-z.-]+\/\d{7})(?:v\d+)?(?:\.pdf)?\/?$/i]
 ];
 const paths=new Map(sources);
 // The public file endpoint requires the item ID as well as the file ID.
 // Verify each pair in the article record before adding it here.
 const figshareItems=new Map([
-  ['43576896','24742710'],['70706786','34802492'],['5114980','3277234'],
-  ['24704428','12967918'],['43957491','24962187'],['69677571','34078374'],
-  ['4759240','3053572']
+  ['43576896',['24742710']],['70706786',['34802492']],['5114980',['3277234']],
+  ['24704428',['12967918']],['43957491',['24962187']],['69677571',['34078374']],
+  ['4759240',['3053572']],['13184939',['7166573','xlsx']],['386019',['136146','xls']]
 ]);
 const figshareRoot='https://api.figshare.com/v2/articles/';
 if(paths.size!==sources.length) throw new Error('出典点検のホストが重複しています。同じホストのパスは一つにまとめてください');
@@ -381,7 +382,7 @@ export function reportURL(raw) {
   if(u.hostname==='dspace.mit.edu') u.pathname=u.pathname.replace(/\/content$/,'');
   if(u.hostname==='ndownloader.figshare.com') {
     const id=u.pathname.split('/').at(-1);
-    const item=figshareItems.get(id);
+    const item=figshareItems.get(id)?.[0];
     return item?figshareRoot+item+'/files/'+id:'';
   }
   if(u.hostname==='ntrs.nasa.gov') u.pathname=u.pathname.replace(/^\/api\/citations\/(\d+)\/downloads\/\1\.pdf$/,'/citations/$1');
@@ -517,8 +518,11 @@ function mitListing(bytes,id) {
 function figshareListing(bytes,id) {
   let file;
   try {file=JSON.parse(bytes.toString('utf8'));} catch {return null;}
+  const [,format='pdf']=figshareItems.get(id)??[];
+  const type={pdf:'application/pdf',xls:'application/vnd.ms-excel',xlsx:spreadsheetType}[format];
   if(!Number.isSafeInteger(file?.id)||String(file.id)!==id||file.is_link_only!==false||
-    file.mimetype!=='application/pdf'||typeof file.name!=='string'||!/^.+\.pdf$/i.test(file.name)||
+    !type||file.mimetype!==type||typeof file.name!=='string'||file.name.length<=format.length+1||
+    !file.name.toLowerCase().endsWith('.'+format)||
     !Number.isSafeInteger(file.size)||file.size<1||
     typeof file.computed_md5!=='string'||!/^[a-f0-9]{32}$/i.test(file.computed_md5)) return null;
   // Never request download_url. Only compare these public listing fields.

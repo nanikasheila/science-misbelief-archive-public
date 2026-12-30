@@ -705,6 +705,7 @@ test('field reports, journal and university copies use document paths and requir
     'https://devonian.stratigraphy.org/archive/SDS-Newsletter-11.pdf',
     'https://palaeontologicalsociety.in/vol58_14/11.pdf',
     'https://upload.wikimedia.org/wikiversity/en/1/13/The_Himalayan_fossil_hoax.pdf',
+    'https://www.penn.museum/documents/MortonCommitteeReport.pdf',
     'https://pure.bond.edu.au/ws/files/149049346/AM_Corrigendum_Supports_Therapeutic_Contribution_of_Acupoint_Tapping.pdf',
     'https://jyx.jyu.fi/bitstreams/dcaa73a4-311c-4190-8849-fad1e1187362/download',
     'https://pearl.plymouth.ac.uk/cgi/viewcontent.cgi?article=1169&context=gees-research',
@@ -757,6 +758,7 @@ test('field reports, journal and university copies use document paths and requir
     'https://www.jstage.jst.go.jp/article/ajscs/19/0/19_0_95/_article/-char/ja',
     'https://www.luegensteinmuseum-wuerzburg.com/ueber-die-luegensteine/',
     'https://www.spektrum.de/kolumne/johann-beringer-und-die-wuerzburger-luegensteine/1734820',
+    'https://www.penn.museum/about/statements-and-policies/morton-cranial-collection',
     'https://animaldiversity.org/accounts/Salamandra_salamandra/',
     'https://medlineplus.gov/ency/article/002404.htm',
     'https://publications.gc.ca/site/eng/9.610673/publication.html',
@@ -799,7 +801,8 @@ test('Figshare PDF links use a verified item and file pair without requesting do
   assert.equal(reportURL('https://ndownloader.figshare.com/files/70706786'),
     'https://api.figshare.com/v2/articles/34802492/files/70706786');
   for(const [id,article] of [
-    ['24704428','12967918'],['43957491','24962187'],['69677571','34078374'],['4759240','3053572']
+    ['24704428','12967918'],['43957491','24962187'],['69677571','34078374'],
+    ['4759240','3053572'],['13184939','7166573'],['386019','136146']
   ]) {
     assert.equal(reportURL('https://ndownloader.figshare.com/files/'+id),
       'https://api.figshare.com/v2/articles/'+article+'/files/'+id);
@@ -822,6 +825,24 @@ test('Figshare PDF links use a verified item and file pair without requesting do
     {mimetype:'text/html'},{computed_md5:'?'},{computed_md5:null}])
     assert.equal((await run(bad)).pages[0].state,'unexpected-content');
   assert.equal((await run({},null,'text/html')).pages[0].state,'unexpected-type');
+});
+test('Figshare table metadata must match the registered extension and MIME type',async()=>{
+  for(const [id,name,mimetype] of [
+    [386019,'Dataset_S3.xls','application/vnd.ms-excel'],
+    [13184939,'pbio.2007008.s007.xlsx','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet']
+  ]) {
+    const url='https://ndownloader.figshare.com/files/'+id;
+    const file={id,name,mimetype,size:1000,is_link_only:false,computed_md5:'f'.repeat(32)};
+    const run=async data=>(await monitorReports([article('table',[url])],{
+      request:async target=>{
+        assert.ok(target.startsWith('https://api.figshare.com/v2/articles/'));
+        return Response.json({...file,...data});
+      }
+    })).pages[0].state;
+    assert.equal(await run({}),'retrieved');
+    for(const bad of [{name:'a.xlsm'},{mimetype:'text/html'},{id:id+1},
+      {name:'a.pdf',mimetype:'application/pdf'}]) assert.equal(await run(bad),'unexpected-content');
+  }
 });
 test('MIT download references monitor the stable PDF record without following storage links',async()=>{
   const id='1a054e38-29b9-49f6-91ed-1283807d4df3';
