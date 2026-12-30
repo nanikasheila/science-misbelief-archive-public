@@ -373,6 +373,7 @@ test('journal article URLs resolve only their own DOI on a supported publisher p
     ['www.nature.com/articles/s41599-026-09364-5.pdf','10.1057/s41599-026-09364-5'],
     ['www.nature.com/articles/423688a.pdf','10.1038/423688a'],
     ['www.nature.com/articles/news030609-11','10.1038/news030609-11'],
+    ['www.nature.com/articles/d41586-021-03469-4.pdf','10.1038/d41586-021-03469-4'],
     ['journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0201424','10.1371/journal.pone.0201424'],
     ['www.aeaweb.org/articles?id=10.1257/aer.100.2.573','10.1257/aer.100.2.573'],
     ['api.crossref.org/works/10.1103/PhysRevLett.22.1320','10.1103/physrevlett.22.1320'],
@@ -1074,7 +1075,7 @@ test('supplementary files and scans require consistent identifiers and filenames
     assert.equal(reportURL(url+'/other'),'');
   }
   assert.equal(sourceKey(supplement),'url:'+supplement);
-  for(const id of ['news030609-11','423688a.pdf','s41591-025-04045-3.pdf','35069145','nature.2013.12202']) {
+  for(const id of ['news030609-11','d41586-021-03469-4.pdf','423688a.pdf','s41591-025-04045-3.pdf','35069145','nature.2013.12202']) {
     const link='https://www.nature.com/articles/'+id;
     const stable=link+'?error=cookies_not_supported';
     assert.equal(reportURL(link),stable);
