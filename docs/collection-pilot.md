@@ -717,7 +717,7 @@ ICTを使った授業についての2018年の説明と、教材の提供範囲�
 1531・1607・1682年の記録を一つの天体とみて1705年に回帰を予測した。1758年末の目撃と1759年3月の近日点通過を区別する。予測の精度は本人の文言で照合する。
 
 - 収録先　[ハレー彗星の回帰——予告したのは1758年の何だったか](../cases/halley-return.md)
-- 比較先　[彗星は大気の屈折で見えるのか——ガリレオが退けたティコの観測](../cases/galileo-comets.md)
+- 比較先　[彗星は大気の屈折で見えるのか——ティコとガリレオが視差から読んだもの](../cases/galileo-comets.md)
 - [1 機関解説・science.nasa.gov](https://science.nasa.gov/solar-system/comets/1p-halley/) ・ [2 機関解説・mathshistory.st-andrews.ac.uk](https://mathshistory.st-andrews.ac.uk/Biographies/Halley/) ・ [3 二次資料・britannica.com](https://www.britannica.com/science/Halleys-Comet)
 
 ### R04
