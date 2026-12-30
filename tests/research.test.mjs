@@ -730,6 +730,8 @@ test('field reports, journal and university copies use document paths and requir
     'https://www.waterboards.ca.gov/board_decisions/adopted_orders/water_quality/1985/wq1985_01.pdf',
     'https://www.waterboards.ca.gov/board_decisions/adopted_orders/water_quality/1987/wq1987_03.pdf',
     'https://biolincc.nhlbi.nih.gov/media/studies/cast/Analysis_Notes.pdf',
+    'https://www.bmj.com/content/bmj/suppl/2004/12/16/329.7480.1450.DC1/harlow.pdf',
+    'https://pmc-oa-opendata.s3.amazonaws.com/PMC13323591.1/JAH3-15-e049081-s002.pdf',
     'https://pure.bond.edu.au/ws/files/149049346/AM_Corrigendum_Supports_Therapeutic_Contribution_of_Acupoint_Tapping.pdf',
     'https://jyx.jyu.fi/bitstreams/dcaa73a4-311c-4190-8849-fad1e1187362/download',
     'https://pearl.plymouth.ac.uk/cgi/viewcontent.cgi?article=1169&context=gees-research',
@@ -806,6 +808,7 @@ test('field reports, journal and university copies use document paths and requir
     'https://www.iisd.org/ela/blog/algal-blooms-matter/',
     'https://www.data.jma.go.jp/eqev/data/higai/higai-1995.html',
     'https://gulfwatchalaska.org/monitoring/lingering-oil/lingering-oil-weathering-and-tracking/',
+    'https://quackwatch.org/related/ttresponse/',
     'https://animaldiversity.org/accounts/Salamandra_salamandra/',
     'https://medlineplus.gov/ency/article/002404.htm',
     'https://publications.gc.ca/site/eng/9.610673/publication.html',
@@ -969,6 +972,17 @@ test('MIT download references monitor the stable PDF record without following st
   for(const change of [{id:'other'},{bundleName:'THUMBNAIL'},{checkSum:null},{name:'other.txt'},{sizeBytes:0}])
     assert.equal((await run(change)).pages[0].state,'unexpected-content');
   assert.equal((await run({},null,'text/html')).pages[0].state,'unexpected-type');
+});
+test('a change of column in the public trial sheet is visible even if the row total stays the same',async()=>{
+  const url='https://quackwatch.org/related/ttdata/';
+  assert.equal(reportURL(url+'extra/'),'');
+  const run=(a,b,previous)=>monitorReports([article('trial',[url])],{pause:echo,previous,
+    request:async()=>new Response(`<table><tr><td>${a}</td><td>${b}</td><td>1</td></tr></table>`,
+      {headers:{'content-type':'text/html'}})});
+  const first=await run('C','');
+  const moved=await run('','C',first);
+  assert.equal(moved.pages[0].textChanged,true);
+  assert.equal((await run(' ',' C ',moved)).pages[0].textChanged,false);
 });
 test('non-text changes remain in review behind changed HTML text',async()=>{
   const cases=[article('style',[agency]),article('words',[agency.replace('example','changed')])];
@@ -1514,6 +1528,14 @@ test('court records require the cited volume or opinion, including on partial re
   assert.equal((await run([decision])).counts.retrieved,0);
 });
 
+test('PMC supplement served as a binary object must still have PDF bytes',async()=>{
+  const url='https://pmc-oa-opendata.s3.amazonaws.com/PMC13323591.1/JAH3-15-e049081-s002.pdf';
+  const run=async body=>(await monitorReports([article('rdn',[url])],{
+    request:async()=>new Response(body,{headers:{'content-type':'binary/octet-stream'}})})).pages[0].state;
+  assert.equal(await run('%PDF-1.7 sample'),'retrieved');
+  assert.equal(await run('Not Available'),'unexpected-content');
+  assert.equal(reportURL(url.replace('s002','s003')),'');
+});
 test('conference abstracts and versioned PMC data packages are checked only on supported paths',async()=>{
   const url='https://pmc-oa-opendata.s3.amazonaws.com/PMC11338042.1/ehp13421.s002.codeanddata.acco.zip';
   const abstract='https://studio.m-anage.com/gsa/2020AM/webprogram/Paper355533.html';
@@ -1530,6 +1552,35 @@ test('conference abstracts and versioned PMC data packages are checked only on s
   assert.equal(await run('text/html','Download'),'unexpected-type');
   assert.equal(await run('application/zip','Not an archive'),'unexpected-content');
   assert.equal(await run('binary/octet-stream','PK\x03\x04sample'),'retrieved');
+});
+
+test('Cambridge manuscript viewer links share a manifest, checking both the inscription and remedy',async()=>{
+  const ms='MS-TRINITY-COLLEGE-O-00009-00039';
+  const prefix='https://cudl.lib.cam.ac.uk/view/'+ms+'/';
+  const index='https://cudl.lib.cam.ac.uk/iiif/'+ms;
+  const canvases=[];
+  for(const [page,label] of [[21,'1:17'],[271,'3:22r']]) {
+    canvases[page-1]={label,'@id':index+'/canvas/'+page,images:[{resource:{
+      '@id':'https://images.lib.cam.ac.uk/iiif/'+ms+'-000-'+String(page).padStart(5,'0')+'.jp2'}}]};
+    assert.equal(reportURL(prefix+page),index);
+  }
+  assert.equal(reportURL(prefix+'271?next=page'),'');
+  assert.equal(reportURL(prefix+'272'),'');
+  const run=async()=>{
+    const result=await monitorReports([article('salve',[prefix+'21',prefix+'271'])],{request:async url=>{
+      assert.equal(url,index);
+      return new Response(JSON.stringify({'@id':index,label:'MS O.9.39',sequences:[{canvases}]}),
+        {headers:{'content-type':'application/json'}});
+    }});
+    assert.equal(result.counts.targets,1);
+    return result.pages[0].state;
+  };
+  assert.equal(await run(),'retrieved');
+  canvases[20].label='1:18';
+  assert.equal(await run(),'unexpected-content');
+  canvases[20].label='1:17';
+  canvases[270].images=[];
+  assert.equal(await run(),'unexpected-content');
 });
 
 test('vinyl chloride rules are limited to the standard and dated register issues',()=>{

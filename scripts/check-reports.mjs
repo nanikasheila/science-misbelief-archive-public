@@ -11,13 +11,35 @@ const universityPapers=new Map([
   ['digitalcommons.chapman.edu',/^\?article=\d+&context=psychology_articles$/],
   ['scholarship.claremont.edu',/^\?article=\d+&context=pitzer_fac_pub$/]
 ]);
+// The two viewer pages for Trinity O.9.39 load the same HTML shell.
+// Check the public IIIF index, including both leaf numbers. Never load
+// an image, a service URL, or any other link supplied by the index.
+const deeVolume='MS-TRINITY-COLLEGE-O-00009-00039';
+const deeManifest='https://cudl.lib.cam.ac.uk/iiif/'+deeVolume;
+function hasDeeLeaves(bytes) {
+  let data;
+  try { data=JSON.parse(bytes.toString('utf8')); } catch { return false; }
+  const canvases=data?.sequences?.[0]?.canvases;
+  if(!Array.isArray(canvases)||typeof data.label!=='string'||!data.label.includes('O.9.39')||
+     ![deeManifest,deeManifest.replace('https:', 'http:')].includes(data['@id'])) return false;
+  return [[21,'1:17'],[271,'3:22r']].every(([page,label])=>{
+    const canvas=canvases[page-1];
+    return canvas?.label===label&&canvas['@id']===data['@id']+'/canvas/'+page&&
+      canvas.images?.[0]?.resource?.['@id']==='https://images.lib.cam.ac.uk/iiif/'+deeVolume+
+        '-000-'+String(page).padStart(5,'0')+'.jp2';
+  });
+}
+
 const sources=[
+  ['quackwatch.org',/^\/related\/(?:tt|ttresponse|ttdata)\/$/],
+  ['cudl.lib.cam.ac.uk',new RegExp('^/view/'+deeVolume+'/(?:21|271)$')],
+  ['mss-cat.trin.cam.ac.uk',/^\/Manuscript\/O\.9\.39$/],
   ['www.texascitytx.gov',/^\/(?:461\/Fire-on-the-Grandcamp|460\/The-Grandcamp-Arrives)$/],
   ['www.tshaonline.org',/^\/handbook\/entries\/[a-z0-9-]+$/],
   ['static.case.law',/^\/f2d\/[1-9]\d{0,2}\/cases\/\d{4}-\d{2}\.json$/],
   ['studio.m-anage.com',/^\/gsa\/20\d{2}(?:AM|NE|SE|NC|SC|CD|RM)\/webprogram\/Paper\d{5,6}\.html$/],
   ['archive.varsity.co.uk',/^\/[1-9]\d{2,3}\.pdf$/],
-  ['pmc-oa-opendata.s3.amazonaws.com',/^\/PMC[1-9]\d{5,9}\.[1-9]\d?\/(?:ehp\d{4,6}\.s\d{3}\.codeanddata\.acco\.zip|Data_Sheet_[1-9]\d?\.(?:DOCX|docx))$/],
+  ['pmc-oa-opendata.s3.amazonaws.com',/^\/PMC(?:13323591\.1\/JAH3-15-e049081-s002\.pdf|[1-9]\d{5,9}\.[1-9]\d?\/(?:ehp\d{4,6}\.s\d{3}\.codeanddata\.acco\.zip|Data_Sheet_[1-9]\d?\.(?:DOCX|docx)))$/],
   ['www.nature.com',/^\/articles\/(?:s\d{5}-\d{3}-\d{4,5}-[a-z0-9]|nature(?:\d+|\.20\d\d\.\d{4,6})|d41586-\d{3}-\d{5}-[a-z0-9]|news\d{6}-\d+|\d{8}|\d{6}[a-z]\d?)(?:\.pdf)?$/],
   ['static-content.springer.com',/^\/esm\/art%3A10\.1038%2Fs(\d{5})-0(\d{2})-0([1-9]\d{3})-[a-z0-9]\/MediaObjects\/\1_20\2_\3_MOESM[1-9]\d?_ESM\.pdf$/],
   ['nzmj.org.nz',/^\/media\/pages\/journal\/vol-\d+-no-\d+\/([a-z0-9-]+)\/[a-f0-9]{10}-\d{10}\/\1\.pdf$/],
@@ -81,7 +103,7 @@ const sources=[
   ['jtsb.mlit.go.jp',/^\/(?:railway|aircraft|ship|jtsb|kaisetsu|fukuchiyama)\//],
   ['kokkai.ndl.go.jp',/^\/txt\/[A-Z0-9]+\/\d+\/?$/i],
   ['www.ktv.jp',/^\/corp\/history\/$/],
-  ['www.bmj.com',/^\/content\/349\/bmj\.g7346\/T2$/],
+  ['www.bmj.com',/^\/content\/(?:349\/bmj\.g7346\/T2|bmj\/suppl\/2004\/12\/16\/329\.7480\.1450\.DC1\/harlow\.pdf)$/],
   ['www.kokusen.go.jp',/^\/(?:news\/data\/n-20\d{6}_\d+\.html|pdf\/n-20\d{6}_\d+\.pdf)$/],
   ['www.bpo.gr.jp',/^\/(?:wordpress\/wp-content\/themes\/codex\/pdf\/kensyo\/determination\/\d{4}\/\d+\/dec\/\d+\.pdf)?$/],
   ['www-sk.icrr.u-tokyo.ac.jp',/^\/sk\/(?:neutrino\/kajita\/vibration|about\/research)\/$/],
@@ -395,6 +417,7 @@ export function reportURL(raw) {
   } else if(u.hostname==='jtsb.mlit.go.jp' && /^\/jtsb\/(?:railway|aircraft|ship)\/detail\.php$/.test(u.pathname)) {
     if (!/^\?id=\d+$/.test(u.search)) return '';
   } else if (u.search) return '';
+  if(u.hostname==='cudl.lib.cam.ac.uk') return deeManifest;
   if(u.hostname==='kokkai.ndl.go.jp') {
     const [,session,speech]=u.pathname.match(/^\/txt\/([A-Z0-9]+)\/(\d+)\/?$/i);
     return 'https://kokkai.ndl.go.jp/api/speech?speechID='+session+'_'+speech.padStart(3,'0')+'&recordPacking=json';
@@ -433,7 +456,7 @@ const largeScans=new Map([
 ]);
 // A secondary signal for triage, never a substitute for comparing the bytes.
 // Do not render, execute, or fetch anything referenced by the document.
-function htmlFingerprint(bytes,contentType) {
+function htmlFingerprint(bytes,contentType,cells) {
   const encoding=/charset\s*=\s*["']?([\w-]+)/i.exec(contentType)?.[1]??'utf-8';
   let html;
   try { html=new TextDecoder(encoding,{fatal:true}).decode(bytes); }
@@ -469,6 +492,9 @@ function htmlFingerprint(bytes,contentType) {
     if(pos===html.length) return {};
     pos++;
     const name=match[1]?.toLowerCase();
+    // In the trial sheet an empty cell means a miss. The characters in the
+    // document can stay identical when the sequence of correct trials changes.
+    if(cells&&['td','tr','th'].includes(name)&&html[start+1]!=='/') hash.update('\0'+name+'\n');
     if(html[start+1]!=='/'&&(name==='script'||name==='style')) {
       const close=name==='script'?/<\/script\s*>/ig:/<\/style\s*>/ig;
       close.lastIndex=pos;
@@ -476,7 +502,7 @@ function htmlFingerprint(bytes,contentType) {
       pos=close.lastIndex;
     }
   }
-  return hasText?{textMethod:'html-v1',textSha256:hash.digest('hex')}:{};
+  return hasText?{textMethod:cells?'html-cells-v1':'html-v1',textSha256:hash.digest('hex')}:{};
 }
 // Keep only digests in the report. The raw response is still compared in full,
 // including API-generated metadata that can change independently of a trial.
@@ -627,9 +653,11 @@ async function inspect(url,request,required) {
   const xls=url.startsWith('https://www.mhlw.go.jp/')&&url.endsWith('.xls');
   const sheet=xls||(url.startsWith('https://files.ontario.ca/')&&url.endsWith('.xlsx'));
   // Hash the supplementary download as supplied. Never unpack data or run code.
-  const zip=url.startsWith('https://pmc-oa-opendata.s3.amazonaws.com/')&&url.endsWith('.zip');
-  const docx=url.startsWith('https://pmc-oa-opendata.s3.amazonaws.com/')&&/\.docx$/i.test(url);
+  const pmcObject=url.startsWith('https://pmc-oa-opendata.s3.amazonaws.com/');
+  const zip=pmcObject&&url.endsWith('.zip');
+  const docx=pmcObject&&/\.docx$/i.test(url);
   const archive=url.startsWith(archiveRoot);
+  const dee=url===deeManifest;
   const mit=url===mitBundle||url.startsWith('https://dspace.mit.edu/server/api/core/bitstreams/');
   const caltech=url.startsWith('https://authors.library.caltech.edu/api/records/');
   const figshare=url.startsWith(figshareRoot);
@@ -651,11 +679,12 @@ async function inspect(url,request,required) {
   const trialId=url.startsWith('https://clinicaltrials.gov/api/v2/studies/')?url.split('/').at(-1):null;
   const documentTypes=['application/pdf','text/html','application/xhtml+xml','text/plain'];
   const valid=mit?['application/hal+json','application/json'].includes(mime):
-    trialId||archive||opinion||caltech||figshare||doaj||nva||sky?mime==='application/json':readme?mime==='text/plain':
+    trialId||archive||opinion||caltech||figshare||doaj||nva||sky||dee?mime==='application/json':readme?mime==='text/plain':
     xls?mime==='application/vnd.ms-excel':sheet?mime===spreadsheetType:
     zip||docx?['application/zip','application/octet-stream','binary/octet-stream'].includes(mime)||
       (docx&&mime==='application/vnd.openxmlformats-officedocument.wordprocessingml.document'):
-    law?['application/xml','text/xml'].includes(mime):documentTypes.includes(mime);
+    law?['application/xml','text/xml'].includes(mime):documentTypes.includes(mime)||
+      (pdf&&pmcObject&&['application/octet-stream','binary/octet-stream'].includes(mime));
   if(!ndl&&!valid) {
     await r.body.cancel();
     return {status,state:'unexpected-type',mime};
@@ -666,13 +695,14 @@ async function inspect(url,request,required) {
   const hash=createHash('sha256');
   const sample=[];
   for await(const chunk of r.body) {
-    if(ndl||trialId||html||archive||opinion||mit||caltech||figshare||doaj||nva||sky||docx) sample.push(chunk);
+    if(ndl||trialId||html||archive||opinion||mit||caltech||figshare||doaj||nva||sky||docx||dee) sample.push(chunk);
     else if(length<16000) sample.push(chunk.subarray(0,16000-length));
     length+=chunk.byteLength;
     if(length>limit) return {status,state:'oversize',mime};
     hash.update(chunk);
   }
   const bytes=Buffer.concat(sample);
+  if(dee&&!hasDeeLeaves(bytes)) return {status,state:'unexpected-content',mime};
   // A supplementary DOCX needs Word package parts, not just a generic ZIP
   // signature. Look only for names in the archive, without extracting them.
   if(docx&&(!bytes.includes('[Content_Types].xml')||!bytes.includes('word/document.xml')||
@@ -739,7 +769,7 @@ async function inspect(url,request,required) {
       /<title>[^<]*(?:access denied|forbidden|not found|(?<!\d)404(?!\d)|just a moment|captcha|crowdsec challenge|ページが見つかりません)/i.test(header)) {
     return {status,state:'unexpected-content',mime};
   }
-  const text=html?htmlFingerprint(bytes,r.headers.get('content-type')):{};
+  const text=html?htmlFingerprint(bytes,r.headers.get('content-type'),url==='https://quackwatch.org/related/ttdata/'):{};
   return {status,state:'retrieved',mime,bytes:length,sha256:hash.digest('hex'),...text};
 }
 
@@ -756,7 +786,7 @@ function observation(row,reportDate) {
   if(typeof row.mime==='string') data.mime=row.mime;
   if(Array.isArray(row.indexedPDFs)&&row.indexedPDFs.length&&row.indexedPDFs.every(pdfName))
     data.indexedPDFs=row.indexedPDFs;
-  if(row.textMethod==='html-v1'&&typeof row.textSha256==='string'&&/^[0-9a-f]{64}$/.test(row.textSha256)) {
+  if(['html-v1','html-cells-v1'].includes(row.textMethod)&&typeof row.textSha256==='string'&&/^[0-9a-f]{64}$/.test(row.textSha256)) {
     data.textMethod=row.textMethod;
     data.textSha256=row.textSha256;
   }
