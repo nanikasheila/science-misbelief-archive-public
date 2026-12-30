@@ -743,6 +743,8 @@ test('field reports, journal and university copies use document paths and requir
     'https://assets.publishing.service.gov.uk/media/5b6c3f57ed915d30f140f822/Ecigarettes_an_evidence_update_A_report_commissioned_by_Public_Health_England_FINAL.pdf',
     'https://www.mhlw.go.jp/file/05-Shingikai-10601000-Daijinkanboukouseikagakuka-Kouseikagakuka/0000086464_1.pdf',
     'https://www.mhlw.go.jp/file/05-Shingikai-10601000-Daijinkanboukouseikagakuka-Kouseikagakuka/0000086465_1.pdf',
+    'https://www.epa.gov/system/files/documents/2022-09/EPA%20PFAS%20Container%20Leaching%20Study%2008122022_0.pdf',
+    'https://www.ca5.uscourts.gov/opinions/pub/23/23-60620-CV0.pdf',
     'https://pure.bond.edu.au/ws/files/149049346/AM_Corrigendum_Supports_Therapeutic_Contribution_of_Acupoint_Tapping.pdf',
     'https://jyx.jyu.fi/bitstreams/dcaa73a4-311c-4190-8849-fad1e1187362/download',
     'https://www.justice.gov/archives/opa/press-release/file/924436/dl',
@@ -838,6 +840,7 @@ test('field reports, journal and university copies use document paths and requir
     'https://publications.iarc.who.int/Book-And-Report-Series/Iarc-Monographs-On-The-Identification-Of-Carcinogenic-Hazards-To-Humans/Tobacco-Smoke-And-Involuntary-Smoking-2004',
     'https://www.mhlw.go.jp/stf/shingi2/0000070496.html',
     'https://www.mhlw.go.jp/stf/shingi2/0000088825.html',
+    'https://news.nd.edu/news/plastic-containers-can-contain-pfas-and-its-getting-into-food/',
     'https://animaldiversity.org/accounts/Salamandra_salamandra/',
     'https://medlineplus.gov/ency/article/002404.htm',
     'https://publications.gc.ca/site/eng/9.610673/publication.html',
@@ -879,6 +882,8 @@ test('field reports, journal and university copies use document paths and requir
   assert.deepEqual((await run(false)).pages.map(p=>p.state),docs.map(()=>'unexpected-content'));
 });
 test('Figshare PDF links use a verified item and file pair without requesting download URLs',async()=>{
+  assert.equal(reportURL('https://ndownloader.figshare.com/files/39493661'),
+    'https://api.figshare.com/v2/articles/22220453/files/39493661');
   assert.equal(reportURL('https://ndownloader.figshare.com/files/5114980'),
     'https://api.figshare.com/v2/articles/3277234/files/5114980');
   const source='https://ndownloader.figshare.com/files/43576896';

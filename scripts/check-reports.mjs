@@ -241,7 +241,7 @@ const sources=[
   ['nvlpubs.nist.gov',/^\/nistpubs\/(?:ir\/\d{4}|Legacy\/IR)\/[\w.-]+\.pdf$/],
   ['science.nasa.gov',/^\/[a-z0-9-]+\//],
   ['ssd.jpl.nasa.gov',/^\/horizons\/manual\.html$/],
-  ['www.epa.gov',/^\/(?:sites\/default\/files\/\d{4}-\d{2}\/documents\/[\w-]+\.pdf$|(?!sites\/)[a-z0-9-]+\/)/],
+  ['www.epa.gov',/^\/(?:sites\/default\/files\/\d{4}-\d{2}\/documents\/[\w-]+\.pdf$|system\/files\/documents\/\d{4}-\d{2}\/[\w-]+(?:%20[\w-]+)*\.pdf$|(?!(?:sites|system)\/)[a-z0-9-]+\/)/],
   ['www.eea.europa.eu',/^\/(?:en\/analysis\/)?publications\//],
   ['plato.stanford.edu',/^\/entries\/[a-z0-9-]+\/?$/],
   ['web.stanford.edu',/^\/class\/archive\/cs\/cs240\/cs240\.1236\/old\/sp2014\/readings\/therac-25\.pdf$/],
@@ -375,12 +375,15 @@ const sources=[
   ['journal.iwc.int',/^\/index\.php\/jcrm\/article\/download\/(?:556\/281|427\/170|428\/171)$/],
   ['www.int-res.com',/^\/articles\/esr_oa\/n025p249\.pdf$/],
   ['lambda.gsfc.nasa.gov',/^\/(?:product\/cobe\/firas_monopole_spect\.html|data\/cobe\/firas\/monopole_spec\/firas_monopole_spec_v1\.txt)$/],
+  ['news.nd.edu',/^\/news\/plastic-containers-can-contain-pfas-and-its-getting-into-food\/$/],
+  ['www.ca5.uscourts.gov',/^\/opinions\/pub\/23\/23-60620-CV0\.pdf$/],
   ['arxiv.org',/^\/(?:abs|html|pdf)\/(?:\d{4}\.\d{4,5}|[a-z.-]+\/\d{7})(?:v\d+)?(?:\.pdf)?\/?$/i]
 ];
 const paths=new Map(sources);
 // The public file endpoint requires the item ID as well as the file ID.
 // Verify each pair in the article record before adding it here.
 const figshareItems=new Map([
+  ['39493661',['22220453']],
   ['4141645',['2498770']],['3719563',['2086345']],
   ['43576896',['24742710']],['70706786',['34802492']],['5114980',['3277234']],
   ['24704428',['12967918']],['43957491',['24962187']],['69677571',['34078374']],
