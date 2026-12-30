@@ -85,7 +85,7 @@ const sources=[
   ['www-sk.icrr.u-tokyo.ac.jp',/^\/sk\/(?:neutrino\/kajita\/vibration|about\/research)\/$/],
   ['www.ntsb.gov',/^\/investigations\//],
   ['www.osti.gov',/^\/(?:biblio|servlets\/purl)\/\d+$/],
-  ['www.nist.gov',/^\/pml\/[a-z-]+$/],
+  ['www.nist.gov',/^\/pml\/(?:[a-z-]+|fall-parity\/reversal-parity-law-nuclear-physics)$/],
   ['www.grassley.senate.gov',/^\/news\/news-releases\/[a-z0-9-]+$/],
   ['www.energy.gov',/^\/science\/doe-explains[a-z-]+$/],
   ['tile.loc.gov',/^\/storage-services\/(?:master\/gdc\/gdcebookspublic\/(?:\d\d\/){5}(\d{10})\/\1|service\/ll\/usrep\/(usrep\d{3})\/(\2\d{3})\/\3)\.pdf$/],

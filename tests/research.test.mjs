@@ -746,6 +746,7 @@ test('field reports, journal and university copies use document paths and requir
     'https://stat.ethz.ch/R-manual/R-devel/library/stats/html/p.adjust.html',
     'https://www.rba.gov.au/publications/bulletin/2018/sep/money-in-the-australian-economy.html',
     'https://www.fenimorefarm.org/explore/',
+    'https://www.nist.gov/pml/fall-parity/reversal-parity-law-nuclear-physics',
     'https://animaldiversity.org/accounts/Salamandra_salamandra/',
     'https://medlineplus.gov/ency/article/002404.htm',
     'https://publications.gc.ca/site/eng/9.610673/publication.html',
