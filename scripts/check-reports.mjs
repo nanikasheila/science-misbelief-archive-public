@@ -136,7 +136,7 @@ const sources=[
   ['www.energy.gov',/^\/science\/doe-explains[a-z-]+$/],
   ['tile.loc.gov',/^\/storage-services\/(?:master\/gdc\/gdcebookspublic\/(?:\d\d\/){5}(\d{10})\/\1|service\/ll\/usrep\/(usrep\d{3})\/(\2\d{3})\/\3)\.pdf$/],
   ['www.fbi.gov',/^\/(?:(?:news\/press-releases|how-we-can-help-you)\/[a-z0-9-]+|file-repository\/laboratory\/second-governor-letter-061016\.pdf)$/],
-  ['www.hhs.gov',/^\/about\/agencies\/dab\/decisions\/alj-decisions\/\d{4}\/alj-cr\d+\/index\.html$/],
+  ['www.hhs.gov',/^\/(?:ohrp\/regulations-and-policy\/(?:belmont-report\/read-the-belmont-report|regulations\/45-cfr-46\/common-rule-subpart-c)\/index\.html|about\/agencies\/dab\/decisions\/alj-decisions\/\d{4}\/alj-cr\d+\/index\.html)$/],
   ['www.justice.gov',/^\/(?:(?:archives\/)?opa\/pr\/[a-z0-9-]+|archives\/opa\/press-release\/file\/924436\/dl)$/],
   ['oig.justice.gov',/^\/sites\/default\/files\/archive\/(?:special\/(?:s\d+\/exec|s1105)|reports\/2014\/e1404)\.pdf$/],
   ['nij.ojp.gov',/^\/topics\/articles\/[a-z-]+$/],
@@ -380,6 +380,7 @@ const sources=[
   ['www.ntvg.nl',/^\/artikelen\/onterechte-diagnose-lithiumintoxicatie-door-gebruik-van-bloedafnamebuizen-met-lithium$/],
   ['www.labcorp.com',/^\/tests\/007708\/lithium$/],
   ['ltd.aruplab.com',/^\/Tests\/Pub\/0090005$/],
+  ['ojs.bibl.u-szeged.hu',/^\/index\.php\/suc\/article\/download\/46555\/44919$/],
   ['arxiv.org',/^\/(?:abs|html|pdf)\/(?:\d{4}\.\d{4,5}|[a-z.-]+\/\d{7})(?:v\d+)?(?:\.pdf)?\/?$/i]
 ];
 const paths=new Map(sources);
@@ -691,6 +692,7 @@ async function inspect(url,request,required) {
     'https://spiral.imperial.ac.uk/server/api/core/bitstreams/','https://pure.mpg.de/rest/items/',
     'https://edepot.wur.nl/','https://open.uct.ac.za/server/api/core/bitstreams/',
     'https://he02.tci-thaijo.org/index.php/sirirajmedj/article/download/',
+    'https://ojs.bibl.u-szeged.hu/index.php/suc/article/download/',
     'https://jyx.jyu.fi/bitstreams/','https://www.aeaweb.org/conference/2010/retrieve.php?',
     ...Array.from(universityPapers.keys(),host=>`https://${host}/cgi/viewcontent.cgi?`),
     'https://www.sahumanities.org/index.php/sah/article/download/'].some(prefix=>url.startsWith(prefix));
