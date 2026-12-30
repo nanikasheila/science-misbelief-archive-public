@@ -1,6 +1,6 @@
 # 成長マインドセット教育——二つの統合分析が比べたもの
 
-- 年代: 2022年オンライン公表、2023年号掲載の二つのレビュー
+- 年代: 2019年の教育介入の報告、2022〜2023年の二つのレビューと論評
 - 分野: 教育心理学、統計学
 - 検索語: 成長思考, グロースマインドセット, 教育効果
 - カテゴリ: 技術的誤伝・概念誤解
@@ -8,9 +8,9 @@
 - 類型: 範囲・解釈の修正
 - 比較軸: 集団の選び方
 - 比較の焦点: どの対象者と実施条件を選んだときの平均か
-- 年表: 2022 10月にBurnetteら、11月にMacnamaraらがオンライン公表[1][2] | 2023 二つのレビューが掲載された号を刊行[1][2]
+- 年表: 2019 米国の学校での介入研究を公表[3] | 2022 10月にBurnetteら、11月にMacnamaraらがオンライン公表[1][2] | 2023 二つのレビューと研究間の違いを論じた論評を同じ号に掲載[1][2][4]
 - 検証状態: 出典確認済み
-- 最終確認日: 2026-12-29
+- 最終確認日: 2026-12-30
 
 ## 概要（Overview）
 
@@ -36,7 +36,11 @@ Macnamaraらは、介入後に能力についての考え方が実際に変わ�
 
 ## 現在の評価（Current Assessment）
 
-条件を選んだ平均に正の効果があるという推定と、実施先によっては効果が表れないという予測は両立する。
+特定の条件を満たす研究で平均の効果が正でも、別の学校で同じ効果が出るとは限らない。平均の推定の幅と、新しい実施先で予想する効果の幅は別の問いに答える。[1][2]
+
+さらに、どの結果が公表されていたかにも見解の違いがある。Macnamaraらの著者公開稿は表1で、Yeagerらの掲載版に6,222人が欠けるとして、先に公表された稿を採用したと記した。Tiptonらは注3で、成績上位群の結果も掲載版の拡張データにあると指摘した。[1][4]
+
+実際に2019年の『Nature』掲載版を開くと、本文では校内の成績が比較的低い6,320人で主要教科の評定平均の差が0.10点、拡張データ表1の注では上位群6,170人で0.01点（95％信頼区間−0.03〜0.06）と報告されている。上位群の結果は読める。この点数の差は、総説が単位をそろえて示した標準化平均差とは直接比べられない。[3]
 
 ## 教訓（Lessons）
 
@@ -48,13 +52,26 @@ Macnamaraらは、介入後に能力についての考え方が実際に変わ�
 
 ## 出典（Sources）
 
-1. 〔総説・論評本文〕Macnamara BN et al. (2023), Do growth mindset interventions impact students' academic achievement? A systematic review and meta-analysis with recommendations for best practices. [公開本文](https://psyarxiv.com/ba7pe/download) / [書誌・要旨](https://europepmc.org/article/MED/36326645)。著者公開稿の第3の統合分析、採用した10基準、表16と刊行版要旨を確認。公開稿は出版社の確定版と異なる場合がある。
+1. 〔総説・論評本文〕Macnamara BN et al. (2023), Do growth mindset interventions impact students' academic achievement? A systematic review and meta-analysis with recommendations for best practices. [公開本文](https://psyarxiv.com/ba7pe/download) / [書誌・要旨](https://europepmc.org/article/MED/36326645)。著者公開稿の表1で研究ごとの版の選択、第3の統合分析、採用した10基準、表16と刊行版要旨を確認。公開稿は出版社の確定版と異なる場合がある。
 2. 〔要旨〕Burnette JL et al. (2023), A systematic review and meta-analysis of growth mindset interventions: For whom, how, and why might such interventions work? [Europe PMC](https://europepmc.org/article/MED/36227318)。収載要旨の該当記述を確認。
+
+3. 〔原著本文〕Yeager DS et al.（2019）、[A national experiment reveals where a growth mindset improves achievement](https://www.nature.com/articles/s41586-019-1466-y.pdf)（[公開本文](https://pmc.ncbi.nlm.nih.gov/articles/PMC6786290/)）。主要教科の評定を調べた対象、本文の主解析、拡張データ表1の注で上位群の結果と群による差を確認。
+4. 〔総説・論評本文〕Tipton E et al.（2023）、[Why Meta-Analyses of Growth Mindset and Other Interventions Should Follow Best Practices for Examining Heterogeneity](https://pmc.ncbi.nlm.nih.gov/articles/PMC10495100/)。論評の公開稿の注3で、上位群の報告をめぐる異論と参照先を確認。
 
 ## 留保・未確認事項（Limitations）
 
-Macnamaraらの選択手順は著者公開稿で確認した。Burnetteらは要旨までで、対象論文の重複や選択基準の優劣、二つの推定値が異なる原因までは確定できない。ここでは学業成績に限って比較する。[1][2]
+Macnamaraらの選択手順は著者公開稿で確認した。Burnetteらは要旨までで、対象論文の重複や選択基準の優劣、二つの推定値が異なる原因までは確定できない。公開稿の6,222人と掲載版の6,170人を同じ集団とみなしていない。人数差の理由や、採用する版を変えると総合結果がどれだけ動くかまでは確かめていない。[1][2][3][4]
 
 ## 再評価履歴（Review History）
 
 - 2026-12-29 二つのレビューのオンライン公表と掲載号を区別。Macnamaraらが10項目すべてを満たす研究を見いだせず、6項目以上に絞った経緯と分析人数を補った。[1][2]
+- 2026-12-30 著者公開稿の表1、これを批判した論評の注3、介入研究の掲載版の拡張データ表1を照合。成績上位群の結果が載っていた場所と人数を追記した。[1][3][4]
+
+## 判断の変化（Evidence）
+
+- 当初: 能力についての考え方を変える介入が、学業成績にも影響するかが問われた。[1][2]
+- 転機: 研究の質で絞った場合と、対象者や実施条件で絞った場合で、成績の平均差の推定が異なった。[1][2]
+- 現在: 平均の効果と実施先による幅を区別し、どの対象者を集計したかを拡張データまで調べる必要がある。[1][2][3][4]
+- 照合: 問いの違い｜質の基準を多く満たした研究での平均と、対象者や実施条件を限った場合の推定は、比較する集団が違う。[1][2]
+- 照合: 史料の照合｜総説の著者公開稿で欠落とされた上位群について、介入研究の掲載版の拡張データ表1に人数と推定値がある。公開稿が挙げた人数とは一致しない。[1][3]
+- 照合: 根拠の重なり｜論評は介入研究の拡張データを指しており、原報の筆頭著者も論評に参加した。別の学校での追試ではない。[3][4]
