@@ -11,7 +11,11 @@ export function parseSelection(line,claim,refs) {
   if(!note||!label(title)||!/^[a-z][a-z0-9-]{0,31}$/.test(key)||key.endsWith('-')||key.includes('--')||
     !/^[ぁ-んァ-ヶ一-龯々]{1,8}$/u.test(unit)) return null;
   const first=refs.find(r=>r.number===note.sources[0]);
-  if(!['原著全文','原著本文','公的調査報告','原資料','調査委員会報告'].includes(first?.scope)) return null;
+  // A review is the original source for its own literature search. Keep
+  // that exception distinct from patient counts cited second hand.
+  const literature=first?.scope==='総説・論評本文'&&['件','報','編'].includes(unit)&&
+    /^文献選定（[^（）]+）/.test(comment);
+  if(!literature&&!['原著全文','原著本文','公的調査報告','原資料','調査委員会報告'].includes(first?.scope)) return null;
 
   const stages=[],shares=[];
   for(const row of pieces(counts)) {

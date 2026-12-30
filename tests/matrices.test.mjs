@@ -58,6 +58,16 @@ test('nested counts retain the original units, exclusions, stages and source ord
   for(const [n,d,value] of [[1,16,'6.3%'],[5,5,'100.0%'],[1,100000,'0.1%未満'],[999999999998,999999999999,'99.9%超']])
     assert.equal(shareText({numerator:n,denominator:d}),value);
 });
+test('review full texts support their own documented literature selection, not other studies’ participant counts',()=>{
+  const line='- 選定表: articles｜調査した論文｜件｜検索=3470／候補=564／採用=58｜候補から採用=3/2／全体から採用=3/1｜文献選定（図1）。著者による選別。[1]';
+  const full='総説・論評本文';
+  assert.equal(parse(line,full).selections[0].shares[1].denominator,3470);
+  assert.throws(()=>parse(line,'要旨'),/選定表/);
+  assert.throws(()=>parse(line.replace('件｜検索','人｜検索'),full),/選定表/);
+  assert.throws(()=>parse(line.replace('（図1）','（）'),full),/選定表/);
+  assert.throws(()=>parse(selection,full),/選定表/);
+  assert.throws(()=>parse(input,full),/判定表/);
+});
 test('selection requires a count source, nested counts and identifiable exclusions',()=>{
   for(const [orig,sub] of [['homes','-bad'],['homes','x y'],['A & B',''],['件｜届出','%｜届出'],
     ['依頼=269','届出=269'],['適格=133','適格=0133'],['379','9'.repeat(13)],['=167','=-1'],
