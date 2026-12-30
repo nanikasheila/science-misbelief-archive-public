@@ -240,12 +240,16 @@ const sources=[
   ['uspstf.ahrq.gov',/^\/uspstf\/recommendation\/[a-z0-9-]+$/],
   ['www.chiropractic.org',/^\/(?:immune-function-and-chiropractic-what-does-the-evidence-provide-revised|new-study-unveils-relationship-between-chiropractic-care-and-immune-response)\/$/],
   ['discovery.ucl.ac.uk',/^\/id\/eprint\/\d+\/\d+\/tc-\d{4}-\d+\.R\d+_Proof_hi\.pdf$/],
+  ['treaties.un.org',/^\/doc\/Publication\/UNTS\/Volume%20(?:1302\/volume-1302-I-21623|1480\/volume-1480-I-25247)-English\.pdf$/],
+  ['www.nies.go.jp',/^\/gio\/archive\/nir\/(?:jqjm1000001v3c7t-att\/NIR-JPN-2023|qu9bd60000050ys2-att\/NID-JPN-2026)-v3\.0_J_gioweb\.pdf$/],
+  ['semspub.epa.gov',/^\/work\/02\/704674\.pdf$/],
+  ['api.parliament.uk',/^\/historic-hansard\/(?:written-answers\/1953\/jan\/21\/hospitals-deaths-and-admissions|commons\/1955\/feb\/04\/clean-air-bill)$/],
   ['arxiv.org',/^\/(?:abs|html|pdf)\/(?:\d{4}\.\d{4,5}|[a-z.-]+\/\d{7})(?:v\d+)?(?:\.pdf)?\/?$/i]
 ];
 const paths=new Map(sources);
 // The public file endpoint requires the item ID as well as the file ID.
 // Verify each pair in the article record before adding it here.
-const figshareItems=new Map([['43576896','24742710'],['70706786','34802492']]);
+const figshareItems=new Map([['43576896','24742710'],['70706786','34802492'],['5114980','3277234']]);
 const figshareRoot='https://api.figshare.com/v2/articles/';
 if(paths.size!==sources.length) throw new Error('出典点検のホストが重複しています。同じホストのパスは一つにまとめてください');
 export function reportURL(raw) {

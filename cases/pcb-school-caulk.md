@@ -1,6 +1,6 @@
 # 建物の隙間を埋める材料からもPCBが出る——学校の空気と古い目地
 
-- 年代: 1950〜1980年ごろの建築と2004〜2016年の調査
+- 年代: 1950〜1980年ごろの建築と2003〜2016年の調査と総説
 - 分野: 建築環境学、環境保健
 - 検索語: シーリング材, コーキング材, 学校のPCB, ポリ塩化ビフェニル, ボストン
 - カテゴリ: 長期残留物質に対する誤評価
@@ -9,9 +9,9 @@
 - 比較軸: 長期の影響
 - 比較の焦点: 製造をやめた後も校舎の古い建材から放出され続けるか
 - 関連地域: US[1]
-- 年表: 2004 ボストン周辺の調査[1] | 2016 米国の学校に関する総説[2]
+- 年表: 2003 ボストン周辺で目地材を採取[1] | 2004 採取した24棟の結果を公表[1] | 2011 米国EPAが放出を室内実験で比較[4] | 2016 米国の学校に関する総説[2]
 - 検証状態: 出典確認済み
-- 最終確認日: 2026-12-25
+- 最終確認日: 2026-12-30
 
 ## 概要（Overview）
 
@@ -27,7 +27,9 @@ PCBを含む廃材の処理基準があっても、そもそも使用中の材�
 
 ## 反証と終息（Refutation）
 
-ボストン周辺で調べた24棟のうち8棟で目地材のPCBが重量比50ppmを超えた。大学の建物では室内の空気や換気設備のほこりからも検出された。[1]
+ボストン周辺の調査は、職人が1970年代に目地材を施工したと記憶していた建物を対象にした。2003年に採取した学校、教会、博物館、事務所など24棟のうち13棟でPCBを検出し、8棟で目地材の重量比が50 ppmを超えた。[1]
+
+室内空気から1立方メートル当たり111〜393ナノグラムのPCBが検出されたのは、この調査のきっかけになった大学の事務棟の記録である。24棟の調査では室内空気を測っていない。[1]
 
 ## 社会的影響（Impact）
 
@@ -35,7 +37,9 @@ PCBを含む廃材の処理基準があっても、そもそも使用中の材�
 
 ## 現在の評価（Current Assessment）
 
-学校に関する総説は、建材が室内濃度を高め得ることと、同じ室内でも測るたびに値が大きく変わり得ることを指摘した。[2]
+米国環境保護庁（EPA）が目地材3試料を実験装置で調べると、2試料では、もとの表面からの放出は新しい切断面より小さく、1試料では差が実験誤差の範囲に収まった。[4]
+
+実際の室内では測るたびに値が変わる。EPAが示す学校の空気中濃度の目安は、学校で過ごす時間、食事やほこりなどを通じた曝露も考慮したもので、建材中の重量比からは直接決まらない。[2][5]
 
 ## 教訓（Lessons）
 
@@ -47,10 +51,25 @@ PCBを含む廃材の処理基準があっても、そもそも使用中の材�
 
 ## 出典（Sources）
 
-1. 〔要旨〕Herrick RF et al. (2004), An unrecognized source of PCB contamination in schools and other buildings. [Europe PMC](https://europepmc.org/article/MED/15238275)。収載要旨を確認。
+1. 〔原著本文〕Herrick RF et al. (2004), An unrecognized source of PCB contamination in schools and other buildings. [Europe PMC](https://europepmc.org/article/MED/15238275)（[公開本文](https://pmc.ncbi.nlm.nih.gov/articles/PMC1247375/)）。発端となった大学の記録、対象の選び方、採取月、表1、室内空気測定を対象外とした箇所を確認。
 2. 〔総説・論評本文〕R. F. Herrick ほか（2016年）、[Review of PCBs in US Schools](https://pmc.ncbi.nlm.nih.gov/articles/PMC4635108/)。PMC掲載版の学校数の推定法、建材調査と室内空気測定のばらつきを確認。
 3. 〔要旨〕Klosterhaus S et al. (2014), Polychlorinated biphenyls in the exterior caulk of San Francisco Bay Area buildings, California, USA. [Europe PMC](https://europepmc.org/article/MED/24518434)。収載要旨を確認。
+
+4. 〔公的調査報告〕Z. Guo ほか、米国EPA（2011年）、[Laboratory Study of Polychlorinated Biphenyl (PCB) Contamination and Mitigation in Buildings, Part 1](https://www.epa.gov/sites/default/files/2015-08/documents/p100f9xg.pdf)。報告書EPA/600/R-11/156の図4.10、表4.7〜4.9と解説で、塗膜のある面と切断面を比べた3試料の結果を確認。
+5. 〔機関解説〕米国EPA、[Exposure Levels for Evaluating PCBs in Indoor School Air](https://www.epa.gov/pcbs/exposure-levels-evaluating-polychlorinated-biphenyls-pcbs-indoor-school-air)。濃度の単位、他の曝露経路と学校滞在時間の仮定、評価値の呼称変更を確認。
 
 ## 留保・未確認事項（Limitations）
 
 50ppmは建材廃棄物の扱いに関する値で、空気の濃度の基準ではない。選ばれた建物の割合を米国全校の実測割合にはできない。
+
+## 再評価履歴（Review History）
+
+- 2026-12-30 目地材を調べた24棟と、室内空気を測った先行事例を分けた。試料からの放出と学校での曝露の評価方法も追記した。[1][4][5]
+
+## 判断の変化（Evidence）
+
+- 当初: 新規使用が止まり廃材の規制があっても、建物に残った目地材は検査されないことがあった。[1][2]
+- 転機: 施工した職人の記憶をたどり、現在もPCBを含む目地材を特定した。[1]
+- 現在: 建材の含有率、表面からの放出、室内空気からの曝露は別に調べる必要がある。[1][4][5]
+- 照合: 根拠の重なり｜総説で紹介したボストン周辺の24棟は2004年の報告と同じ調査である。[1][2]
+- 照合: 別の方法｜現場で採った目地材の含有量と、実験装置内で表面を変えたときの放出を比べられる。[1][4]

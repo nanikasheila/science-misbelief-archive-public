@@ -9,10 +9,10 @@
 - 比較軸: 代替策の副作用
 - 比較の焦点: 煙が薄まった地域の外に運ばれたものを考慮したか
 - 関連地域: GB[1], SE[1]
-- 年表: 1968 スウェーデンで国外排出との関係を指摘[1] | 1977 OECDが輸送の研究結果を公表[1]
+- 年表: 1968 スウェーデンで国外排出との関係を指摘[1] | 1977 OECDが輸送の研究結果を公表[1] | 1979 条約に広域監視と測定の比較可能性を記す[3] | 1985 議定書に基準年と削減期限を定める[4]
 - 年差: 1→2 報告から再検討
 - 検証状態: 出典確認済み
-- 最終確認日: 2026-12-25
+- 最終確認日: 2026-12-30
 
 ## 概要（Overview）
 
@@ -32,11 +32,13 @@
 
 ## 社会的影響（Impact）
 
-1979年に長距離越境大気汚染条約が合意され、1985年には硫黄排出の削減に関する議定書がまとまった。[1]
+1979年の長距離越境大気汚染条約は、個々の排出源の寄与を通常は区別できないほど遠くに影響が及ぶ場合を定義し、二酸化硫黄などの広域監視と測定方法の共通化を重視した。[3]
+
+1985年のヘルシンキ議定書は、締約国の年間の硫黄排出量または国境を越えて移動する量を、遅くとも1993年までに1980年比で30％以上減らすよう定めた。煙突の近くで測った濃度とは、目標にした量が違う。[4]
 
 ## 現在の評価（Current Assessment）
 
-酸性化の圧力は低下したが生物の回復は遅いと、約半世紀を振り返った研究者は指摘する。[2]
+地上で吸い込む濃度を下げても、硫黄がどこにどれだけ沈着するかは別に調べる必要がある。沈着量を減らした後も、集水域、水質、魚類が応答する時期は一致しない。[1][2]
 
 ## 教訓（Lessons）
 
@@ -45,12 +47,28 @@
 ## 関連事件（Related Cases）
 
 - [ロンドンのスモッグ](london-great-smog-1952.md) — 都市の地表での被害を抑える対策が、遠い地域にどう関わるかを比べる。
+- [森から流れ続けた硫黄](gardsjon-sulfur.md) — 遠くに運ばれた硫黄が土壌にたまると、排出を減らしてからも川に出る。
 
 ## 出典（Sources）
 
 1. 〔公的総括資料〕A. Semb、欧州環境庁（2002年公開）、[Late lessons from early warnings, Sulphur dioxide: from protection of human lungs to remote lake restoration](https://www.eea.europa.eu/en/analysis/publications/environmental_issue_report_2001_22)。PDF第10章101〜103頁、長距離輸送の検証、表10.1を確認。
-2. 〔要旨〕Rosseland BO. (2021), The legacy from the 50 years of acid rain research, forming present and future research and monitoring of ecosystem impact : This article belongs to Ambio's 50th Anniversary Collection. Theme: Acidification. [Europe PMC](https://europepmc.org/article/MED/33294955)。収載要旨を確認。
+2. 〔総説・論評本文〕Rosseland BO. (2021), The legacy from the 50 years of acid rain research, forming present and future research and monitoring of ecosystem impact : This article belongs to Ambio's 50th Anniversary Collection. Theme: Acidification. [Europe PMC](https://europepmc.org/article/MED/33294955)（[公開本文](https://pmc.ncbi.nlm.nih.gov/articles/PMC7782634/)）。1970年代の予想、魚の繁殖と水質の時間差、図1で読み取れない年齢構成の記述を確認。
+
+3. 〔原資料〕国連条約集、第1302巻、第21623号（1979年採択）、[Convention on Long-range Transboundary Air Pollution](https://treaties.un.org/doc/Publication/UNTS/Volume%201302/volume-1302-I-21623-English.pdf)。第1条bの定義、第9条a・bの共同監視計画と測定手順を確認。
+4. 〔原資料〕国連条約集、第1480巻、第25247号（1985年採択）、[Protocol on the Reduction of Sulphur Emissions or their Transboundary Fluxes by at least 30 per cent](https://treaties.un.org/doc/Publication/UNTS/Volume%201480/volume-1480-I-25247-English.pdf)。第2条の対象、削減率、1980年の基準と1993年の期限を確認。
 
 ## 留保・未確認事項（Limitations）
 
 英国の個別の煙突に北欧の被害を帰した事例ではない。希釈で都市の曝露が下がる効果も認めた上での評価。
+
+## 再評価履歴（Review History）
+
+- 2026-12-30 条約と議定書の原文で、国境を越えた影響の定義、監視の対象、削減する量と基準年を確認した。[3][4]
+
+## 判断の変化（Evidence）
+
+- 当初: 一部の発電関係者は、煙を拡散させれば無害な濃度まで薄まると考えた。[1]
+- 転機: 欧州各地の排出と離れた地域への沈着が結び付けられ、条約には広域での監視が盛り込まれた。[1][3]
+- 現在: 地上濃度の改善と越境移動の抑制は違う指標で評価する。湖の生物の回復にはさらに時間がかかる。[2][4]
+- 照合: 史料の照合｜回顧で扱う対策のうち、条約が何を監視しようとしたかを第9条で確かめられる。[1][3]
+- 照合: 問いの違い｜条約は監視の手順を扱い、後の議定書は排出量または越境移動量の削減目標を定める。[3][4]

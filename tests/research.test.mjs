@@ -528,6 +528,11 @@ test('field reports, journal and university copies use document paths and requir
     'https://www.jstage.jst.go.jp/article/jgeography/123/6/123_123.797/_pdf',
     'https://www.jstage.jst.go.jp/article/synth/5/4/5_234/_pdf',
     'https://www.db-thueringen.de/servlets/MCRFileNodeServlet/dbt_derivate_00064522/10.1177_00218286241256345.pdf',
+    'https://www.nies.go.jp/gio/archive/nir/jqjm1000001v3c7t-att/NIR-JPN-2023-v3.0_J_gioweb.pdf',
+    'https://www.nies.go.jp/gio/archive/nir/qu9bd60000050ys2-att/NID-JPN-2026-v3.0_J_gioweb.pdf',
+    'https://semspub.epa.gov/work/02/704674.pdf',
+    'https://treaties.un.org/doc/Publication/UNTS/Volume%201302/volume-1302-I-21623-English.pdf',
+    'https://treaties.un.org/doc/Publication/UNTS/Volume%201480/volume-1480-I-25247-English.pdf',
     'https://scholarworks.boisestate.edu/cgi/viewcontent.cgi?article=1098&context=chem_facpubs'];
   const boise=docs.at(-1);
   for(const url of [boise.split('?')[0],boise.replace('1098','new'),boise+'&next=1',
@@ -536,7 +541,9 @@ test('field reports, journal and university copies use document paths and requir
   assert.equal(reportURL(europe+'?pdf=render#page=3'),'https://europepmc.org/api/getPdf?pmcid=PMC5502906');
   for(const url of [europe,europe+'?pdf=render&ref=a',europe+'?pdf=1',europe+'?pdf=render&pdf=render'])
     assert.equal(reportURL(url),'');
-  for(const url of [...docs,index,'https://www.env.go.jp/kijun/oto2.html']){
+  for(const url of [...docs,index,'https://www.env.go.jp/kijun/oto2.html',
+    'https://api.parliament.uk/historic-hansard/written-answers/1953/jan/21/hospitals-deaths-and-admissions',
+    'https://api.parliament.uk/historic-hansard/commons/1955/feb/04/clean-air-bill']){
     assert.equal(reportURL(url+'#page=3'),url);
     assert.equal(reportURL(url+'?query=1'),'');
     assert.equal(reportURL(url+'extra'),'');
@@ -552,6 +559,8 @@ test('field reports, journal and university copies use document paths and requir
   assert.deepEqual((await run(false)).pages.map(p=>p.state),docs.map(()=>'unexpected-content'));
 });
 test('Figshare PDF links use a verified item and file pair without requesting download URLs',async()=>{
+  assert.equal(reportURL('https://ndownloader.figshare.com/files/5114980'),
+    'https://api.figshare.com/v2/articles/3277234/files/5114980');
   const source='https://ndownloader.figshare.com/files/43576896';
   const endpoint='https://api.figshare.com/v2/articles/24742710/files/43576896';
   assert.equal(reportURL(source+'#page=206'),endpoint);
