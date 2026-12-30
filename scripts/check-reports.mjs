@@ -3,6 +3,7 @@
 // fed back on stdin, nor follow redirects or load embedded resources.
 import {createHash} from 'node:crypto';
 import {setTimeout as delay} from 'node:timers/promises';
+import {skyByURL,extractTable} from './horizons.mjs';
 
 const universityPapers=new Map([
   ['pearl.plymouth.ac.uk',/^\?article=\d+&context=(?:bms|gees)-research$/],
@@ -193,6 +194,7 @@ const sources=[
   ['oceanservice.noaa.gov',/^\/(?:education\/tutorial_tides|facts)\/\w+\.html$/],
   ['nvlpubs.nist.gov',/^\/nistpubs\/(?:ir\/\d{4}|Legacy\/IR)\/[\w.-]+\.pdf$/],
   ['science.nasa.gov',/^\/[a-z0-9-]+\//],
+  ['ssd.jpl.nasa.gov',/^\/horizons\/manual\.html$/],
   ['www.epa.gov',/^\/[a-z0-9-]+\//],
   ['www.eea.europa.eu',/^\/(?:en\/analysis\/)?publications\//],
   ['plato.stanford.edu',/^\/entries\/[a-z0-9-]+\/?$/],
@@ -318,6 +320,7 @@ function registryField(url) {
     return {expected:'KCT0003002',field:/Registration Number\s*<\/th>\s*<td>\s*(KCT\d+)\s*<\/td>/i};
 }
 export function reportURL(raw) {
+  if (skyByURL.has(raw)) return raw;
   let u;
   try { u=new URL(raw); } catch { return ''; }
   if (u.protocol!=='https:'||u.port||u.username||u.password||!paths.get(u.hostname)?.test(u.pathname)) return '';
@@ -572,6 +575,7 @@ async function inspect(url,request,required) {
   const figshare=url.startsWith(figshareRoot);
   const doaj=url.startsWith('https://doaj.org/api/articles/');
   const nva=url.startsWith(nvaRoot);
+  const sky=skyByURL.get(url);
   const readme=url.startsWith('https://huggingface.co/');
   const opinion=url.startsWith('https://static.case.law/');
   const timeout=url.startsWith('https://nvlpubs.nist.gov/')||largeScans.has(url)?300000:(pdf||sheet||zip)?90000:25000;
@@ -587,7 +591,7 @@ async function inspect(url,request,required) {
   const trialId=url.startsWith('https://clinicaltrials.gov/api/v2/studies/')?url.split('/').at(-1):null;
   const documentTypes=['application/pdf','text/html','application/xhtml+xml','text/plain'];
   const valid=mit?['application/hal+json','application/json'].includes(mime):
-    trialId||archive||opinion||figshare||doaj||nva?mime==='application/json':readme?mime==='text/plain':
+    trialId||archive||opinion||figshare||doaj||nva||sky?mime==='application/json':readme?mime==='text/plain':
     xls?mime==='application/vnd.ms-excel':sheet?mime===spreadsheetType:
     zip?['application/zip','application/octet-stream','binary/octet-stream'].includes(mime):
     law?['application/xml','text/xml'].includes(mime):documentTypes.includes(mime);
@@ -601,13 +605,21 @@ async function inspect(url,request,required) {
   const hash=createHash('sha256');
   const sample=[];
   for await(const chunk of r.body) {
-    if(ndl||trialId||html||archive||opinion||mit||figshare||doaj||nva) sample.push(chunk);
+    if(ndl||trialId||html||archive||opinion||mit||figshare||doaj||nva||sky) sample.push(chunk);
     else if(length<16000) sample.push(chunk.subarray(0,16000-length));
     length+=chunk.byteLength;
     if(length>limit) return {status,state:'oversize',mime};
     hash.update(chunk);
   }
   const bytes=Buffer.concat(sample);
+  if(sky) {
+    try {
+      const table=extractTable(sky,JSON.parse(bytes.toString('utf8')));
+      return {status,state:'retrieved',mime,bytes:Buffer.byteLength(table),sha256:createHash('sha256').update(table).digest('hex')};
+    } catch {
+      return {status,state:'unexpected-content',mime};
+    }
+  }
   // Neither a search page nor a registration number echoed by a form
   // establishes that the requested entry was returned.
   const registry=registryField(url);

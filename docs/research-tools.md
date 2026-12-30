@@ -230,6 +230,20 @@ Internet Archive の資料は、書誌の主要項目と公開PDFのファイル
 
 読み込む量の上限はPDFとオンタリオ州の魚類汚染データ（XLSX）が32 MiB、それ以外は12 MiB。画像の多い3点だけは個別に上限を定めている。[セントフランシスダム](../cases/st-francis-dam.md)の1928年の調査報告書と[DBCP](../cases/dbcp-reproductive-warning.md)の米官報1977年9月9日号は64 MiB、1978年3月17日号は112 MiB。いずれもPDFの先頭だけを保持し、全体を読みながら変更の有無を調べる。これら3点と米国国立標準技術研究所の旧報告書（`nvlpubs.nist.gov`）は最長5分、通常のPDFと上記のXLSX、対象の補足資料のZIPは90秒、その他は25秒で取得を打ち切る。直接取得するPDFとXLSXはファイル単位で変化を検出し、表や本文の解釈は行わない。一部分だけを返す応答は未確認とする。
 
+### 天体暦の数値を再取得する
+
+火星・月・土星の3記事では、出典に記した NASA/JPL Horizons の地心観測表を使用した。2026年12月30日に取得した毎日世界時0時の計算値から列を選び、`site/horizons/` に保存している。ビルド時の外部通信は不要。再照会は1件ずつ行う。
+
+```sh
+body=mars   # moon または saturn でも同じ手順
+url=$(node scripts/horizons.mjs "$body" --url)
+curl --fail --silent --show-error "$url" -o "$body.json"
+node scripts/horizons.mjs "$body" --stdin < "$body.json" > "$body.csv"
+diff -u "site/horizons/$body.csv" "$body.csv"
+```
+
+`monitor --web` はこの3つのURLだけを天体暦の照会として扱う。応答時刻を含むJSON全体は毎回変わるため、対象天体、地心、暦の列、時刻、連続する全日付などを検査し、上の手順と同じCSVのバイト数とSHA-256を返す。数値の表記が変わっても差になる。APIの版や列が変わって読み取れなければ `unexpected-content` になる。新しい計算値は自動で採用しない。元期、単位、光行時間の扱いと公開中の極値や転換日、記事の判断が変わるかを照合してから、資料・記述・再評価履歴を合わせて更新する。
+
 ### 調査報告に並ぶ論文を個別に照合する
 
 [論文別の確認記録](comparison.md)が付いた記事は、`info` の `publications` から一覧を取得できる。`collect` の一致理由では `sources` が番号付き出典、`papers` が記事内の論文番号を指す。表題・識別子の一致だけで不正や撤回を判定しない。
