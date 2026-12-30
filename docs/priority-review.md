@@ -48,7 +48,7 @@
 | [J02](https://nanikasheila.github.io/science-misbelief-archive-public/cases/construction-orders-double-count.html#evidence) | 5 / 5 | 問いの違い、史料の照合 |
 | [A06](https://nanikasheila.github.io/science-misbelief-archive-public/cases/llm-judge-order.html#evidence) | 2 / 2 | 問いの違い |
 | [D10](https://nanikasheila.github.io/science-misbelief-archive-public/cases/smart-drugs-poll.html#evidence) | 6 / 8 | 根拠の重なり、問いの違い |
-| [R01](https://nanikasheila.github.io/science-misbelief-archive-public/cases/altamira-cave-art.html#evidence) | 6 / 7 | 史料の照合、問いの違い |
+| [R01](https://nanikasheila.github.io/science-misbelief-archive-public/cases/altamira-cave-art.html#evidence) | 7 / 10 | 史料の照合、問いの違い |
 | [D05](https://nanikasheila.github.io/science-misbelief-archive-public/cases/reindeer-cesium-seasons.html#evidence) | 3 / 7 | 独立性を保留、問いの違い |
 | [Q05](https://nanikasheila.github.io/science-misbelief-archive-public/cases/texas-city-warning.html#evidence) | 5 / 5 | 史料の照合、問いの違い、根拠の重なり |
 | [D08](https://nanikasheila.github.io/science-misbelief-archive-public/cases/citrate-plastic-binding.html#evidence) | 2 / 4 | 根拠の重なり |

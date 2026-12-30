@@ -73,7 +73,7 @@ const sources=[
   ['www.harvardmagazine.com',/^\/2020\/04\/feature-vita-cecila-payne-gaposchkin$/],
   ['articles.adsabs.harvard.edu',/^\/pdf\/\d{4}(?:ASSB\.|ApJ\.\.|PASP\.|PA\.\.\.|JHA\.\.|LPSC\.|MNRAS)(?=[.\d]{9}[A-Z]$)\.{0,3}\d{1,4}\.{1,4}\d{1,4}[A-Z]$/],
   ['birkaportalen.historiska.se',/^\/wp-content\/uploads\/\d{4}\/(?:0[1-9]|1[0-2])\/(?:Stolpe\d{4}|Bok\d+)\.pdf$/],
-  ['www.cambridge.org',/^\/(?:core\/services\/aop-cambridge-core\/content\/view\/S\d{7}[\dX]\d{8}|engage\/api-gateway\/coe\/assets\/orp\/resource\/item\/[a-f0-9]{24}\/original\/[a-z0-9]+(?:-[a-z0-9]+)*\.pdf)$/],
+  ['www.cambridge.org',/^\/(?:core\/journals\/cambridge-archaeological-journal\/article\/[a-z0-9]+(?:-[a-z0-9]+)*\/[A-F0-9]{32}|core\/services\/aop-cambridge-core\/content\/view\/S\d{7}[\dX]\d{8}|engage\/api-gateway\/coe\/assets\/orp\/resource\/item\/[a-f0-9]{24}\/original\/[a-z0-9]+(?:-[a-z0-9]+)*\.pdf)$/],
   ['static.cambridge.org',/^\/content\/id\/urn:cambridge\.org:id:article:(S\d{7}[\dX]\d{8})\/resource\/name\/\1sup\d{3}\.pdf$/],
   ['pompeiisites.org',/^\/(?:en\/(?:archaeological-site|comunicati)\/[a-z-]+\/|wp-content\/uploads\/E-Journal-Insula-10_def_2532024\.pdf)$/],
   ['damfailures.org',/^\/(?:case-study\/[a-z0-9-]+|sites\/default\/files\/wp-pdf\/(?:IR_St\.-Francis|120_Reassessment-of-the-St\.-Francis-Dam-Failure)\.pdf)$/],
@@ -384,6 +384,7 @@ const sources=[
   ['biotech.law.lsu.edu',/^\/cphl\/history\/reports\/tuskegee\/complete%20report\.pdf$/],
   ['clintonwhitehouse4.archives.gov',/^\/textonly\/New\/Remarks\/Fri\/19970516-898\.html$/],
   ['sitearchives.georgetown.edu',/^\/kie-pcsbi\/sites\/default\/files\/Ethically%20Impossible%20%28with%20linked%20historical%20documents%29%202\.7\.13\.pdf$/],
+  ['hal.science',/^\/hal-\d{8}$/],
   ['arxiv.org',/^\/(?:abs|html|pdf)\/(?:\d{4}\.\d{4,5}|[a-z.-]+\/\d{7})(?:v\d+)?(?:\.pdf)?\/?$/i]
 ];
 const paths=new Map(sources);
@@ -471,6 +472,7 @@ export function reportURL(raw) {
   // Repository downloads lead to temporary storage URLs. Check the stable
   // record, not a signed redirect. The listing can change independently of the PDF.
   if(u.hostname==='archive.org') u.pathname='/metadata/'+u.pathname.split('/')[2];
+  if(u.hostname==='hal.science') return halRoot+u.pathname.slice(1)+halFields;
   if(u.hostname==='hdl.handle.net') return nvaRoot+encodeURIComponent(u.pathname.slice(1));
   if(u.hostname==='huggingface.co') u.pathname=u.pathname.replace('/blob/','/raw/');
   if(u.hostname==='dspace.mit.edu') u.pathname=u.pathname.replace(/\/content$/,'');
@@ -573,6 +575,22 @@ function compareTrial(trial,old) {
 }
 const archiveRoot='https://archive.org/metadata/';
 const nvaRoot='https://api.nva.unit.no/search/resources?query=';
+const halRoot='https://api.archives-ouvertes.fr/search/?q=halId_s:';
+const halFields='&fl=halId_s,version_i,doiId_s,title_s,authFullName_s,producedDateY_i,abstract_s,openAccess_bool,files_s&wt=json';
+// One unversioned HAL record. The deposit can be revised independently of the
+// publisher. Ignore search timing and ranking; never follow a file from the API.
+function halListing(bytes,url) {
+  let result;
+  try { result=JSON.parse(bytes)?.response; } catch { return ''; }
+  if(result?.numFound!==1||!Array.isArray(result.docs)||result.docs.length!==1) return '';
+  const hit=result.docs[0],list=xs=>Array.isArray(xs)&&xs.every(x=>typeof x==='string'&&x.trim());
+  if(hit?.halId_s!==url.slice(halRoot.length,-halFields.length)||!Number.isInteger(hit.version_i)||hit.version_i<1||
+     ![hit.title_s,hit.authFullName_s,hit.abstract_s].every(xs=>list(xs)&&xs.length)||
+     (hit.files_s!=null&&!list(hit.files_s))) return '';
+  const signature=[hit.halId_s,hit.version_i,hit.doiId_s,hit.title_s,hit.authFullName_s,
+    hit.producedDateY_i,hit.abstract_s,hit.openAccess_bool,[...(hit.files_s??[])].sort()];
+  return createHash('sha256').update(JSON.stringify(signature)).digest('hex');
+}
 const spreadsheetType='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
 // This inventory includes digitised volumes whose titles contain spaces.
 // These are catalogue fields only. They never supply a request URL.
@@ -714,6 +732,7 @@ async function inspect(url,request,required) {
   const figshare=url.startsWith(figshareRoot);
   const doaj=url.startsWith('https://doaj.org/api/articles/');
   const nva=url.startsWith(nvaRoot);
+  const hal=url.startsWith(halRoot);
   const sky=skyByURL.get(url);
   const readme=url.startsWith('https://huggingface.co/');
   const opinion=url.startsWith('https://static.case.law/');
@@ -730,7 +749,7 @@ async function inspect(url,request,required) {
   const trialId=url.startsWith('https://clinicaltrials.gov/api/v2/studies/')?url.split('/').at(-1):null;
   const documentTypes=['application/pdf','text/html','application/xhtml+xml','text/plain'];
   const valid=mit?['application/hal+json','application/json'].includes(mime):
-    trialId||archive||opinion||caltech||figshare||doaj||nva||sky||iiif?mime==='application/json':readme?mime==='text/plain':
+    trialId||archive||opinion||caltech||figshare||doaj||nva||hal||sky||iiif?mime==='application/json':readme?mime==='text/plain':
     xls?mime==='application/vnd.ms-excel':sheet?mime===spreadsheetType||(supplement&&mime==='application/octet-stream'):
     zip||docx?['application/zip','application/octet-stream','binary/octet-stream'].includes(mime)||
       (docx&&mime==='application/vnd.openxmlformats-officedocument.wordprocessingml.document'):
@@ -746,7 +765,7 @@ async function inspect(url,request,required) {
   const hash=createHash('sha256');
   const sample=[];
   for await(const chunk of r.body) {
-    if(ndl||trialId||html||archive||opinion||mit||caltech||figshare||doaj||nva||sky||docx||iiif||supplement) sample.push(chunk);
+    if(ndl||trialId||html||archive||opinion||mit||caltech||figshare||doaj||nva||hal||sky||docx||iiif||supplement) sample.push(chunk);
     else if(length<16000) sample.push(chunk.subarray(0,16000-length));
     length+=chunk.byteLength;
     if(length>limit) return {status,state:'oversize',mime};
@@ -777,8 +796,8 @@ async function inspect(url,request,required) {
   const registry=registryField(url);
   if(registry&&(!html||registry.field.exec(bytes.toString('utf8'))?.[1]!==registry.expected))
     return {status,state:'unexpected-content',mime};
-  if(nva||caltech) {
-    const sha256=caltech?caltechListing(bytes,url):nvaListing(bytes,url);
+  if(nva||caltech||hal) {
+    const sha256=hal?halListing(bytes,url):caltech?caltechListing(bytes,url):nvaListing(bytes,url);
     if(!sha256) return {status,state:'unexpected-content',mime};
     return {status,state:'retrieved',mime,bytes:length,sha256};
   }
@@ -924,7 +943,7 @@ export async function monitorReports(cases,{request=fetch,pause=delay,previous=n
   const ok=pages.filter(p=>p.state==='retrieved').length;
   const reused=pages.filter(p=>p.reused).length;
   const deferred=pages.filter(p=>p.state==='deferred').length;
-  return {guidance:'arXivは要旨ページ、NASA技術報告書と国立極地研究所は書誌ページ、Internet Archiveは書誌とPDF一覧、国立国会図書館の登録図書とケンブリッジの写本はIIIF目録の画像識別子、国会会議録は会議録APIで日付・発言者・発言本文を照合します。ClinicalTrials.govは登録番号を照合し、trialChanges に試験計画・結果・文書情報の差を示します。reused は以前の取得結果です。changed は書式の変更も含みます。textChanged はHTMLから抽出できた文字列の比較で、リンク先や図の変更を見逃します。null は比較不能です。資料の同一性や主張の根拠は別途確認してください。',
+  return {guidance:'HALは公開書誌・版番号・要旨・ファイル一覧、arXivは要旨ページ、NASA技術報告書と国立極地研究所は書誌ページ、Internet Archiveは書誌とPDF一覧、国立国会図書館の登録図書とケンブリッジの写本はIIIF目録の画像識別子、国会会議録は会議録APIで日付・発言者・発言本文を照合します。ClinicalTrials.govは登録番号を照合し、trialChanges に試験計画・結果・文書情報の差を示します。reused は以前の取得結果です。changed は書式の変更も含みます。textChanged はHTMLから抽出できた文字列の比較で、リンク先や図の変更を見逃します。null は比較不能です。資料の同一性や主張の根拠は別途確認してください。',
     counts:{totalReferences:all,eligibleReferences:covered,targets:pages.length,retrieved:ok,
       reused,deferred,requested:pages.length-reused-deferred,
       unverified:pages.length-ok,changed:pages.filter(p=>p.changed).length,

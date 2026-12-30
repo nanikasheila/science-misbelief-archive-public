@@ -324,6 +324,32 @@ test('model card checks request only the pinned article text',async()=>{
   assert.equal(await run('---\nother model'),'unexpected-content');
 });
 
+test('HAL compares the abstract and version of a single deposit, not search scores or external downloads',async()=>{
+  const id='hal-05607749',url='https://hal.science/'+id;
+  for(const invalid of [url+'v1',url+'0',url+'/document',url+'?q=*',url.slice(0,-1),url.replace('science','science.example')])
+    assert.equal(reportURL(invalid),'');
+  const target=reportURL(url);
+  assert.equal(target,'https://api.archives-ouvertes.fr/search/?q=halId_s:'+id+
+    '&fl=halId_s,version_i,doiId_s,title_s,authFullName_s,producedDateY_i,abstract_s,openAccess_bool,files_s&wt=json');
+  assert.equal(reportURL(target),'');
+  const cases=[article('alpha',[url])],record={halId_s:id,version_i:1,doiId_s:'10.1234/test',
+    title_s:['原題'],authFullName_s:['A','B'],abstract_s:['要旨'],files_s:['file2','file1']};
+  const run=(docs,previous,numFound=1)=>monitorReports(cases,{pause:echo,previous,request:async actual=>{
+    assert.equal(actual,target);
+    return Response.json({response:{numFound,docs}});
+  }});
+  const first=await run([record]);
+  assert.equal(first.pages[0].state,'retrieved');
+  assert.equal((await run([{...record,score:0,files_s:['file1','file2']}],first)).pages[0].changed,false);
+  for(const update of [{version_i:2},{title_s:['訂正']},{authFullName_s:['B','A']},{abstract_s:['改訂']},
+    {openAccess_bool:true},{files_s:['file2']},{doiId_s:'10.1234/revision'}])
+    assert.equal((await run([{...record,...update}],first)).pages[0].changed,true);
+  for(const docs of [null,[],[null],[record,record],[{...record,version_i:0}],[{...record,halId_s:'hal-00000000'}],
+      [{...record,abstract_s:[' ']}],[{...record,files_s:'error'}]])
+    assert.equal((await run(docs)).pages[0].state,'unexpected-content');
+  assert.equal((await run([record],null,2)).pages[0].state,'unexpected-content');
+});
+
 test('DOAJ monitoring checks the article id and distinguishes abstract changes from directory maintenance',async()=>{
   const id='8d90cea8913e47d39ea70c7d32febb77', url='https://doaj.org/api/articles/'+id;
   for(const bad of [url.slice(0,-1),url+'0',url+'?format=xml',url+'/file',url.replace('doaj.org','doaj.org.example')]) {
@@ -852,6 +878,7 @@ test('field reports, journal and university copies use document paths and requir
     'https://www.cdc.gov/tuskegee/about/timeline.html',
     'https://clintonwhitehouse4.archives.gov/textonly/New/Remarks/Fri/19970516-898.html',
     'https://www.cdc.gov/tuskegee/about/index.html',
+    'https://www.cambridge.org/core/journals/cambridge-archaeological-journal/article/times-of-execution-transit-and-use-of-the-palaeolithic-rock-art-of-the-cave-of-altamira-cantabria-spain-a-case-study/CC9F1594A5D7300407AE14236086007C',
     'https://animaldiversity.org/accounts/Salamandra_salamandra/',
     'https://medlineplus.gov/ency/article/002404.htm',
     'https://publications.gc.ca/site/eng/9.610673/publication.html',
