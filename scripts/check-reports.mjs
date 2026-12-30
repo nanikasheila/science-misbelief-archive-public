@@ -153,7 +153,7 @@ const sources=[
   ['www.nationalacademies.org',/^\/(?:read\/\d+\/chapter\/\d+|news\/[a-z0-9-]+)$/],
   ['pubs.usgs.gov',/^\/gip\/dynamic\/[a-z]+\.html$/],
   ['www.osha.gov',/^\/(?:laws-regs\/(?:federalregister\/\d{4}-\d\d-\d\d|regulations\/standardnumber\/1910\/1910\.1017)|publications\/hib\d+)$/],
-  ['www.cdc.gov',/^\/(?:mmwr\/preview\/mmwrhtml\/\d+\.htm|mmwr\/PDF\/wk\/mm\d{4}\.pdf|vaccine-safety\/historical-concerns\/index\.html|niosh\/bulletin\/\d{4}\/[a-z-]+\.html)$/],
+  ['www.cdc.gov',/^\/(?:tuskegee\/about\/(?:index|timeline)\.html|mmwr\/preview\/mmwrhtml\/\d+\.htm|mmwr\/PDF\/wk\/mm\d{4}\.pdf|vaccine-safety\/historical-concerns\/index\.html|niosh\/bulletin\/\d{4}\/[a-z-]+\.html)$/],
   ['acmelab.yale.edu',/^\/sites\/default\/files\/1996_automaticity_of_social_behavior\.pdf$/],
   ['www.atsdr.cdc.gov',/^\/(?:HAC\/hair_analysis\/hairanalysis|toxprofiles\/tp\d+(?:-c\d+)?|toxfaqs\/tfacts\d+)\.pdf$/],
   ['www.accessdata.fda.gov',/^\/(?:cdrh_docs\/pdf(\d\d)\/P\1\d{4}B\.pdf|drugsatfda_docs\/label\/20\d\d\/\d{6}(?:s\d{3}){0,3}lbl\.pdf)$/],
@@ -381,6 +381,9 @@ const sources=[
   ['www.labcorp.com',/^\/tests\/007708\/lithium$/],
   ['ltd.aruplab.com',/^\/Tests\/Pub\/0090005$/],
   ['ojs.bibl.u-szeged.hu',/^\/index\.php\/suc\/article\/download\/46555\/44919$/],
+  ['biotech.law.lsu.edu',/^\/cphl\/history\/reports\/tuskegee\/complete%20report\.pdf$/],
+  ['clintonwhitehouse4.archives.gov',/^\/textonly\/New\/Remarks\/Fri\/19970516-898\.html$/],
+  ['sitearchives.georgetown.edu',/^\/kie-pcsbi\/sites\/default\/files\/Ethically%20Impossible%20%28with%20linked%20historical%20documents%29%202\.7\.13\.pdf$/],
   ['arxiv.org',/^\/(?:abs|html|pdf)\/(?:\d{4}\.\d{4,5}|[a-z.-]+\/\d{7})(?:v\d+)?(?:\.pdf)?\/?$/i]
 ];
 const paths=new Map(sources);
