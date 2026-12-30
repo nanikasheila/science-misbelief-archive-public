@@ -37,7 +37,7 @@ const sources=[
   ['www.chem.ucla.edu',/^\/~craigim\/pdfmanuals\/misc\/Lucent_researchreview\.pdf$/],
   ['jahis.law.nagoya-u.ac.jp',/^\/lawdb\/l\/\d{3}a\d{4}$/],
   ['www.fsc.go.jp',/^\/fsciis\/attachedFile\/download$/],
-  ['www.srf.or.jp',/^\/about\/about\.html$/],
+  ['www.srf.or.jp',/^\/(?:about\/about\.html|wordpress\/wp-content\/uploads\/2026\/06\/report2025_01\.pdf)$/],
   ['www.mext.go.jp',/^(?:\/a_menu\/jinzai\/fusei\/|\/b_menu\/houdou\/\d\d\/\d\d\/__icsFiles\/afieldfile\/\d{4}\/\d\d\/\d\d\/[\d_]+\.pdf$|\/content\/20\d{6}-mxt_kyokasyo01-\d{9}_\d+\.pdf$)/],
   ['www.caa.go.jp',/^\/(?:notice|policies)\//],
   ['www.jma.go.jp',/^\/jma\//],
@@ -219,7 +219,7 @@ const sources=[
   ['publikationen.bibliothek.kit.edu',/^\/\d{10}\/\d+$/],
   ['aclanthology.org',/^\/(?:\d{4}\.[a-z0-9-]+\.\d+|[A-Z]\d{2}-\d{4})(?:\/|\.pdf)$/],
   ['proceedings.neurips.cc',/^\/paper_files\/paper\/\d{4}\/file\/[0-9a-f]{32}-Paper\.pdf$/],
-  ['economics.mit.edu',/^\/sites\/default\/files\/2022-08\/nejmp1609533\.pdf$/],
+  ['economics.mit.edu',/^\/sites\/default\/files\/(?:2022-08\/nejmp1609533|publications\/spandana_Mar14_final)\.pdf$/],
   ['dam-prod.media.mit.edu',/^\/x\/\d{4}\/\d\d\/\d\d\/[A-Z]+-\d\d_paper_\d+\.pdf$/],
   ['dspace.mit.edu',/^\/(?:entities\/publication\/[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}|server\/api\/core\/bitstreams\/[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}\/content)$/],
   ['blogs.microsoft.com',/^\/(?:blog|on-the-issues)\/\d{4}\/\d\d\/\d\d\/[a-z0-9-]+\/$/],
@@ -293,6 +293,8 @@ const sources=[
   ['www.ombudsman.gov.au',/^\/__data\/assets\/pdf_file\/0022\/43528\/Report-Centrelinks-automated-debt-raising-and-recovery-system-April-2017\.pdf$/],
   ['www.judgments.fedcourt.gov.au',/^\/judgments\/Judgments\/fca\/single\/(20\d\d)\/\1fca\d{4}$/],
   ['stat.ethz.ch',/^\/R-manual\/R-devel\/library\/stats\/html\/(?:fisher\.test|p\.adjust)\.html$/],
+  ['www.rba.gov.au',/^\/publications\/bulletin\/2018\/sep\/money-in-the-australian-economy\.html$/],
+  ['www.aeaweb.org',/^\/conference\/2010\/retrieve\.php$/],
   ['arxiv.org',/^\/(?:abs|html|pdf)\/(?:\d{4}\.\d{4,5}|[a-z.-]+\/\d{7})(?:v\d+)?(?:\.pdf)?\/?$/i]
 ];
 const paths=new Map(sources);
@@ -321,6 +323,8 @@ export function reportURL(raw) {
   if(u.hostname==='europepmc.org') {
     if(u.search!=='?pdf=render') return '';
     return 'https://europepmc.org/api/getPdf?pmcid='+u.pathname.split('/')[2];
+  } else if(u.hostname==='www.aeaweb.org') {
+    if(u.search!=='?pdfid=460') return '';
   } else if(u.hostname==='www.wicourts.gov') {
     if(u.search!=='?content=pdf&seqNo=171690') return '';
   } else if(u.hostname==='trialsearch.who.int') {
@@ -555,7 +559,7 @@ async function inspect(url,request,required) {
     'https://smw.ch/index.php/smw/article/download/','https://njl-admin.nihr.ac.uk/document/download/',
     'https://edepot.wur.nl/','https://open.uct.ac.za/server/api/core/bitstreams/',
     'https://he02.tci-thaijo.org/index.php/sirirajmedj/article/download/',
-    'https://jyx.jyu.fi/bitstreams/',
+    'https://jyx.jyu.fi/bitstreams/','https://www.aeaweb.org/conference/2010/retrieve.php?',
     ...Array.from(universityPapers.keys(),host=>`https://${host}/cgi/viewcontent.cgi?`),
     'https://www.sahumanities.org/index.php/sah/article/download/'].some(prefix=>url.startsWith(prefix));
   const xls=url.startsWith('https://www.mhlw.go.jp/')&&url.endsWith('.xls');

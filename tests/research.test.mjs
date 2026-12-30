@@ -695,6 +695,9 @@ test('field reports, journal and university copies use document paths and requir
     'https://www.judiciary.uk/wp-content/uploads/2022/07/bates-v-post-office-judgment-1.pdf',
     'https://www.postofficehorizoninquiry.org.uk/sites/default/files/2025-07/Post%20Office%20Horizon%20IT%20Inquiry%20Final%20Report%20Volume%201_0.pdf',
     'https://www.ombudsman.gov.au/__data/assets/pdf_file/0022/43528/Report-Centrelinks-automated-debt-raising-and-recovery-system-April-2017.pdf',
+    'https://www.aeaweb.org/conference/2010/retrieve.php?pdfid=460',
+    'https://economics.mit.edu/sites/default/files/publications/spandana_Mar14_final.pdf',
+    'https://www.srf.or.jp/wordpress/wp-content/uploads/2026/06/report2025_01.pdf',
     'https://pure.bond.edu.au/ws/files/149049346/AM_Corrigendum_Supports_Therapeutic_Contribution_of_Acupoint_Tapping.pdf',
     'https://jyx.jyu.fi/bitstreams/dcaa73a4-311c-4190-8849-fad1e1187362/download',
     'https://pearl.plymouth.ac.uk/cgi/viewcontent.cgi?article=1169&context=gees-research',
@@ -711,6 +714,8 @@ test('field reports, journal and university copies use document paths and requir
   assert.equal(reportURL(europe+'?pdf=render#page=3'),'https://europepmc.org/api/getPdf?pmcid=PMC5502906');
   for(const url of [europe,europe+'?pdf=render&ref=a',europe+'?pdf=1',europe+'?pdf=render&pdf=render'])
     assert.equal(reportURL(url),'');
+  for(const suffix of ['','?pdfid=1','?pdfid=460&next=1'])
+    assert.equal(reportURL('https://www.aeaweb.org/conference/2010/retrieve.php'+suffix),'');
   const ssrn='https://papers.ssrn.com/sol3/papers.cfm';
   const plos='https://journals.plos.org/plosone/article';
   const comment='/comment?id=10.1371/annotation/9dafbd6f-91ab-4479-ae56-27e983d6e077';
@@ -739,6 +744,7 @@ test('field reports, journal and university copies use document paths and requir
     'https://www.judgments.fedcourt.gov.au/judgments/Judgments/fca/single/2026/2026fca1029',
     'https://stat.ethz.ch/R-manual/R-devel/library/stats/html/fisher.test.html',
     'https://stat.ethz.ch/R-manual/R-devel/library/stats/html/p.adjust.html',
+    'https://www.rba.gov.au/publications/bulletin/2018/sep/money-in-the-australian-economy.html',
     'https://animaldiversity.org/accounts/Salamandra_salamandra/',
     'https://medlineplus.gov/ency/article/002404.htm',
     'https://publications.gc.ca/site/eng/9.610673/publication.html',
