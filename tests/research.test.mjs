@@ -1537,6 +1537,9 @@ test('archived scans check the cited PDF inventory and ignore mirror and traffic
   const first='https://archive.org/download/book_1864/paper.pdf';
   const next='https://archive.org/download/book_1864/other.pdf';
   const lookup='https://archive.org/metadata/book_1864';
+  const voyage='https://archive.org/details/india.history.resource.86166/page/n265/mode/1up';
+  assert.equal(reportURL(voyage),'https://archive.org/metadata/india.history.resource.86166');
+  assert.ok(!reportURL(voyage.replace('86166','86166.evil')));
   for(const ref of [page,first,next]) assert.equal(reportURL(ref+'#page=7'),lookup);
   let calls=0;
   const listing={metadata:{identifier:'book_1864',title:'Book',date:'1864'},
