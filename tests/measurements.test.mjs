@@ -38,6 +38,46 @@ test('measurements retain source precision and record missing observations expli
   assert.throws(()=>parse(input+'\n'+input.replace('A & B','別の表')),/重複/);
 });
 
+test('explicit non-detections remain distinct from zero and blank throughout the comparison',()=>{
+  const nd=input.replace('0.048','n.d.').replace('0.070','-');
+  const t=parse(nd).measurements[0];
+  assert.deepEqual(t.rows[1].notation,[null,null,'n.d.']);
+  assert.equal(t.rows[1].values[2],null);
+  assert(!t.rows[2].notation);
+  const view=plot.compare(t,'3.2');
+  assert.deepEqual(view.bars.map(b=>b.label),['値なし','n.d.','値なし']);
+  assert.equal(view.marker,null);
+  assert(view.bars.every(b=>b.ratio==='—'&&b.width===0));
+  assert.match(view.warning,/n\.d\./);
+  assert.throws(()=>parse(nd.replace('n.d.','trace')),/測定表/);
+  assert.throws(()=>parse('- 測定表: nd｜濃度｜ppm｜なし｜試料｜朝=n.d.／夕=n.d.｜表1。[1]'),/測定表/);
+});
+
+test('inconsistent source ranges are checked, retained with an explicit flag, and excluded from the chart',()=>{
+  const line='- 測定表: summary｜発生量｜µg｜なし｜銘柄1／銘柄2｜平均=3.2,2／最小=1.1,0／最大=2.1,3｜表のとおり。[1]';
+  assert.throws(()=>parse(line),/銘柄1.*平均が最大/);
+  assert.throws(()=>parse(line.replace('3.2','1.09')),/平均が最小/);
+  assert.throws(()=>parse(line.replace('1.1','2.2')),/最小が最大/);
+  assert.throws(()=>parse(line.replace('3.2','2.100000001')),/平均が最大/);
+  const flagged=line.replace('銘柄1','!銘柄1');
+  assert.throws(()=>parse(flagged.replace('3.2','2.1')),/矛盾がない/);
+  const t=parse(flagged).measurements[0];
+  assert.deepEqual(t.columns,['銘柄1','銘柄2']);
+  assert.deepEqual(t.rangeIssues,['平均が最大を上回る',null]);
+  const a=plot.compare(t,'1.3'),b=plot.compare(t,'2.1');
+  assert.equal(a.max,3);
+  assert.equal(a.marker,null);
+  assert.equal(a.bars[0].label,'3.2');
+  assert(a.bars.every(c=>c.hide&&c.ratio==='—'));
+  assert.equal(b.bars[2].ratio,'1.50倍');
+  assert(!b.bars[2].hide);
+  assert.equal(b.warning,'');
+  const article={slug:'one',evidence:{measurements:[t]}};
+  const html=measureData(resolve('.'),[article]).panels.get('one');
+  assert(html.includes('銘柄1は平均が最大を上回る'));
+  assert(html.includes('<td>3.2</td>'));
+});
+
 test('shared measurement links only select existing columns and references',()=>{
   const initial=plot.compare(table);
   assert.equal(initial.query,'1.0');
@@ -47,6 +87,12 @@ test('shared measurement links only select existing columns and references',()=>
   assert.equal(selected.bars[1].ratio,'27.91倍');
   assert.equal(selected.bars[2].width,100);
   assert.equal(selected.bars[1].width,initial.bars[1].width);
+  const local=plot.compare(table,'3.2-local');
+  assert.equal(local.query,'3.2-local');
+  assert.equal(local.bars[2].width,100);
+  assert.equal(local.bars[2].ratio,plot.compare(table,'3.2').bars[2].ratio);
+  assert.match(local.scale,/0\.070 g\/km/);
+  assert.equal(plot.compare(table,'13.1-local').local,false);
   for(const [query,expected] of [['2.3',/0では割れない/],['3.1',/記載がない/]]){
     const result=plot.compare(table,query);
     assert.match(result.warning,expected);

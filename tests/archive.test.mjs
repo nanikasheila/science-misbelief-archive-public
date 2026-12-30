@@ -507,7 +507,7 @@ test('source tables are traceable in HTML, JSON and CSV and stale formulas are d
   const table='- 判定表: 観測A｜件｜高／低｜あり／なし｜10,4,2,15｜31｜図2の件数。[1]';
   const groups='- 群別表: 観測B｜人｜あり／なし｜甲=3,0／乙=0,2／丙=0,1｜3,3｜表1の内訳。[1][2]';
   const selection='- 選定表: people｜観測C｜人｜依頼=60／面接=32／適格=24｜回答=3/1-8／面接の割合=2/1｜図3の人数。[1]';
-  const values='- 測定表: trial｜測定値｜g/km｜比較=0.043｜車両1／車両2｜コース1=0.614,0.344／コース2=-,0.070｜表4の値。[1]';
+  const values='- 測定表: trial｜測定値｜g/km｜比較=0.043｜車両1／車両2｜コース1=0.614,0.344／コース2=-,0.070／コース3=n.d.,0｜表4の値。[1]';
   const first=[record('alpha').trimEnd(),table,groups,selection,values,''].join('\n');
   write(root,'cases/alpha.md',first);
   write(root,'cases/beta.md',record('beta'));
@@ -534,6 +534,8 @@ test('source tables are traceable in HTML, JSON and CSV and stale formulas are d
   const csv=read(root,'_site/data/measurements.csv');
   assert(csv.includes('"alpha","measure-trial","測定値","g/km","2","コース2","1","車両1","","false","比較","0.043","表4の値。","1"'));
   assert(csv.includes('"車両2","0.070","true"'));
+  assert(csv.includes('"車両1","","false","比較","0.043","表4の値。","1","n.d."'));
+  assert(csv.includes('"車両2","0","true"'));
   assert(read(root,'_site/data/selections.csv').includes('"alpha","selection-people","観測C","人","3","適格","24","8","図3の人数。","1"'));
   assert(read(root,'_site/data/shares.csv').includes('"alpha","selection-people","観測C","人","1","回答","3","1","8","24","52","0.46153846153846156"'));
   assert(read(root,'_site/data/groups.csv').includes('"alpha","groups-1","観測B","人","あり","なし","甲","3","0","3","3","3","0.1","0.3","false","false","表1の内訳。","1 2"'));

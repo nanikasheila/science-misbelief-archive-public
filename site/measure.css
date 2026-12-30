@@ -3,7 +3,13 @@
   padding:clamp(.8rem,3vw,1.5rem); border-radius:.85rem; background:white; color:var(--ink);
   font:normal .94rem/1.7 system-ui,sans-serif; font-variant-numeric:tabular-nums;
 }
-.ms-card h3 { font-size:1.08rem; line-height:1.6; margin:0 0 .8rem }
+.ms-card h3 { font-size:1.08rem; line-height:1.6; margin:0 0 .8rem; text-wrap:balance }
+.ms-size {
+  display:flex; gap:.55rem; align-items:center; font-size:.87rem; font-weight:500;
+  min-height:44px; margin-top:.4rem; cursor:pointer; line-height:1.5
+}
+.ms-size input { width:1.1rem; height:1.1rem; margin:0; flex:none; accent-color:#156b64 }
+.ms-card:has(.ms-size:not([hidden])) .ms-head { margin-top:.35rem }
 .ms-card p { margin:.75rem 0; font:inherit }
 .ms-controls,.ms-head { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.65rem }
 .ms-controls label { display:block; min-width:0; font-size:.9rem; font-weight:600 }
@@ -17,7 +23,7 @@
 .ms-head div:last-child { background:#fff0dd; color:#75410d }
 .ms-head span { font-size:.82rem }
 .ms-head strong { display:block; overflow-wrap:anywhere; font-size:1rem }
-.ms-card .ms-warning { margin:.4rem 0; font-weight:600; color:#8d330d }
+.ms-card .ms-warning,.ms-card .ms-caution { margin:.4rem 0; font-weight:600; color:#8d330d }
 .ms-warning:empty { display:none }
 .ms-bars { margin:0 0 .5rem }
 .ms-line { display:grid; grid-template-columns:28% 1fr; gap:.6rem; align-items:center;

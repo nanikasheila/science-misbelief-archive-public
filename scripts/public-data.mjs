@@ -113,10 +113,10 @@ export function exportData(data) {
       g.below05,g.correctedBelow05,r.note,ids(r.sources)]))??[])));
   files.set('data/measurements.csv',csv(
     ['slug','anchor','title','unit','row','rowLabel','column','columnLabel','value','reported',
-      'benchmark','benchmarkValue','note','sourceNumbers'],
+      'benchmark','benchmarkValue','note','sourceNumbers','notation','rangeIssue'],
     a.flatMap(c=>c.evidence?.measurements?.flatMap(t=>t.rows.flatMap((r,i)=>r.values.map((v,j)=>
       [c.slug,t.anchor,t.title,t.unit,i+1,r.name,j+1,t.columns[j],v,v!==null,
-        t.benchmark?.name,t.benchmark?.value,t.note,ids(t.sources)])))??[])));
+        t.benchmark?.name,t.benchmark?.value,t.note,ids(t.sources),r.notation?.[j],t.rangeIssues?.[j]])))??[])));
   files.set('data/selections.csv',csv(
     ['slug','anchor','title','unit','stage','name','count','drop','note','sourceNumbers'],
     a.flatMap(c=>c.evidence?.selections?.flatMap(r=>r.stages.map((s,i)=>[c.slug,r.anchor,r.title,r.unit,
