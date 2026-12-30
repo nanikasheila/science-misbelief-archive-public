@@ -307,6 +307,7 @@ const sources=[
   ['upload.wikimedia.org',/^\/wikiversity\/en\/1\/13\/The_Himalayan_fossil_hoax\.pdf$/],
   ['www.penn.museum',/^\/(?:about\/statements-and-policies\/morton-cranial-collection|documents\/MortonCommitteeReport\.pdf)$/],
   ['www.marxists.org',/^\/reference\/archive\/lysenko\/works\/1940s\/report\.htm$/],
+  ['nhess.copernicus.org',/^\/articles\/(?:13\/91\/2013\/nhess-13-91-2013|15\/1061\/2015\/nhess-15-1061-2015)\.pdf$/],
   ['arxiv.org',/^\/(?:abs|html|pdf)\/(?:\d{4}\.\d{4,5}|[a-z.-]+\/\d{7})(?:v\d+)?(?:\.pdf)?\/?$/i]
 ];
 const paths=new Map(sources);

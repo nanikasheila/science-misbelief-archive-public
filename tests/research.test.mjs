@@ -706,6 +706,8 @@ test('field reports, journal and university copies use document paths and requir
     'https://palaeontologicalsociety.in/vol58_14/11.pdf',
     'https://upload.wikimedia.org/wikiversity/en/1/13/The_Himalayan_fossil_hoax.pdf',
     'https://www.penn.museum/documents/MortonCommitteeReport.pdf',
+    'https://nhess.copernicus.org/articles/13/91/2013/nhess-13-91-2013.pdf',
+    'https://nhess.copernicus.org/articles/15/1061/2015/nhess-15-1061-2015.pdf',
     'https://pure.bond.edu.au/ws/files/149049346/AM_Corrigendum_Supports_Therapeutic_Contribution_of_Acupoint_Tapping.pdf',
     'https://jyx.jyu.fi/bitstreams/dcaa73a4-311c-4190-8849-fad1e1187362/download',
     'https://pearl.plymouth.ac.uk/cgi/viewcontent.cgi?article=1169&context=gees-research',
