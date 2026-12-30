@@ -360,7 +360,7 @@ const sources=[
   ['comptes-rendus.academie-sciences.fr',/^\/biologies\/item\/10\.1016\/j\.crvi\.2006\.03\.002\.pdf$/],
   ['www.ema.europa.eu',/^\/en\/documents\/product-information\/herceptin-epar-product-information_en\.pdf$/],
   ['roderic.uv.es',/^\/items\/[\da-f]{8}(?:-[\da-f]{4}){3}-[\da-f]{12}$/],
-  ['authors.library.caltech.edu',/^\/records\/[a-z0-9]{5}-[a-z0-9]{5}(?:\/files\/(?:jgr[cd]\d+|Patterson_CC_1964)\.pdf)?$/],
+  ['authors.library.caltech.edu',/^\/records\/[a-z0-9]{5}-[a-z0-9]{5}(?:\/files\/(?:jgr[cd]\d+|Patterson_CC_1964|ANDpr33b)\.pdf)?$/],
   ['www.bco-dmo.org',/^\/dataset\/[1-9]\d{5,6}\/description$/],
   ['www.musictherapy.org.nz',/^\/journal\/2021-2\/$/],
   ['www.noaa.gov',/^\/news-release\/noaa-and-partners-find-smaller-than-anticipated-hypoxic-zone-in-gulf-of-america$/],

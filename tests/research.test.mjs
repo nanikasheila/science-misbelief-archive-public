@@ -985,6 +985,9 @@ test('Figshare table metadata must match the registered extension and MIME type'
 });
 test('CaltechAUTHORS checks the cited public PDF record and never requests temporary storage',async()=>{
   const url='https://authors.library.caltech.edu/records/mgsba-68448/files/jgrd766.pdf';
+  const anderson='https://authors.library.caltech.edu/records/3cqmp-9q965/files/ANDpr33b.pdf';
+  assert.equal(reportURL(anderson),anderson.replace('/records/','/api/records/'));
+  assert.equal(reportURL(anderson.replace('ANDpr33b','ANDpr34z')),'');
   const endpoint=url.replace('/records/','/api/records/');
   const item={key:'jgrd766.pdf',status:'completed',mimetype:'application/pdf',access:{hidden:false},
     links:{self:endpoint},size:925004,checksum:'md5:'+'a'.repeat(32)};
