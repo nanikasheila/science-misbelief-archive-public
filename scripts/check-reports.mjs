@@ -377,6 +377,9 @@ const sources=[
   ['lambda.gsfc.nasa.gov',/^\/(?:product\/cobe\/firas_monopole_spect\.html|data\/cobe\/firas\/monopole_spec\/firas_monopole_spec_v1\.txt)$/],
   ['news.nd.edu',/^\/news\/plastic-containers-can-contain-pfas-and-its-getting-into-food\/$/],
   ['www.ca5.uscourts.gov',/^\/opinions\/pub\/23\/23-60620-CV0\.pdf$/],
+  ['www.ntvg.nl',/^\/artikelen\/onterechte-diagnose-lithiumintoxicatie-door-gebruik-van-bloedafnamebuizen-met-lithium$/],
+  ['www.labcorp.com',/^\/tests\/007708\/lithium$/],
+  ['ltd.aruplab.com',/^\/Tests\/Pub\/0090005$/],
   ['arxiv.org',/^\/(?:abs|html|pdf)\/(?:\d{4}\.\d{4,5}|[a-z.-]+\/\d{7})(?:v\d+)?(?:\.pdf)?\/?$/i]
 ];
 const paths=new Map(sources);
