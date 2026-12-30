@@ -281,6 +281,10 @@ const sources=[
   ['ejm.copernicus.org',/^\/articles\/36\/123\/2024\/ejm-36-123-2024\.pdf$/],
   ['animaldiversity.org',/^\/accounts\/Salamandra_salamandra\/$/],
   ['medlineplus.gov',/^\/ency\/article\/002404\.htm$/],
+  ['www.propublica.org',/^\/article\/(?:how-we-analyzed-the-compas-recidivism-algorithm|technical-response-to-northpointe)$/],
+  ['www.wicourts.gov',/^\/sc\/opinion\/DisplayDocument\.pdf$/],
+  ['www.uscourts.gov',/^\/sites\/default\/files\/80_2_6_0\.pdf$/],
+  ['www.inchem.org',/^\/documents\/ehc\/ehc\/ehc195\.htm$/],
   ['arxiv.org',/^\/(?:abs|html|pdf)\/(?:\d{4}\.\d{4,5}|[a-z.-]+\/\d{7})(?:v\d+)?(?:\.pdf)?\/?$/i]
 ];
 const paths=new Map(sources);
@@ -309,6 +313,8 @@ export function reportURL(raw) {
   if(u.hostname==='europepmc.org') {
     if(u.search!=='?pdf=render') return '';
     return 'https://europepmc.org/api/getPdf?pmcid='+u.pathname.split('/')[2];
+  } else if(u.hostname==='www.wicourts.gov') {
+    if(u.search!=='?content=pdf&seqNo=171690') return '';
   } else if(u.hostname==='trialsearch.who.int') {
     if(!/^\?TrialID=(?:IRCT\d{14}N[1-9]\d{0,3}|KCT\d{7}|ISRCTN\d{8}|NCT\d{8})$/.test(u.search)) return '';
   } else if(u.hostname==='cris.nih.go.kr') {

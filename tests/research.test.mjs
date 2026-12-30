@@ -627,6 +627,8 @@ test('field reports, journal and university copies use document paths and requir
     'https://faculty.washington.edu/agg/pdf/Gwald_Spang_Pratk_Esk_PsychSci_1991.OCR.pdf',
     'https://articles.adsabs.harvard.edu/pdf/1973LPSC....4.1559E',
     'https://ejm.copernicus.org/articles/36/123/2024/ejm-36-123-2024.pdf',
+    'https://www.wicourts.gov/sc/opinion/DisplayDocument.pdf?content=pdf&seqNo=171690',
+    'https://www.uscourts.gov/sites/default/files/80_2_6_0.pdf',
     'https://pure.bond.edu.au/ws/files/149049346/AM_Corrigendum_Supports_Therapeutic_Contribution_of_Acupoint_Tapping.pdf',
     'https://jyx.jyu.fi/bitstreams/dcaa73a4-311c-4190-8849-fad1e1187362/download',
     'https://pearl.plymouth.ac.uk/cgi/viewcontent.cgi?article=1169&context=gees-research',
@@ -652,6 +654,8 @@ test('field reports, journal and university copies use document paths and requir
     assert.equal(reportURL(plos+suffix),'');
   for(const suffix of ['','?abstract_id=0','?id=1234','?abstract_id=5711653&v=1','?abstract_id=abc'])
     assert.equal(reportURL(ssrn+suffix),'');
+  for(const query of ['','?content=pdf&seqNo=123456','?content=pdf&seqNo=171690&extra=yes'])
+    assert.equal(reportURL('https://www.wicourts.gov/sc/opinion/DisplayDocument.pdf'+query),'');
   for(const url of [...docs,index,'https://www.env.go.jp/kijun/oto2.html',
     'https://openresearch-repository.anu.edu.au/items/609ab83e-4564-46cb-948c-2d52d2233ba0',
     'https://food.ec.europa.eu/plants/pesticides/approval-active-substances-safeners-and-synergists/renewal-approval/neonicotinoids_en',
@@ -660,6 +664,9 @@ test('field reports, journal and university copies use document paths and requir
     ssrn+'?abstract_id=5711653',
     plos+id,plos+comment,plos+'/file'+id+'&type=printable',
     'https://www.gla.ac.uk/news/archiveofnews/2024/june/headline_1086643_en.html',
+    'https://www.propublica.org/article/how-we-analyzed-the-compas-recidivism-algorithm',
+    'https://www.propublica.org/article/technical-response-to-northpointe',
+    'https://www.inchem.org/documents/ehc/ehc/ehc195.htm',
     'https://animaldiversity.org/accounts/Salamandra_salamandra/',
     'https://medlineplus.gov/ency/article/002404.htm',
     'https://publications.gc.ca/site/eng/9.610673/publication.html',
