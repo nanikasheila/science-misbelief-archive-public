@@ -96,6 +96,58 @@ function matrixTable(row,index) {
   </details>`;
 }
 
+function displayP(p) {
+  if(p===1) return '1';
+  if(p>0.99995) return '&gt;0.9999';
+  if(p<0.0001) return '&lt;0.0001';
+  if(p<0.05&&p>=0.04995) return '&lt;0.05';
+  return p.toFixed(4);
+}
+
+function groupsTable(r,index) {
+  const id='groups-'+(index+1),tests=r.groups.length;
+  const hits=r.groups.filter(g=>g.below05).length;
+  const kept=r.groups.filter(g=>g.correctedBelow05).length;
+  const row=(name,n,d)=>`<div><dt>${esc(name)}</dt><dd>${num(n)} / ${num(d)}${esc(r.unit)} <b>${ratioText(n,d)}</b>
+    <meter aria-hidden="true" max="${d}" value="${n}"></meter></dd></div>`;
+  return `<details class="groups" id="${id}" tabindex="-1"${index===0?' open':''}>
+    <summary><strong>${esc(r.title)}</strong><span>${tests}通りで p &lt; 0.05　<b>補正前 ${hits}件 → 補正後 ${kept}件</b></span></summary>
+    <div class="groups-body">
+      <div class="group-select" hidden>
+        <label>比べる群 <select>${r.groups.map((g,j)=>`<option value="${j+1}">${esc(g.name)}</option>`).join('')}</select></label>
+        <div role="status" aria-atomic="true">${r.groups.map((g,j)=>{
+          const size=g.first+g.second;
+          return `<div data-group="${j+1}" hidden>
+            <div class="group-caption">「${esc(r.outcomes[0])}」の割合</div>
+            <dl>${row(g.name,g.first,size)}${row('残りの群の合計',r.first-g.first,r.total-size)}</dl>
+            <div class="group-p">p値　${displayP(g.p)} <span>→ ${tests}通りで補正</span> ${displayP(g.bonferroni)}</div>
+          </div>`;
+        }).join('')}</div>
+      </div>
+      <table>
+        <caption>全${num(r.total)}${esc(r.unit)}。各群を、それ以外の全体と比較</caption>
+        <thead><tr><th scope="col">群</th>${r.outcomes.map(label=>`<th scope="col">${esc(label)}</th>`).join('')}
+          <th scope="col">補正前<br>のp値</th><th scope="col">補正後<br>のp値</th></tr></thead>
+        <tbody>${r.groups.map((g,j)=>`<tr data-group-row="${j+1}"><th scope="row">${esc(g.name)}</th>
+          <td>${g.first}</td><td>${g.second}</td><td>${displayP(g.p)}</td><td>${displayP(g.bonferroni)}</td></tr>`).join('')}</tbody>
+        <tfoot><tr><th scope="row">合計</th><td>${r.first}</td><td>${r.second}</td><td colspan="2">${tests}通り</td></tr></tfoot>
+      </table>
+      <div class="groups-note">${esc(r.note)}${cite(r.sources)}</div>
+    </div>
+  </details>`;
+}
+
+export function groupPanel(c) {
+  const list=c.evidence?.groupTables;
+  if(!list) return '';
+  return `<section class="group-panel" aria-labelledby="many-tests">
+    <h2 id="many-tests">何通りも比べたら</h2>
+    <p>比較する回数が多いほど、偶然でも差が目に留まる機会が増えます。ここでは原表の件数を使い、当サイトで各群と残りの群を比べ直しました。</p>
+    ${list.map(groupsTable).join('')}
+    <p class="groups-method">表ごとに、両側のフィッシャーの正確確率検定で得たp値を比較回数で補正しました。p値が小さくても、差の原因や実用上の大きさは分かりません。<a href="../data.html#group-tables">計算方法とCSVを見る →</a></p>
+  </section>`;
+}
+
 export function matrixPanel(c) {
   const rows=c.evidence?.matrices;
   if(!rows) return '';
@@ -175,6 +227,17 @@ function issuesIndex(items) {
       return `<div><dt>${label} <span>${n}</span></dt><dd>${esc(desc)}</dd></div>`;
     }).join('')}</dl>
     <p><code>issues.csv</code> は現在の評価と争点にそれぞれの出典番号を添えています。JSONでは <code>evidence.assessment</code> と <code>evidence.issue</code> に対応します。</p>`;
+}
+
+function groupIndex(articles) {
+  const list=articles.filter(a=>a.evidence?.groupTables);
+  if(!list.length) return '';
+  return `<h2 id="group-tables">群ごとの件数で多重比較を試す</h2>
+    <p>一つの群と残りの群を比べる操作を、全ての群について繰り返します。表ごとに試す回数が変わります。原著の結論とは区別した当サイトの試算です。</p>
+    <ul>${list.map(a=>`<li><a href="${esc(a.url)}#many-tests">${esc(a.title)}</a>（${a.evidence.groupTables.length}表）</li>`).join('')}</ul>
+    <p>各群と残りの群で割合が等しいと仮定して、人数の合計と各列の合計を固定します。観測した組み合わせと同じか、それより起こりにくい組み合わせの確率を合計したのが、両側のフィッシャーの正確確率検定のp値です。</p>
+    <p>ボンフェローニ補正では各p値にその表の群数を掛け、1を上限とします。0.05を下回るかの判定には丸める前の値を使います。別の時点や調査項目を選ぶ機会までは補正していません。</p>
+    <p><a href="data/groups.csv" download>群ごとの試算をCSVで取得</a>。JSONの <code>evidence.groupTables</code> と同じ原表の件数、補正前（p）と補正後（bonferroni）の値、出典番号を収録しました。最初の出典が原表です。</p>`;
 }
 
 function matrixIndex(articles) {
@@ -266,6 +329,7 @@ export function dataPage(data) {
     name=>pairExample(data.readingPairs?.find(p=>p.type===name)))}
   ${evidenceIndex(confirmed)}
   ${matrixIndex(confirmed)}
+  ${groupIndex(confirmed)}
   <h2 id="sources">出典の確認範囲</h2>
   <p>全記事の出典 ${refs.length.toLocaleString('ja-JP')} 項目を、読んだ資料と範囲で区別しています。同じ資料の再掲も数えています。資料の区分や数だけで結論の確かさや出典間の独立性は判断できません。<a href="explore.html?view=sources">確認範囲ごとに出典を読む</a></p>
   ${dictionary('scope',definitions.scopes,name=>refs.filter(r=>r.scope===name).length)}
@@ -282,6 +346,7 @@ export function dataPage(data) {
   </article><aside class="toc" aria-label="このページの目次"><details open><summary>このページの目次</summary>
     <a href="#download">ダウンロード</a><a href="#outcomes">類型の定義</a>${confirmed.some(a=>a.evidence)?'<a href="#evidence">判断の変化と照合</a>':''}
     ${confirmed.some(a=>a.evidence?.matrices)?'<a href="#matrices">判定の内訳と分母</a>':''}
+    ${confirmed.some(a=>a.evidence?.groupTables)?'<a href="#group-tables">多重比較の試算</a>':''}
     ${confirmed.some(a=>a.evidence?.issue)?'<a href="#issues">未決着の争点</a>':''}${confirmed.some(a=>a.evidence?.findings)?'<a href="#findings">研究不正と故意</a>':''}<a href="#sources">出典の確認範囲</a>${papers.length?'<a href="#publications">論文別の確認記録</a>':''}<a href="#comparison">年表・年差・地域</a><a href="#reviews">再評価履歴</a><a href="#reuse">利用について</a>
   </details></aside></div></main>`;
 }

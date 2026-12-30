@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {rates,fraction} from '../scripts/matrices.mjs';
-import {matrixPanel} from '../scripts/annotations.mjs';
+import {matrixPanel,groupPanel} from '../scripts/annotations.mjs';
 import {parseEvidence} from '../scripts/evidence.mjs';
 
 const input='- 判定表: A & B｜件｜高／低｜該当／非該当｜10,4,2,15｜31｜図2の件数。[1]';
@@ -35,4 +35,40 @@ test('matrix input requires labelled counts, nonempty margins and source evidenc
   assert.throws(()=>parse(input+'\n'+input),/重複/);
   const perfect=parse(input.replace('10,4,2,15','10,0,0,21'));
   assert(matrixPanel({evidence:perfect}).includes('100%'));
+});
+
+const group='- 群別表: A & B｜人｜あり／なし｜甲=3,0／乙=0,2／丙=0,1｜3,3｜表1の内訳。[1][2]';
+test('exact tests include equally likely tables and use a separate correction for each outcome',()=>{
+  const example=group.replace('A & B','術後').replace('3,0／乙=0,2／丙=0,1｜3,3','42,8／乙=56,0／丙=185,10／丁=185,23｜468,41');
+  const evidence=parse([input.replace('A & B','観測'),group,example].join('\n'));
+  const [a,b]=evidence.groupTables;
+  assert.deepEqual(a.sources,[1,2]);
+  assert.equal(a.groups[0].p,2/20);
+  assert.equal(a.groups[0].bonferroni,6/20);
+  assert.equal(a.groups[2].bonferroni,1);
+  assert.equal(b.total,509);
+  assert(Math.abs(b.groups[1].p-0.015454999236471723)<1e-14);
+  assert(Math.abs(b.groups[0].bonferroni-4*0.04875837756710381)<1e-14);
+  assert(b.groups[1].below05&&!b.groups[1].correctedBelow05);
+  const panel=groupPanel({evidence});
+  assert(panel.includes('A &amp; B')&&panel.includes('id="groups-2"')&&panel.includes('href="#source-2"'));
+  assert.equal(groupPanel({evidence:{}}),'');
+  const testFirst=(yes,no)=>parse(group.replace('3,0／乙=0,2／丙=0,1｜3,3',
+    `${yes},0／乙=0,1／丙=0,${no-1}｜${yes},${no}`)).groupTables[0].groups[0];
+  assert.equal(testFirst(1,19).p,0.05);
+  assert(!testFirst(1,19).below05);
+  assert(!testFirst(1,59).correctedBelow05);
+  assert(testFirst(1,60).correctedBelow05);
+  assert(testFirst(500,500).p>0);
+});
+test('group totals, labels, order and the source for the counts are checked',()=>{
+  for(const [orig,sub] of [['3,3','3,4'],['3,3','6'],['乙','甲'],['あり','なし'],['人',''],
+      ['甲=',''],['A & B','<b>'],['0,1｜3,3','0,0｜3,2'],['0,2','1.2,2'],
+      ['／丙=0,1｜3,3','｜3,2'],['3,0／乙=0,2／丙=0,1｜3,3','1,0／乙=2,0／丙=1,0｜4,0'],
+      ['3,0／乙=0,2／丙=0,1｜3,3','998,0／乙=0,2／丙=0,1｜998,3'],
+      ['[1][2]','[2][1]'],['[1][2]',''],['[1][2]','[1][3]']])
+    assert.throws(()=>parse(group.replace(orig,sub)),/群別表/);
+  assert.throws(()=>parse(group,'要旨'),/群別表/);
+  assert.throws(()=>parse(group+'\n'+group),/重複/);
+  assert.throws(()=>parse(group+'\n'+input),/群別表/);
 });

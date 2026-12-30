@@ -2,6 +2,7 @@
 // specific sources. Neither agreement nor independence follows from a URL.
 import {citations} from './comparison.mjs';
 import {parseMatrix} from './matrices.mjs';
+import {parseGroupTable} from './group-tests.mjs';
 
 export const evidenceTitle='判断の変化（Evidence）';
 export const supportPaths={
@@ -104,17 +105,28 @@ export function parseEvidence(comparison,refs,section,fail) {
     pairs.add(pair);
     result.checks.push({relation,...entry});
   }
-  if(lines.length) {
+  if(lines[0]?.startsWith('- 判定表: ')) {
     const titles=new Set();
-    result.matrices=lines.map(line=>{
-      if(!line.startsWith('- 判定表: ')) return invalid('照合の後は判定表のみ');
-      const row=parseMatrix(line,claim,refs);
+    result.matrices=[];
+    while(lines[0]?.startsWith('- 判定表: ')) {
+      const row=parseMatrix(lines.shift(),claim,refs);
       if(!row) return invalid('判定表の見出し・単位・2種のラベル・件数・総数・説明・原表の出典');
       if(titles.has(row.title)) return invalid('判定表の見出しが重複');
       titles.add(row.title);
-      return row;
-    });
-    if(result.matrices.includes(null)) return null;
+      result.matrices.push(row);
+    }
+  }
+  if(lines.length) {
+    const titles=new Set();
+    result.groupTables=[];
+    for(const line of lines) {
+      if(!line.startsWith('- 群別表: ')) return invalid('照合の後は判定表・群別表の順');
+      const row=parseGroupTable(line,claim,refs);
+      if(!row) return invalid('群別表の見出し・単位・列・3群以上の内訳・各列の合計・説明・原表の出典');
+      if(titles.has(row.title)) return invalid('群別表の見出しが重複');
+      titles.add(row.title);
+      result.groupTables.push(row);
+    }
   }
   return result;
 }

@@ -43,6 +43,38 @@
       panel.querySelectorAll('.matrix-static').forEach(list=>list.hidden=true);
       choice.hidden=false;
     }
+    const groupBoxes=[...document.querySelectorAll('details.groups')];
+    if(groupBoxes.length) {
+      const showGroup=(name,selectedBox)=>{
+        for(const box of groupBoxes) {
+          const picker=box.querySelector('select');
+          const option=[...picker.options].find(o=>o.textContent===name);
+          if(option) picker.value=option.value;
+          for(const row of box.querySelectorAll('[data-group-row]'))
+            row.classList.toggle('group-picked',row.dataset.groupRow===picker.value);
+          for(const card of box.querySelectorAll('[data-group]'))
+            card.hidden=card.dataset.group!==picker.value;
+          box.querySelector('.group-select').hidden=false;
+        }
+        if(selectedBox) {
+          const url=new URL(location.href);
+          url.searchParams.set('group',name);
+          url.hash=selectedBox.id;
+          try { history.replaceState(null,'',url); } catch { /* local copy */ }
+        }
+      };
+      const openTable=()=>{
+        const box=groupBoxes.find(el=>'#'+el.id===location.hash);
+        if(box) box.open=true;
+      };
+      for(const box of groupBoxes) {
+        const picker=box.querySelector('select');
+        picker.addEventListener('change',()=>showGroup(picker.selectedOptions[0].textContent,box));
+      }
+      showGroup(new URLSearchParams(location.search).get('group'));
+      openTable();
+      window.addEventListener('hashchange',openTable);
+    }
     // Keep fragment links native. Direct visits and JavaScript-free readers
     // can still use the complete list of passages beside each reference.
     document.querySelector('article.prose')?.addEventListener('click',event=>{

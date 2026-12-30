@@ -63,6 +63,8 @@ export function articleLayout(c) {
       e.checks.forEach((r,i)=>add('check-'+(i+1),'check','照合・'+r.relation,line++,r.note,r.sources));
       e.matrices?.forEach((r,i)=>add('matrix-'+(i+1),'matrix','判定表・'+r.title,line++,
         r.note+'（全'+r.total+r.unit+'）',r.sources));
+      e.groupTables?.forEach((r,i)=>add('groups-'+(i+1),'groups','群別表・'+r.title,line++,
+        r.note+'（全'+r.total+r.unit+'）',r.sources));
     }
     if(d) {
       const eventLine=header.findIndex(s=>s.startsWith('- 年表:'))+1;

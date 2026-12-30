@@ -327,6 +327,49 @@ a.tag .icon { flex:none; width:.9em; height:.9em }
 
 /* The controls only appear after enhancement. The raw tables, formulas
    and all metric results remain readable with scripting disabled. */
+.group-panel { margin-bottom:2em; font-size:.96rem; line-height:1.75 }
+.groups { background:white; margin-bottom:.7em; border-radius:10px; border:1px solid var(--rule); scroll-margin:1.5rem }
+.groups[open] { border-color:#90b0ab }
+.groups:target { outline:2px solid var(--accent); outline-offset:2px }
+.groups summary { padding:.9em; color:var(--accent); cursor:pointer }
+.groups summary span { display:inline-block; margin-left:.7em; font-size:.84rem; color:var(--muted) }
+.groups summary span b { color:var(--ink); white-space:nowrap }
+.groups-body { padding:0 1em 1em }
+.group-select { padding:.8em 1em; background:#edf5f0; border-radius:8px }
+.group-select label { display:flex; align-items:center; gap:.75em; flex-wrap:wrap; font-size:.9rem; font-weight:600 }
+.group-select select { width:auto; max-width:100%; min-height:44px; border-radius:7px; background:white; color:var(--accent); padding:.4em .8em; border:1px solid #739693; font-size:1rem }
+.group-caption { font-size:.83rem; margin-top:.65em }
+.group-select dl { display:grid; grid-template-columns:1fr 1fr; gap:.5em 1.3em; margin:.25em 0 .7em }
+.group-select dt { font-weight:700 }
+.group-select dd { font-variant-numeric:tabular-nums; margin:0; font-size:.9rem }
+.group-select dd b { color:var(--accent); margin-left:.25em }
+.group-select meter { display:block; width:100%; height:.75rem; margin-top:.25em }
+.group-select meter::-webkit-meter-optimum-value { background:var(--accent) }
+.group-select meter::-moz-meter-bar { background:var(--accent) }
+.group-p { padding-top:.5em; border-top:1px solid #c0d8ce; font-size:.95rem; font-weight:650; font-variant-numeric:tabular-nums }
+.group-p span { font-size:.85rem; font-weight:400; color:var(--muted) }
+.groups table { width:100%; table-layout:fixed; font-size:.9rem; font-variant-numeric:tabular-nums; line-height:1.35; border-collapse:collapse; margin:.85em 0 }
+.groups caption { text-align:left; padding-bottom:.5em; color:var(--muted); font-size:.81rem }
+.groups th,.groups td { border-bottom:1px solid var(--rule); padding:.5em .2em; text-align:center; overflow-wrap:anywhere }
+.groups th:first-child { width:28%; text-align:left; font-weight:500 }
+.groups thead,.groups tfoot { background:#f1f4f2 }
+.groups tbody .group-picked { background:#d9eeea; color:#124c49; outline:2px solid var(--accent); outline-offset:-2px }
+.groups tbody .group-picked th { font-weight:700 }
+.groups-note,.groups-method { font-size:.87rem; color:var(--muted) }
+@media (max-width:510px) {
+  .groups-body { padding:0 .6rem .8rem }
+  .group-select { padding:.6rem }
+  .group-select dl { grid-template-columns:1fr }
+  .groups summary span { display:block; margin:.3em 0 0 }
+  .groups table { font-size:.78rem }
+  .groups th,.groups td { padding:.4em .06em }
+  .groups th:first-child { width:27% }
+  .groups th:nth-child(2),.groups th:nth-child(3) { width:13% }
+}
+@media print {
+  .group-select { display:none }
+  .groups table { break-inside:avoid }
+}
 .matrix-panel { margin-bottom:2em; font-size:.96rem; line-height:1.75 }
 .matrix-panel .matrix-choice { display:flex; align-items:center; flex-wrap:wrap; gap:.4em 1.4em; margin-bottom:.8em; color:var(--muted); font-size:.87rem }
 .matrix-choice label { display:inline-flex; align-items:center; gap:.7em; color:var(--ink); font-weight:600 }

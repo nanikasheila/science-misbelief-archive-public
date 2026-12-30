@@ -5,7 +5,7 @@ import {readTable} from './identifier-table.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {escapeHTML as esc,comparisonPanel,sourceHTML,sourceUses,dataPage,publicationPanel,evidencePanel,matrixPanel} from './annotations.mjs';
+import {escapeHTML as esc,comparisonPanel,sourceHTML,sourceUses,dataPage,publicationPanel,evidencePanel,matrixPanel,groupPanel} from './annotations.mjs';
 import {blocks,articleLayout,bySource,titleLabel,sourceTitle} from './passages.mjs';
 import {evidenceTitle,checkEvidenceLinks} from './evidence.mjs';
 import {readingPairs} from './reading-pairs.mjs';
@@ -81,9 +81,10 @@ function render(markdown,record=null) {
     const second=toc[1];
     const marker='<h2 id="'+second.id+'">';
     toc.splice(1,0,{id:'comparison',label:'比較の視点'});
+    if(record.evidence?.groupTables) toc.splice(1,0,{id:'many-tests',label:'何通りも比べたら'});
     if(record.evidence?.matrices) toc.splice(1,0,{id:'counts',label:'件数で確かめる'});
     if(record.evidence) toc.splice(1,0,{id:'evidence',label:'判断の変化'});
-    return {html:html.replace(marker,()=>evidencePanel(record,pairs,peers.get(record.slug))+matrixPanel(record)+comparisonPanel(record)+marker),toc};
+    return {html:html.replace(marker,()=>evidencePanel(record,pairs,peers.get(record.slug))+matrixPanel(record)+groupPanel(record)+comparisonPanel(record)+marker),toc};
   }
   return {html,toc};
 }
