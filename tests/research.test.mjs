@@ -737,6 +737,8 @@ test('field reports, journal and university copies use document paths and requir
     'https://www.legislation.gov.uk/ukpga/2024/14/enacted',
     'https://www.judgments.fedcourt.gov.au/judgments/Judgments/fca/single/2021/2021fca0634',
     'https://www.judgments.fedcourt.gov.au/judgments/Judgments/fca/single/2026/2026fca1029',
+    'https://stat.ethz.ch/R-manual/R-devel/library/stats/html/fisher.test.html',
+    'https://stat.ethz.ch/R-manual/R-devel/library/stats/html/p.adjust.html',
     'https://animaldiversity.org/accounts/Salamandra_salamandra/',
     'https://medlineplus.gov/ency/article/002404.htm',
     'https://publications.gc.ca/site/eng/9.610673/publication.html',
@@ -1212,6 +1214,9 @@ test('supplementary files and scans require consistent identifiers and filenames
   const journal='https://nzmj.org.nz/media/pages/journal/vol-136-no-1572/stars/3ecc6790ea-1696473280/stars.pdf';
   const archive='https://archive.org/download/101770367.nlm.nih.gov/101770367.pdf';
   assert.equal(reportURL(archive),'https://archive.org/metadata/101770367.nlm.nih.gov');
+  const historical='https://archive.org/download/60510830R.nlm.nih.gov/60510830R.pdf';
+  assert.equal(reportURL(historical),'https://archive.org/metadata/60510830R.nlm.nih.gov');
+  assert.equal(reportURL(historical.replace('830R.pdf','831R.pdf')),'');
   const scan='https://archive.org/download/jbc.bj.uj.edu.pl.NDIGSTDR047117/NDIGSTDR047117_text.pdf';
   assert.equal(reportURL(scan),'https://archive.org/metadata/jbc.bj.uj.edu.pl.NDIGSTDR047117');
   assert.equal(reportURL(scan.replace('047117_text','044351_text')),'');
