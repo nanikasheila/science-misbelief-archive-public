@@ -171,7 +171,7 @@ const sources=[
   ['www.nhm.ac.uk',/^\/discover\/(?:news\/\d{4}\/[a-z]+\/)?[a-z-]+\.html$/],
   ['www.gov.uk',/^\/(?:raib-reports\/[a-z0-9-]+\/?|government\/statistics\/measuring-tax-gaps\/3-tax-gaps-excise-including-alcohol-tobacco-and-oils|government\/publications\/([a-z0-9-]+)\/\1)$/],
   ['publications.parliament.uk',/^\/pa\/cm\d{6}\/cmselect\/cmsctech\/(\d+)\/\1\.pdf$/],
-  ['www.legislation.gov.uk',/^\/(?:(?:uksi|wsi)\/\d{4}\/\d+\/made|eur\/2013\/485\/pdfs\/eur_20130485_adopted_en\.pdf|eudr\/(\d{4})\/(\d\d)\/pdfs\/eudr_(?:\1)00\2_adopted_en\.pdf|ukpga\/Edw7\/8\/(\d\d)\/pdfs\/ukpga_190800\3_en\.pdf)$/],
+  ['www.legislation.gov.uk',/^\/(?:ukpga\/2024\/14\/enacted|(?:uksi|wsi)\/\d{4}\/\d+\/made|eur\/2013\/485\/pdfs\/eur_20130485_adopted_en\.pdf|eudr\/(\d{4})\/(\d\d)\/pdfs\/eudr_(?:\1)00\2_adopted_en\.pdf|ukpga\/Edw7\/8\/(\d\d)\/pdfs\/ukpga_190800\3_en\.pdf)$/],
   ['www.inrae.fr',/^\/actualites\/[a-z0-9-]+$/],
   ['www.cirad.fr',/^\/dans-le-monde\/nos-directions-regionales\/[a-z-]+\/actualites\/[a-z0-9-]+$/],
   ['assets.publishing.service.gov.uk',/^\/media\/[a-f0-9]{24}\/(?:R[\w-]+|COMARE_17th_Report)\.pdf$/],
@@ -287,6 +287,11 @@ const sources=[
   ['www.inchem.org',/^\/documents\/ehc\/ehc\/ehc195\.htm$/],
   ['hdl.handle.net',/^\/11250\/[1-9]\d{5,6}$/],
   ['huggingface.co',/^\/andreas122001\/roberta-academic-detector\/blob\/[a-f0-9]{40}\/README\.md$/],
+  ['www.judiciary.uk',/^\/wp-content\/uploads\/2022\/07\/bates-v-post-office-judgment-1\.pdf$/],
+  ['caselaw.nationalarchives.gov.uk',/^\/ewca\/crim\/\d{4}\/[1-9]\d{0,4}$/],
+  ['www.postofficehorizoninquiry.org.uk',/^\/sites\/default\/files\/2025-07\/Post%20Office%20Horizon%20IT%20Inquiry%20Final%20Report%20Volume%201_0\.pdf$/],
+  ['www.ombudsman.gov.au',/^\/__data\/assets\/pdf_file\/0022\/43528\/Report-Centrelinks-automated-debt-raising-and-recovery-system-April-2017\.pdf$/],
+  ['www.judgments.fedcourt.gov.au',/^\/judgments\/Judgments\/fca\/single\/(20\d\d)\/\1fca\d{4}$/],
   ['arxiv.org',/^\/(?:abs|html|pdf)\/(?:\d{4}\.\d{4,5}|[a-z.-]+\/\d{7})(?:v\d+)?(?:\.pdf)?\/?$/i]
 ];
 const paths=new Map(sources);

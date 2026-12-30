@@ -547,6 +547,15 @@ test('report checks distinguish a paper number containing 404 from a missing pag
     assert.equal(await run(title),'unexpected-content');
 });
 
+test('case law links require the correct court series and matching judgment year',()=>{
+  for (const path of [
+    'www.judgments.fedcourt.gov.au/judgments/Judgments/fca/single/2021/2026fca1029',
+    'caselaw.nationalarchives.gov.uk/ewca/crim/2021/search',
+    'www.legislation.gov.uk/ukpga/2024/14/revised',
+    'www.judiciary.uk/wp-content/uploads/2022/07/other.pdf',
+    'www.ombudsman.gov.au/__data/assets/pdf_file/0022/43528/other.pdf'
+  ]) assert.equal(reportURL('https://'+path),'');
+});
 test('additional agency checks stay on fixed report and investigation pages',async()=>{
   const pages=['www.isas.jaxa.jp/topics/002513.html','evostc.state.ak.us/status-of-restoration/lingering-oil/',
     'www.bousai.go.jp/jishin/nankai/yosoku/pdf/20130528yosoku_houkoku1.pdf',
@@ -683,6 +692,9 @@ test('field reports, journal and university copies use document paths and requir
     'https://ejm.copernicus.org/articles/36/123/2024/ejm-36-123-2024.pdf',
     'https://www.wicourts.gov/sc/opinion/DisplayDocument.pdf?content=pdf&seqNo=171690',
     'https://www.uscourts.gov/sites/default/files/80_2_6_0.pdf',
+    'https://www.judiciary.uk/wp-content/uploads/2022/07/bates-v-post-office-judgment-1.pdf',
+    'https://www.postofficehorizoninquiry.org.uk/sites/default/files/2025-07/Post%20Office%20Horizon%20IT%20Inquiry%20Final%20Report%20Volume%201_0.pdf',
+    'https://www.ombudsman.gov.au/__data/assets/pdf_file/0022/43528/Report-Centrelinks-automated-debt-raising-and-recovery-system-April-2017.pdf',
     'https://pure.bond.edu.au/ws/files/149049346/AM_Corrigendum_Supports_Therapeutic_Contribution_of_Acupoint_Tapping.pdf',
     'https://jyx.jyu.fi/bitstreams/dcaa73a4-311c-4190-8849-fad1e1187362/download',
     'https://pearl.plymouth.ac.uk/cgi/viewcontent.cgi?article=1169&context=gees-research',
@@ -721,6 +733,10 @@ test('field reports, journal and university copies use document paths and requir
     'https://www.propublica.org/article/how-we-analyzed-the-compas-recidivism-algorithm',
     'https://www.propublica.org/article/technical-response-to-northpointe',
     'https://www.inchem.org/documents/ehc/ehc/ehc195.htm',
+    'https://caselaw.nationalarchives.gov.uk/ewca/crim/2021/577',
+    'https://www.legislation.gov.uk/ukpga/2024/14/enacted',
+    'https://www.judgments.fedcourt.gov.au/judgments/Judgments/fca/single/2021/2021fca0634',
+    'https://www.judgments.fedcourt.gov.au/judgments/Judgments/fca/single/2026/2026fca1029',
     'https://animaldiversity.org/accounts/Salamandra_salamandra/',
     'https://medlineplus.gov/ency/article/002404.htm',
     'https://publications.gc.ca/site/eng/9.610673/publication.html',
