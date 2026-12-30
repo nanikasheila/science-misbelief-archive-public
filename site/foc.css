@@ -1,0 +1,39 @@
+.foc-study { margin:2rem 0; font-size:1rem }
+.foc-card { margin:1.1rem 0; padding:clamp(.72rem,3vw,1.35rem); background:white; color:var(--ink); border:1px solid #aecdc3; border-radius:14px; font:normal .93rem/1.75 system-ui,sans-serif; font-variant-numeric:tabular-nums }
+.foc-pick,.foc-readings,.foc-links,.foc-control,.foc-jumps { display:flex; align-items:center; flex-wrap:wrap; gap:.5rem .7rem }
+.foc-pick label { display:block; flex:1 1 6.4rem; min-width:0; font-weight:650 }
+.foc-pick select { display:block; margin-top:.25rem; appearance:auto; background:white; color:var(--ink); width:100%; height:2.75rem; padding:.25rem .5rem; border:1px solid #829c96; border-radius:6px; font-size:1rem }
+.foc-pick label:first-child,.foc-readings span:first-child { color:#00635b }
+.foc-pick label:last-child,.foc-readings span:last-child { color:#903d17 }
+.foc-result { margin:.8rem 0; padding:.65rem .9rem; background:#edf5f1; border-radius:9px }
+.foc-readings { font-weight:650; gap:.1rem 1.5rem }
+.foc-readings b { font-size:1.3em; white-space:nowrap }
+.foc-caption,.foc-unit { font-size:.84rem; color:var(--muted) }
+.foc-unit { text-align:right; margin:1.55rem 0 .7rem }
+.foc-axes { position:relative; margin:1.25rem .8rem 0 3rem; height:clamp(11rem,35vw,15.5rem); font-size:.8rem; color:#344f50; background:linear-gradient(to bottom,#cedad8 1px,transparent 1px) 0 0/100% 25%; border:solid #758f8b; border-width:0 0 1px 1px }
+.foc-points { overflow:visible; display:block }
+.foc-y,.foc-x { position:absolute; display:flex; justify-content:space-between; pointer-events:none }
+.foc-y { right:calc(100% + 8px); top:0; height:100%; flex-direction:column; align-items:end }
+.foc-y span,.foc-x span { line-height:0; white-space:nowrap }
+.foc-x { top:calc(100% + 15px); width:85.714286% }
+.foc-x span { width:0; display:flex; justify-content:center }
+.foc-control { flex-wrap:nowrap; gap:.55rem }
+.foc-control input { flex:1; width:0; min-width:0; height:42px; accent-color:var(--accent); cursor:pointer }
+.foc-card button { line-height:1.45; padding:.4em .8em; color:var(--accent); border-color:#a4bcb5; min-height:40px }
+.foc-control button { font-size:1.1rem; width:44px; height:44px; padding:0; justify-content:center }
+.foc-jumps { margin-top:.7rem; gap:.45rem }
+.foc-jumps button { font-size:.88rem }
+.foc-guide { margin-top:.9rem }
+.foc-details { border-block:1px solid var(--rule); padding:.55rem 0; font-size:.9rem }
+.foc-details summary { font-weight:bold; color:var(--accent); padding:.28rem 0 }
+.foc-check { margin-top:.8rem }
+.foc-table { width:100%; border-collapse:collapse; font-size:clamp(.75rem,3vw,.92rem); white-space:nowrap }
+.foc-table th,.foc-table td { padding:.3em .12em; border-bottom:1px solid var(--rule); text-align:right }
+.foc-table [aria-current] { font-weight:700; background:#e1f2e9 }
+.foc-links { margin:.85rem 0 0; font-size:.87rem }
+
+.foc-card:has(.foc-pick:not([hidden])) .foc-points { cursor:crosshair }
+@media print {
+  .foc-card [data-interactive],.foc-share { display:none!important }
+  .foc-card { break-inside:avoid }
+}

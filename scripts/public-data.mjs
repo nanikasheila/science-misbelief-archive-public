@@ -1,8 +1,6 @@
 // Only fields explicitly selected here are exported. No private working files.
 import {outcomes,scopes,topics,intervals} from './comparison.mjs';
-import {cloudSeries} from './clouds.mjs';
-import {leadSeries} from './lead.mjs';
-import {ephemeris} from './horizons.mjs';
+import {plotMetadata} from './article-plots.mjs';
 import {regions} from './geography.mjs';
 import {supportPaths,evidenceRelations,stages,intentFindings,issueKinds,differenceKinds} from './evidence.mjs';
 import {readingPairs} from './reading-pairs.mjs';
@@ -40,9 +38,6 @@ const relatedNote=(article,slug)=>{
 export function publicRecords(archive,network) {
   const articles=archive.cases.map(c=>{
     const node=network.get(c.slug);
-    const sky=ephemeris(c);
-    const observations=cloudSeries(c);
-    const profile=leadSeries(c);
     return {
       slug:c.slug,url:'cases/'+c.slug+'.html',title:c.title,status:c.meta['検証状態'],reviewed:c.meta['最終確認日'],
       era:c.meta['年代'],field:c.meta['分野'],subjects:classify(c.meta['分野']).subjects,
@@ -51,9 +46,7 @@ export function publicRecords(archive,network) {
       comparison:c.comparison,history:c.history,references:c.references,
       passages:articleLayout(c).passages.map(({anchor,kind,label,text,sources})=>({anchor,kind,label,text,sources})),
       ...(c.evidence?{evidence:c.evidence}:{}),
-      ...(sky?{ephemeris:sky}:{}),
-      ...(observations?{cloudSeries:observations}:{}),
-      ...(profile?{leadSeries:profile}:{}),
+      ...plotMetadata(c),
       ...(c.publications?{publications:c.publications}:{}),
       links:{
         editorial:node.outgoing.map(slug=>({slug,note:relatedNote(c,slug)})),

@@ -1,0 +1,49 @@
+// Each study owns its source checks, data files and panels. Register it once
+// to connect the article, data page, JSON, asset allowlist and site checks.
+import {cloudData,cloudIndex,cloudSeries} from './clouds.mjs';
+import {leadData,leadIndex,leadSeries} from './lead.mjs';
+import {skyData,skyIndex} from './sky-panel.mjs';
+import {ephemeris} from './horizons.mjs';
+import {focData,focIndex,focSeries} from './foc.mjs';
+
+export const studies=[
+  {name:'clouds',anchor:'windows',label:'雲と地震の時刻',section:'clouds',
+   field:'cloudSeries',series:cloudSeries,build:cloudData,index:cloudIndex},
+  {name:'lead',anchor:'lead',label:'深さと鉛濃度',section:'gi04',title:'白鳳丸の鉛濃度',
+   field:'leadSeries',series:leadSeries,build:leadData,index:leadIndex},
+  {name:'sky',anchor:'sky',label:'天体暦で確かめる',section:'horizons',
+   field:'ephemeris',series:ephemeris,build:skyData,index:skyIndex},
+  {name:'foc',anchor:'foc',label:'星の光の集まり方',section:'foc',
+   field:'focSeries',series:focSeries,build:focData,index:focIndex}
+];
+
+export function plotMetadata(article){
+  const metadata={};
+  for(const {series,field} of studies){
+    const record=series(article);
+    if(record) metadata[field]=record;
+  }
+  return metadata;
+}
+
+export function plotIndex(articles){
+  return studies.map(({index,section,label,title})=>({
+    section,title:title??label,html:index(articles)
+  })).filter(item=>item.html);
+}
+
+export function buildPlots(root,articles){
+  const files=new Map(),panels=new Map();
+  for(const {name,label,anchor,build} of studies){
+    const data=build(root,articles);
+    for(const [path,value] of data.files){
+      if(files.has(path)) throw Error('Duplicate plot file '+path);
+      files.set(path,value);
+    }
+    for(const [slug,html] of data.panels){
+      if(!panels.has(slug)) panels.set(slug,[]);
+      panels.get(slug).push({name,label,id:anchor,html});
+    }
+  }
+  return {files,panels};
+}

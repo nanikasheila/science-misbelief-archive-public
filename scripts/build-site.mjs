@@ -2,9 +2,7 @@ import {explorerData,explorerScript,explorerPage,exploreShortcuts} from './explo
 import explorer from '../site/compare.js';
 import {plain, graph, searchData} from './discovery.mjs';
 import {readTable} from './identifier-table.mjs';
-import {cloudData} from './clouds.mjs';
-import {leadData} from './lead.mjs';
-import {skyData} from './sky-panel.mjs';
+import {buildPlots} from './article-plots.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -24,9 +22,7 @@ import {markdownLink, readBytes, loadArchive, readInput, catalogMarkdown, nonPub
 const root = path.resolve(process.argv[2] ?? fileURLToPath(new URL('..', import.meta.url)));
 const out = path.join(root, '_site');
 const archive = loadArchive(root);
-const sky=skyData(root,archive.cases);
-const clouds=cloudData(root,archive.cases);
-const lead=leadData(root,archive.cases);
+const plots=buildPlots(root,archive.cases);
 const table = readTable(root);
 const pairs = readingPairs(archive.cases);
 checkEvidenceLinks(archive.cases,table,sourceKey);
@@ -87,17 +83,13 @@ function render(markdown,record=null) {
     const second=toc[1];
     const marker='<h2 id="'+second.id+'">';
     toc.splice(1,0,{id:'comparison',label:'比較の視点'});
-    const cloudsPanel=clouds.panels.get(record.slug);
-    if(cloudsPanel) toc.splice(1,0,{id:'windows',label:'雲と地震の時刻'});
-    const leadPanel=lead.panels.get(record.slug);
-    if(leadPanel) toc.splice(1,0,{id:'lead',label:'深さと鉛濃度'});
-    const skyPanel=sky.panels.get(record.slug);
-    if(skyPanel) toc.splice(1,0,{id:'sky',label:'天体暦で確かめる'});
+    const charts=plots.panels.get(record.slug)??[];
+    toc.splice(1,0,...charts.map(({id,label})=>({id,label})));
     if(record.evidence?.groupTables) toc.splice(1,0,{id:'many-tests',label:'何通りも比べたら'});
     if(record.evidence?.matrices) toc.splice(1,0,{id:'counts',label:'件数で確かめる'});
     if(record.evidence?.differences) toc.splice(1,0,{id:'differences',label:'資料の記載の違い'});
     if(record.evidence) toc.splice(1,0,{id:'evidence',label:'判断の変化'});
-    return {html:html.replace(marker,()=>evidencePanel(record,pairs,peers.get(record.slug))+differencePanel(record)+matrixPanel(record)+groupPanel(record)+(skyPanel??'')+(cloudsPanel??'')+(leadPanel??'')+comparisonPanel(record)+marker),toc};
+    return {html:html.replace(marker,()=>evidencePanel(record,pairs,peers.get(record.slug))+differencePanel(record)+matrixPanel(record)+groupPanel(record)+charts.map(chart=>chart.html).join('')+comparisonPanel(record)+marker),toc};
   }
   return {html,toc};
 }
@@ -215,9 +207,7 @@ outputs.set('explore.html',page('事例を比べる',explorerPage(records),'',
 outputs.set('explore-data.js',explorerScript(records,table));
 for (const name of ['compare.js','explore.js','explore.css','land.svg']) outputs.set(name,read('site/'+name));
 for (const [name,content] of exportData(records)) outputs.set(name,content);
-for (const [name,content] of clouds.files) outputs.set(name,content);
-for (const [name,content] of lead.files) outputs.set(name,content);
-for (const [name,content] of sky.files) outputs.set(name,content);
+for (const [name,content] of plots.files) outputs.set(name,content);
 function connections(c) {
   const {outgoing,incoming,suggestions}=network.get(c.slug);
   const backlinks=incoming.filter(slug=>!outgoing.includes(slug));
@@ -235,8 +225,8 @@ function connections(c) {
     section('suggestions','共通点から読む','共通点から自動で選びました。比較軸が共通する別分野の事例を優先しています。原因や結論が同じとは限りません。',suggestions);
 }
 for(const c of cases) {
-  const extras=[['sky',sky],['clouds',clouds],['lead',lead]].filter(([,data])=>data.panels.has(c.slug))
-    .map(([name])=>'<link rel="stylesheet" href="../'+name+'.css"><script src="../'+name+'.js" defer></script>').join('');
+  const extras=(plots.panels.get(c.slug)??[])
+    .map(({name})=>'<link rel="stylesheet" href="../'+name+'.css"><script src="../'+name+'.js" defer></script>').join('');
   c.html+=connections(c);
   c.html+=`<div class="subject-links"><strong>同じ分野の事例</strong><div class="tags">${c.subjects.map(s=>facetLink('subject',s)).join('')}</div></div>`;
   const toc='<aside class="toc" aria-label="記事の目次"><details open><summary>この記事の目次</summary>'+c.toc.map(h=>`<a href="#${h.id}">${esc(h.label)}</a>`).join('')+'</details></aside>';

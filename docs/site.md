@@ -27,6 +27,9 @@
 | `_site/data/mars.csv`・`moon.csv`・`saturn.csv` | NASA・JPLの地心天体暦。各記事の `ephemeris` に対象、日付、時刻、列名、出典番号とファイルへの相対パスを記録。図は `?date=2024-03-10#sky` のような日付指定に対応 |
 | `_site/data/clouds.csv` | 地震雲の記事の `cloudSeries` に対象期間、出典番号、DOI、表の列名とファイルの相対パスを記録。図は `?days=10&mag=5.5#windows` のように1〜90日と規模の下限（5.0、5.5、6.0）を指定できる |
 | `_site/data/lead.csv` | 海水の鉛の記事の `leadSeries` に出典番号、DOI、公開版、元のCSVのライセンスとハッシュ、照合数、列名とパスを記録。[元データと出典](../site/gi04/README.md)。`?station=ER-8&filter=source&depth=200&sample=ER1049#lead` のように地点、表示対象（base・source・all）、深さの上限（200・6000）、試料を指定。`table=off` は比較図の表1の点を隠す |
+| `_site/data/foc.csv` | ハッブルの `focSeries` に出典番号、手引きの版、ページ、表番号、原資料のハッシュ、計算に使う画素の尺度、半径の検算で値が異なる行の画素数を記録。[転記と計算方法](../site/foc/README.md)。`?first=F550M&second=F120M&pixels=137#foc` でフィルター2種類と画素数を指定 |
+
+記事専用の雲と地震、鉛濃度、天体暦、星像の図は [scripts/article-plots.mjs](../scripts/article-plots.mjs) の `studies` で管理する。追加するときは対象記事を判別して出典と照合する関数、CSVと図の生成関数、データページに載せる案内、見出しとリンク先、JSONの項目名を登録する。同名のCSSとJavaScriptを `site/` に置き、転記の検査と計算のテストを加える。出典番号は並べ替えに備えて原稿のURLから取得する。
 
 [比較情報と出典の記録方法](comparison.md)と `scripts/public-data.mjs` を参照。データには未検証候補も含む。記事ごとの `status` を照合する。比較情報は確認済みの記事に限る。
 

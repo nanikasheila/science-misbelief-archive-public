@@ -58,11 +58,17 @@
 2. 〔原著本文〕M. M. Litvak（1991年3月15日）、[Image Inversion Analysis of the HST OTA, Technical Final Report Phase A（PDF）](https://ntrs.nasa.gov/api/citations/19920020116/downloads/19920020116.pdf)。冒頭の要旨、第4〜5節の焦点をずらした像の解析、設計値との比較と推定の留保を確認。
 3. 〔機関解説〕NASA、[Servicing Mission 1 (SM1)](https://science.nasa.gov/mission/hubble/observatory/missions-to-hubble/servicing-mission-1/)。1993年の整備、WFPC2とCOSTARの補正方法、後の機器の変更を確認。
 4. 〔機関解説〕NASA、[Hubble Space Telescope, Optics](https://science.nasa.gov/mission/hubble/observatory/design/optics/)。主鏡の形と表面の滑らかさ、各観測機器に入る光の補正を確認。
-5. 〔原資料〕Space Telescope Science Institute（1994年5月）、[Faint Object Camera Instrument Handbook, Version 5.0（PDF）](https://ntrs.nasa.gov/api/citations/19940032288/downloads/19940032288.pdf)。第6.1節、48頁の表8、図24、第6.3節で星像の比較、光を集計する範囲とその外に残る光を確認。
+5. 〔原資料〕Space Telescope Science Institute（1994年5月）、[Faint Object Camera Instrument Handbook, Version 5.0（PDF）](https://ntrs.nasa.gov/api/citations/19940032288/downloads/19940032288.pdf)。第6.1節、48頁の表8、図24、第6.3節で星像の比較、光を集計する範囲とその外に残る光を確認。第6.12節の画素の尺度で表8の半径も再計算した。
 
 ## 留保・未確認事項（Limitations）
 
+表8の半径は原表どおりに示す。表の下にある面積からの換算式と、72頁に載る画素の尺度の中心値で再計算すると、24行のうち1画素と1,085画素の行は小数第3位までの値が合わない。中心の1画素だけの行は半径0と表記されていても光を含む。[5]
+
 支持されたのは、補助試験の縞が主鏡や基準装置の異常を示していたという判断である。どの測定にも補助装置のほうが優れるという意味ではない。星像からの推定と製造記録の小さな差についても、カメラの影響ではないかという説明は当該解析で検証されていない。[1][2]
+
+## 再評価履歴（Review History）
+
+- 2026-12-30 微光天体カメラの表8から24行×9フィルターを転記。第6.12節の画素の尺度と照合し、半径の換算値が合わない2行を特記した。[5]
 
 ## 判断の変化（Evidence）
 
@@ -73,3 +79,4 @@
 - 照合: 別の方法｜地上で保存された装置と干渉縞を測り直す方法と、焦点をずらした像から光の波面を求める方法を比較できる。[1][2]
 - 照合: 根拠の重なり｜NASAの光学系と整備の解説は同じ望遠鏡の改修を記述する。[3][4]
 - 照合: 問いの違い｜整備記録はどの機器を交換したか、観測用の手引きは補正後に星の光がどれほど中心に集まったかを示す。[3][5]
+- 記載差: radius｜数値と単位｜微光天体カメラの表8にある測定範囲の半径｜表8で1画素の行は0.000秒角、1,085画素の行は0.260秒角。[5]｜表の下の式と第6.12節の1画素当たり0.01435秒角を使うと、順に約0.008秒角と約0.267秒角。[5]｜ほかの22行は小数第3位まで一致した。尺度には±0.0002秒角の幅も示される。中心画素の扱いや換算の違いが考えられるため、誤植と決めずに表の値と計算値を併記した。[5]
