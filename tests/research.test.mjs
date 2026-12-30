@@ -512,11 +512,16 @@ test('field reports, journal and university copies use document paths and requir
     'https://www.courts.go.jp/assets/hanrei/hanrei-pdf-35923.pdf',
     'https://www.pref.okinawa.jp/_res/projects/default_project/_page_/001/036/097/r06_03_futenma.pdf',
     'https://www.jmlr.org/papers/volume23/20-1335/20-1335.pdf'];
+  const europe='https://europepmc.org/articles/PMC5502906';
+  assert.equal(reportURL(europe+'?pdf=render#page=3'),'https://europepmc.org/api/getPdf?pmcid=PMC5502906');
+  for(const url of [europe,europe+'?pdf=render&ref=a',europe+'?pdf=1',europe+'?pdf=render&pdf=render'])
+    assert.equal(reportURL(url),'');
   for(const url of [...docs,index,'https://www.env.go.jp/kijun/oto2.html']){
     assert.equal(reportURL(url+'#page=3'),url);
     assert.equal(reportURL(url+'?query=1'),'');
     assert.equal(reportURL(url+'extra'),'');
   }
+  docs.push(europe+'?pdf=render');
   for(const url of [docs[0].replace('/05/','/15/'),docs[1].replace('/content','/metadata'),
     docs[2].replace('/download/','/view/'),docs[3].replace('/10.1515','/other'),
     docs[4].replace('900399368','current'),docs[5].replace('35923','draft'),
@@ -575,6 +580,9 @@ test('additional archive and research URLs follow tightly scoped path and query 
     'www.legislation.gov.uk/wsi/2012/2978/made','yoda.yale.edu/wp-content/uploads/2023/01/York-rhBMP-2-Final-Report.pdf',
     'www.povertyactionlab.org/sites/default/files/research-paper/33%20Textbooks%20Kenya.pdf',
     'www.osti.gov/biblio/5716119','www.povertyactionlab.org/evaluation/textbooks-and-test-scores-kenya',
+    'www.socialscienceregistry.org/trials/2197','epic.uchicago.in/publication/maharashtra-star-ratings/',
+    'epic.uchicago.in/wp-content/uploads/2020/11/Information-Disclosure.pdf',
+    'www.mext.go.jp/content/20250924-mxt_kyokasyo01-000045017_1.pdf',
     'www.eso.org/public/news/eso2208-eht-mw/','opentextbc.ca/physicalgeology2ed/chapter/10-3-geological-renaissance-of-the-mid-20th-century/',
     'www.nasa.gov/history/a-new-discovery/','www.bpo.gr.jp/?p=11824&meta_key=2023']) {
     const url='https://'+path;
@@ -583,6 +591,8 @@ test('additional archive and research URLs follow tightly scoped path and query 
     assert.equal(reportURL(url+'/test'),'');
   }
   for(const path of ['www.gutenberg.org/cache/epub/1234/pg123.txt','www.bpo.gr.jp/?p=11824&meta_key=other',
+    'www.socialscienceregistry.org/trials/search','epic.uchicago.in/wp-content/uploads/2020/21/test.pdf',
+    'www.mext.go.jp/content/20250924-mxt_kyokasyo01-000045017_1.html',
     'www.accessdata.fda.gov/cdrh_docs/pdf22/P210026B.pdf','publications.parliament.uk/pa/cm200910/cmselect/cmsctech/45/46.pdf',
     'www.osti.gov/servlets/purl/example','yoda.yale.edu/wp-content/uploads/2023/01/other.pdf',
     'www.povertyactionlab.org/sites/default/files/research-paper/33%2Ftest.pdf','www.osti.gov/search/123']) {

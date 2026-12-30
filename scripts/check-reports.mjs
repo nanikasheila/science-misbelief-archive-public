@@ -32,7 +32,7 @@ const sources=[
   ['jahis.law.nagoya-u.ac.jp',/^\/lawdb\/l\/\d{3}a\d{4}$/],
   ['www.fsc.go.jp',/^\/fsciis\/attachedFile\/download$/],
   ['www.srf.or.jp',/^\/about\/about\.html$/],
-  ['www.mext.go.jp',/^(?:\/a_menu\/jinzai\/fusei\/|\/b_menu\/houdou\/\d\d\/\d\d\/__icsFiles\/afieldfile\/\d{4}\/\d\d\/\d\d\/[\d_]+\.pdf$)/],
+  ['www.mext.go.jp',/^(?:\/a_menu\/jinzai\/fusei\/|\/b_menu\/houdou\/\d\d\/\d\d\/__icsFiles\/afieldfile\/\d{4}\/\d\d\/\d\d\/[\d_]+\.pdf$|\/content\/20\d{6}-mxt_kyokasyo01-\d{9}_\d+\.pdf$)/],
   ['www.caa.go.jp',/^\/(?:notice|policies)\//],
   ['www.jma.go.jp',/^\/jma\//],
   ['www.data.jma.go.jp',/^\/(?:eqev\/data\/gaikyo\/monthly\/\d{6}\/\d{6}monthly\.pdf|eqev\/data\/study-panel\/eew-hyoka\/t\d\d\/\d{8}_siryou\d+\.pdf|env\/ozonehp\/(?:diag_o3hole_\d{4}\.html|report(\d{4})\/o3assessment\1\.pdf))$/],
@@ -128,6 +128,9 @@ const sources=[
   ['files.ontario.ca',/^\/moe_mapping\/downloads\/(?:metadata\/opendata\/[\w-]+\.pdf|2Water\/fish_contaminant_data\/Fish%20Contaminant%20Data%20\d{4}-\d{4}\.xlsx)$/],
   ['www.bankofengland.co.uk',/^\/(?:quarterly-bulletin\/\d{4}\/q[1-4]\/[a-z-]+|-\/media\/boe\/files\/quarterly-bulletin\/\d{4}\/[a-z-]+\.pdf)$/],
   ['www.povertyactionlab.org',/^\/(?:evaluation\/[a-z0-9-]+|sites\/default\/files\/research-paper\/(?:[\w-]|%20)+\.pdf)$/],
+  ['www.socialscienceregistry.org',/^\/trials\/[1-9]\d*$/],
+  ['epic.uchicago.in',/^\/(?:publication\/[a-z0-9-]+\/|wp-content\/uploads\/20\d\d\/(?:0[1-9]|1[0-2])\/[A-Za-z0-9-]+\.pdf)$/],
+  ['europepmc.org',/^\/articles\/PMC[1-9]\d{0,9}$/],
   ['www.jameslindlibrary.org',/^\/(?:articles\/[a-z0-9-]+|[a-z-]+-\d{4})\/$/],
   ['jameslindlibrary.org',/^\/wp-data\/uploads\/\d{4}\/\d\d\/[a-zA-Z0-9-]+\.pdf$/],
   ['iiif.wellcomecollection.org',/^\/pdf\/b\d{7}[\dx]$/],
@@ -226,7 +229,10 @@ export function reportURL(raw) {
   let u;
   try { u=new URL(raw); } catch { return ''; }
   if (u.protocol!=='https:'||u.port||u.username||u.password||!paths.get(u.hostname)?.test(u.pathname)) return '';
-  if(u.hostname==='darwin-online.org.uk') {
+  if(u.hostname==='europepmc.org') {
+    if(u.search!=='?pdf=render') return '';
+    return 'https://europepmc.org/api/getPdf?pmcid='+u.pathname.split('/')[2];
+  } else if(u.hostname==='darwin-online.org.uk') {
     if(!/^\?basepage=1&itemID=F\d+&hitpage=1&viewtype=text$/.test(u.search)) return '';
   } else if(u.hostname==='www.fsc.go.jp') {
     if(!/^\?fileId=\d\d-\d{3}&retrievalId=cho\d{11}$/.test(u.search)) return '';
@@ -360,6 +366,7 @@ async function inspect(url,request,required) {
   // Older scanned reports can take longer to transfer. Keep the byte cap.
   const law=url.startsWith('https://laws.e-gov.go.jp/api/1/lawdata/');
   const pdf=/\.pdf(?:$|\?)/i.test(url)||(url.startsWith('https://www.jstage.jst.go.jp/')&&url.includes('/_pdf'))||
+    url.startsWith('https://europepmc.org/api/getPdf?pmcid=')||
     url.startsWith('https://iopscience.iop.org/article/')||url.startsWith('https://www.cambridge.org/core/services/')||
     ['https://iiif.wellcomecollection.org/pdf/','https://articles.adsabs.harvard.edu/pdf/',
     'https://www.fsc.go.jp/fsciis/','https://publikationen.bibliothek.kit.edu/',
@@ -510,12 +517,12 @@ export async function monitorReports(cases,{request=fetch,pause=delay,previous=n
       continue;
     }
     const host=new URL(url).hostname;
-    const spacing=['arxiv.org','kokkai.ndl.go.jp'].includes(host)?3100:1100;
-    const wait=spacing-(Date.now()-(hostTimes.get(host)??0));
-    if(wait>0) await pause(wait);
     let check;
     if(blocked.has(host)) check={state:'deferred'};
     else {
+      const spacing=host==='europepmc.org'?6500:['arxiv.org','kokkai.ndl.go.jp'].includes(host)?3100:1100;
+      const wait=spacing-(Date.now()-(hostTimes.get(host)??0));
+      if(wait>0) await pause(wait);
       try {
         check=await inspect(url,request,required);
         if([429,503].includes(check.status)) blocked.add(host);

@@ -4,7 +4,7 @@
 
 調査時点の記録。題名は調べる問いで、分野と比較軸は仮置き。分類番号は調べる出発点を示す。新規候補も記事にする前に[採用基準](../CONTRIBUTING.md)に沿って原報と再検証を照合する。資料の件数には同じ研究の別版や紹介も含む。
 
-初回の判定はそのまま残す。後に独立した記事として収録した89件には掲載先を付けた。現在の調査状況は `node scripts/pilot.mjs --queue` で取得できる。
+初回の判定はそのまま残す。後に独立した記事として収録した91件には掲載先を付けた。現在の調査状況は `node scripts/pilot.mjs --queue` で取得できる。
 
 ## 初回調査で優先した20件
 
@@ -169,6 +169,7 @@
 
 事業評価の紹介には結果公表待ちとある。計画と結果を取り違えず、評価結果と政策の変更を示す資料を探す。
 
+- 収録先　[工場に星を付けると排出は減るか——マハラシュトラ州の情報公開](../cases/maharashtra-star-ratings.md)
 - 比較先　[健康ニュースの誇張はどこで生じるか——論文、大学広報、記事の比較](../cases/health-news-amplification.md)
 - [1 機関解説・povertyactionlab.org](https://www.povertyactionlab.org/evaluation/increasing-transparency-environmental-regulation-india)
 
@@ -619,6 +620,7 @@ GSM1kは掲載済み。同じ問題から作った派生問題に関する別研
 
 ICTを使った授業についての2018年の説明と、教材の提供範囲を述べた2025年の答弁を確認。別々の指標や教材を同じ事業の追試とみなせない。比較設計が分かる同一事業の報告が必要。
 
+- 収録先　[デジタル教科書の効果は何と比べたか——小学5年生の国語](../cases/digital-textbook-comparison.md)
 - 比較先　[教科書を配った学校で、どの子の点数が伸びたか](../cases/kenya-textbooks.md)
 - [1 原資料・kokkai.ndl.go.jp](https://kokkai.ndl.go.jp/txt/119615104X01120180524/68) ・ [2 原資料・kokkai.ndl.go.jp](https://kokkai.ndl.go.jp/txt/121705124X00620250402/67)
 
