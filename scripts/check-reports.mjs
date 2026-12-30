@@ -206,6 +206,7 @@ const sources=[
   ['blogs.bing.com',/^\/search-quality-insights\/\d{4}\/\d{1,2}\/[A-Za-z0-9-]+\/$/],
   ['www.anthropic.com',/^\/research\/[a-z0-9-]+$/],
   ['proceedings.mlr.press',/^\/v\d+\/([a-z0-9]+)\/\1\.pdf$/],
+  ['www.jmlr.org',/^\/papers\/volume\d+\/(\d+-\d+)\/\1\.pdf$/],
   ['www-users.cse.umn.edu',/^\/~arnold\/disasters\/[a-z0-9]+\.html$/],
   ['home.cern',/^\/(?:science\/accelerators\/[a-z-]+|opera-experiment-[a-z-]+\/)$/],
   ['phys-astro.sonoma.edu',/^\/brucemedalists\/[a-z-]+$/],

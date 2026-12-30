@@ -510,7 +510,8 @@ test('field reports, journal and university copies use document paths and requir
     'https://pure.au.dk/ws/files/333328219/10.1515_pz_2021_2012.pdf',
     'https://www.env.go.jp/content/900399368.pdf',
     'https://www.courts.go.jp/assets/hanrei/hanrei-pdf-35923.pdf',
-    'https://www.pref.okinawa.jp/_res/projects/default_project/_page_/001/036/097/r06_03_futenma.pdf'];
+    'https://www.pref.okinawa.jp/_res/projects/default_project/_page_/001/036/097/r06_03_futenma.pdf',
+    'https://www.jmlr.org/papers/volume23/20-1335/20-1335.pdf'];
   for(const url of [...docs,index,'https://www.env.go.jp/kijun/oto2.html']){
     assert.equal(reportURL(url+'#page=3'),url);
     assert.equal(reportURL(url+'?query=1'),'');
@@ -519,7 +520,7 @@ test('field reports, journal and university copies use document paths and requir
   for(const url of [docs[0].replace('/05/','/15/'),docs[1].replace('/content','/metadata'),
     docs[2].replace('/download/','/view/'),docs[3].replace('/10.1515','/other'),
     docs[4].replace('900399368','current'),docs[5].replace('35923','draft'),
-    docs[6].replace('futenma','other')]) assert.equal(reportURL(url),'');
+    docs[6].replace('futenma','other'),docs[7].replace('20-1335','20-1336')]) assert.equal(reportURL(url),'');
   const run=ok=>monitorReports([article('archaeology',docs)],{pause:echo,request:async()=>
     new Response(ok?'%PDF-1.4':'<p>Sign in</p>',{headers:{'content-type':ok?'application/pdf':'text/html'}})});
   assert.equal((await run(true)).counts.retrieved,docs.length);
