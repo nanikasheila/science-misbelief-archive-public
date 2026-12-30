@@ -102,7 +102,7 @@ const sources=[
   ['www.cdc.gov',/^\/(?:mmwr\/preview\/mmwrhtml\/\d+\.htm|mmwr\/PDF\/wk\/mm\d{4}\.pdf|vaccine-safety\/historical-concerns\/index\.html|niosh\/bulletin\/\d{4}\/[a-z-]+\.html)$/],
   ['acmelab.yale.edu',/^\/sites\/default\/files\/1996_automaticity_of_social_behavior\.pdf$/],
   ['www.atsdr.cdc.gov',/^\/(?:toxprofiles\/tp\d+(?:-c\d+)?|toxfaqs\/tfacts\d+)\.pdf$/],
-  ['www.accessdata.fda.gov',/^\/cdrh_docs\/pdf(\d\d)\/P\1\d{4}B\.pdf$/],
+  ['www.accessdata.fda.gov',/^\/(?:cdrh_docs\/pdf(\d\d)\/P\1\d{4}B\.pdf|drugsatfda_docs\/label\/20\d\d\/\d{6}s\d{3}lbl\.pdf)$/],
   ['clinicaltrials.gov',/^\/api\/v2\/studies\/NCT\d{8}$/],
   ['biolincc.nhlbi.nih.gov',/^\/studies\/[a-z0-9_]+\/$/],
   ['safetosleep.nichd.nih.gov',/^\/campaign\/history$/],
@@ -157,7 +157,7 @@ const sources=[
   ['www.newtonproject.ox.ac.uk',/^\/view\/texts\/normalized\/NATP\d+$/],
   ['www.icheme.org',/^\/media\/\d+\/[a-z-]+\.pdf$/],
   ['www.nhm.ac.uk',/^\/discover\/(?:news\/\d{4}\/[a-z]+\/)?[a-z-]+\.html$/],
-  ['www.gov.uk',/^\/(?:raib-reports\/[a-z0-9-]+\/?|government\/publications\/([a-z0-9-]+)\/\1)$/],
+  ['www.gov.uk',/^\/(?:raib-reports\/[a-z0-9-]+\/?|government\/statistics\/measuring-tax-gaps\/3-tax-gaps-excise-including-alcohol-tobacco-and-oils|government\/publications\/([a-z0-9-]+)\/\1)$/],
   ['publications.parliament.uk',/^\/pa\/cm\d{6}\/cmselect\/cmsctech\/(\d+)\/\1\.pdf$/],
   ['www.legislation.gov.uk',/^\/(?:(?:uksi|wsi)\/\d{4}\/\d+\/made|eudr\/(\d{4})\/(\d\d)\/pdfs\/eudr_(?:\1)00\2_adopted_en\.pdf|ukpga\/Edw7\/8\/(\d\d)\/pdfs\/ukpga_190800\3_en\.pdf)$/],
   ['www.inrae.fr',/^\/actualites\/[a-z0-9-]+$/],
@@ -236,6 +236,10 @@ const sources=[
   ['www.bto.org',/^\/(?:learn\/about-birds\/birdfacts\/swallow|get-involved\/volunteer\/projects\/bird-ringing-scheme\/about-ringing\/history-ringing)$/],
   ['www.db-thueringen.de',/^\/servlets\/MCRFileNodeServlet\/dbt_derivate_\d{8}\/10\.1177_\d{17}\.pdf$/],
   ['www6.slac.stanford.edu',/^\/news\/20\d\d-\d\d-\d\d-[a-z0-9-]+$/],
+  ['www.pref.fukushima.lg.jp',/^\/uploaded\/attachment\/\d{6}\.pdf$/],
+  ['uspstf.ahrq.gov',/^\/uspstf\/recommendation\/[a-z0-9-]+$/],
+  ['www.chiropractic.org',/^\/(?:immune-function-and-chiropractic-what-does-the-evidence-provide-revised|new-study-unveils-relationship-between-chiropractic-care-and-immune-response)\/$/],
+  ['discovery.ucl.ac.uk',/^\/id\/eprint\/\d+\/\d+\/tc-\d{4}-\d+\.R\d+_Proof_hi\.pdf$/],
   ['arxiv.org',/^\/(?:abs|html|pdf)\/(?:\d{4}\.\d{4,5}|[a-z.-]+\/\d{7})(?:v\d+)?(?:\.pdf)?\/?$/i]
 ];
 const paths=new Map(sources);
