@@ -11,7 +11,7 @@
 - 関連地域: US[1]
 - 年表: 2020 州が井戸水検査を開始[1] | 2025 井戸水と血清の比較を報告[1]
 - 検証状態: 出典確認済み
-- 最終確認日: 2026-12-25
+- 最終確認日: 2026-12-30
 
 ## 概要（Overview）
 
@@ -27,11 +27,11 @@
 
 ## 反証と終息（Refutation）
 
-2023年に採血した成人145人について、直前の3年以内の井戸水検査と血清の値を照合した。PFOAで両者の相関が比較的強く、同様によく検出された他の成分では相関が弱かった。[1]
+2023年に採血した成人145人について、直前の3年以内の井戸水検査と血清の値を照合した。井戸の濃度が高い人ほど血清の濃度も高い傾向が、どれくらいあるか。図3で両方の試料の半数を超えて検出された成分を比べると、順位相関はPFOAが0.72、ほかの成分が0.32〜0.33だった。0.72は血清中の72％が井戸水に由来するという意味ではない。[1]
 
 ## 社会的影響（Impact）
 
-米環境保護庁も2025年、下水汚泥を土地に使った場合などのPFOAとPFOSのリスク評価案を意見募集に出した。[2]
+米環境保護庁も2025年、下水汚泥を土地に使った場合などのPFOAとPFOSのリスク評価案を意見募集に出した。[2] この案にはメイン州の農場の調査も登場する。牛乳や牧草、地下水を調べたものの、案の作成時に個々の農場の結果が公表されていなかったため、評価モデルとの比較には使えなかったという。[3]
 
 ## 現在の評価（Current Assessment）
 
@@ -47,9 +47,23 @@
 
 ## 出典（Sources）
 
-1. 〔原著本文〕R. Criswell ほか（2025年）、[Concentrations of per- and polyfluoroalkyl substances (PFAS) in private well drinking water and serum of individuals exposed to PFAS through biosolids](https://pmc.ncbi.nlm.nih.gov/articles/PMC13195896/)。PMC掲載版のメイン州の調査経緯、検査対象と考察を確認。
+1. 〔原著本文〕R. Criswell ほか（2025年）、[Concentrations of per- and polyfluoroalkyl substances (PFAS) in private well drinking water and serum of individuals exposed to PFAS through biosolids](https://pmc.ncbi.nlm.nih.gov/articles/PMC13195896/)。PMC掲載版のメイン州の調査経緯、検査対象、方法にある順位相関と図3の結果、考察を確認。
 2. 〔原資料〕米環境保護庁（EPA、2025年）、[Draft Sewage Sludge Risk Assessment for PFOA and PFOS](https://www.epa.gov/biosolids/draft-sewage-sludge-risk-assessment-perfluorooctanoic-acid-pfoa-and-perfluorooctane)。公表案の対象となる使用法と意見募集の告知を確認。
+
+3. 〔原資料〕米環境保護庁（2025年1月）、[Draft Sewage Sludge Risk Assessment for PFOA and PFOS（案本文、PDF）](https://www.epa.gov/system/files/documents/2025-01/draft-sewage-sludge-risk-assessment-pfoa-pfos.pdf)。6.4節、122頁。メイン州の農場で調べた試料と、モデルの比較に使わなかった理由を確認。
 
 ## 留保・未確認事項（Limitations）
 
 調査対象は影響が疑われる地域の人。相関だけから各人の曝露源の割合は決められない。[2]は公表時点の案。
+
+## 再評価履歴（Review History）
+
+- 2026-12-30 図3で成分別の順位相関を確認し、米環境保護庁の評価案本文から、モデルの検証に使えなかった調査と理由を補った。[1][3]
+
+## 判断の変化（Evidence）
+
+- 当初: 処理した汚泥が農地に利用される一方、周辺住民がどの経路でPFASを取り込むかは十分に分かっていなかった。[1]
+- 転機: 乳製品の汚染をきっかけに調査が広がり、住民145人で井戸水と血清の濃度が比べられた。[1]
+- 現在: PFOAで比較的強かった相関を他の成分に当てはめたり、取り込み経路の割合と読んだりはできない。[1]
+- 照合: 根拠の重なり｜意見募集の告知と評価案の本文は同じ手続きの資料で、二つの独立した調査ではない。[2][3]
+- 照合: 問いの違い｜住民の血清と井戸水の相関を調べることと、特定の農場で評価モデルの予測値を確かめることは別だ。[1][3]

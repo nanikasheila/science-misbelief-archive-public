@@ -259,7 +259,7 @@ const sources=[
   ['treaties.un.org',/^\/doc\/Publication\/UNTS\/Volume%20(?:1302\/volume-1302-I-21623|1480\/volume-1480-I-25247)-English\.pdf$/],
   ['www.nies.go.jp',/^\/gio\/archive\/nir\/(?:jqjm1000001v3c7t-att\/NIR-JPN-2023|qu9bd60000050ys2-att\/NID-JPN-2026)-v3\.0_J_gioweb\.pdf$/],
   ['semspub.epa.gov',/^\/work\/02\/704674\.pdf$/],
-  ['api.parliament.uk',/^\/historic-hansard\/(?:written-answers\/1953\/jan\/21\/hospitals-deaths-and-admissions|commons\/(?:1934\/nov\/15\/industrial-diseases-asbestosis|1955\/feb\/04\/clean-air-bill|1967\/jul\/10\/asbestos-regulations))$/],
+  ['api.parliament.uk',/^\/historic-hansard\/(?:written-answers\/1953\/jan\/21\/hospitals-deaths-and-admissions|commons\/(?:1934\/nov\/15\/industrial-diseases-asbestosis|1955\/feb\/04\/clean-air-bill|1986\/oct\/24\/food-protection|1967\/jul\/10\/asbestos-regulations))$/],
   ['www.dfo-mpo.gc.ca',/^\/fisheries-peches\/decisions\/fm-(?:2024-gp\/atl-30|2025-gp\/atl-20|2026-gp\/atl-32)-eng\.html$/],
   ['publications.gc.ca',/^\/site\/eng\/9\.(?:610673|942219|963381)\/publication\.html$/],
   ['pure.iiasa.ac.at',/^\/id\/eprint\/7368\/1\/IR-04-082\.pdf$/],
@@ -317,6 +317,8 @@ const sources=[
   ['authors.library.caltech.edu',/^\/records\/[a-z0-9]{5}-[a-z0-9]{5}(?:\/files\/(?:jgr[cd]\d+|Patterson_CC_1964)\.pdf)?$/],
   ['www.bco-dmo.org',/^\/dataset\/[1-9]\d{5,6}\/description$/],
   ['www.musictherapy.org.nz',/^\/journal\/2021-2\/$/],
+  ['www.noaa.gov',/^\/news-release\/noaa-and-partners-find-smaller-than-anticipated-hypoxic-zone-in-gulf-of-america$/],
+  ['cdn.coastalscience.noaa.gov',/^\/page-attachments\/Forecast\/2026GulfofAmericaHypoxiaOnePager\.pdf$/],
   ['arxiv.org',/^\/(?:abs|html|pdf)\/(?:\d{4}\.\d{4,5}|[a-z.-]+\/\d{7})(?:v\d+)?(?:\.pdf)?\/?$/i]
 ];
 const paths=new Map(sources);
