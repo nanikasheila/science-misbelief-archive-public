@@ -759,6 +759,7 @@ test('field reports, journal and university copies use document paths and requir
     'https://www.luegensteinmuseum-wuerzburg.com/ueber-die-luegensteine/',
     'https://www.spektrum.de/kolumne/johann-beringer-und-die-wuerzburger-luegensteine/1734820',
     'https://www.penn.museum/about/statements-and-policies/morton-cranial-collection',
+    'https://www.marxists.org/reference/archive/lysenko/works/1940s/report.htm',
     'https://animaldiversity.org/accounts/Salamandra_salamandra/',
     'https://medlineplus.gov/ency/article/002404.htm',
     'https://publications.gc.ca/site/eng/9.610673/publication.html',
@@ -1205,6 +1206,9 @@ test('clinical guidance and original reviews use their verified pages or documen
 });
 
 test('early astronomy papers and the cited edition of Stellar Atmospheres stay in scope',()=>{
+  const microscope='https://archive.org/download/in.ernet.dli.2015.52894/2015.52894.Quarterly-Journal-Of-Microscopical-Science--Vol-8.pdf';
+  assert.equal(reportURL(microscope),'https://archive.org/metadata/in.ernet.dli.2015.52894');
+  assert.equal(reportURL(microscope.replace('Vol-8','Vol-7')),'');
   const scan='https://archive.org/download/in.ernet.dli.2015.212833/2015.212833.Stellar-Atmospheres.pdf';
   assert.equal(reportURL(scan),'https://archive.org/metadata/in.ernet.dli.2015.212833');
   assert.equal(reportURL(scan.replace('/2015.212833','/2015.212834')),'');

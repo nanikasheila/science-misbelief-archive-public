@@ -204,7 +204,7 @@ const sources=[
   ['evolution.berkeley.edu',/^\/the-history-of-evolutionary-thought\/[a-z0-9-]+\/[a-z-]+\/$/],
   ['undsci.berkeley.edu',/^\/wp-content\/uploads\/\d{4}\/\d\d\/[a-z_]+\.pdf$/],
   ['davidcard.berkeley.edu',/^\/papers\/[a-z-]+\.pdf$/],
-  ['archive.org',/^\/(?:details\/[\w-]+(?:\/page\/n?\d+\/mode\/[12]up)?|download\/(?:in\.ernet\.dli\.2015\.212833\/2015\.212833\.Stellar-Atmospheres|[\w-]+\/[\w-]+|(\d{9}|\d{8}R)\.nlm\.nih\.gov\/\1|jbc\.bj\.uj\.edu\.pl\.(NDIGSTDR\d{6})\/\2(?:_text)?)\.pdf|details\/(micro_IA\d{8}_\d{4})\/\3%20\d{2}\.%20Volume%20[IVX]{1,7}(?:%20)?\/page\/n?\d{1,6}\/mode\/[12]up)$/],
+  ['archive.org',/^\/(?:details\/[\w-]+(?:\/page\/n?\d+\/mode\/[12]up)?|download\/(?:in\.ernet\.dli\.2015\.52894\/2015\.52894\.Quarterly-Journal-Of-Microscopical-Science--Vol-8|in\.ernet\.dli\.2015\.212833\/2015\.212833\.Stellar-Atmospheres|[\w-]+\/[\w-]+|(\d{9}|\d{8}R)\.nlm\.nih\.gov\/\1|jbc\.bj\.uj\.edu\.pl\.(NDIGSTDR\d{6})\/\2(?:_text)?)\.pdf|details\/(micro_IA\d{8}_\d{4})\/\3%20\d{2}\.%20Volume%20[IVX]{1,7}(?:%20)?\/page\/n?\d{1,6}\/mode\/[12]up)$/],
   ['journals.openedition.org',/^\/bibnum\/\d+$/],
   ['eprints.gla.ac.uk',/^\/(\d+)\/\d+\/\1\.pdf$/],
   ['research-information.bris.ac.uk',/^\/ws\/files\/\d+\/[\w-]+\.pdf$/],
@@ -306,6 +306,7 @@ const sources=[
   ['palaeontologicalsociety.in',/^\/vol58_14\/11\.pdf$/],
   ['upload.wikimedia.org',/^\/wikiversity\/en\/1\/13\/The_Himalayan_fossil_hoax\.pdf$/],
   ['www.penn.museum',/^\/(?:about\/statements-and-policies\/morton-cranial-collection|documents\/MortonCommitteeReport\.pdf)$/],
+  ['www.marxists.org',/^\/reference\/archive\/lysenko\/works\/1940s\/report\.htm$/],
   ['arxiv.org',/^\/(?:abs|html|pdf)\/(?:\d{4}\.\d{4,5}|[a-z.-]+\/\d{7})(?:v\d+)?(?:\.pdf)?\/?$/i]
 ];
 const paths=new Map(sources);
