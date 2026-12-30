@@ -121,7 +121,7 @@ const sources=[
   ['safetosleep.nichd.nih.gov',/^\/campaign\/history$/],
   ['www.nlm.nih.gov',/^\/exhibition\/[a-z-]+\/index\.html$/],
   ['yoda.yale.edu',/^\/(?:medtronic-systematic-reviews\/|wp-content\/uploads\/\d{4}\/\d\d\/(?:OHSU|York)-rhBMP-2-Final-Report\.pdf)$/],
-  ['www.asha.org',/^\/policy\/ps\d{4}-\d{5}\/$/],
+  ['www.asha.org',/^\/policy\/(?:ps|tr)\d{4}-\d{5}\/$/],
   ['www.endocrine.org',/^\/patient-engagement\/endocrine-library\/[a-z-]+$/],
   ['www.psychologicalscience.org',/^\/news\/releases\/[a-z0-9-]+\.html$/],
   ['www.fda.gov',new RegExp('^/(?:'+[
@@ -166,7 +166,7 @@ const sources=[
   ['www.aor.org.uk',/^\/home\/about-us\/what-is-reflexology\/$/],
   ['njl-admin.nihr.ac.uk',/^\/document\/download\/2004189$/],
   ['smw.ch',/^\/index\.php\/smw\/article\/download\/1167\/1218$/],
-  ['www.nice.org.uk',/^\/guidance\/(?:ta\d+|cg116\/chapter\/Recommendations)$/],
+  ['www.nice.org.uk',/^\/guidance\/(?:ta\d+|cg(?:116|170)\/chapter\/Recommendations)$/],
   ['www.griffith.ox.ac.uk',/^\/discoveringTut\/journals-and-diaries\/season-\d+\/(?:diary|mace|journal)\.html$/],
   ['www.newtonproject.ox.ac.uk',/^\/view\/texts\/normalized\/NATP\d+$/],
   ['www.icheme.org',/^\/media\/\d+\/[a-z-]+\.pdf$/],
