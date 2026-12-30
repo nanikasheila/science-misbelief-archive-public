@@ -23,6 +23,8 @@ test('identifier search accepts citation and resolver forms, retaining DOI punct
     ['pmid:123456','ＰＭＩＤ： １２３４５６','https://pubmed.ncbi.nlm.nih.gov/123456/#ref',
       'https://europepmc.org/article/MED/123456','https://www.ncbi.nlm.nih.gov/pubmed/123456'],
     ['pmcid:pmc654321','PMCID: PMC654321','PMC654321','https://pmc.ncbi.nlm.nih.gov/articles/PMC654321/',
+      'PMCID: PMC654321.1','PMC654321.12','https://pmc.ncbi.nlm.nih.gov/articles/PMC654321.2/',
+      'https://pmc.ncbi.nlm.nih.gov/articles/PMC654321.1/pdf/a.pdf',
       'https://www.ncbi.nlm.nih.gov/pmc/articles/PMC654321','https://europepmc.org/article/PMC/PMC654321',
       'https://europepmc.org/articles/PMC654321?pdf=render','https://pmc.ncbi.nlm.nih.gov/articles/PMC654321/pdf/a.pdf'],
     ['arxiv:2210.12345','arXiv:2210.12345v2','https://arxiv.org/pdf/2210.12345v2.pdf'],
@@ -32,7 +34,9 @@ test('identifier search accepts citation and resolver forms, retaining DOI punct
   for(const [id,...forms] of cases) for(const form of [id,...forms]) assert.equal(finder.identifier(form),id,form);
   for(const raw of ['1984','https://doi.org@fake.invalid/10.1000/A','https://example.org/?pmid=123456',
     'https://doi.org/pmid:123456','https://pubmed.ncbi.nlm.nih.gov/123/foo','10.1234/abc%zz',
-    'https://doi.org/10.1234/%20','PMID:0','PMC0','NCT0000052','https://europepmc.org/articles/PMC654321/bin/figure.jpg',
+    'https://doi.org/10.1234/%20','PMID:0','PMC0','PMC653.0','PMC653.02','PMC653.1.2','PMC653.foo',
+    'https://pmc.ncbi.nlm.nih.gov/articles/PMC654321.1/extra','https://pmc.ncbi.nlm.nih.gov/articles/PMC654321.0/',
+    'NCT0000052','https://europepmc.org/articles/PMC654321/bin/figure.jpg',
     'https://www.nature.com/articles/423688a.pdf/other','https://www.nature.com:1234/articles/423688a',
     'https://journals.plos.org/plosone/article?id=10.1371/a&id=10.1371/b']) assert.equal(finder.identifier(raw),'',raw);
 });

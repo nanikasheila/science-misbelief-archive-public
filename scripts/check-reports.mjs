@@ -17,7 +17,7 @@ const sources=[
   ['static.case.law',/^\/f2d\/[1-9]\d{0,2}\/cases\/\d{4}-\d{2}\.json$/],
   ['studio.m-anage.com',/^\/gsa\/20\d{2}(?:AM|NE|SE|NC|SC|CD|RM)\/webprogram\/Paper\d{5,6}\.html$/],
   ['archive.varsity.co.uk',/^\/[1-9]\d{2,3}\.pdf$/],
-  ['pmc-oa-opendata.s3.amazonaws.com',/^\/PMC[1-9]\d{5,9}\.[1-9]\d?\/ehp\d{4,6}\.s\d{3}\.codeanddata\.acco\.zip$/],
+  ['pmc-oa-opendata.s3.amazonaws.com',/^\/PMC[1-9]\d{5,9}\.[1-9]\d?\/(?:ehp\d{4,6}\.s\d{3}\.codeanddata\.acco\.zip|Data_Sheet_[1-9]\d?\.(?:DOCX|docx))$/],
   ['www.nature.com',/^\/articles\/(?:s\d{5}-\d{3}-\d{4,5}-[a-z0-9]|nature(?:\d+|\.20\d\d\.\d{4,6})|d41586-\d{3}-\d{5}-[a-z0-9]|news\d{6}-\d+|\d{8}|\d{6}[a-z]\d?)(?:\.pdf)?$/],
   ['static-content.springer.com',/^\/esm\/art%3A10\.1038%2Fs(\d{5})-0(\d{2})-0([1-9]\d{3})-[a-z0-9]\/MediaObjects\/\1_20\2_\3_MOESM[1-9]\d?_ESM\.pdf$/],
   ['nzmj.org.nz',/^\/media\/pages\/journal\/vol-\d+-no-\d+\/([a-z0-9-]+)\/[a-f0-9]{10}-\d{10}\/\1\.pdf$/],
@@ -108,7 +108,7 @@ const sources=[
   ['journals.aps.org',/^\/reports\/(?:lucentrep\.pdf|lucentreport\.html)$/],
   ['www.nationalacademies.org',/^\/(?:read\/\d+\/chapter\/\d+|news\/[a-z0-9-]+)$/],
   ['pubs.usgs.gov',/^\/gip\/dynamic\/[a-z]+\.html$/],
-  ['www.osha.gov',/^\/(?:laws-regs\/federalregister\/\d{4}-\d\d-\d\d|publications\/hib\d+)$/],
+  ['www.osha.gov',/^\/(?:laws-regs\/(?:federalregister\/\d{4}-\d\d-\d\d|regulations\/standardnumber\/1910\/1910\.1017)|publications\/hib\d+)$/],
   ['www.cdc.gov',/^\/(?:mmwr\/preview\/mmwrhtml\/\d+\.htm|mmwr\/PDF\/wk\/mm\d{4}\.pdf|vaccine-safety\/historical-concerns\/index\.html|niosh\/bulletin\/\d{4}\/[a-z-]+\.html)$/],
   ['acmelab.yale.edu',/^\/sites\/default\/files\/1996_automaticity_of_social_behavior\.pdf$/],
   ['www.atsdr.cdc.gov',/^\/(?:HAC\/hair_analysis\/hairanalysis|toxprofiles\/tp\d+(?:-c\d+)?|toxfaqs\/tfacts\d+)\.pdf$/],
@@ -426,6 +426,8 @@ const MB=1024*1024;
 const largeScans=new Map([
   ['https://www.e-rara.ch/zut/download/pdf/23964717',64],
   ['https://damfailures.org/sites/default/files/wp-pdf/IR_St.-Francis.pdf',64],
+  ['https://www.govinfo.gov/content/pkg/FR-1974-04-05/pdf/FR-1974-04-05.pdf',112],
+  ['https://www.govinfo.gov/content/pkg/FR-1974-10-04/pdf/FR-1974-10-04.pdf',80],
   ['https://www.govinfo.gov/content/pkg/FR-1977-09-09/pdf/FR-1977-09-09.pdf',64],
   ['https://www.govinfo.gov/content/pkg/FR-1978-03-17/pdf/FR-1978-03-17.pdf',112]
 ]);
@@ -626,6 +628,7 @@ async function inspect(url,request,required) {
   const sheet=xls||(url.startsWith('https://files.ontario.ca/')&&url.endsWith('.xlsx'));
   // Hash the supplementary download as supplied. Never unpack data or run code.
   const zip=url.startsWith('https://pmc-oa-opendata.s3.amazonaws.com/')&&url.endsWith('.zip');
+  const docx=url.startsWith('https://pmc-oa-opendata.s3.amazonaws.com/')&&/\.docx$/i.test(url);
   const archive=url.startsWith(archiveRoot);
   const mit=url===mitBundle||url.startsWith('https://dspace.mit.edu/server/api/core/bitstreams/');
   const caltech=url.startsWith('https://authors.library.caltech.edu/api/records/');
@@ -650,7 +653,8 @@ async function inspect(url,request,required) {
   const valid=mit?['application/hal+json','application/json'].includes(mime):
     trialId||archive||opinion||caltech||figshare||doaj||nva||sky?mime==='application/json':readme?mime==='text/plain':
     xls?mime==='application/vnd.ms-excel':sheet?mime===spreadsheetType:
-    zip?['application/zip','application/octet-stream','binary/octet-stream'].includes(mime):
+    zip||docx?['application/zip','application/octet-stream','binary/octet-stream'].includes(mime)||
+      (docx&&mime==='application/vnd.openxmlformats-officedocument.wordprocessingml.document'):
     law?['application/xml','text/xml'].includes(mime):documentTypes.includes(mime);
   if(!ndl&&!valid) {
     await r.body.cancel();
@@ -662,13 +666,17 @@ async function inspect(url,request,required) {
   const hash=createHash('sha256');
   const sample=[];
   for await(const chunk of r.body) {
-    if(ndl||trialId||html||archive||opinion||mit||caltech||figshare||doaj||nva||sky) sample.push(chunk);
+    if(ndl||trialId||html||archive||opinion||mit||caltech||figshare||doaj||nva||sky||docx) sample.push(chunk);
     else if(length<16000) sample.push(chunk.subarray(0,16000-length));
     length+=chunk.byteLength;
     if(length>limit) return {status,state:'oversize',mime};
     hash.update(chunk);
   }
   const bytes=Buffer.concat(sample);
+  // A supplementary DOCX needs Word package parts, not just a generic ZIP
+  // signature. Look only for names in the archive, without extracting them.
+  if(docx&&(!bytes.includes('[Content_Types].xml')||!bytes.includes('word/document.xml')||
+      !bytes.includes('PK\x05\x06'))) return {status,state:'unexpected-content',mime};
   if(url===cruiseRecord&&(!html||!bytes.includes('href="'+cruiseReport+'"')||
     !/Pb\.csv[\s\S]{0,500}MD5:[a-f0-9]{32}/i.test(bytes.toString('utf8'))))
     return {status,state:'unexpected-content',mime};
@@ -726,7 +734,7 @@ async function inspect(url,request,required) {
   // The 2006 MHLW table uses a compound binary file, not an OOXML ZIP.
   // Compare its signature as raw bytes. No workbook content is evaluated.
   const badSheet=xls?!bytes.subarray(0,8).equals(Buffer.from('d0cf11e0a1b11ae1','hex')):
-    (sheet||zip)&&!header.startsWith('PK\u0003\u0004');
+    (sheet||zip||docx)&&!header.startsWith('PK\u0003\u0004');
   if (!length||badSheet||((mime==='application/pdf'||pdf)&&!header.startsWith('%PDF-'))||
       /<title>[^<]*(?:access denied|forbidden|not found|(?<!\d)404(?!\d)|just a moment|captcha|crowdsec challenge|ページが見つかりません)/i.test(header)) {
     return {status,state:'unexpected-content',mime};

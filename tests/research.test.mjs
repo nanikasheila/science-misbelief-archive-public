@@ -1532,6 +1532,31 @@ test('conference abstracts and versioned PMC data packages are checked only on s
   assert.equal(await run('binary/octet-stream','PK\x03\x04sample'),'retrieved');
 });
 
+test('vinyl chloride rules are limited to the standard and dated register issues',()=>{
+  const regulation='https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.1017';
+  assert.equal(reportURL(regulation),regulation);
+  assert.equal(reportURL(regulation+'/extra'),'');
+  for(const date of ['1974-04-05','1974-10-04']) {
+    const issue='https://www.govinfo.gov/content/pkg/FR-'+date+'/pdf/FR-'+date+'.pdf';
+    assert.equal(reportURL(issue),issue);
+    assert.equal(reportURL(issue.replace('1974','1975')),'');
+  }
+});
+
+test('PMC supplementary Word documents have a version, a named path and Word package markers',async()=>{
+  const url='https://pmc-oa-opendata.s3.amazonaws.com/PMC8006541.1/Data_Sheet_1.DOCX';
+  assert.equal(reportURL(url),url);
+  for(const other of [url.replace('.1/','/'),url.replace('Sheet','Macro'),url+'?dl=1',url.replace('DOCX','docm')])
+    assert.equal(reportURL(other),'');
+  const run=async (body,type='binary/octet-stream')=>(await monitorReports([article('oxygen',[url])],{
+    request:async()=>new Response(body,{headers:{'content-type':type}})})).pages[0].state;
+  const data='PK\x03\x04[Content_Types].xml\nword/document.xml\nPK\x05\x06';
+  assert.equal(await run(data),'retrieved');
+  assert.equal(await run(data.replace('word/document.xml','xl/workbook.xml')),'unexpected-content');
+  assert.equal(await run(data.slice(0,-3)),'unexpected-content');
+  assert.equal(await run(data,'text/html'),'unexpected-type');
+});
+
 test('the Japanese 2006 food poisoning table requires an XLS MIME type and compound file signature',async()=>{
   const url='https://www.mhlw.go.jp/topics/syokuchu/06hassei/xls/jirei18.xls';
   const mime='application/vnd.ms-excel';

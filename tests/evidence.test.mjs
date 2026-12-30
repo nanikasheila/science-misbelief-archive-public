@@ -60,6 +60,8 @@ test('known shared works cannot be independent even under alternate identifiers,
   for(const [a,b] of [
     ['https://doi.org/10.1234/AbC','https://europepmc.org/articles/PMC999?pdf=render'],
     ['https://pubmed.ncbi.nlm.nih.gov/123/','https://pmc.ncbi.nlm.nih.gov/articles/PMC999/'],
+    ['https://pmc.ncbi.nlm.nih.gov/articles/PMC999.1/','https://pmc.ncbi.nlm.nih.gov/articles/PMC999.2/'],
+    ['https://pmc.ncbi.nlm.nih.gov/articles/PMC999.1/','https://doi.org/10.1234/abc'],
     ['https://europepmc.org/article/MED/123','https://pubmed.ncbi.nlm.nih.gov/123/'],
     ['https://arxiv.org/abs/2301.01234v1','https://arxiv.org/pdf/2301.01234v2.pdf'],
     ['https://example.org/a#title','https://example.org/a?utm_source=z']

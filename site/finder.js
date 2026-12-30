@@ -98,7 +98,7 @@ const archiveFinder = (() => {
     if (['europepmc.org','www.europepmc.org'].includes(host))
       pmc=path.match(/^\/(?:articles|article\/PMC)\/(PMC\d+)\/?$/i)?.[1];
     if (host==='pmc.ncbi.nlm.nih.gov'||ncbi)
-      pmc=(ncbi?path.replace(/^\/pmc\//i,'/'):path).match(/^\/articles\/(PMC\d+)(?:\/pdf\/[\w.-]+\.pdf|\/)?$/i)?.[1];
+      pmc=(ncbi?path.replace(/^\/pmc\//i,'/'):path).match(/^\/articles\/(PMC\d+)(?:\.[1-9]\d{0,3})?(?:\/pdf\/[\w.-]+\.pdf|\/)?$/i)?.[1];
     if (pubcentral(pmc)) return pubcentral(pmc);
     if (['arxiv.org','www.arxiv.org'].includes(host)) {
       const arxiv=path.match(/^\/(?:abs|pdf|html)\/((?:\d{4}\.\d{4,5}|[a-z.-]+\/\d{7}))(?:v\d+)?(?:\.pdf)?\/?$/i);
@@ -158,7 +158,7 @@ const archiveFinder = (() => {
     }
     let m=token.match(/^pmid\s*:?\s*([1-9]\d{0,9})$/);
     if(m) return 'pmid:'+m[1];
-    m=token.match(/^(?:pmcid\s*:?\s*)?(pmc[1-9]\d{0,9})$/);
+    m=token.match(/^(?:pmcid\s*:?\s*)?(pmc[1-9]\d{0,9})(?:\.[1-9]\d{0,3})?$/);
     if(m) return 'pmcid:'+m[1];
     m=token.match(/^arxiv\s*:?\s*(\d{4}\.\d{4,5}|[a-z.-]+\/\d{7})(?:v\d+)?(?:\.pdf)?$/);
     if(m) return 'arxiv:'+m[1];
