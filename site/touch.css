@@ -1,0 +1,56 @@
+.touch-card {
+  margin:1.1rem 0; padding:clamp(.65rem,3vw,1.4rem); color:var(--ink);
+  container-type:inline-size; background:white; border:1px solid #a6c7be; border-radius:14px;
+  font:normal .93rem/1.7 system-ui,sans-serif; font-variant-numeric:tabular-nums
+}
+.touch-card p { margin:.85rem 0; font:inherit }
+.touch-picks,.touch-metrics { display:grid; gap:.8rem; margin-bottom:.9rem }
+.touch-picks { grid-template-columns:2fr 3fr; font-size:.86rem }
+.touch-picks label { display:block; min-width:0; font-weight:600 }
+.touch-picks select {
+  display:block; appearance:auto; background:white; color:var(--ink);
+  width:100%; height:2.8rem; padding:.16rem .3rem; margin-top:.2rem;
+  border:1px solid #65827b; border-radius:6px; font:inherit; font-weight:400
+}
+.touch-metrics { grid-template-columns:repeat(3,minmax(0,1fr)); gap:.4rem }
+.touch-metrics div { padding:.62rem; border-radius:6px; color:#365354; font-size:.81rem; background:#eef4f1 }
+.touch-metrics div:nth-child(2) { background:#fceee2; color:#743814 }
+.touch-metrics b { display:block; color:var(--ink); font-size:1.25rem }
+.touch-chart { margin:1rem 0; color:var(--muted); font-size:.83rem; text-align:center }
+.touch-chart figcaption { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.4rem; color:var(--ink) }
+.touch-chart figcaption span { color:#8b3b0f }
+.touch-hist { display:grid; grid-template-columns:repeat(11,minmax(0,1fr)); margin:.4rem 0 }
+.touch-bin { height:10rem; display:flex; flex-direction:column; justify-content:flex-end; align-items:center; gap:.12rem; color:#24514d }
+.touch-bin i { display:block; width:63%; max-width:2.3rem; background:#4a7774; border-radius:4px 4px 0 0 }
+.touch-bin b { width:100%; border-top:1px solid #a4bfb9; border-bottom:3px solid transparent; background:#f1f6f4 }
+.touch-bin.is-in { color:#823c0f }
+.touch-bin.is-in b { border-bottom-color:currentColor; background:#fceee2 }
+.touch-bin.is-in i { background:#af521f }
+.touch-counts { position:absolute; padding:0; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+.touch-details { border-top:1px solid var(--rule) }
+.touch-details summary { color:var(--accent); cursor:pointer; padding:.6rem 0; font-weight:650 }
+.touch-grid { width:100%; table-layout:fixed; border-collapse:collapse; margin:1rem auto; font:normal .88rem/1.72 system-ui,sans-serif }
+.touch-grid th,.touch-grid td { padding:.15rem 0; text-align:center; color:#4b615f; border-bottom:1px solid #d9e6e2 }
+.touch-grid th:first-child { width:32%; text-align:left; font-weight:500 }
+.touch-grid th:last-child { width:8% }
+.touch-grid caption { color:var(--ink); font-weight:bold; text-align:left; padding:.3rem 0 }
+.touch-grid .touch-ok { font-weight:700; background:#d6eee7; color:#00554f }
+.touch-grid thead,.touch-grid tfoot { font-weight:700; background:#edf3f1 }
+.touch-grid .is-in th,.touch-grid .is-in td:last-child { background:#fceee2; color:#743814; font-weight:700 }
+.touch-links { display:flex; flex-wrap:wrap; gap:.45rem 1rem; margin-top:.75rem; font-size:.89rem }
+@container (width < 31rem) {
+  .touch-metrics { grid-template-columns:1fr }
+  .touch-metrics div { display:grid; grid-template-columns:1fr auto; gap:0 .25rem; align-items:center; padding:.4rem .55rem }
+  .touch-metrics b { grid-column:2; grid-row:1 / span 2; font-size:1.02rem }
+  .touch-label { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+  .touch-grid { font-size:.8rem }
+  .touch-grid th:first-child,.touch-grid th:last-child { width:10% }
+}
+@media print {
+  .touch-card [data-interactive] { display:none!important }
+  .touch-card { container-type:normal; padding:0; border:none }
+  .touch-chart,.touch-grid { break-inside:avoid }
+}
+@media (forced-colors:active) {
+  .touch-bin i { background:CanvasText }
+}
