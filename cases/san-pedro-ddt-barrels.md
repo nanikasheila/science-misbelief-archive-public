@@ -2,17 +2,17 @@
 
 - 年代: 1940〜60年代の海洋投棄と2020年代の調査
 - 分野: 海洋地球化学、環境史
-- 検索語: サンペドロ海盆, ドラム缶, カタリナ島, bbls, DDE
+- 検索語: サンペドロ海盆, ドラム缶, カタリナ島, bbls, DDE, バレル, 樽, 海洋投棄, 廃液, モントローズ, Montrose, Cal Salvage, San Pedro Basin
 - カテゴリ: 技術的誤伝・概念誤解, 長期残留物質に対する誤評価
 - 事例区分: 記録の再解釈と汚染範囲の見直し
 - 類型: 範囲・解釈の修正
 - 比較軸: 史料の読み方
 - 比較の焦点: 記録のバレルは容器の個数か廃棄物の容量か
 - 関連地域: US[1]
-- 年表: 2020 海底の容器に報道が集中[1] | 2024 廃棄記録の単位の解釈を検討[2] | 2025 海盆全体の分布を報告[4]
+- 年表: 2020 海底の容器に報道が集中[1] | 2024 廃棄記録の単位と堆積物の分布を検討[2] | 2024 謝辞を訂正し結果と結論への影響はないと明記[3] | 2025 海盆全体の分布を報告[4]
 - 年差: 1→2 報告から修正
 - 検証状態: 出典確認済み
-- 最終確認日: 2026-12-25
+- 最終確認日: 2026-12-30
 
 ## 概要（Overview）
 
@@ -28,7 +28,9 @@
 
 ## 反証と終息（Refutation）
 
-EPAは記録と関係者の証言などを照合し、対象企業のDDTを含む廃液は一括で投棄され、記録は容量を表したと結論した。2024年の研究も同じ解釈を支持した。[1][2]
+EPAは記録と関係者の証言などを照合し、対象企業のDDTを含む廃液は一括で投棄され、記録は容量を表したと結論した。2024年の研究も堆積物の深さごとの濃度から同じ解釈を支持した。港の写真にはタンクを載せた台船が写るが、これが実際にDDT廃液を運んだ船かどうかは分からない。[1][2]
+
+研究班は、記録にある二つの投棄地点のすぐそばで最高濃度が出ると予想した。ところがDDTやその分解物などが多く見つかったのは、第2地点を挟んで東と西に離れた海域だった。西側については、そこで捨てた可能性と、物質が流れてきて堆積した可能性の両方を残している。[2]
 
 ## 社会的影響（Impact）
 
@@ -49,10 +51,22 @@ EPAは記録と関係者の証言などを照合し、対象企業のDDTを含�
 ## 出典（Sources）
 
 1. 〔機関解説〕米環境保護庁（EPA）、[Southern California Ocean Disposal Site #2 Investigation](https://www.epa.gov/marine-protection-permitting/socal-ocean-disposal-site-2-investigation)。Task 1の記録・証言の照合、単位bblsの解釈を確認。
-2. 〔要旨〕Schmidt JT et al. (2024), Disentangling the History of Deep Ocean Disposal for DDT and Other Industrial Waste Off Southern California. [Europe PMC](https://europepmc.org/article/MED/38380834)。収載要旨を確認。
+2. 〔原著本文〕Schmidt JT et al. (2024), Disentangling the History of Deep Ocean Disposal for DDT and Other Industrial Waste Off Southern California. [Europe PMC](https://europepmc.org/article/MED/38380834)（[公開本文](https://pmc.ncbi.nlm.nih.gov/articles/PMC10919092/)）。第3.3～3.4節と図1・5で、高濃度を予想した区域と実際に高かった場所、タンクを載せた台船の写真とその解釈を確認。
 3. 〔原資料〕J. T. Schmidt ほか（2024年）、[Correction to “Disentangling the History of Deep Ocean Disposal for DDT and Other Industrial Waste Off Southern California”](https://pmc.ncbi.nlm.nih.gov/articles/PMC11080049/)。PMC所収の訂正文冒頭で謝辞の変更と結果・結論への影響を確認。
 4. 〔原著本文〕M. S. C. Wu ほか（2025年）、[Geospatial and Temporal Inventory for Industrial DDT Waste Disposal to a Deep Coastal Ocean Environment](https://pmc.ncbi.nlm.nih.gov/articles/PMC12490018/)。PMC公開版の要旨と第3.4節、廃棄海域の決め方、深さと過去の分布の関係を確認。
 
 ## 留保・未確認事項（Limitations）
 
 全ての容器の中身や健康被害の範囲は未確定。[2]の訂正は謝辞の変更で結果や結論に影響しないと明記された。[3]
+
+## 再評価履歴（Review History）
+
+- 2026-12-30 2024年の原著の図1・5と記録の検討を読み、予想した場所と分布のずれ、台船の写真から分かる範囲を追記した。[1][2]
+
+## 判断の変化（Evidence）
+
+- 当初: 記録の単位を容器の個数と読むと、投棄地点で缶を探すことが汚染の調査につながるように見える。[1][2]
+- 転機: EPAが容積の単位と判断した。堆積物の調査でも、DDTなどの高濃度域は記録上の地点から外れていた。[1][2]
+- 現在: いつの層を採り、どこまで広く調べたかで見える範囲は異なる。個々の容器の中身を特定するには別の証拠がいる。[2][4]
+- 照合: 別の方法｜EPAの記録・証言の調査と、論文で報告された深さごとの化学分析が、一括投棄という解釈にそれぞれどうつながるかを比較できる。論文もEPAを参照する。[1][2]
+- 照合: 史料の照合｜訂正文が変更するのは謝辞で、堆積物の分析結果や結論への変更はない。[2][3]
