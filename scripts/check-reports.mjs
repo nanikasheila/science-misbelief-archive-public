@@ -295,6 +295,7 @@ const sources=[
   ['stat.ethz.ch',/^\/R-manual\/R-devel\/library\/stats\/html\/(?:fisher\.test|p\.adjust)\.html$/],
   ['www.rba.gov.au',/^\/publications\/bulletin\/2018\/sep\/money-in-the-australian-economy\.html$/],
   ['www.aeaweb.org',/^\/conference\/2010\/retrieve\.php$/],
+  ['www.fenimorefarm.org',/^\/explore\/$/],
   ['arxiv.org',/^\/(?:abs|html|pdf)\/(?:\d{4}\.\d{4,5}|[a-z.-]+\/\d{7})(?:v\d+)?(?:\.pdf)?\/?$/i]
 ];
 const paths=new Map(sources);
