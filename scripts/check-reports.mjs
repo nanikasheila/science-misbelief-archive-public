@@ -64,7 +64,7 @@ const sources=[
   ['ndlsearch.ndl.go.jp',/^\/books\/R\d+-I\d+$/],
   ['www.kyoshin.bosai.go.jp',/^\/ja\/knetascii\/$/],
   ['www.pref.toyama.jp',/^\/documents\/\d+\/[a-z_-]+\d{4}\.pdf$/],
-  ['www.jstage.jst.go.jp',/^\/article\/(?:jjpsy|jaesjb|jaem|jjseg1960|jriet1972|seikatsueisei1957|jhs|oleoscience|bunsekikagaku|yukigoseikyokaishi|membrane|ase1911|jaqua1957|chitoka|geosocabst|pacjpa|jfw|shokueishi|mibyou1998|cookeryscience|fiber1968|kobunshi1952)\/(\d+)\/\d+\/\1_[a-zA-Z0-9_.]+\/(?:_pdf(?:\/-char\/ja)?|_article\/-char\/ja\/)$/],
+  ['www.jstage.jst.go.jp',/^\/article\/(?:jjpsy|jaesjb|jaem|jjseg1960|jriet1972|seikatsueisei1957|jhs|oleoscience|bunsekikagaku|yukigoseikyokaishi|membrane|ase1911|jaqua1957|chitoka|geosocabst|pacjpa|jfw|shokueishi|mibyou1998|cookeryscience|fiber1968|kobunshi1952|pjab1945|cytologia1929)\/(\d+)\/\d+\/\1_[a-zA-Z0-9_.]+\/(?:_pdf(?:\/-char\/ja)?|_article\/-char\/ja\/)$/],
   ['scholarworks.boisestate.edu',/^\/cgi\/viewcontent\.cgi$/],
   ['he02.tci-thaijo.org',/^\/index\.php\/sirirajmedj\/article\/download\/\d+\/\d+$/],
   ['www.biochemia-medica.com',/^\/assets\/images\/upload\/xml_tif\/[A-Za-z0-9_-]+\.pdf$/],
@@ -166,7 +166,7 @@ const sources=[
   ['evostc.state.ak.us',/^\/(?:status-of-restoration\/[a-z-]+\/|media\/\d+\/[\w.-]+\.pdf)$/],
   ['ori.hhs.gov',/^(?:\/(?:content\/)?case-summary-|\/(?:[a-z]+_notice|education\/products\/RIandImages\/guidelines\/guideline_\d+\.html)$)/],
   ['www.govinfo.gov',/^\/content\/pkg\/(?:(FR-\d{4}-\d\d-\d\d)\/(?:pdf\/(?:\d{4}-\d+|\1)\.pdf|html\/(?:\d{4}|[A-Z0-9]{2})-\d+\.htm)|(STATUTE-\d+)\/pdf\/\2-Pg\d+\.pdf|FR-19(\d\d)-\d\d-\d\d\/pdf\/\3-\d+\.pdf)$/],
-  ['www.ftc.gov',/^\/(?:(?:news-events|legal-library)\/|system\/files\/ftc_gov\/pdf\/[\w.-]+\.pdf$|sites\/default\/files\/documents\/(?:cases\/\d{4}\/\d\d\/[a-z0-9]+|reports_annual\/annual-report-(\d{4})\/ar\1_\d+)\.pdf$)/],
+  ['www.ftc.gov',/^\/(?:(?:news-events|legal-library)\/|system\/files\/ftc_gov\/pdf\/[\w.-]+\.pdf$|sites\/default\/files\/documents\/(?:cases\/\d{4}\/\d\d\/[a-z0-9]+|reports_annual\/annual-report-(\d{4})\/ar\1_\d+)\.pdf$|system\/files\/documents\/commission_decision_volumes\/volume-(\d{1,3})\/vol\2\.pdf$)/],
   ['www.cancer.gov',/^\/about-cancer\/(?:treatment\/cam\/hp|causes-prevention\/risk\/hormones|screening(?:\/research)?)\/[a-z-]+$/],
   ['www.nccih.nih.gov',/^\/health\/[a-z-]+$/],
   ['www.who.int',/^\/news-room\/fact-sheets\/detail\/[a-z-]+$/],
@@ -226,6 +226,10 @@ const sources=[
   ['www.icmje.org',/^\/recommendations\/browse\/[a-z-]+\/[a-z-]+\.html$/],
   ['aapor.org',/^\/standards-and-ethics\/[a-z-]+\/$/],
   ['mathshistory.st-andrews.ac.uk',/^\/(?:Biographies|HistTopics)\//],
+  ['digital.csic.es',/^\/bitstream\/10261\/\d+\/\d+\/[A-Za-z0-9_-]+\.pdf$/],
+  ['www.orau.org',/^\/health-physics-museum\/collection\/radioactive-quack-cures\/[a-z-]+\/[a-z-]+\.html$/],
+  ['sites.pitt.edu',/^\/~jdnorton\/(?:papers\/[a-z-]+\.pdf|teaching\/HPS_\d{4}\/chapters\/[\w-]+\/[\w-]+\/index\.html)$/],
+  ['en.wikisource.org',/^\/wiki\/[A-Za-z][A-Za-z0-9_-]+$/],
   ['arxiv.org',/^\/(?:abs|html|pdf)\/(?:\d{4}\.\d{4,5}|[a-z.-]+\/\d{7})(?:v\d+)?(?:\.pdf)?\/?$/i]
 ];
 const paths=new Map(sources);
