@@ -50,7 +50,7 @@
 2. 〔機関解説〕Nobel Prize Outreach、[Niels Bohr – Facts](https://www.nobelprize.org/prizes/physics/1922/bohr/facts/)。Workの1913年のモデルと線スペクトルを確認。
 3. 〔二次資料〕Stanford Encyclopedia of Philosophy、[Imre Lakatos](https://plato.stanford.edu/entries/lakatos/)。ボーアの理論とポパーの反証可能性の基準に関する解説を確認。
 
-4. 〔原著本文〕N. Bohr（1913）、[On the Constitution of Atoms and Molecules, Part I](https://www.chemteam.info/Chem-History/Bohr/Bohr-1913a.html)。『Philosophical Magazine』第6系列26巻1〜25頁の翻刻。定常状態と遷移の仮定を列挙した箇所、水素スペクトルの節で式（4）から二系列を得る説明を確認。
+4. 〔原著本文〕N. Bohr（1913）、[On the Constitution of Atoms and Molecules, Part I](https://www.chemteam.info/Chem-History/Bohr/Bohr-1913a.html)（[DOI](https://doi.org/10.1080/14786441308634955)）。『Philosophical Magazine』第6系列26巻1〜25頁の翻刻。定常状態と遷移の仮定を列挙した箇所、水素スペクトルの節で式（4）から二系列を得る説明を確認。
 
 ## 留保・未確認事項（Limitations）
 
