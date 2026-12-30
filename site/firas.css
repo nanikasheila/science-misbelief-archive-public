@@ -1,0 +1,71 @@
+.fr-card {
+  container-type:inline-size;
+  margin:1rem 0 1.6rem; padding:clamp(.75rem,3vw,1.45rem);
+  border:1px solid #a5c4bd; border-radius:14px; color:var(--ink); background:white;
+  font:normal .94rem/1.65 system-ui,sans-serif; font-variant-numeric:tabular-nums;
+}
+.fr-card p { margin:.8rem 0; font:inherit }
+.fr-shortcuts,.fr-links { display:flex; flex-wrap:wrap; gap:.5rem; align-items:center }
+.fr-links { justify-content:space-between; margin-top:.8rem }
+.fr-links a { display:inline-flex; align-items:center; min-height:44px }
+.fr-card button,.fr-card select {
+  font:inherit; color:#104e50; background:#f3f9f8; border:1px solid #789f99;
+  min-height:44px; padding:.4rem .75rem; border-radius:.5rem; cursor:pointer;
+}
+.fr-card button:is(:hover,:focus-visible) { color:white; background:#0e5a56 }
+.fr-controls {
+  display:grid; grid-template-columns:3fr 2fr; gap:.8rem; margin:1rem 0;
+}
+.fr-controls label { display:block; min-width:0; font-weight:600; font-size:.88rem }
+.fr-card input,.fr-card select {
+  display:block; margin:.2rem 0 0; min-height:44px; width:100%; accent-color:#a13519;
+  font-weight:400; background:white; color:var(--ink); cursor:pointer
+}
+.fr-values { display:grid; grid-template-columns:repeat(4,1fr); gap:.4rem }
+.fr-values p { margin:0; background:#edf5f3; border-radius:.55rem; padding:.6rem .22rem; text-align:center }
+.fr-values p:first-child { background:#fff0e7; color:#812f13 }
+.fr-values b { display:block; font-size:clamp(.94rem,3cqi,1.15rem) }
+.fr-values span,.fr-values small { display:block; font-size:.82rem }
+.fr-card .fr-calc { font-size:.88rem; text-align:center; text-wrap:balance }
+.fr-calc span,.fr-axis span,.fr-grid i { white-space:nowrap }
+.fr-chart { padding-top:.8rem; border-top:1px solid #d1dfdc }
+.fr-title { font-weight:650; line-height:1.5 }
+.fr-title span { font-weight:450; color:#3f595a; padding-left:.45rem }
+.fr-plot,.fr-axis { position:relative; margin-inline:3rem 1.25rem; font-size:.78rem; line-height:1.25; color:#365656 }
+.fr-plot { height:clamp(10rem,35cqi,15rem); margin-top:1.35rem }
+.fr-card:has(.fr-controls:not([hidden])) .fr-plot { cursor:crosshair }
+.fr-grid { position:absolute; width:100%; left:0; border-top:1px solid #d9e6e5 }
+.fr-zero { border-color:#789693 }
+.fr-grid i { position:absolute; right:calc(100% + .44rem); top:0; transform:translateY(-50%); font-style:normal }
+.fr-cross { position:absolute; top:0; bottom:0; border-left:1.5px dashed #a13519 }
+.fr-plot svg { display:block; position:absolute; inset:0; width:100%; height:100%; overflow:visible }
+.fr-plot svg * { vector-effect:non-scaling-stroke }
+.fr-fill { fill:#158379; fill-opacity:.09 }
+.fr-line { fill:none; stroke:#168175; stroke-width:2; stroke-linejoin:round }
+.fr-interval { stroke:#577b78; stroke-width:1.45 }
+.fr-dot { stroke:#104e50; stroke-linecap:round; stroke-width:5 }
+.fr-picked { stroke:#ba3c11; stroke-width:10 }
+.fr-axis { height:1.9rem }
+.fr-axis span { position:absolute; top:.7rem; transform:translateX(-50%) }
+.fr-unit { text-align:center; font-size:.82rem; color:#365656 }
+.fr-card .fr-caption { font-size:.88rem; margin:.3rem 0 1rem; color:#365656 }
+.fr-card summary { cursor:pointer; font-weight:600; color:#104e50; padding:.7rem .1rem }
+.fr-scroll { overflow:auto; max-height:28rem; margin:.25rem }
+.fr-scroll table { margin:0; min-width:25rem; width:100%; border-spacing:0; color:inherit; font:inherit }
+.fr-scroll caption { text-align:left; font-size:.86rem; padding:.45rem 0 }
+.fr-scroll thead th { position:sticky; top:0; background:#edf5f3; color:#164c49 }
+.fr-scroll :is(th,td) { text-align:right; padding:.45rem .5rem; border-bottom:1px solid #d1dfdc }
+.fr-scroll .fr-chosen > * { color:#812f13; background:#fff0e7; font-weight:700 }
+@container (max-width:32rem) {
+  .fr-values { grid-template-columns:repeat(2,1fr) }
+  .fr-controls { grid-template-columns:1fr; gap:.45rem }
+  .fr-shortcuts button { flex:auto; padding:.35rem .45rem; font-size:.87rem }
+  .fr-plot,.fr-axis { font-size:.71rem; margin-inline:2.1rem 1rem }
+  .fr-dot { stroke-width:4 }
+  .fr-picked { stroke-width:8 }
+  .fr-card .fr-calc { font-size:.83rem }
+}
+@media print {
+  .fr-card [data-interactive] { display:none }
+  .fr-chart,.fr-values { break-inside:avoid }
+}

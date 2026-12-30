@@ -10,6 +10,8 @@ Science Misbelief & Pseudoscience Boundary Archive
 
 ## 事例を比べる
 
+黒体放射の予測と観測の差が最も大きい点と、測定の不確かさを考慮したときに最も目立つ点は同じでしょうか。[衛星COBEの観測](https://nanikasheila.github.io/science-misbelief-archive-public/cases/cmb-sky-temperature.html?wave=11.80&units=sigma#firas)を、縦軸を切り替えて比べられます。
+
 同じ車で道を変えると排出量はどうなるか。[路上と試験室](https://nanikasheila.github.io/science-misbelief-archive-public/cases/dieselgate-road-test.html?measure-nox=1.1#measure-nox)では車と基準を、[捕鯨記録](https://nanikasheila.github.io/science-misbelief-archive-public/cases/soviet-whaling-records.html#measure-north)では種と集計時点を選べます。[測定表のCSV](https://nanikasheila.github.io/science-misbelief-archive-public/data.html#measurements)に比較に使った数値を収録しました。
 
 2026年12月25日に出典確認済みの事例が**500件**に達しました。未検証候補はこの数に含めません。最新の数は[事例一覧](https://nanikasheila.github.io/science-misbelief-archive-public/)に表示します。

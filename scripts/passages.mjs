@@ -4,9 +4,7 @@ import {plain} from './archive.mjs';
 import {citations,historyTitle} from './comparison.mjs';
 import {stages,evidenceTitle} from './evidence.mjs';
 import {publicationTitle} from './publications.mjs';
-import {cloudSeries} from './clouds.mjs';
-import {leadSeries} from './lead.mjs';
-import {ephemeris} from './horizons.mjs';
+import {plotPassages} from './article-plots.mjs';
 
 export const sourceTitle='出典（Sources）';
 const relatedTitle='関連事件（Related Cases）';
@@ -51,9 +49,6 @@ export function articleLayout(c) {
     passages.push({anchor,kind,label,line,text,sources:[...new Set(sources)]});
   };
   const d=c.comparison,e=c.evidence;
-  const sky=ephemeris(c);
-  const observations=cloudSeries(c);
-  const profile=leadSeries(c);
   let heading='',section=0,index=0,annotationsAdded=false;
   // The panels follow the overview, even when their input is elsewhere.
   function panels(){
@@ -82,9 +77,7 @@ export function articleLayout(c) {
         [r.unit,r.benchmark&&r.benchmark.name+' '+r.benchmark.value,r.columns.join('／'),
           ...r.rows.map(s=>s.name+' '+s.values.map((v,j)=>v??s.notation?.[j]??'値なし').join('／')),r.note].filter(Boolean).join('。'),r.sources));
     }
-    if(observations) add('windows','cloudSeries','雲と地震の時刻',null,'イタリア周辺の雲23期間と地震14件（2010〜2013年）',[observations.source]);
-    if(profile) add('lead','leadSeries','深さと鉛濃度',null,'白鳳丸の11地点、185試料と論文表の照合',[profile.source,profile.table,profile.report]);
-    if(sky) add('sky','ephemeris','天体暦で確かめる',null,sky.body+'の地心天体暦（'+sky.start+'〜'+sky.end+'）',[sky.source]);
+    for(const r of plotPassages(c)) add(r.anchor,r.kind,r.label,null,r.text,r.sources);
     if(d) {
       const eventLine=header.findIndex(s=>s.startsWith('- 年表:'))+1;
       const placeLine=header.findIndex(s=>s.startsWith('- 関連地域:'))+1;
@@ -123,10 +116,9 @@ export function articleLayout(c) {
       add(item.anchor,kind,titleLabel(heading),item.line,plain(item.text),ids);
     }
   }
-  // The daily plot is generated from the cited query in the sources section.
-  if(observations) passages.find(p=>p.kind==='cloudSeries').line=sourceLines.get(observations.source);
-  if(profile) passages.find(p=>p.kind==='leadSeries').line=sourceLines.get(profile.source);
-  if(sky) passages.find(p=>p.kind==='ephemeris').line=sourceLines.get(sky.source);
+  // Generated charts have no separate Markdown row. Use the data source
+  // for their location and keep every input in the reverse lookup.
+  for(const p of passages) if(p.line===null) p.line=sourceLines.get(p.sources[0]);
   return {rows,passages,sourceLines};
 }
 

@@ -31,6 +31,7 @@
 | `_site/data/lead.csv` | 海水の鉛の記事の `leadSeries` に出典番号、DOI、公開版、元のCSVのライセンスとハッシュ、照合数、列名とパスを記録。[元データと出典](../site/gi04/README.md)。`?station=ER-8&filter=source&depth=200&sample=ER1049#lead` のように地点、表示対象（base・source・all）、深さの上限（200・6000）、試料を指定。`table=off` は比較図の表1の点を隠す |
 | `_site/data/foc.csv` | ハッブルの `focSeries` に出典番号、手引きの版、ページ、表番号、原資料のハッシュ、計算に使う画素の尺度、半径の検算で値が異なる行の画素数を記録。[転記と計算方法](../site/foc/README.md)。`?first=F550M&second=F120M&pixels=137#foc` でフィルター2種類と画素数を指定 |
 | `_site/data/salmon.csv` | [五大湖のサケ](../cases/salmon-upstream-pcbs.md)の補足表S4から川にすむ魚の[147試料](../site/salmon.csv)を転記。`salmonSeries` に表と原資料のURL、元の行数と対象外の数、匹数が不明の行、外れ値、単位、原表PDFとCSVのSHA-256を記録。`?area=Superior&species=Brook+trout&compound=PCB#salmon` で流域・魚・物質を選べる。除外した1試料を含む条件に `include=1` を加えると再集計する |
+| `_site/data/firas.csv` | [宇宙マイクロ波背景放射](../cases/cmb-sky-temperature.md)を測った衛星COBEの[43点のスペクトル](../site/firas.csv)。`firasSeries` に論文表4、校正の説明、NASA LAMBDA v1 の出典番号、列名、SHA-256、基準曲線の復元式を収録。`?wave=11.80&units=sigma#firas` で波数と縦軸を指定。`raw` は差そのものを表示 |
 | `_site/data/mercury.csv` | [湖番号658](../cases/lake-658-mercury.md)の図2の元データ「Figure 2a,b,c」A2:E46を[45行](../site/mercury.csv)に転記。`mercurySeries` に原表のURL、シート・範囲、単位、魚種の対応、欠測と0の箇所、元ファイルと転記内容のSHA-256を記録。`?fish=whitefish&start=2007&end=2015#mercury` で魚種と比較年を選べる |
 | `_site/data/touch.csv` | 手の位置を当てた[原表](https://quackwatch.org/related/ttdata/)の2表を[28行](../site/touch.csv)に転記。`touchSeries` に出典、各行10回の試行、原表の列別合計、表と説明の異なる正答数、転記のハッシュを記録。`?phase=initial&minimum=8#touch` で初回のうち8回以上正答の行を選べる |
 

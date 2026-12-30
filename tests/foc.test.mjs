@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {focData,focRecords,focSeries,focIndex} from '../scripts/foc.mjs';
-import {studies,plotMetadata,buildPlots,plotIndex} from '../scripts/article-plots.mjs';
+import {studies,plotMetadata,buildPlots,plotIndex,plotPassages} from '../scripts/article-plots.mjs';
 import plot from '../site/foc.js';
 
 const raw=readFileSync(new URL('../site/foc/table8.csv',import.meta.url),'utf8');
@@ -69,6 +69,8 @@ test('Plots require a confirmed case and the corresponding source to publish',()
   for(const field of ['name','anchor','section','field'])
     assert.equal(new Set(studies.map(s=>s[field])).size,studies.length);
   assert.deepEqual(plotMetadata(article),{focSeries:focSeries(article)});
+  assert.deepEqual(plotPassages(article)[0].sources,[focSeries(article).source]);
+  for(const study of studies) if(!study.inEvidence) assert.equal(typeof study.passage,'function');
   assert.deepEqual(plotMetadata(unverified),{});
   assert.equal(focData('',[unverified]).files.size,0);
   assert.equal(focIndex([unverified]),'');

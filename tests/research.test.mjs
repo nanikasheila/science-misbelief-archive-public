@@ -1591,6 +1591,25 @@ test('conference abstracts and versioned PMC data packages are checked only on s
   assert.equal(await run('binary/octet-stream','PK\x03\x04sample'),'retrieved');
 });
 
+test('NASA LAMBDA spectrum monitoring requires the calibrated table with 43 complete uncertainties',async()=>{
+  const url='https://lambda.gsfc.nasa.gov/data/cobe/firas/monopole_spec/firas_monopole_spec_v1.txt';
+  const notes='https://lambda.gsfc.nasa.gov/product/cobe/firas_monopole_spect.html';
+  for(const u of [url,notes]){
+    assert.equal(reportURL(u),u);
+    assert.equal(reportURL(u+'?next=abc'),'');
+    assert.equal(reportURL(u.replace('firas_','other_')),'');
+  }
+  const header='# COBE/FIRAS CMB monopole spectrum\n# 2.725 K\n\n';
+  const row='   2.27 200.723  5 14 4\n';
+  const correct=header+row.repeat(43);
+  const run=async text=>(await monitorReports([article('cmb',[url])],{
+    request:async()=>new Response(text,{headers:{'content-type':'text/plain'}})})).pages[0].state;
+  assert.equal(await run(correct),'retrieved');
+  for(const other of [correct.replace('2.725','2.728'),correct+row,correct+'incomplete',
+    correct.replace('5 14','5 0'),correct.replace(row,''),correct.slice(1)])
+    assert.equal(await run(other),'unexpected-content');
+});
+
 test('Cambridge manuscript viewer links share a manifest, checking both the inscription and remedy',async()=>{
   const ms='MS-TRINITY-COLLEGE-O-00009-00039';
   const prefix='https://cudl.lib.cam.ac.uk/view/'+ms+'/';

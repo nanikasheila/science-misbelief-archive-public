@@ -374,6 +374,7 @@ const sources=[
   ['theicct.org',/^\/wp-content\/uploads\/2021\/06\/WVU_LDDV_in-use_ICCT_Report_Final_may2014\.pdf$/],
   ['journal.iwc.int',/^\/index\.php\/jcrm\/article\/download\/(?:556\/281|427\/170|428\/171)$/],
   ['www.int-res.com',/^\/articles\/esr_oa\/n025p249\.pdf$/],
+  ['lambda.gsfc.nasa.gov',/^\/(?:product\/cobe\/firas_monopole_spect\.html|data\/cobe\/firas\/monopole_spec\/firas_monopole_spec_v1\.txt)$/],
   ['arxiv.org',/^\/(?:abs|html|pdf)\/(?:\d{4}\.\d{4,5}|[a-z.-]+\/\d{7})(?:v\d+)?(?:\.pdf)?\/?$/i]
 ];
 const paths=new Map(sources);
@@ -790,6 +791,13 @@ async function inspect(url,request,required) {
     return {status,state:'retrieved',mime,bytes:length,sha256:hash.digest('hex'),trial};
   }
   const header=bytes.subarray(0,ndl?bytes.length:16000).toString('utf8');
+  if(url.endsWith('/firas_monopole_spec_v1.txt')){
+    const points=header.split('\n').filter(line=>!/^\s*(?:#|$)/.test(line));
+    if(mime!=='text/plain'||length>16000||!header.startsWith('# COBE/FIRAS CMB monopole spectrum')||
+       !header.includes('2.725 K')||points.length!==43||!points.every(line=>
+         /^\s*\d+\.\d{2}\s+\d+\.\d{3}\s+-?\d+\s+[1-9]\d*\s+-?\d+\s*$/.test(line)))
+      return {status,state:'unexpected-content',mime};
+  }
   if(readme&&(!header.startsWith('---')||!header.includes('roberta-academic-detector')))
     return {status,state:'unexpected-content',mime};
   // The legal text API also returns XML and HTTP 200 for some lookup errors.
