@@ -37,6 +37,8 @@
 
 WHOの飲料水の暫定指針値は1リットル当たり10マイクログラムである。[4] 井戸を調べた後に、住民の曝露がどこまで減ったか。アライハザールの住民追跡調査（HEALS）では、当初100マイクログラムを超える水を飲んでいた人々の尿中ヒ素濃度が、平均で1リットル当たり226マイクログラムから2年後に173、8年後に139へ下がった。水中濃度が10以下の井戸を使っていた人々の尿では、約50で推移した。[5]
 
+井戸の記録だけを追うと見えにくい変化もある。新しく掘られた井戸や識別札がなくなった井戸では、最初の水質検査と結び付けられない。こうした井戸を主に使う参加者は、初回の追跡時の27％から、約8年後の3回目には60％に増えた。以前に高濃度と分かった井戸を使う人が減っても、移った先の水質がすべて分かるわけではない。[5]
+
 同じ調査の10,977人を対象に、2022年までの死亡を調べた研究がある。尿の濃さを補正したヒ素の値が当初の中央値以上から中央値未満に下がった群は、両時点で中央値以上だった群に比べ、慢性疾患で死亡するリスクが低かった（調整ハザード比0.46、95％信頼区間0.39〜0.53）。生活条件などの違いが影響した可能性は残る。[6]
 
 ## 教訓（Lessons）
@@ -54,7 +56,7 @@ WHOの飲料水の暫定指針値は1リットル当たり10マイクログラ�
 3. 〔総説・論評本文〕Smith AH et al. (2000), Contamination of drinking-water by arsenic in Bangladesh: a public health emergency. [Europe PMC](https://europepmc.org/article/MED/11019458)（[公開本文](https://europepmc.org/articles/PMC2560840?pdf=render)）。井戸の普及と検査項目、汚染確認とその後の調査、曝露を止めるための提言を確認。
 4. 〔機関解説〕世界保健機関（WHO）、[Arsenic](https://www.who.int/news-room/fact-sheets/detail/arsenic)。無機ヒ素への長期曝露、飲料水の暫定指針値と対策に関する説明を確認。
 
-5. 〔要旨〕B. L. Huhmann ほか（2019年）、[Changes in arsenic exposure in Araihazar, Bangladesh from 2001 through 2015 following a blanket well testing and education campaign](https://europepmc.org/article/MED/30710803)。検査・啓発と共同井戸の設置、曝露群別の尿中濃度の推移を要旨で確認。
+5. 〔原著本文〕B. L. Huhmann ほか（2019年）、[Changes in arsenic exposure in Araihazar, Bangladesh from 2001 through 2015 following a blanket well testing and education campaign](https://europepmc.org/article/MED/30710803)（[公開本文](https://pmc.ncbi.nlm.nih.gov/articles/PMC6449151/)）（[DOI](https://doi.org/10.1016/j.envint.2019.01.026)）。結果3.1・3.2節と図1・2で、井戸の識別ができた割合、使用者の分類、尿中濃度と追跡期間を確認。
 6. 〔原著本文〕F. Wu ほか（2025年）、[Arsenic Exposure Reduction and Chronic Disease Mortality](https://europepmc.org/articles/PMC12624478?pdf=render)（[書誌](https://europepmc.org/article/MED/41247717)）。公開著者稿の対象者、尿中ヒ素をクレアチニンで補正した値の区分、死亡の追跡と調整後の比較、研究の限界を確認。
 
 ## 留保・未確認事項（Limitations）
@@ -64,6 +66,7 @@ WHOの飲料水の暫定指針値は1リットル当たり10マイクログラ�
 ## 再評価履歴（Review History）
 
 - 2026-12-30 管井戸が普及した当時の検査項目と1993年の汚染確認を追記。井戸水と尿の測定値、追跡調査での死亡との関連を分けた。[2][3][5][6]
+- 2026-12-30 住民の追跡報告の図1・2と本文を読み、主な井戸を当初の検査と照合できなくなった割合を、尿で測った変化と並べた。[5]
 
 ## 判断の変化（Evidence）
 
