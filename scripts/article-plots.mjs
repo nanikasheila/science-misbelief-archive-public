@@ -10,8 +10,11 @@ import {mercuryData,mercuryIndex,mercurySeries} from './mercury.mjs';
 import {firasData,firasIndex,firasSeries} from './firas.mjs';
 import {salmonData,salmonIndex,salmonSeries} from './salmon.mjs';
 import {measureData,measureIndex} from './measure-panel.mjs';
+import {ratesData,ratesIndex} from './rates-panel.mjs';
 
 export const studies=[
+  {name:'rates',anchor:'rates',label:'実数と割合',section:'rates',
+   field:'rateTables',inEvidence:true,build:ratesData,index:ratesIndex},
   {name:'measure',anchor:'measurements',label:'条件別の測定値',section:'measurements',
    field:'measurements',inEvidence:true,build:measureData,index:measureIndex},
   {name:'clouds',anchor:'windows',label:'雲と地震の時刻',section:'clouds',

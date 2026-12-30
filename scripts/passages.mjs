@@ -76,6 +76,9 @@ export function articleLayout(c) {
       e.measurements?.forEach(r=>add(r.anchor,'measurement','測定表・'+r.title,line++,
         [r.unit,r.benchmark&&r.benchmark.name+' '+r.benchmark.value,r.columns.join('／'),
           ...r.rows.map(s=>s.name+' '+s.values.map((v,j)=>v??s.notation?.[j]??'値なし').join('／')),r.note].filter(Boolean).join('。'),r.sources));
+      e.rateTables?.forEach(r=>add(r.anchor,'rates','割合表・'+r.title,line++,
+        [r.outcome+'（'+r.unit+'）',r.groups.join('／'),
+          ...r.rows.map(s=>s.name+' '+s.cells.map(c=>c.numerator+'/'+c.denominator).join('／')),r.note].join('。'),r.sources));
     }
     for(const r of plotPassages(c)) add(r.anchor,r.kind,r.label,null,r.text,r.sources);
     if(d) {

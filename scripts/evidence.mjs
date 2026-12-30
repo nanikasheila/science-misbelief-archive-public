@@ -5,6 +5,7 @@ import {parseMatrix} from './matrices.mjs';
 import {parseGroupTable} from './group-tests.mjs';
 import {parseSelection} from './selections.mjs';
 import {parseMeasurement} from './measurements.mjs';
+import {parseRateTable} from './rate-tables.mjs';
 
 export const evidenceTitle='判断の変化（Evidence）';
 export const supportPaths={
@@ -167,14 +168,23 @@ export function parseEvidence(comparison,refs,section,fail) {
       result.selections.push(row);
     }
   }
-  if(lines.length) {
+  if(lines[0]?.startsWith('- 測定表: ')) {
     result.measurements=[];
-    for(const line of lines){
-      if(!line.startsWith('- 測定表: ')) return invalid('照合の後は記載差・判定表・群別表・選定表・測定表の順');
-      const row=parseMeasurement(line,claim,refs,invalid);
+    while(lines[0]?.startsWith('- 測定表: ')){
+      const row=parseMeasurement(lines.shift(),claim,refs,invalid);
       if(!row) return invalid('測定表の識別名・見出し・単位・比較値・列と行・数値と欠測・原表の出典');
       if(result.measurements.some(r=>r.anchor===row.anchor||r.title===row.title)) return invalid('測定表の識別名か見出しが重複');
       result.measurements.push(row);
+    }
+  }
+  if(lines.length){
+    result.rateTables=[];
+    for(const line of lines){
+      if(!line.startsWith('- 割合表: ')) return invalid('照合の後は記載差・判定表・群別表・選定表・測定表・割合表の順');
+      const row=parseRateTable(line,claim,refs);
+      if(!row) return invalid('割合表の識別名・見出し・単位・結果・2群の分子と分母・総数・原表の出典');
+      if(result.rateTables.some(r=>r.anchor===row.anchor||r.title===row.title)) return invalid('割合表の識別名か見出しが重複');
+      result.rateTables.push(row);
     }
   }
   return result;

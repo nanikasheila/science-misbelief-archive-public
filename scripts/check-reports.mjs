@@ -62,7 +62,7 @@ const sources=[
   ['studio.m-anage.com',/^\/gsa\/20\d{2}(?:AM|NE|SE|NC|SC|CD|RM)\/webprogram\/Paper\d{5,6}\.html$/],
   ['archive.varsity.co.uk',/^\/[1-9]\d{2,3}\.pdf$/],
   ['pmc-oa-opendata.s3.amazonaws.com',/^\/PMC(?:9691824\.1\/bmjebm-2021-111846supp001\.pdf|13323591\.1\/JAH3-15-e049081-s002\.pdf|[1-9]\d{5,9}\.[1-9]\d?\/(?:ehp\d{4,6}\.s\d{3}\.codeanddata\.acco\.zip|41598_20\d{2}_\d{4,6}_MOESM[1-9]\d?_ESM\.docx|Data_Sheet_[1-9]\d?\.(?:DOCX|docx)))$/],
-  ['www.nature.com',/^\/articles\/(?:s\d{5}-\d{3}-\d{4,5}-[a-z0-9]|ncomms[1-9]\d{3,4}|nature(?:\d+|\.20\d\d\.\d{4,6})|d41586-\d{3}-\d{5}-[a-z0-9]|news\d{6}-\d+|\d{8}|\d{6}[a-z]\d?)(?:\.pdf)?$/],
+  ['www.nature.com',/^\/articles\/(?:s\d{5}-\d{3}-\d{4,5}-[a-z0-9]|hdy195(?:536|628)|23856|ncomms[1-9]\d{3,4}|nature(?:\d+|\.20\d\d\.\d{4,6})|d41586-\d{3}-\d{5}-[a-z0-9]|news\d{6}-\d+|\d{8}|\d{6}[a-z]\d?)(?:\.pdf)?$/],
   ['static-content.springer.com',/^\/esm\/art%3A10\.1038%2F(?:s(\d{5})-0(\d{2})-0([1-9]\d{3})-[a-z0-9]\/MediaObjects\/\1_20\2_\3_MOESM[1-9]\d?_ESM\.pdf|s41586-021-04222-7\/MediaObjects\/41586_2021_4222_MOESM4_ESM\.xlsx)$/],
   ['nzmj.org.nz',/^\/media\/pages\/journal\/vol-\d+-no-\d+\/([a-z0-9-]+)\/[a-f0-9]{10}-\d{10}\/\1\.pdf$/],
   ['www.ices.on.ca',/^\/publications\/journal-articles\/[a-z0-9-]+\/$/],

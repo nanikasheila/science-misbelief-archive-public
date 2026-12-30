@@ -462,6 +462,9 @@ test('journal article URLs resolve only their own DOI on a supported publisher p
     ['www.bmj.com/content/362/bmj.k2937','10.1136/bmj.k2937'],
     ['www.nature.com/articles/35069145?error=cookies_not_supported','10.1038/35069145'],
     ['www.nature.com/articles/ncomms2783','10.1038/ncomms2783'],
+    ['www.nature.com/articles/hdy195536.pdf','10.1038/hdy.1955.36'],
+    ['www.nature.com/articles/hdy195628','10.1038/hdy.1956.28'],
+    ['www.nature.com/articles/23856.pdf','10.1038/23856'],
     ['www.nature.com/articles/ncomms3747.pdf','10.1038/ncomms3747'],
     ['www.nature.com/articles/s41586-019-1256-6','10.1038/s41586-019-1256-6'],
     ['www.nature.com/articles/s41591-025-04046-2.pdf','10.1038/s41591-025-04046-2'],
@@ -1112,7 +1115,7 @@ test('no textual equality is claimed for documents without extractable text',asy
 });
 
 test('additional archive and research URLs follow tightly scoped path and query rules',()=>{
-  for(const id of ['ncomms2783','ncomms3747','ncomms10641.pdf']){
+  for(const id of ['ncomms2783','ncomms3747','ncomms10641.pdf','hdy195536.pdf','hdy195628.pdf','23856.pdf']){
     const url='https://www.nature.com/articles/'+id;
     assert.equal(reportURL(url),url+'?error=cookies_not_supported');
     for(const suffix of ['/figures/1','?action=test','.txt']) assert.ok(!reportURL(url+suffix));

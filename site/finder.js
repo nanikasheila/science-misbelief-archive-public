@@ -80,6 +80,11 @@ const archiveFinder = (() => {
       if (host==='journals.plos.org' && /^\/[a-z]+\/article\/?$/.test(path) && doi.startsWith('10.1371/')) return 'doi:'+doi;
       if (host==='www.aeaweb.org' && /^\/articles\/?$/.test(path) && doi.startsWith('10.1257/')) return 'doi:'+doi;
     }
+    // These early Heredity URLs omit both dots in the DOI suffix.
+    if(host==='www.nature.com'){
+      const legacy=path.match(/^\/articles\/(hdy195536|hdy195628|23856)(?:\.pdf|\/)?$/i);
+      if(legacy) return 'doi:10.1038/'+legacy[1].toLowerCase().replace(/^hdy(\d{4})(\d{2})$/,'hdy.$1.$2');
+    }
     const rule=publisherPaths.get(host);
     if (rule) {
       const match=path.match(rule[0]);

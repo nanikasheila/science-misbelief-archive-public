@@ -210,6 +210,20 @@
 
 列が複数あるときはグラフの目盛りを対象別に切り替えられる。たとえば `?measure-trial=2.1-local#measure-trial` は2列目と共通の比較値から右端を決める。対象別の表示にした状態で列を替えるときは右端の値も確かめる。倍率とCSVに影響はない。
 
+## 実数と割合
+
+[工業暗化の蛾の野外実験](https://nanikasheila.github.io/science-misbelief-archive-public/cases/peppered-moth-predation.html?rates-loss=count#rates-loss)のように、2群の同じ結果を年や条件ごとに比べるときに使う。次は書式を示す架空の数字。
+
+```text
+- 割合表: survey｜調査地ごとの発見｜匹｜発見数｜黒い型／淡い型｜東=3/10,5/50／西=2/10,1/20｜90｜表4の発見数と調査数。各個体は一度だけ記録した。[1]
+```
+
+1. 「判断の変化」の最後、測定表があればその下に1表1行。左から識別名、見出し、単位、分子の名前、2群の名前、各行の実数、分母の総計、説明と出典。識別名を保つと既存の共有リンクが使える。
+2. 2～24行で、群の順番を固定する。各組は分子と分母の非負整数を半角のスラッシュで区切る。未確認の数、推定割合から逆算した数、分母0は入れない。割合が0のときも分母が分かれば `0/10` と書く。
+3. 重複のない総数を出典で確認できた場合だけ、検算用にその数を記す。集計の一部を抜き出したり行が重なったりする場合は `なし` とし、注に範囲と重複を明記する。最初に示す出典区分は測定表と同じ。どの個体を分母に入れたか、観察した結果と推定した結果を区別できるかを確認する。
+4. `node scripts/manage.mjs trace peppered-moth-predation --source=4` で原稿行を確認できる。`?rates-loss=share#rates-loss` は割合、`?rates-loss=count#rates-loss` は実数。両方で大小が逆のときだけ行に表示する。同率・同数の判定と差の計算には丸める前の値を使う。
+5. JSONでは `evidence.rateTables` の `groups` と各行の `cells` が同じ順。`rates.csv` は `slug`、`anchor`、`row`、`group` で1組を特定し、`numerator` と `denominator` を保持する。総数が `なし` の場合はJSONで `null`、CSVで空欄。
+
 ## 検査と出力
 
 `node scripts/manage.mjs info mars-canals` で解析結果を確認し、`node scripts/manage.mjs check` で全テスト、生成、公開対象とリンクの検査を実行する。範囲と時点の妥当性、出典間の独立性は人や編集担当のエージェントが資料を読んで判断する。
