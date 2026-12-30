@@ -13,7 +13,7 @@
 - 追加収録: 8 2026-12-29
 - 収録比較: 既出の仕組み｜edta-potassium｜検体への混入が検査値を動かす事例。採り直した後も低い項目が残る点に注目した。
 - 検証状態: 出典確認済み
-- 最終確認日: 2026-12-29
+- 最終確認日: 2026-12-30
 
 ## 概要（Overview）
 
@@ -37,7 +37,9 @@
 
 ## 現在の評価（Current Assessment）
 
-米国の診療記録を使った研究でも、カルシウムと塩化物の動きから混入を疑う方法が検討された。候補のうち次の検体の変化で裏付けられる割合は、判定条件によって約5割から約8割まで変わった。[1]
+米国の診療記録を使った研究でも、カルシウムと塩化物の動きから混入を疑う方法が検討された。5,032人の検査76,497件を集めた研究である。ある検査で値が大きく動いたとき、次の検体でその変化の半分を超えて元の値に戻ったかを、混入の目安の一つにした。[1]
+
+候補を約600件に1件まで絞る条件では、そのうち約8割がこの目安に合った。約150件に1件を拾う条件に広げると、目安に合うのは約5割に下がった。どちらも採血直後に別の検体を採って混入を直接確かめた割合ではない。[1]
 
 ## 教訓（Lessons）
 
@@ -50,13 +52,17 @@
 
 ## 出典（Sources）
 
-1. 〔要旨〕Patel DK et al. (2015), [Methods to identify saline-contaminated electrolyte profiles](https://europepmc.org/article/MED/25719332)。5,032人、76,497件の記録と次の検体を使った判定を確認。
+1. 〔原著本文〕Patel DK et al. (2015), [Methods to identify saline-contaminated electrolyte profiles](https://europepmc.org/article/MED/25719332)（[公開本文](https://pmc.ncbi.nlm.nih.gov/articles/PMC4544643/)）（[DOI](https://doi.org/10.1515/cclm-2014-0955)）。PMCの著者稿で5,032人の76,497件、前後の検体を使う判定、図4についての結果と考察での限界を確認。
 2. 〔原著本文〕Hengeveld RCC et al. (2019), [Flushing of an intravenous catheter: a cause for unreliable laboratory results](https://europepmc.org/articles/PMC6610670?pdf=render)（PDF、PMID 31379463）。表1、補充と再検の順序、著者の推定を確認。
 3. 〔原著本文〕Rolić T et al. (2026), [Spurious life-threatening hypermagnesemia caused by a preanalytical error in an intensive care unit: a case report](https://pmc.ncbi.nlm.nih.gov/articles/PMC13489495/)。症例経過、表1、病棟への照会と採血状況の調査を確認。
 
 ## 留保・未確認事項（Limitations）
 
 記録研究の判定も、混じった液を直接確認したものではない。オランダの再検は補充後で、数値の変化だけから混入の影響を切り分けられない。2例から発生頻度は求められない。[1][2][3]
+
+## 再評価履歴（Review History）
+
+- 2026-12-30 米国の著者稿で図4と判定方法を確認し、検査全体から何件が候補に挙がるかと、そのうち前後の値で裏付けられる割合を分けた。[1]
 
 ## 判断の変化（Evidence）
 
