@@ -28,7 +28,7 @@ const sources=[
   ['www.harvardmagazine.com',/^\/2020\/04\/feature-vita-cecila-payne-gaposchkin$/],
   ['articles.adsabs.harvard.edu',/^\/pdf\/\d{4}(?:ASSB\.|ApJ\.\.|PASP\.|PA\.\.\.|JHA\.\.|MNRAS)(?=[.\d]{9}[A-Z]$)\.{0,3}\d{1,4}\.{1,4}\d{1,4}[A-Z]$/],
   ['birkaportalen.historiska.se',/^\/wp-content\/uploads\/\d{4}\/(?:0[1-9]|1[0-2])\/(?:Stolpe\d{4}|Bok\d+)\.pdf$/],
-  ['www.cambridge.org',/^\/core\/services\/aop-cambridge-core\/content\/view\/S\d{7}[\dX]\d{8}$/],
+  ['www.cambridge.org',/^\/(?:core\/services\/aop-cambridge-core\/content\/view\/S\d{7}[\dX]\d{8}|engage\/api-gateway\/coe\/assets\/orp\/resource\/item\/[a-f0-9]{24}\/original\/[a-z0-9]+(?:-[a-z0-9]+)*\.pdf)$/],
   ['static.cambridge.org',/^\/content\/id\/urn:cambridge\.org:id:article:(S\d{7}[\dX]\d{8})\/resource\/name\/\1sup\d{3}\.pdf$/],
   ['pompeiisites.org',/^\/(?:en\/(?:archaeological-site|comunicati)\/[a-z-]+\/|wp-content\/uploads\/E-Journal-Insula-10_def_2532024\.pdf)$/],
   ['damfailures.org',/^\/(?:case-study\/[a-z0-9-]+|sites\/default\/files\/wp-pdf\/(?:IR_St\.-Francis|120_Reassessment-of-the-St\.-Francis-Dam-Failure)\.pdf)$/],
@@ -70,7 +70,7 @@ const sources=[
   ['ndlsearch.ndl.go.jp',/^\/books\/R\d+-I\d+$/],
   ['www.kyoshin.bosai.go.jp',/^\/ja\/knetascii\/$/],
   ['www.pref.toyama.jp',/^\/documents\/\d+\/[a-z_-]+\d{4}\.pdf$/],
-  ['www.jstage.jst.go.jp',/^\/article\/(?:(?:jjpsy|jaesjb|jaem|jjseg1960|jriet1972|seikatsueisei1957|jhs|oleoscience|bunsekikagaku|yukigoseikyokaishi|membrane|ase1911|jaqua1957|chitoka|geosocabst|pacjpa|jfw|shokueishi|mibyou1998|cookeryscience|fiber1968|kobunshi1952|pjab1945|cytologia1929|jhej1951|synth|jgeography|jaqua)\/(\d+)\/\d+\/\1_[a-zA-Z0-9_.]+|geosoc\/(\d+)\/Supplement\/\2_\d{4}\.\d+)\/(?:_pdf(?:\/-char\/ja)?|_article\/-char\/ja\/)$/],
+  ['www.jstage.jst.go.jp',/^\/article\/(?:(?:jjpsy|jaesjb|jaem|jjseg1960|jriet1972|seikatsueisei1957|jhs|oleoscience|bunsekikagaku|yukigoseikyokaishi|membrane|ase1911|jaqua1957|chitoka|geosocabst|pacjpa|jfw|shokueishi|mibyou1998|cookeryscience|fiber1968|kobunshi1952|pjab1945|cytologia1929|driftological|jhej1951|synth|jgeography|jaqua)\/(\d+)\/\d+\/\1_[a-zA-Z0-9_.]+|geosoc\/(\d+)\/Supplement\/\2_\d{4}\.\d+)\/(?:_pdf(?:\/-char\/ja)?|_article\/-char\/ja\/)$/],
   ...Array.from(universityPapers.keys(),host=>[host,/^\/cgi\/viewcontent\.cgi$/]),
   ['pure.bond.edu.au',/^\/ws\/files\/149049346\/AM_Corrigendum_Supports_Therapeutic_Contribution_of_Acupoint_Tapping\.pdf$/],
   ['jyx.jyu.fi',/^\/bitstreams\/dcaa73a4-311c-4190-8849-fad1e1187362\/download$/],
@@ -101,7 +101,7 @@ const sources=[
   ['founders.archives.gov',/^\/documents\/[a-zA-Z]+\/[\d-]+$/],
   ['csl.noaa.gov',/^\/assessments\/ozone\/\d{4}\/(?:twentyquestions|executivesummary)\/$/],
   ['oceanexplorer.noaa.gov',/^\/expedition-feature\/19biolum-logs-jun(?:11|20)\/$/],
-  ['eclipse.gsfc.nasa.gov',/^\/transit\/catalog\/(?:Venus|Mercury)Catalog\.html$/],
+  ['eclipse.gsfc.nasa.gov',/^\/(?:transit\/catalog\/(?:Venus|Mercury)Catalog|SEhelp\/dates|SEsaros\/SEsaros\d{3})\.html$/],
   ['pwg.gsfc.nasa.gov',/^\/stargaze\/\w+\.htm$/],
   ['journals.aps.org',/^\/reports\/(?:lucentrep\.pdf|lucentreport\.html)$/],
   ['www.nationalacademies.org',/^\/(?:read\/\d+\/chapter\/\d+|news\/[a-z0-9-]+)$/],
@@ -265,6 +265,7 @@ const sources=[
   ['www.huduser.gov',/^\/portal\/sites\/default\/files\/publications\/pdf\/MTOFHD_fullreport_v2\.pdf$/],
   ['www.ojp.gov',/^\/pdffiles1\/nij\/grants\/(?:304645|247180)\.pdf$/],
   ['cases.justia.com',/^\/texas\/court-of-criminal-appeals\/2018-wr-84-091-01\.pdf$/],
+  ['doaj.org',/^\/api\/articles\/[a-f0-9]{32}$/],
   ['arxiv.org',/^\/(?:abs|html|pdf)\/(?:\d{4}\.\d{4,5}|[a-z.-]+\/\d{7})(?:v\d+)?(?:\.pdf)?\/?$/i]
 ];
 const paths=new Map(sources);
@@ -452,6 +453,19 @@ function figshareListing(bytes,id) {
   const data=JSON.stringify([id,file.name,file.size,file.computed_md5.toLowerCase()]);
   return createHash('sha256').update(data).digest('hex');
 }
+// Compare the abstract and citation, skipping the directory's maintenance fields.
+function doajFingerprint(bytes,id) {
+  let record;
+  try { record=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes)); } catch { return null; }
+  const bib=record?.bibjson;
+  const text=value=>typeof value==='string'&&value.trim().length>0;
+  if(record?.id!==id||!text(bib?.title)||!text(bib.abstract)||!Array.isArray(bib.identifier)) return null;
+  const doi=bib.identifier.filter(x=>x?.type==='doi'&&text(x.id)).map(x=>x.id.toLowerCase()).sort();
+  if(!doi.length) return null;
+  const authors=Array.isArray(bib.author)?bib.author.map(a=>a?.name):[];
+  const content=JSON.stringify([id,doi,bib.title,authors,bib.journal?.title,bib.year,bib.abstract]);
+  return createHash('sha256').update(content).digest('hex');
+}
 async function inspect(url,request,required) {
   // Older scanned reports can take longer to transfer. Keep the byte cap.
   const law=url.startsWith('https://laws.e-gov.go.jp/api/1/lawdata/');
@@ -474,6 +488,7 @@ async function inspect(url,request,required) {
   const archive=url.startsWith(archiveRoot);
   const mit=url.startsWith('https://dspace.mit.edu/server/api/core/bitstreams/');
   const figshare=url.startsWith(figshareRoot);
+  const doaj=url.startsWith('https://doaj.org/api/articles/');
   const opinion=url.startsWith('https://static.case.law/');
   const timeout=url.startsWith('https://nvlpubs.nist.gov/')?300000:(pdf||sheet||zip)?90000:25000;
   const r=await request(url,{redirect:'manual',signal:AbortSignal.timeout(timeout),
@@ -488,7 +503,7 @@ async function inspect(url,request,required) {
   const trialId=url.startsWith('https://clinicaltrials.gov/api/v2/studies/')?url.split('/').at(-1):null;
   const documentTypes=['application/pdf','text/html','application/xhtml+xml','text/plain'];
   const valid=mit?['application/hal+json','application/json'].includes(mime):
-    trialId||archive||opinion||figshare?mime==='application/json':xls?mime==='application/vnd.ms-excel':sheet?mime===spreadsheetType:
+    trialId||archive||opinion||figshare||doaj?mime==='application/json':xls?mime==='application/vnd.ms-excel':sheet?mime===spreadsheetType:
     zip?['application/zip','application/octet-stream','binary/octet-stream'].includes(mime):
     law?['application/xml','text/xml'].includes(mime):documentTypes.includes(mime);
   if(!ndl&&!valid) {
@@ -504,15 +519,16 @@ async function inspect(url,request,required) {
   const hash=createHash('sha256');
   const sample=[];
   for await(const chunk of r.body) {
-    if(ndl||trialId||html||archive||opinion||mit||figshare) sample.push(chunk);
+    if(ndl||trialId||html||archive||opinion||mit||figshare||doaj) sample.push(chunk);
     else if(length<16000) sample.push(chunk.subarray(0,16000-length));
     length+=chunk.byteLength;
     if(length>limit) return {status,state:'oversize',mime};
     hash.update(chunk);
   }
   const bytes=Buffer.concat(sample);
-  if(mit||figshare) {
-    const sha256=(mit?mitListing:figshareListing)(bytes,url.split('/').at(-1));
+  if(mit||figshare||doaj) {
+    const fingerprint=doaj?doajFingerprint:mit?mitListing:figshareListing;
+    const sha256=fingerprint(bytes,url.split('/').at(-1));
     if(!sha256) return {status,state:'unexpected-content',mime};
     return {status,state:'retrieved',mime,bytes:length,sha256};
   }

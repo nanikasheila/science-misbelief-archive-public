@@ -400,6 +400,16 @@
     "key": "e5a650d23b131d6cee3b722db20237dbf04b92bf654e63f91693439e5dbeb059"
   },
   {
+    "slug": "octopus-special-arm",
+    "kind": "source",
+    "number": 5,
+    "identifier": "doi:10.1126/science.aec9652",
+    "checked": "2026-12-30",
+    "status": "旧版照合",
+    "finding": "著者原稿の旧版へのリンクと、Europe PMCのPMID 41280120（2025年の査読前版）から42012846（2026年の掲載版）への関係を確認。図1Aは掲載版の著者原稿で読み、同じ研究として扱った。",
+    "key": "10d6e25e6d1c23206fd58003c909aeaece8ef920aa2c988c717e1b6f2cd0f900"
+  },
+  {
     "slug": "potti-treatment-labels",
     "kind": "source",
     "number": 1,

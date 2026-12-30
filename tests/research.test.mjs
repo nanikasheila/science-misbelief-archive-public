@@ -283,6 +283,28 @@ test('Diet speech checks match the exact identifier and ignore API envelope chan
   assert.equal((await check(id+'1','記録',4,first)).pages[0].state,'unexpected-content');
 });
 
+test('DOAJ monitoring checks the article id and distinguishes abstract changes from directory maintenance',async()=>{
+  const id='8d90cea8913e47d39ea70c7d32febb77', url='https://doaj.org/api/articles/'+id;
+  for(const bad of [url.slice(0,-1),url+'0',url+'?format=xml',url+'/file',url.replace('doaj.org','doaj.org.example')]) {
+    assert.equal(reportURL(bad),'');
+  }
+  const cases=[article('alpha',[url])];
+  const run=(value,previous,mime='application/json')=>monitorReports(cases,{pause:echo,previous,request:async target=>{
+    assert.equal(target,url);
+    return new Response(JSON.stringify(value),{headers:{'content-type':mime}});
+  }});
+  const bibjson={title:'題名',abstract:'要旨',identifier:[{type:'doi',id:'10.1234/test'}],author:[{name:'A'}]};
+  const first=await run({id,bibjson});
+  assert.equal(first.pages[0].state,'retrieved');
+  assert.equal((await run({id,bibjson,last_updated:'2026-12-30'},first)).pages[0].changed,false);
+  for(const patch of [{title:'変更'},{abstract:'変更'},{author:[{name:'B'}]},{identifier:[{type:'doi',id:'10.1234/new'}]}]) {
+    assert.equal((await run({id,bibjson:{...bibjson,...patch}},first)).pages[0].changed,true);
+  }
+  for(const invalid of [null,{id:id+'0',bibjson},{id,bibjson:{...bibjson,abstract:' '}},{id,bibjson:{...bibjson,identifier:[]}}]) {
+    assert.equal((await run(invalid)).pages[0].state,'unexpected-content');
+  }
+});
+
 test('trial registry checks require the cited identifier and a valid JSON record',async()=>{
   const url='https://clinicaltrials.gov/api/v2/studies/NCT00000526';
   assert.equal(reportURL(url+'#study'),url);
@@ -755,6 +777,7 @@ test('official notices, reports and archival sources use the expected identifier
     'www.jstage.jst.go.jp/article/shokueishi/55/1/55_55/_pdf/-char/ja',
     'www.jstage.jst.go.jp/article/mibyou1998/12/2/12_2_296/_pdf/-char/ja',
     'www.jstage.jst.go.jp/article/jfw/12/1/12_17/_pdf/-char/ja',
+    'www.jstage.jst.go.jp/article/driftological/20/0/20_21/_pdf/-char/ja',
     'www.jstage.jst.go.jp/article/membrane/35/4/35_160/_article/-char/ja/',
     'www.chem.ucla.edu/~craigim/pdfmanuals/misc/Lucent_researchreview.pdf',
     'www.kyoto-u.ac.jp/uni_int/kitei/reiki_honbun/w002RG00001171.html',
@@ -1036,6 +1059,9 @@ test('supplementary files and scans require consistent identifiers and filenames
   assert.equal(reportURL(scan.replace('047117_text','044351_text')),'');
   for(const url of ['https://articles.adsabs.harvard.edu/pdf/1971JHA.....2..195F',
     'https://oceanexplorer.noaa.gov/expedition-feature/19biolum-logs-jun20/',
+    'https://eclipse.gsfc.nasa.gov/SEsaros/SEsaros057.html',
+    'https://eclipse.gsfc.nasa.gov/SEhelp/dates.html',
+    'https://www.cambridge.org/engage/api-gateway/coe/assets/orp/resource/item/6b098fa02aa156238b40d894/original/the-saros-cycle-and-thales-of-miletus-reconstructing-the-astronomical-prediction-of-the-585-bc-total-eclipse.pdf',
     'https://eclipse.gsfc.nasa.gov/transit/catalog/VenusCatalog.html']) {
     assert.equal(reportURL(url),url);
     assert.equal(reportURL(url+'?file=other'),'');
