@@ -17,6 +17,8 @@ test('identifier search accepts citation and resolver forms, retaining DOI punct
     ['doi:10.1002/1521-3951(200108)226:2<257::aid-pssb257>3.0.co;2-c',
       'https://doi.org/10.1002/1521-3951(200108)226:2%3C257::AID-PSSB257%3E3.0.CO;2-C'],
     ['doi:10.1038/423688a','https://www.nature.com/articles/423688a.pdf','https://www.nature.com/articles/423688a'],
+    ['doi:10.1057/s41599-026-09364-5','https://www.nature.com/articles/s41599-026-09364-5.pdf',
+      'https://www.nature.com/articles/s41599-026-09364-5','https://doi.org/10.1057/s41599-026-09364-5'],
     ['doi:10.1371/journal.pone.0201424','https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0201424'],
     ['pmid:123456','ＰＭＩＤ： １２３４５６','https://pubmed.ncbi.nlm.nih.gov/123456/#ref',
       'https://europepmc.org/article/MED/123456','https://www.ncbi.nlm.nih.gov/pubmed/123456'],

@@ -83,7 +83,9 @@ const archiveFinder = (() => {
     const rule=publisherPaths.get(host);
     if (rule) {
       const match=path.match(rule[0]);
-      const doi=match&&cleanDoi((rule[1]??'')+match[1]);
+      // Humanities and Social Sciences Communications keeps its Palgrave prefix on nature.com.
+      const prefix=host==='www.nature.com'&&match&&/^s41599-/i.test(match[1])?'10.1057/':(rule[1]??'');
+      const doi=match&&cleanDoi(prefix+match[1]);
       if(doi) return 'doi:'+doi;
     }
     let id;
@@ -173,9 +175,18 @@ const archiveFinder = (() => {
   function nounPhrase(token) {
     if (token.length>48 || !token.includes('の')) return;
     const parts=token.split(/での|の/u);
-    if (parts.length>4 || parts.some(part=>part.length<2 ||
-      !/^[\p{Script=Han}々ァ-ヶーA-Za-z]+$/u.test(part)&&!alternatives.has(normalize(part)))) return;
-    return parts.map(label=>({label,key:normalize(label)}));
+    if (parts.length>4 || parts.every(part=>part.length<2)) return;
+    const words=[];
+    for(const label of parts) {
+      if(label.length<2&&!/^\p{Script=Han}$/u.test(label)) return;
+      const key=normalize(label);
+      const aliasOnly=!/^[\p{Script=Han}々ァ-ヶーA-Za-z]+$/u.test(label)&&!alternatives.has(key);
+      // Only accept additional hiragana readings when the editor listed
+      // this exact term. Do not interpret numeric codes as noun phrases.
+      if(aliasOnly&&!/^[\p{Script=Han}々ぁ-んァ-ヶー]+$/u.test(label)) return;
+      words.push({label,key,aliasOnly});
+    }
+    return words;
   }
 
   // One insertion, deletion, substitution or adjacent transposition.
@@ -239,8 +250,11 @@ const archiveFinder = (() => {
       if (parts) {
         // All parts must occur, with at least one in the title or aliases.
         // Guessing multiple typos can turn unrelated phrases into matches.
-        const hits=parts.map(part=>knownWord(row,part.key));
-        if (hits.every(Boolean)&&hits.some(hit=>hit.anchor)) {
+        const hits=parts.map(part=>(!part.aliasOnly||row.aliases.includes(part.key))&&knownWord(row,part.key));
+        // A single kanji like 兜 is useful, but matching 鉛 or 金 somewhere
+        // in an article body would produce many incidental matches.
+        if (hits.every(Boolean)&&hits.some(hit=>hit.anchor)&&
+            (!parts.some(part=>part.key.length===1)||hits.every(hit=>hit.anchor))) {
           return {score:hits.reduce((sum,hit)=>sum+hit.score,0)/(4*hits.length),
             label:hits.map((hit,i)=>hit.label??parts[i].label).join(' ＋ ')};
         }

@@ -1,5 +1,5 @@
 import {classify} from './presentation.mjs';
-import {links,plain} from './archive.mjs';
+import {links,markdownLink,plain} from './archive.mjs';
 import {printedIdentifiers,sourceKey} from './identity.mjs';
 import finder from '../site/finder.js';
 
@@ -49,6 +49,12 @@ export function searchIdentifiers(article,table,compact=false) {
   return {identifiers,...(indirect.size?{indirect:[...indirect]}:{}),
     ...(urls.size?{sourceURLs:Object.fromEntries([...urls].map(([id,set])=>[id,[...set]]))}:{})};
 }
+// Names repeated only in the related list are about another case. Keep the
+// editor's explanation of the connection and all source link labels.
+function searchableBody(c) {
+  const related=c.sections?.['関連事件（Related Cases）'];
+  return related?.includes('](') ? c.body.replace(related,()=>related.replace(markdownLink,' ')) : c.body;
+}
 export function searchData(cases,table) {
   return Object.fromEntries(cases.map(c=>[c.slug,{
     title:c.title, aliases:c.aliases, tags:c.tags, status:c.meta['検証状態'],
@@ -60,7 +66,7 @@ export function searchData(cases,table) {
     meta:[c.meta['分野'],c.meta['年代'],c.meta['事例区分'],...c.tags,...(c.comparison?.types??[]),
       c.comparison?.topic,...(c.comparison?.places.map(p=>p.name)??[])].join(' '),
     // Acquisition dates and candidate codes are editorial bookkeeping, not search terms.
-    text:plain(c.title+'\n'+Object.entries(c.meta).filter(([k])=>!['追加収録','収録比較'].includes(k)).map(([,v])=>v).join(' ')+'\n'+c.body)
+    text:plain(c.title+'\n'+Object.entries(c.meta).filter(([k])=>!['追加収録','収録比較'].includes(k)).map(([,v])=>v).join(' ')+'\n'+searchableBody(c))
   }]));
 }
 

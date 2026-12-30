@@ -348,6 +348,7 @@ test('journal article URLs resolve only their own DOI on a supported publisher p
     ['www.nature.com/articles/35069145?error=cookies_not_supported','10.1038/35069145'],
     ['www.nature.com/articles/s41586-019-1256-6','10.1038/s41586-019-1256-6'],
     ['www.nature.com/articles/s41591-025-04046-2.pdf','10.1038/s41591-025-04046-2'],
+    ['www.nature.com/articles/s41599-026-09364-5.pdf','10.1057/s41599-026-09364-5'],
     ['www.nature.com/articles/423688a.pdf','10.1038/423688a'],
     ['www.nature.com/articles/news030609-11','10.1038/news030609-11'],
     ['journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0201424','10.1371/journal.pone.0201424'],
@@ -357,6 +358,7 @@ test('journal article URLs resolve only their own DOI on a supported publisher p
     ['www.frontiersin.org/journals/abc/articles/10.3389/test.1234/full','10.3389/test.1234']
   ]) assert.equal(sourceKey('https://'+url),'doi:'+id);
   for(const url of ['www.bmj.com/content/362/bmj.k2937/reply','www.nature.com/articles/news',
+    'www.nature.com/articles/s41599-026-09364-5/figures/1',
     'www.nature.com/articles/s41591-025-04046-2/supplementary','www.nature.com/articles/423688a.pdf/other',
     'journals.plos.org/plosone/article?id=10.1371/a&id=10.1371/b','www.aeaweb.org/search?id=10.1257/a',
     'example.org/articles?id=10.1257/a','www.aeaweb.org/articles?id=10.1111/b'])
@@ -499,6 +501,24 @@ test('check excavation documents, matching Cambridge supplements and park releas
     request:async()=>new Response(html?'<p>Log in</p>':'%PDF-1.4',{headers:{'content-type':html?'text/html':'application/pdf'}})});
   assert.equal((await run(true)).pages[0].state,'unexpected-content');
   assert.equal((await run(false)).pages[0].state,'retrieved');
+});
+test('field reports, journal and university copies use document paths and require actual PDFs',async()=>{
+  const archive='https://fundacionmonteverde.cl/', index=archive+'repositorio/';
+  const docs=[archive+'wp-content/uploads/2026/05/Waters-et-al.-Rebuttal-to-Surovell-et-al.-2026.pdf',
+    'https://open.uct.ac.za/server/api/core/bitstreams/25c8fa28-1bf1-4aac-8f17-9fecef9e8970/content',
+    'https://www.sahumanities.org/index.php/sah/article/download/479/749',
+    'https://pure.au.dk/ws/files/333328219/10.1515_pz_2021_2012.pdf'];
+  for(const url of [...docs,index]){
+    assert.equal(reportURL(url+'#page=3'),url);
+    assert.equal(reportURL(url+'?query=1'),'');
+    assert.equal(reportURL(url+'extra'),'');
+  }
+  for(const url of [docs[0].replace('/05/','/15/'),docs[1].replace('/content','/metadata'),
+    docs[2].replace('/download/','/view/'),docs[3].replace('/10.1515','/other')]) assert.equal(reportURL(url),'');
+  const run=ok=>monitorReports([article('archaeology',docs)],{pause:echo,request:async()=>
+    new Response(ok?'%PDF-1.4':'<p>Sign in</p>',{headers:{'content-type':ok?'application/pdf':'text/html'}})});
+  assert.equal((await run(true)).counts.retrieved,docs.length);
+  assert.deepEqual((await run(false)).pages.map(p=>p.state),docs.map(()=>'unexpected-content'));
 });
 test('non-text changes remain in review behind changed HTML text',async()=>{
   const cases=[article('style',[agency]),article('words',[agency.replace('example','changed')])];

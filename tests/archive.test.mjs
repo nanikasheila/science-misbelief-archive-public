@@ -196,6 +196,9 @@ test('Japanese noun phrases find separated terms without breaking up names or id
   const find=finder.prepare(searchData(loadArchive(repo).cases));
   for(const [query,slug,hint] of [
     ['フリントの水道','flint-water-crisis','フリント ＋ 水道'],
+    ['ヴァイキングの兜','viking-horned-helmets','ヴァイキング ＋ 兜'],
+    ['バイキングのかぶと','viking-horned-helmets','バイキング ＋ かぶと'],
+    ['フリントの水道の鉛','flint-water-crisis','フリント ＋ 水道 ＋ 鉛'],
     ['フリントの水道の鉛汚染？','flint-water-crisis','フリント ＋ 水道 ＋ 鉛汚染'],
     ['イギリスでの工業暗化','peppered-moth-predation','英国 ＋ 工業暗化'],
     ['ピロリ菌の胃潰瘍','helicobacter-pylori','ピロリ菌 ＋ 胃潰瘍']
@@ -212,9 +215,19 @@ test('Japanese noun phrases find separated terms without breaking up names or id
     assert.equal(find(query).length,0,query);
 });
 
+test('related titles alone do not pollute searches on the linking page',t=>{
+  const root=fixture(t);
+  write(root,'cases/alpha.md',article('alpha','分類A','出典確認済み','- [海水の金](beta.md) — 数値の引用方法を比較。'));
+  write(root,'cases/beta.md',article('beta').replace('テスト用記録 beta','海水の金'));
+  const find=finder.prepare(searchData(loadArchive(root).cases));
+  assert.deepEqual(find('海水の金').map(h=>h.slug),['beta']);
+  assert.equal(find('引用方法')[0].slug,'alpha');
+  assert.equal(find('検査用URL').length,2,'keep external source titles');
+});
+
 test('phrase expansion needs a title or alias and does not apply typos to individual words',()=>{
   const find=finder.prepare({
-    alpha:{title:'水道と配管',text:'鉛管の調査。Wild-life in declining habitats',aliases:[],meta:''},
+    alpha:{title:'水道と配管',text:'鉛管の調査がある。Wild-life in declining habitats',aliases:[],meta:''},
     beta:{title:'調査報告',text:'水道と鉛管',aliases:[],meta:''},
     gamma:{title:'鉛管の水道',text:'',aliases:[],meta:''}
   });
@@ -222,6 +235,9 @@ test('phrase expansion needs a title or alias and does not apply typos to indivi
   assert.deepEqual(find('鉛管の水道')[0].hints,[]);
   assert.deepEqual(find('INDEC'),[]);
   assert.equal(find('wildlife')[0].slug,'alpha');
+  assert.deepEqual(find('水道の鉛').map(h=>h.slug),['gamma'],'single kanji needs both parts in titles or aliases');
+  assert.deepEqual(find('水の鉛'),[],'two isolated characters are not a search expansion');
+  assert.deepEqual(find('水道のある'),[],'do not split incidental hiragana text');
 });
 
 test('ranking puts literal matches ahead of fuzzy matches and restores full coverage',t=>{

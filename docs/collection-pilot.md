@@ -4,7 +4,7 @@
 
 調査時点の記録。題名は調べる問いで、分野と比較軸は仮置き。分類番号は調べる出発点を示す。新規候補も記事にする前に[採用基準](../CONTRIBUTING.md)に沿って原報と再検証を照合する。資料の件数には同じ研究の別版や紹介も含む。
 
-初回の判定はそのまま残す。後に独立した記事として収録した80件には掲載先を付けた。現在の調査状況は `node scripts/pilot.mjs --queue` で取得できる。
+初回の判定はそのまま残す。後に独立した記事として収録した84件には掲載先を付けた。現在の調査状況は `node scripts/pilot.mjs --queue` で取得できる。
 
 ## 初回調査で優先した20件
 
@@ -385,6 +385,7 @@ GSM1kは掲載済み。同じ問題から作った派生問題に関する別研
 
 従来の約1万4500年前という年代に2026年の別グループが異議を唱えた。2015年の訂正は図7と8の入れ替え。2026年6月の再検討は書誌までで、調査地点と地層の対応について双方の本文を読む必要がある。
 
+- 収録先　[モンテ・ベルデIIの人の痕跡は火山灰の上か下か](../cases/monte-verde-chronology.md)
 - 比較先　[足跡の年代は水草のせいで古く出たのか——ホワイトサンズでの再検証](../cases/white-sands-footprints.md)
 - [1 原著本文・pmc.ncbi.nlm.nih.gov](https://pmc.ncbi.nlm.nih.gov/articles/PMC4651426/) ・ [2 原資料・pmc.ncbi.nlm.nih.gov](https://pmc.ncbi.nlm.nih.gov/articles/PMC4689539/) ・ [3 要旨・europepmc.org](https://europepmc.org/article/MED/41855346) ・ [4 書誌のみ・doi.org](https://doi.org/10.1080/20555563.2026.2699013)
 
@@ -394,6 +395,7 @@ GSM1kは掲載済み。同じ問題から作った派生問題に関する別研
 
 約6万5000年前の報告、堆積層と遺物の対応を疑問視する論評、古い年代を採用した植物利用研究を確認。後者が独立した年代の再測定かを調べ、反論後の層序研究と照合する。
 
+- 収録先　[6万5千年前に人がいたのか——マジェドベベの砂と石器は同じ時代か](../cases/madjedbebe-occupation.md)
 - 比較先　[洞窟で見つかった人骨は旧石器時代の作品の作り手か](../cases/vogelherd-remains.md)
 - [1 要旨・europepmc.org](https://europepmc.org/article/MED/28726833) ・ [2 総説・論評本文・pmc.ncbi.nlm.nih.gov](https://pmc.ncbi.nlm.nih.gov/articles/PMC6112744/) ・ [3 原著本文・pmc.ncbi.nlm.nih.gov](https://pmc.ncbi.nlm.nih.gov/articles/PMC7026095/)
 
@@ -413,6 +415,7 @@ GSM1kは掲載済み。同じ問題から作った派生問題に関する別研
 
 マペラの建築遺構の年代から単一起源像を問い直す原著を確認。石壁や床の出現と社会階層の推定には解釈の段階があり、従来説の原典と後続の検討を探す。
 
+- 収録先　[石垣が古ければ王国も古いのか——マペラとマプングブエ](../cases/mapela-hill-chronology.md)
 - 比較先　[近くに埋葬された人たちは同じ時代か——スンギールの骨と保存剤](../cases/sungir-conservation.md)
 - [1 原著本文・pmc.ncbi.nlm.nih.gov](https://pmc.ncbi.nlm.nih.gov/articles/PMC4215987/)
 
@@ -452,6 +455,7 @@ GSM1kは掲載済み。同じ問題から作った派生問題に関する別研
 
 デンマーク国立博物館は出土した兜と図像を区別し、儀礼の可能性も挙げる。現在の出土総数を古い解説から固定せず、時期の異なる装具や図像がどのように結びついたかを調べる。
 
+- 収録先　[ヴァイキングは角付きの兜で戦ったのか——挿絵、織物、出土品を照合する](../cases/viking-horned-helmets.md)
 - 比較先　[リチャード3世の背中——戯曲の人物像と骨格のずれ](../cases/richard-iii-spine.md)
 - [1 機関解説・en.natmus.dk](https://en.natmus.dk/historical-knowledge/denmark/prehistoric-period-until-1050-ad/the-viking-age/weapons/helmets/) ・ [2 書誌のみ・doi.org](https://doi.org/10.1080/00766097.2020.1755126) ・ [3 書誌のみ・doi.org](https://doi.org/10.59500/fzqt8283)
 

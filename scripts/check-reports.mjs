@@ -184,6 +184,10 @@ const sources=[
   ['eprints.gla.ac.uk',/^\/(\d+)\/\d+\/\1\.pdf$/],
   ['research-information.bris.ac.uk',/^\/ws\/files\/\d+\/[\w-]+\.pdf$/],
   ['pure.rug.nl',/^\/ws\/files\/\d+\/[\w-]+\.pdf$/],
+  ['pure.au.dk',/^\/ws\/files\/\d+\/10\.\d{4,9}_[\w-]+\.pdf$/],
+  ['open.uct.ac.za',/^\/server\/api\/core\/bitstreams\/[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}\/content$/],
+  ['www.sahumanities.org',/^\/index\.php\/sah\/article\/download\/\d+\/\d+$/],
+  ['fundacionmonteverde.cl',/^\/(?:repositorio\/|wp-content\/uploads\/20\d\d\/(?:0[1-9]|1[0-2])\/[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.pdf)$/],
   ['www.tilburguniversity.edu',/^\/sites\/default\/files\/download\/(?:[\w-]|%20)+\.pdf$/],
   ['www.plymouth.ac.uk',/^\/news\/[a-z0-9-]+$/],
   ['www.econstor.eu',/^\/bitstream\/10419\/\d+\/\d+\/\d+\.pdf$/],
@@ -357,7 +361,8 @@ async function inspect(url,request,required) {
     ['https://iiif.wellcomecollection.org/pdf/','https://articles.adsabs.harvard.edu/pdf/',
     'https://www.fsc.go.jp/fsciis/','https://publikationen.bibliothek.kit.edu/',
     'https://smw.ch/index.php/smw/article/download/','https://njl-admin.nihr.ac.uk/document/download/',
-    'https://edepot.wur.nl/'].some(prefix=>url.startsWith(prefix));
+    'https://edepot.wur.nl/','https://open.uct.ac.za/server/api/core/bitstreams/',
+    'https://www.sahumanities.org/index.php/sah/article/download/'].some(prefix=>url.startsWith(prefix));
   const xls=url.startsWith('https://www.mhlw.go.jp/')&&url.endsWith('.xls');
   const sheet=xls||(url.startsWith('https://files.ontario.ca/')&&url.endsWith('.xlsx'));
   // Hash the supplementary download as supplied. Never unpack data or run code.
