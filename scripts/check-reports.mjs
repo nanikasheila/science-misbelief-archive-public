@@ -70,7 +70,7 @@ const sources=[
   ['ndlsearch.ndl.go.jp',/^\/books\/R\d+-I\d+$/],
   ['www.kyoshin.bosai.go.jp',/^\/ja\/knetascii\/$/],
   ['www.pref.toyama.jp',/^\/documents\/\d+\/[a-z_-]+\d{4}\.pdf$/],
-  ['www.jstage.jst.go.jp',/^\/article\/(?:(?:jjpsy|jaesjb|jaem|jjseg1960|jriet1972|seikatsueisei1957|jhs|oleoscience|bunsekikagaku|yukigoseikyokaishi|membrane|ase1911|jaqua1957|chitoka|geosocabst|pacjpa|jfw|shokueishi|mibyou1998|cookeryscience|fiber1968|kobunshi1952|pjab1945|cytologia1929|synth|jgeography|jaqua)\/(\d+)\/\d+\/\1_[a-zA-Z0-9_.]+|geosoc\/(\d+)\/Supplement\/\2_\d{4}\.\d+)\/(?:_pdf(?:\/-char\/ja)?|_article\/-char\/ja\/)$/],
+  ['www.jstage.jst.go.jp',/^\/article\/(?:(?:jjpsy|jaesjb|jaem|jjseg1960|jriet1972|seikatsueisei1957|jhs|oleoscience|bunsekikagaku|yukigoseikyokaishi|membrane|ase1911|jaqua1957|chitoka|geosocabst|pacjpa|jfw|shokueishi|mibyou1998|cookeryscience|fiber1968|kobunshi1952|pjab1945|cytologia1929|jhej1951|synth|jgeography|jaqua)\/(\d+)\/\d+\/\1_[a-zA-Z0-9_.]+|geosoc\/(\d+)\/Supplement\/\2_\d{4}\.\d+)\/(?:_pdf(?:\/-char\/ja)?|_article\/-char\/ja\/)$/],
   ...Array.from(universityPapers.keys(),host=>[host,/^\/cgi\/viewcontent\.cgi$/]),
   ['pure.bond.edu.au',/^\/ws\/files\/149049346\/AM_Corrigendum_Supports_Therapeutic_Contribution_of_Acupoint_Tapping\.pdf$/],
   ['jyx.jyu.fi',/^\/bitstreams\/dcaa73a4-311c-4190-8849-fad1e1187362\/download$/],
@@ -92,7 +92,7 @@ const sources=[
   ['www.fbi.gov',/^\/(?:news\/press-releases|how-we-can-help-you)\/[a-z0-9-]+$/],
   ['www.hhs.gov',/^\/about\/agencies\/dab\/decisions\/alj-decisions\/\d{4}\/alj-cr\d+\/index\.html$/],
   ['www.justice.gov',/^\/(?:archives\/)?opa\/pr\/[a-z0-9-]+$/],
-  ['oig.justice.gov',/^\/sites\/default\/files\/archive\/special\/s\d+\/exec\.pdf$/],
+  ['oig.justice.gov',/^\/sites\/default\/files\/archive\/special\/(?:s\d+\/exec|s1105)\.pdf$/],
   ['nij.ojp.gov',/^\/topics\/articles\/[a-z-]+$/],
   ['wwwnc.cdc.gov',/^\/eid\/article\/\d+\/\d+\/pdfs\/\d+-\d+\.pdf$/],
   ['www.calbar.ca.gov',/^\/(?:Portals|sites\/default\/files\/portals)\/0\/documents\/ethics\/[a-zA-Z-]+\.pdf$/],
@@ -260,6 +260,9 @@ const sources=[
   ['www.gla.ac.uk',/^\/news\/archiveofnews\/2024\/june\/headline_1086643_en\.html$/],
   ['bhi.co.uk',/^\/wp-content\/uploads\/(?:2020\/12\/BHI-Antikythera-Mechanism-Evidence-of-a-Lunar-Calendar|2024\/06\/07-HJJuly24-AOTM-2)\.pdf$/],
   ['papers.ssrn.com',/^\/sol3\/papers\.cfm$/],
+  ['www.huduser.gov',/^\/portal\/sites\/default\/files\/publications\/pdf\/MTOFHD_fullreport_v2\.pdf$/],
+  ['www.ojp.gov',/^\/pdffiles1\/nij\/grants\/(?:304645|247180)\.pdf$/],
+  ['cases.justia.com',/^\/texas\/court-of-criminal-appeals\/2018-wr-84-091-01\.pdf$/],
   ['arxiv.org',/^\/(?:abs|html|pdf)\/(?:\d{4}\.\d{4,5}|[a-z.-]+\/\d{7})(?:v\d+)?(?:\.pdf)?\/?$/i]
 ];
 const paths=new Map(sources);
