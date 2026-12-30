@@ -534,6 +534,8 @@ test('field reports, journal and university copies use document paths and requir
     'https://www.env.go.jp/content/900399368.pdf',
     'https://www.courts.go.jp/assets/hanrei/hanrei-pdf-35923.pdf',
     'https://www.pref.okinawa.jp/_res/projects/default_project/_page_/001/036/097/r06_03_futenma.pdf',
+    'https://www.iqwig.de/download/a05-20c_abschlussbericht_bupropion_mirtazapin_und_reboxetin_bei_depressionen.pdf',
+    'https://www.iqwig.de/download/a05-20c_abschlussbericht_1-1_bupropion_mirtazapin_und_reboxetin_bei_depressionen.pdf',
     'https://www.jmlr.org/papers/volume23/20-1335/20-1335.pdf',
     'https://www.jstage.jst.go.jp/article/jhej1951/18/6/18_6_434/_pdf/-char/ja',
     'https://www.jstage.jst.go.jp/article/fiber1968/4/5/4_5_257/_pdf',
@@ -623,10 +625,17 @@ test('field reports, journal and university copies use document paths and requir
     assert.equal(reportURL(url+'extra'),'');
   }
   docs.push(europe+'?pdf=render');
-  for(const url of [docs[0].replace('/05/','/15/'),docs[1].replace('/content','/metadata'),
-    docs[2].replace('/download/','/view/'),docs[3].replace('/10.1515','/other'),
-    docs[4].replace('900399368','current'),docs[5].replace('35923','draft'),
-    docs[6].replace('futenma','other'),docs[7].replace('20-1335','20-1336')]) assert.equal(reportURL(url),'');
+  for(const [host,from,to] of [
+    ['fundacionmonteverde.cl','/05/','/15/'],['open.uct.ac.za','/content','/metadata'],
+    ['www.sahumanities.org','/download/','/view/'],['pure.au.dk','/10.1515','/other'],
+    ['www.env.go.jp','900399368','current'],['www.courts.go.jp','35923','draft'],
+    ['www.pref.okinawa.jp','futenma','other'],['www.jmlr.org','20-1335','20-1336'],
+    ['www.iqwig.de','a05-20c','a05-20d'],['www.iqwig.de','_1-1_','_1-2_']
+  ]){
+    const original=docs.find(url=>new URL(url).hostname===host && url.includes(from));
+    assert.ok(original,host+' '+from);
+    assert.equal(reportURL(original.replace(from,to)),'');
+  }
   const run=ok=>monitorReports([article('archaeology',docs)],{pause:echo,request:async()=>
     new Response(ok?'%PDF-1.4':'<p>Sign in</p>',{headers:{'content-type':ok?'application/pdf':'text/html'}})});
   assert.equal((await run(true)).counts.retrieved,docs.length);
