@@ -115,7 +115,7 @@ const sources=[
   ['tile.loc.gov',/^\/storage-services\/(?:master\/gdc\/gdcebookspublic\/(?:\d\d\/){5}(\d{10})\/\1|service\/ll\/usrep\/(usrep\d{3})\/(\2\d{3})\/\3)\.pdf$/],
   ['www.fbi.gov',/^\/(?:(?:news\/press-releases|how-we-can-help-you)\/[a-z0-9-]+|file-repository\/laboratory\/second-governor-letter-061016\.pdf)$/],
   ['www.hhs.gov',/^\/about\/agencies\/dab\/decisions\/alj-decisions\/\d{4}\/alj-cr\d+\/index\.html$/],
-  ['www.justice.gov',/^\/(?:archives\/)?opa\/pr\/[a-z0-9-]+$/],
+  ['www.justice.gov',/^\/(?:(?:archives\/)?opa\/pr\/[a-z0-9-]+|archives\/opa\/press-release\/file\/924436\/dl)$/],
   ['oig.justice.gov',/^\/sites\/default\/files\/archive\/(?:special\/(?:s\d+\/exec|s1105)|reports\/2014\/e1404)\.pdf$/],
   ['nij.ojp.gov',/^\/topics\/articles\/[a-z-]+$/],
   ['wwwnc.cdc.gov',/^\/eid\/article\/\d+\/\d+\/pdfs\/\d+-\d+\.pdf$/],
@@ -219,7 +219,7 @@ const sources=[
   ['nvlpubs.nist.gov',/^\/nistpubs\/(?:ir\/\d{4}|Legacy\/IR)\/[\w.-]+\.pdf$/],
   ['science.nasa.gov',/^\/[a-z0-9-]+\//],
   ['ssd.jpl.nasa.gov',/^\/horizons\/manual\.html$/],
-  ['www.epa.gov',/^\/[a-z0-9-]+\//],
+  ['www.epa.gov',/^\/(?:sites\/default\/files\/\d{4}-\d{2}\/documents\/[\w-]+\.pdf$|(?!sites\/)[a-z0-9-]+\/)/],
   ['www.eea.europa.eu',/^\/(?:en\/analysis\/)?publications\//],
   ['plato.stanford.edu',/^\/entries\/[a-z0-9-]+\/?$/],
   ['web.stanford.edu',/^\/class\/archive\/cs\/cs240\/cs240\.1236\/old\/sp2014\/readings\/therac-25\.pdf$/],
@@ -349,6 +349,9 @@ const sources=[
   ['briandeer.com',/^\/(?:mmr\/lancet-(?:paper\.htm|retraction\.pdf)|solved\/lancet-retraction-2010\.pdf)$/],
   ['web.mit.edu',/^\/6\.033\/2004\/wwwdocs\/papers\/(?:Therac_[1-5]|Side_bar_2)\.html$/],
   ['publications.iarc.who.int',/^\/Book-And-Report-Series\/Iarc-Monographs-On-The-Identification-Of-Carcinogenic-Hazards-To-Humans\/Tobacco-Smoke-And-Involuntary-Smoking-2004$/],
+  ['theicct.org',/^\/wp-content\/uploads\/2021\/06\/WVU_LDDV_in-use_ICCT_Report_Final_may2014\.pdf$/],
+  ['journal.iwc.int',/^\/index\.php\/jcrm\/article\/download\/(?:556\/281|427\/170|428\/171)$/],
+  ['www.int-res.com',/^\/articles\/esr_oa\/n025p249\.pdf$/],
   ['arxiv.org',/^\/(?:abs|html|pdf)\/(?:\d{4}\.\d{4,5}|[a-z.-]+\/\d{7})(?:v\d+)?(?:\.pdf)?\/?$/i]
 ];
 const paths=new Map(sources);
@@ -646,6 +649,8 @@ async function inspect(url,request,required) {
   const pdf=/\.pdf(?:$|\?)/i.test(url)||(url.startsWith('https://www.jstage.jst.go.jp/')&&url.includes('/_pdf'))||
     (url.startsWith('https://journals.plos.org/')&&url.includes('/article/file?'))||
     url.startsWith('https://europepmc.org/api/getPdf?pmcid=')||
+    url.startsWith('https://www.justice.gov/archives/opa/press-release/file/')||
+    url.startsWith('https://journal.iwc.int/index.php/jcrm/article/download/')||
     url.startsWith('https://iopscience.iop.org/article/')||url.startsWith('https://www.cambridge.org/core/services/')||
     ['https://www.e-rara.ch/zut/download/pdf/','https://iiif.wellcomecollection.org/pdf/','https://articles.adsabs.harvard.edu/pdf/',
     'https://www.fsc.go.jp/fsciis/','https://publikationen.bibliothek.kit.edu/',

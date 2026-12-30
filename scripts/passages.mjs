@@ -78,6 +78,9 @@ export function articleLayout(c) {
         r.note+'（全'+r.total+r.unit+'）',r.sources));
       e.selections?.forEach(r=>add(r.anchor,'selection','選定表・'+r.title,line++,
         r.stages.map(s=>s.name+' '+s.count+r.unit).join(' → ')+'。'+r.note,r.sources));
+      e.measurements?.forEach(r=>add(r.anchor,'measurement','測定表・'+r.title,line++,
+        [r.unit,r.benchmark&&r.benchmark.name+' '+r.benchmark.value,r.columns.join('／'),
+          ...r.rows.map(s=>s.name+' '+s.values.map(v=>v??'値なし').join('／')),r.note].filter(Boolean).join('。'),r.sources));
     }
     if(observations) add('windows','cloudSeries','雲と地震の時刻',null,'イタリア周辺の雲23期間と地震14件（2010〜2013年）',[observations.source]);
     if(profile) add('lead','leadSeries','深さと鉛濃度',null,'白鳳丸の11地点、185試料と論文表の照合',[profile.source,profile.table,profile.report]);

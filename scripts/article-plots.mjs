@@ -8,8 +8,11 @@ import {focData,focIndex,focSeries} from './foc.mjs';
 import {touchData,touchIndex,touchSeries} from './touch.mjs';
 import {mercuryData,mercuryIndex,mercurySeries} from './mercury.mjs';
 import {salmonData,salmonIndex,salmonSeries} from './salmon.mjs';
+import {measureData,measureIndex} from './measure-panel.mjs';
 
 export const studies=[
+  {name:'measure',anchor:'measurements',label:'条件別の測定値',section:'measurements',
+   field:'measurements',inEvidence:true,build:measureData,index:measureIndex},
   {name:'clouds',anchor:'windows',label:'雲と地震の時刻',section:'clouds',
    field:'cloudSeries',series:cloudSeries,build:cloudData,index:cloudIndex},
   {name:'lead',anchor:'lead',label:'深さと鉛濃度',section:'gi04',title:'白鳳丸の鉛濃度',
@@ -28,7 +31,8 @@ export const studies=[
 
 export function plotMetadata(article){
   const metadata={};
-  for(const {series,field} of studies){
+  for(const {series,field,inEvidence} of studies){
+    if(inEvidence) continue; // Already included in the source article's evidence.
     const record=series(article);
     if(record) metadata[field]=record;
   }

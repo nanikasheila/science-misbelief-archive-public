@@ -22,7 +22,8 @@
 | `_site/cases/*.html` | 本文、比較の視点、出典と確認範囲、目次、関連記事、再評価履歴 |
 | `_site/search-data.js` | 記事の本文とメタデータから生成する検索データ |
 | `_site/data.html` | データの読み方、類型と出典区分、ダウンロード |
-| `_site/data/` | `archive.json` と `articles`、`events`、`places`、`sources`、`history`、`links`、`publications`、`evidence`、`findings`、`issues`、`passages`、`matrices`、`groups`、`differences`、`selections`、`shares` のCSV |
+| `_site/data/` | `archive.json` と `articles`、`events`、`places`、`sources`、`history`、`links`、`publications`、`evidence`、`findings`、`issues`、`passages`、`matrices`、`groups`、`differences`、`selections`、`shares`、`measurements` のCSV |
+| `_site/data/measurements.csv` | 条件別の測定値と共通の比較値。`data.html#measurements` から各表に移動できる。JSONでは `evidence.measurements`。[記入方法](comparison.md#条件別の測定値) |
 | `_site/data/selections.csv`・`shares.csv` | 調査の各段階の件数と、分子・分母・除外数。`slug` と `anchor` で対応。JSONの `evidence.selections` と同じ原稿から生成する。[記入方法](comparison.md#調査の分母をたどる) |
 | `_site/data/differences.csv` | 記載の違いを1行に1か所。2種類の記載と記事での扱いにそれぞれ出典番号を対応させる。JSONでは `evidence.differences`。`data.html#differences` で全箇所、`explore.html?view=evidence&difference=all` で記事の一覧を表示する |
 | `_site/data/mars.csv`・`moon.csv`・`saturn.csv` | NASA・JPLの地心天体暦。各記事の `ephemeris` に対象、日付、時刻、列名、出典番号とファイルへの相対パスを記録。図は `?date=2024-03-10#sky` のような日付指定に対応 |

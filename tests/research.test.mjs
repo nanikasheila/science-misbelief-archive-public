@@ -736,8 +736,15 @@ test('field reports, journal and university copies use document paths and requir
     'https://briandeer.com/mmr/lancet-retraction.pdf',
     'https://briandeer.com/solved/lancet-retraction-2010.pdf',
     'https://pmc-oa-opendata.s3.amazonaws.com/PMC9691824.1/bmjebm-2021-111846supp001.pdf',
+    'https://theicct.org/wp-content/uploads/2021/06/WVU_LDDV_in-use_ICCT_Report_Final_may2014.pdf',
+    'https://www.epa.gov/sites/default/files/2015-10/documents/vw-nov-caa-09-18-15.pdf',
     'https://pure.bond.edu.au/ws/files/149049346/AM_Corrigendum_Supports_Therapeutic_Contribution_of_Acupoint_Tapping.pdf',
     'https://jyx.jyu.fi/bitstreams/dcaa73a4-311c-4190-8849-fad1e1187362/download',
+    'https://www.justice.gov/archives/opa/press-release/file/924436/dl',
+    'https://journal.iwc.int/index.php/jcrm/article/download/556/281',
+    'https://journal.iwc.int/index.php/jcrm/article/download/427/170',
+    'https://journal.iwc.int/index.php/jcrm/article/download/428/171',
+    'https://www.int-res.com/articles/esr_oa/n025p249.pdf',
     'https://pearl.plymouth.ac.uk/cgi/viewcontent.cgi?article=1169&context=gees-research',
     'https://pearl.plymouth.ac.uk/cgi/viewcontent.cgi?article=2209&context=bms-research',
     'https://digitalcommons.chapman.edu/cgi/viewcontent.cgi?article=1161&context=psychology_articles',
@@ -839,6 +846,13 @@ test('field reports, journal and university copies use document paths and requir
     assert.equal(reportURL(url+'#page=3'),url);
     assert.equal(reportURL(url+'?query=1'),'');
     assert.equal(reportURL(url+'extra'),'');
+  }
+  for(const url of [
+    'https://www.ftc.gov/news-events/news/press-releases/2016/03/ftc-charges-volkswagen-deceived-consumers-its-clean-diesel-campaign',
+    'https://www.justice.gov/archives/opa/pr/volkswagen-ag-sentenced-connection-conspiracy-cheat-us-emissions-tests',
+  ]){
+    assert.equal(reportURL(url),url);
+    assert.equal(reportURL(url+'?query=1'),'');
   }
   docs.push(europe+'?pdf=render');
   for(const [host,from,to] of [

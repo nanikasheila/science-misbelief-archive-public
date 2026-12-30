@@ -1,3 +1,4 @@
+import {escapeHTML as esc,cite} from './html.mjs';
 import {csvFiles} from './public-data.mjs';
 import {plotIndex} from './article-plots.mjs';
 import {scopes} from './comparison.mjs';
@@ -6,10 +7,9 @@ import {fraction,rates} from './matrices.mjs';
 import {shareText} from './selections.mjs';
 import {stages,evidenceRelations,supportPaths,intentFindings,issueKinds,differenceKinds} from './evidence.mjs';
 
-export const escapeHTML = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const esc=escapeHTML;
+export {escapeHTML} from './html.mjs';
+
 export const yearText=y => (y<0?'紀元前':'')+Math.abs(y)+'年';
-const cite=ids=>ids.map(i=>`<a class="citation" aria-label="出典 ${i}" href="#source-${i}">[${i}]</a>`).join('');
 const facet=(key,value)=>'../index.html?'+new URLSearchParams({[key]:value})+'#browse';
 
 export function publicationPanel({checked,sources,items}) {

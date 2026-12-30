@@ -10,6 +10,8 @@ Science Misbelief & Pseudoscience Boundary Archive
 
 ## 事例を比べる
 
+同じ車で道を変えると排出量はどうなるか。[路上と試験室](https://nanikasheila.github.io/science-misbelief-archive-public/cases/dieselgate-road-test.html?measure-nox=1.1#measure-nox)では車と基準を、[捕鯨記録](https://nanikasheila.github.io/science-misbelief-archive-public/cases/soviet-whaling-records.html#measure-north)では種と集計時点を選べます。[測定表のCSV](https://nanikasheila.github.io/science-misbelief-archive-public/data.html#measurements)に比較に使った数値を収録しました。
+
 2026年12月25日に出典確認済みの事例が**500件**に達しました。未検証候補はこの数に含めません。最新の数は[事例一覧](https://nanikasheila.github.io/science-misbelief-archive-public/)に表示します。
 
 [500件の次に何を集めるか](docs/after-500.md)に、602件時点での評価、[追加調査104件とその出典](docs/collection-pilot.md)、[優先した20件の再調査](docs/priority-review.md)をまとめました。[その後の収録状況](https://nanikasheila.github.io/science-misbelief-archive-public/coverage.html#growth)では、追加した記事が過去のどの事例とどう違うかを、出典に戻りながら比較できます。

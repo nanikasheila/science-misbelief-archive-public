@@ -1,0 +1,74 @@
+import {escapeHTML as esc,cite} from './html.mjs';
+import {readInput} from './archive.mjs';
+import plot from '../site/measure.js';
+
+function panel(t){
+  const view=plot.compare(t);
+  const names=t.rows.map(r=>r.name);
+  const option=(n,label,selected)=>`<option value="${n}"${n===selected?' selected':''}>${esc(label)}</option>`;
+  // Prefer fewer columns on the printed and script-free table. Preserve the
+  // source order in the controls, CSV and untransposed data object.
+  const flip=t.columns.length>t.rows.length;
+  const head=(flip?names:t.columns).map(c=>`<th scope="col">${esc(c)}</th>`).join('');
+  const grid=flip?t.columns.map((name,i)=>({name,values:t.rows.map(r=>r.values[i])})):t.rows;
+  const body=grid.map(r=>`<tr><th scope="row">${esc(r.name)}</th>${r.values.map(v=>`<td>${plot.format(v)}</td>`).join('')}</tr>`).join('');
+  const chart=view.bars.map(({value,width,ratio},i)=>`
+      <div class="ms-line${i===view.ref-1?' ms-selected':''}">
+        <dt>${esc(names[i])}</dt>
+        <dd><span class="ms-track"${value===null?' hidden':''} aria-hidden="true"><span style="width:${width}%"></span></span>
+          <span class="ms-value">${plot.format(value)}</span><span class="ms-ratio">${ratio}</span></dd>
+      </div>`).join('');
+  const {columns,unit,rows,benchmark}=t;
+  return `<section class="ms-card" id="${t.anchor}" tabindex="-1" data-measure="${esc(JSON.stringify({columns,unit,rows,benchmark}))}">
+    <h3>${esc(t.title)}</h3>
+    <div class="ms-controls" hidden data-interactive>
+      <label>比べる対象<select class="ms-column">${columns.map((s,i)=>option(i+1,s,1)).join('')}</select></label>
+      <label>倍率の基準<select class="ms-base">${benchmark?option(0,benchmark.name,view.ref):''}${names.map((s,i)=>option(i+1,s,view.ref)).join('')}</select></label>
+    </div>
+    <div aria-live="polite">
+      <div class="ms-head">
+        <div><span>測定値</span><strong class="ms-heading">${esc(columns[0])}（${esc(unit)}）</strong></div>
+        <div><span>倍率の基準</span><strong class="ms-reference">${esc(view.name)}　${plot.format(view.base)}</strong></div>
+      </div>
+      <p class="ms-warning">${view.warning}</p>
+      <dl class="ms-bars${view.marker?' ms-marked':''}"${view.marker?` style="--ms-at:${view.marker}"`:''}>${chart}</dl>
+    </div>
+    <p class="ms-scale"><span class="ms-key"${view.marker?'':' hidden'}>縦線が倍率の基準です。</span>棒の目盛りは表内で共通です。左端は0${view.max?'、右端は'+plot.format(view.peak)+' '+esc(unit):''}。倍率は当サイトの計算です。</p>
+    <div hidden class="ms-actions" data-interactive><button type="button" class="ms-reset">最初の比較に戻す</button>
+      <a class="ms-share" href="?${t.anchor}=${view.query}#${t.anchor}">この比較のリンク</a></div>
+    <details>
+      <summary>すべての数値を見る</summary>
+      <div class="ms-raw" tabindex="0" role="region" aria-label="${esc(t.title)}の数値表">
+        <table><caption>${esc(t.title)}（${esc(unit)}）</caption>
+          <thead><tr><th scope="col">${flip?'対象':'条件'}</th>${head}</tr></thead><tbody>${body}</tbody>
+        </table>
+      </div>
+      ${benchmark?`<p>${esc(benchmark.name)}　${plot.format(benchmark.value)} ${esc(unit)}</p>`:''}
+    </details>
+    <p class="ms-note">${esc(t.note)}${cite(t.sources)}</p>
+  </section>`;
+}
+
+export function measureData(root,articles){
+  const files=new Map(),panels=new Map();
+  for(const c of articles){
+    if(!c.evidence?.measurements) continue;
+    panels.set(c.slug,`<section aria-labelledby="measurements">
+      <h2 id="measurements">条件別の測定値</h2>
+      ${c.evidence.measurements.map(panel).join('')}
+      <a class="matrix-more" href="../data.html#measurements">集計方法と測定値のCSVを見る →</a>
+    </section>`);
+  }
+  if(panels.size) for(const asset of ['measure.js','measure.css']) files.set(asset,readInput(root,'site/'+asset));
+  return {files,panels};
+}
+
+export function measureIndex(articles){
+  const entries=articles.filter(c=>c.evidence?.measurements);
+  if(!entries.length) return '';
+  return `<h2 id="measurements">条件別の測定値</h2>
+    <p>記事で対象と基準を選ぶと、各条件での測定値が基準の何倍かを比べられます。値がない場合や基準が0の場合、倍率は「—」で示します。表示した倍率は資料の数値から求めた参考値です。</p>
+    <ul>${entries.map(c=>`<li>${esc(c.title)}<br>${c.evidence.measurements.map(t=>
+      `<a href="${esc(c.url)}#${t.anchor}">${esc(t.title)}（${esc(t.unit)}）</a>`).join(' ／ ')}</li>`).join('')}</ul>
+    <p><a href="data/measurements.csv" download>測定表のCSV</a>では1行が数値表の1マスです。<code>value</code> は資料の小数桁を残した値で、記載のない箇所は空欄、<code>reported</code> は false。共通の比較値がある表では <code>benchmark</code> と <code>benchmarkValue</code> に名前と値を記録しています。引用元と測定条件は各表の注記を参照してください。</p>`;
+}

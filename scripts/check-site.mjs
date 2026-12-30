@@ -104,9 +104,10 @@ for (const [name,content] of exportData(records)) {
 assert.deepEqual(JSON.parse(fs.readFileSync(path.join(out,'data/archive.json'),'utf8')),records,'Complete machine-readable data');
 for(const c of archive.cases){
  const article=fs.readFileSync(path.join(out,'cases',c.slug+'.html'),'utf8');
- for(const {name,anchor,field} of studies){
+ for(const {name,anchor,field,inEvidence} of studies){
    const chart=plots.panels.get(c.slug)?.find(p=>p.name===name);
-   const required=Object.hasOwn(recordsBySlug.get(c.slug),field);
+   const record=recordsBySlug.get(c.slug);
+   const required=Object.hasOwn(inEvidence?record.evidence??{}:record,field);
    assert.equal(Boolean(chart),required,c.slug+' '+field+' metadata');
    assert.equal(article.includes('src="../'+name+'.js"'),required,c.slug+' '+name+' script');
    assert.equal(article.includes('href="../'+name+'.css"'),required,c.slug+' '+name+' stylesheet');

@@ -1,0 +1,72 @@
+.ms-card {
+  container-type:inline-size; margin:1.1rem 0; border:1px solid #abc6c2;
+  padding:clamp(.8rem,3vw,1.5rem); border-radius:.85rem; background:white; color:var(--ink);
+  font:normal .94rem/1.7 system-ui,sans-serif; font-variant-numeric:tabular-nums;
+}
+.ms-card h3 { font-size:1.08rem; line-height:1.6; margin:0 0 .8rem }
+.ms-card p { margin:.75rem 0; font:inherit }
+.ms-controls,.ms-head { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.65rem }
+.ms-controls label { display:block; min-width:0; font-size:.9rem; font-weight:600 }
+.ms-controls select {
+  display:block; margin-top:.25rem; padding:.4rem .35rem; width:100%; min-height:44px;
+  background:white; font-size:.96rem; font-weight:400; color:var(--ink);
+  border:1px solid #7c9692; border-radius:.45rem
+}
+.ms-head { margin:1rem 0 }
+.ms-head div { padding:.5rem .75rem; border-radius:.6rem; background:#e6f3f1; color:#114a46 }
+.ms-head div:last-child { background:#fff0dd; color:#75410d }
+.ms-head span { font-size:.82rem }
+.ms-head strong { display:block; overflow-wrap:anywhere; font-size:1rem }
+.ms-card .ms-warning { margin:.4rem 0; font-weight:600; color:#8d330d }
+.ms-warning:empty { display:none }
+.ms-bars { margin:0 0 .5rem }
+.ms-line { display:grid; grid-template-columns:28% 1fr; gap:.6rem; align-items:center;
+  padding:.52rem .18rem; border-bottom:1px solid #d6e3e1; font-size:.94rem }
+.ms-line dt { font-weight:500; overflow-wrap:anywhere }
+.ms-line dd { display:grid; margin:0; grid-template-columns:minmax(0,1fr) 5.5rem 6.35rem; gap:.45rem;
+  align-items:center; text-align:right; overflow-wrap:anywhere }
+.ms-track { position:relative; display:block; background:#edf2f1; border-radius:.15rem }
+.ms-marked .ms-track::after {
+  content:""; position:absolute; left:var(--ms-at); top:-.18rem; bottom:-.18rem; margin-left:-1px;
+  border-left:2px solid #662b09; box-shadow:0 0 0 1px #fff;
+}
+.ms-track span { display:block; background:#156b64; height:.8rem; border-radius:.15rem }
+.ms-selected .ms-track span { background:#a15c18 }
+.ms-value { grid-column:2; font-weight:650 }
+.ms-ratio { color:#77400d; font-size:.88rem }
+.ms-card .ms-scale { color:var(--muted); font-size:.85rem }
+.ms-actions { display:flex; flex-wrap:wrap; align-items:center; gap:.4rem 1.3rem; margin:.75rem 0 }
+.ms-share { display:inline-flex; align-items:center; min-height:44px }
+.ms-reset {
+  min-height:44px; border:1px solid #8baba6; background:white; color:#115d58; font:inherit;
+  padding:.38rem .8rem; border-radius:.5rem; cursor:pointer
+}
+.ms-reset:hover { background:#e4f3ee }
+.ms-card details { border-block:1px solid #d2dfdb }
+.ms-card summary { cursor:pointer; font-weight:600; min-height:44px; padding:.62rem 0 }
+.ms-raw { overflow-x:auto; margin-bottom:.5rem }
+.ms-raw table { width:100%; font-size:.88rem; border-collapse:collapse }
+.ms-raw caption { text-align:left; font-weight:600; color:var(--ink); padding:.35rem 0 }
+.ms-raw th,.ms-raw td { padding:.36rem .28rem; border-bottom:1px solid #dce7e6; text-align:right; white-space:nowrap }
+.ms-raw th:first-child { text-align:left; white-space:normal; min-width:5rem; overflow-wrap:anywhere }
+.ms-raw tbody th { font-weight:400 }
+.ms-raw thead th { background:#f3f7f6 }
+.ms-card .ms-note { margin-bottom:0 }
+.prose .ms-card[tabindex="-1"]:target {
+  background:white; box-shadow:none; outline:2px solid var(--accent); outline-offset:3px
+}
+@container (max-width:34rem) {
+  .ms-line { grid-template-columns:minmax(0,1fr); gap:.18rem }
+  .ms-line dd { grid-template-columns:repeat(2,minmax(0,1fr)); gap:.4rem; font-size:.9rem }
+  .ms-track { grid-column:1/-1; grid-row:2; margin-bottom:.15rem }
+  .ms-value { grid-column:1; text-align:left }
+  .ms-line dt { font-size:.88rem; font-weight:600 }
+  .ms-ratio { font-size:.88rem }
+}
+@container (max-width:25rem) {
+  .ms-controls,.ms-head { grid-template-columns:1fr; gap:.48rem }
+  .ms-head div { padding:.36rem .55rem }
+  .ms-head strong { font-size:.92rem }
+  .ms-raw table { font-size:.79rem }
+  .ms-raw th,.ms-raw td { padding:.32rem .15rem }
+}
