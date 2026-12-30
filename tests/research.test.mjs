@@ -716,6 +716,7 @@ test('field reports, journal and university copies use document paths and requir
     'https://www.fbi.gov/file-repository/laboratory/second-governor-letter-061016.pdf',
     'https://obamawhitehouse.archives.gov/sites/default/files/microsites/ostp/PCAST/pcast_forensic_science_report_final.pdf',
     'https://comptes-rendus.academie-sciences.fr/biologies/item/10.1016/j.crvi.2006.03.002.pdf',
+    'https://www.ema.europa.eu/en/documents/product-information/herceptin-epar-product-information_en.pdf',
     'https://pure.bond.edu.au/ws/files/149049346/AM_Corrigendum_Supports_Therapeutic_Contribution_of_Acupoint_Tapping.pdf',
     'https://jyx.jyu.fi/bitstreams/dcaa73a4-311c-4190-8849-fad1e1187362/download',
     'https://pearl.plymouth.ac.uk/cgi/viewcontent.cgi?article=1169&context=gees-research',

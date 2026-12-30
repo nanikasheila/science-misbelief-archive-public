@@ -10,7 +10,7 @@
 - 比較の焦点: 同じ研究を伝える言い回しだけで期待が変わるか
 - 年表: 2019 報道表現の影響を比較[1] | 2019 図の表示を訂正[2]
 - 検証状態: 出典確認済み
-- 最終確認日: 2026-12-29
+- 最終確認日: 2026-12-30
 
 ## 概要（Overview）
 
@@ -26,7 +26,9 @@
 
 ## 反証と終息（Refutation）
 
-各試験300人を二群に無作為に分け、それぞれ一方の記事を読んでもらった。薬が患者に役立つ見込みを0〜10で評価すると、後期試験の記事では強調版が平均7.2、書き直した版が4.9だった。[1]
+用意したのは、研究の段階ごとに10本ずつ、計30本の記事だった。注目度の高い研究から順に探し、同じ研究を扱う記事が複数あって効果を強調している場合は、本文でその傾向が最も強いものを選んだ。したがって、この30本から報道全体でどれほど誇張が多いかは推定できない。[1]
+
+各試験300人を二群に無作為に分け、各記事の強調版と書き直した版に15人ずつ割り当てた。薬が患者に役立つ見込みを0〜10で評価すると、後期試験の記事では強調版が平均7.2、書き直した版が4.9だった。[1]
 
 ## 社会的影響（Impact）
 
@@ -46,7 +48,7 @@
 
 ## 出典（Sources）
 
-1. 〔原著本文〕Boutron I et al. (2019), Three randomized controlled trials evaluating the impact of "spin" in health news stories reporting studies of pharmacologic treatments on patients'/caregivers' interpretation of treatment benefit. [公開本文](https://pmc.ncbi.nlm.nih.gov/articles/PMC6547451/) / [書誌・要旨](https://europepmc.org/article/MED/31159786)。主要評価項目、3試験での平均の差と95％信頼区間を結果の節で確認。
+1. 〔原著本文〕Boutron I et al. (2019), Three randomized controlled trials evaluating the impact of "spin" in health news stories reporting studies of pharmacologic treatments on patients'/caregivers' interpretation of treatment benefit. [公開本文](https://pmc.ncbi.nlm.nih.gov/articles/PMC6547451/) / [書誌・要旨](https://europepmc.org/article/MED/31159786)。方法の選定基準、1記事当たりの割付けと主要評価項目、結果の節の3試験での平均の差と95％信頼区間を確認。
 2. 〔原資料〕Boutron I et al. (2019), Correction to: Three randomized controlled trials evaluating the impact of "spin" in health news stories reporting studies of pharmacologic treatments on patients'/caregivers' interpretation of treatment benefit. [公開本文](https://pmc.ncbi.nlm.nih.gov/articles/PMC6660928/) / [書誌・要旨](https://europepmc.org/article/MED/31349847)。図3の項目名と対応する数値、訂正の影響についての説明を確認。
 
 ## 留保・未確認事項（Limitations）
@@ -56,3 +58,11 @@
 ## 再評価履歴（Review History）
 
 - 2026-12-29 結果と訂正文を本文で照合した。強調の有無による主要評価項目の差を3試験別に示し、図3の訂正対象と区別した。[1][2]
+- 2026-12-30 記事30本の選定と、読者900人の割付けを確認。表現が判断に及ぼす影響を調べる設計と、誇張の頻度を推定するための設計を区別した。[1]
+
+## 判断の変化（Evidence）
+
+- 当初: 同じ薬の研究結果を伝える場合に、効果を強調する書き方だけで読者の判断は変わるかが問われた。[1]
+- 転機: 記事ごとに異なる版を無作為に割り当て、同じ質問への答えを比較した。研究の三つの段階で、いずれも強調版の群の方が平均点が高かった。[1]
+- 現在: 記事に対する期待の点数と薬の効き目を区別する。公表後の図の訂正は副次評価項目の表示に関するものだった。[1][2]
+- 照合: 史料の照合｜主要評価項目の数値を本文で確認し、図3で対応を直した項目と区別した。[1][2]
