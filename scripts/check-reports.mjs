@@ -113,6 +113,7 @@ const sources=[
   ['www.accessdata.fda.gov',/^\/(?:cdrh_docs\/pdf(\d\d)\/P\1\d{4}B\.pdf|drugsatfda_docs\/label\/20\d\d\/\d{6}(?:s\d{3}){0,3}lbl\.pdf)$/],
   ['clinicaltrials.gov',/^\/api\/v2\/studies\/NCT\d{8}$/],
   ['en.irct.ir',/^\/trial\/86685$/],
+  ['cris.nih.go.kr',/^\/cris\/search\/detailSearch\.do$/],
   ['trialsearch.who.int',/^\/Trial2\.aspx$/],
   ['biolincc.nhlbi.nih.gov',/^\/studies\/[a-z0-9_]+\/$/],
   ['safetosleep.nichd.nih.gov',/^\/campaign\/history$/],
@@ -289,6 +290,15 @@ const figshareItems=new Map([
 ]);
 const figshareRoot='https://api.figshare.com/v2/articles/';
 if(paths.size!==sources.length) throw new Error('出典点検のホストが重複しています。同じホストのパスは一つにまとめてください');
+function registryField(url) {
+  if(url.startsWith('https://trialsearch.who.int/'))
+    return {expected:new URL(url).searchParams.get('TrialID'),
+      field:/<span id="DataList3_ctl\d+_TrialIDLabel">\s*([a-z0-9]+)\s*<\/span>/i};
+  if(url.startsWith('https://en.irct.ir/'))
+    return {expected:'IRCT20251007067537N1',field:/<strong>\s*(IRCT\d+N\d+)\s*<\/strong>/i};
+  if(url.startsWith('https://cris.nih.go.kr/'))
+    return {expected:'KCT0003002',field:/Registration Number\s*<\/th>\s*<td>\s*(KCT\d+)\s*<\/td>/i};
+}
 export function reportURL(raw) {
   let u;
   try { u=new URL(raw); } catch { return ''; }
@@ -297,7 +307,9 @@ export function reportURL(raw) {
     if(u.search!=='?pdf=render') return '';
     return 'https://europepmc.org/api/getPdf?pmcid='+u.pathname.split('/')[2];
   } else if(u.hostname==='trialsearch.who.int') {
-    if(!/^\?TrialID=(?:IRCT\d{14}N[1-9]\d{0,3}|ISRCTN\d{8}|NCT\d{8})$/.test(u.search)) return '';
+    if(!/^\?TrialID=(?:IRCT\d{14}N[1-9]\d{0,3}|KCT\d{7}|ISRCTN\d{8}|NCT\d{8})$/.test(u.search)) return '';
+  } else if(u.hostname==='cris.nih.go.kr') {
+    if(u.search!=='?seq=11460&search_page=L&search_lang=E&lang=E') return '';
   } else if(universityPapers.has(u.hostname)) {
     if(!universityPapers.get(u.hostname).test(u.search)) return '';
   } else if(u.hostname==='papers.ssrn.com') {
@@ -549,13 +561,9 @@ async function inspect(url,request,required) {
   const bytes=Buffer.concat(sample);
   // Neither a search page nor a registration number echoed by a form
   // establishes that the requested entry was returned.
-  if(url.startsWith('https://en.irct.ir/')||url.startsWith('https://trialsearch.who.int/')) {
-    const irct=url.startsWith('https://en.irct.ir/');
-    const expected=irct?'IRCT20251007067537N1':new URL(url).searchParams.get('TrialID');
-    const field=irct?/<strong>\s*(IRCT\d+N\d+)\s*<\/strong>/i
-      : /<span id="DataList3_ctl\d+_TrialIDLabel">\s*([a-z0-9]+)\s*<\/span>/i;
-    if(!html||field.exec(bytes.toString('utf8'))?.[1]!==expected) return {status,state:'unexpected-content',mime};
-  }
+  const registry=registryField(url);
+  if(registry&&(!html||registry.field.exec(bytes.toString('utf8'))?.[1]!==registry.expected))
+    return {status,state:'unexpected-content',mime};
   if(mit||figshare||doaj) {
     const fingerprint=doaj?doajFingerprint:mit?mitListing:figshareListing;
     const sha256=fingerprint(bytes,url.split('/').at(-1));

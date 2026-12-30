@@ -170,7 +170,7 @@ const index = page('事例を探す',`
   </div>
   <p>類型・比較軸・地域は確認済みの記事が対象です。<a href="data.html#outcomes">類型・確認範囲の意味</a></p>
   </details>
-  <div id="search-help" hidden>空白で複数の語を検索。別名や読み、近い語にも対応します。出典URL、論文の番号（DOI・PMID・PMC・arXiv）、試験登録番号（NCT・ISRCTN・IRCT）からも探せます。</div>
+  <div id="search-help" hidden>空白で複数の語を検索。別名や読み、近い語にも対応します。出典URL、論文の番号（DOI・PMID・PMC・arXiv）、試験登録番号（NCT・ISRCTN・IRCT・KCT）からも探せます。</div>
 </form>
 <noscript>全件を表示しています。記事と出典はそのまま読めます。</noscript>
 <section aria-labelledby="list-title">

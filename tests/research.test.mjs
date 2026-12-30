@@ -305,16 +305,20 @@ test('DOAJ monitoring checks the article id and distinguishes abstract changes f
   }
 });
 
-test('WHO and Iranian trial pages must identify the record in the registry, not only in a link',async()=>{
+test('WHO, Iranian and Korean trial pages must identify the record in the registry, not only in a link',async()=>{
   const id='IRCT20251007067537N1',other='ISRCTN10480033';
   const record='https://en.irct.ir/trial/86685';
+  const korean='https://cris.nih.go.kr/cris/search/detailSearch.do?seq=11460&search_page=L&search_lang=E&lang=E';
   const root='https://trialsearch.who.int/Trial2.aspx?TrialID=';
-  for(const invalid of [record+'/pdf',record+'0',record+'?tag=a',root,root+id+'X',root+id+'&TrialID='+other,
+  for(const invalid of [korean.replace('11460','11424'),korean+'&seq=11460',root+'KCT00030020',
+    record+'/pdf',record+'0',record+'?tag=a',root,root+id+'X',root+id+'&TrialID='+other,
     root+other+'2',root+'1',root+id.replace('N1','N0'),root.replace('who.int','who.int.example')+id]) {
     assert.equal(reportURL(invalid),'',invalid);
   }
   for(const [url,number,markup] of [
     [record,id,'<strong>'+id+'</strong>'],
+    [korean,'KCT0003002','<th>CRIS<br>Registration Number</th>\n<td>KCT0003002\n</td>'],
+    [root+'KCT0003002','KCT0003002','<span id="DataList3_ctl01_TrialIDLabel">KCT0003002</span>'],
     [root+id,id,'<span id="DataList3_ctl01_TrialIDLabel">'+id+'</span>'],
     [root+other,other,'<span id="DataList3_ctl02_TrialIDLabel">'+other+'</span>']
   ]) {
@@ -1083,6 +1087,12 @@ test('early astronomy papers and the cited edition of Stellar Atmospheres stay i
   assert.equal(reportURL(scan),'https://archive.org/metadata/in.ernet.dli.2015.212833');
   assert.equal(reportURL(scan.replace('/2015.212833','/2015.212834')),'');
   const host='https://link.springer.com/';
+  for(const doi of ['10.1007/s10508-012-9966-y','10.1007/s12024-025-01003-w','10.1023/A:1025647527010']) {
+    for(const path of ['article/'+doi,'article/'+doi+'/', 'content/pdf/'+doi+'.pdf'])
+      assert.equal(sourceKey(host+path),sourceKey('https://doi.org/'+doi));
+    for(const path of ['article/'+doi+'/tables/1','article/'+doi+'.pdf','content/pdf/'+doi+'/suppl.pdf'])
+      assert(sourceKey(host+path).startsWith('url:'));
+  }
   for(const id of ['BF01332580','BF01328424','BF01327395']) {
     const doi='10.1007/'+id;
     for(const path of ['article/'+doi,'article/'+doi+'/','content/pdf/'+doi+'.pdf']) {

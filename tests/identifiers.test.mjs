@@ -84,14 +84,17 @@ test('trial numbers and WHO registry links locate the same citations without fuz
   const identifiers=identifierLinks({references:[
     {number:1,description:'IRCT 20251007067537N1',urls:['https://en.irct.ir/trial/86685']},
     {number:2,description:'記録',urls:[root+irct]},
-    {number:3,description:isrctn,urls:[root+isrctn]}
+    {number:3,description:isrctn,urls:[root+isrctn]},
+    {number:4,description:'KCT0003002',urls:[]}
   ]});
   const find=finder.prepare({example:{title:'試験',text:irct,aliases:[],meta:'',identifiers}});
   for(const query of [irct.toLowerCase(),root+irct,irct,'IRCT： 20251007067537N1'])
     assert.deepEqual(find(query)[0]?.anchors,['source-1','source-2'],query);
   for(const query of [isrctn,root+isrctn,'https://www.isrctn.com/'+isrctn,'ISRCTN 10480033'])
     assert.deepEqual(find(query)[0]?.anchors,['source-3'],query);
-  for(const query of [irct+'0',irct.slice(0,-2),root+irct+'&TrialID='+isrctn,root.replace('int','int.example')+irct])
+  for(const query of ['KCT：0003002',root+'KCT0003002','KCT 0003002'])
+    assert.deepEqual(find(query)[0]?.anchors,['source-4'],query);
+  for(const query of [irct+'0',irct.slice(0,-2),'KCT00030020',root+irct+'&TrialID='+isrctn,root.replace('int','int.example')+irct])
     assert.deepEqual(find(query),[],query);
 });
 

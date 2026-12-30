@@ -13,7 +13,7 @@ export function printedIdentifiers(description) {
   // both angle brackets in older Wiley records and skip URL destinations.
   const text=description.replace(markdownLink,'$1').normalize('NFKC');
   const doi=/\b10\.\d{4,9}\/[\w./():;+%<>-]+/gi;
-  const other=/\b(?:PMID\s*:?\s*\d+|PMC\d+|(?:NCT|ISRCTN)\s*:?\s*\d{8}|IRCT\s*:?\s*\d{14}N[1-9]\d{0,3}|arxiv\s*:?\s*(?:\d{4}\.\d{4,5}|[a-z.-]+\/\d{7})(?:v\d+)?)\b/gi;
+  const other=/\b(?:PMID\s*:?\s*\d+|PMC\d+|(?:NCT|ISRCTN)\s*:?\s*\d{8}|KCT\s*:?\s*\d{7}|IRCT\s*:?\s*\d{14}N[1-9]\d{0,3}|arxiv\s*:?\s*(?:\d{4}\.\d{4,5}|[a-z.-]+\/\d{7})(?:v\d+)?)\b/gi;
   for(const [id] of text.matchAll(other)) out.push(id);
   for(const [id] of text.matchAll(doi)) {
     let value=id.replace(/[.;]+$/,'');
