@@ -2,6 +2,7 @@ import {validDate,topics,outcomes} from './comparison.mjs';
 import {classify,subjectNames} from './presentation.mjs';
 import {daysSince,readBeyondAbstract} from './review.mjs';
 import {patternKinds} from './intake.mjs';
+import {supportPaths} from './evidence.mjs';
 
 // Use the same divisions as the 500-case survey. It is the first documented
 // event in this article, not the date a belief first appeared in the world.
@@ -97,7 +98,7 @@ export function maturity(archive,{asOf,days=180}={}) {
       types:c.comparison?.types??[],topic:c.comparison?.topic,period:firstPeriod(events),events,
       interval:c.comparison?.interval,places:c.comparison?.places??[],
       sources:c.references.length,beyond:readBeyondAbstract(c.references),
-      checks,independent:checks.some(x=>x.relation==='独立した観測'),
+      checks,path:c.evidence?.path,independent:checks.some(x=>x.relation==='独立した観測'),
       history:c.history,stale:age>=days,future:age<0,
       wave:c.intake?.wave??0,date:c.intake?.date,pattern:c.pattern??null
     };
@@ -122,6 +123,7 @@ export function maturity(archive,{asOf,days=180}={}) {
     subjects,
     periods:periods.map(({code,name})=>({code,name,...metrics(rows.filter(r=>r.period===code))})),
     types:by(Object.keys(outcomes),(r,name)=>r.types.includes(name)),
+    supportPaths:by(Object.keys(supportPaths),(r,name)=>r.path===name),
     topics:by(topics,(r,name)=>r.topic===name),
     waves,collection:collection(waves)
   };

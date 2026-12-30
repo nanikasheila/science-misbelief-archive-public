@@ -8,7 +8,7 @@
   const tabs=Array.from(panel.querySelectorAll('[data-view]'));
   const fields=['q','subject','category','type','topic','place','period'];
   const options={timeline:['band','epoch','year','newest'],map:[],network:['case','pair','kind','cross'],
-    intervals:['span','length','asc'],evidence:['path','intent','issue','relation','difference','case','pair','stage'],sources:['scope'],reviews:[]};
+    intervals:['span','length','asc'],evidence:['path','intent','issue','relation','difference','case','pair','stage'],sources:['scope'],reviews:['path','history']};
   const {articles,definitions,readingPairs=[]}=data;
   const find=archiveFinder.prepare(X.searchIndex(articles));
   let state,view,mapObserver;
@@ -271,12 +271,32 @@
         div('',titleRow(a),text(description))));
   }
 
+  function pathChoice(path) {
+    return choice('path','後に支持された経緯',[['','支持の経緯で絞る'],['objections','異論の記録あり'],
+      ...Object.keys(definitions.supportPaths).map(k=>[k,k])],path,(path,id)=>update({path},id));
+  }
   function reviews(rows) {
-    const records=rows.flatMap(a=>a.history.map(h=>({...h,a}))).sort((x,y)=>y.date.localeCompare(x.date));
-    const cases=new Set(records.map(h=>h.a.slug));
-    heading('再調査で何が変わったか',records.length+'記録 ・ '+cases.size+' / '+rows.length+'事例',
+    const {path,history,group,missing,repeated,records}=X.reviewList(rows,state,definitions);
+    const absent=history==='missing';
+    const n=absent?missing.length:history==='repeated'?repeated.length:group.length-missing.length;
+    heading(absent?'再評価履歴のない記事':'再調査で何が変わったか',
+      (absent?'':records.length+'記録 ・ ')+n+' / '+group.length+'事例',
+      absent?small('出典確認済みで、再評価の記録がまだない記事です。日付は最終確認日です。記録開始前の改稿は含みません。'):
       small('編集時に資料を読み直した日と、見直した点を示します。書式変更や記録開始前の改稿は含みません。',
         data.counts.candidates?link('index.html?status=未検証候補#browse','未検証候補の調査状況は別に掲載しています。'):null));
+    const tools=div('ex-tools',choice('history','再評価履歴の有無と日数',[
+      ['','履歴あり（'+(group.length-missing.length)+'件）'],['repeated','複数の日に再評価（'+repeated.length+'件）'],
+      ['missing','履歴なし（'+missing.length+'件）']],history,(history,id)=>update({history},id)));
+    if(path||rows.some(a=>a.evidence?.path)) tools.append(pathChoice(path));
+    output.append(tools);
+    if(path) output.append(small(path==='objections'?'「本人の転換」と「異論の後に支持」の両方を表示します。':definitions.supportPaths[path],
+      link('coverage.html#reversals','経緯ごとの集計を見る')));
+    if(absent) return pages(missing,'最終確認日が古い順',a=>{
+      const when=make('time','',a.reviewed);
+      when.dateTime=a.reviewed;
+      return div('ex-time ex-review',when,div('ex-time-row',titleRow(a),text(a.focus),
+        a.evidence?article(a,'#evidence','判断の変化と出典を読む →'):null));
+    });
     pages(records,'新しい確認日から',({a,date,note,sources})=>{
       const when=make('time','',date);
       when.dateTime=date;
@@ -332,9 +352,7 @@
       small('出典を照合した事例を掲載。番号から各記事の資料へ移れます。',
         link('data.html#evidence','経緯と出典の読み方')));
     const tools=div('ex-tools ex-evidence-tools');
-    if(path||(!intent&&!issue&&rows.some(a=>a.evidence?.path))) tools.append(
-      choice('path','後に支持された経緯',[['','支持の経緯で絞る'],['objections','異論の記録あり'],
-        ...Object.keys(paths).map(k=>[k,k])],path,(path,id)=>update({path},id)));
+    if(path||(!intent&&!issue&&rows.some(a=>a.evidence?.path))) tools.append(pathChoice(path));
     if(intent||(!path&&!issue&&rows.some(a=>a.evidence?.findings))) tools.append(
       choice('intent','調査での故意の扱い',[['','故意の扱いで絞る'],...Object.keys(definitions.intentFindings).map(k=>[k,k])],
         intent,(intent,id)=>update({intent},id)));
@@ -672,7 +690,7 @@
         const label=el.selectedOptions[0].textContent;
         const remove=action(label+' ×',()=>{
           el.value='';
-          const keep=view==='evidence'?{...state,p:''}:{};
+          const keep=view==='evidence'||view==='reviews'?{...state,p:''}:{};
           change({...keep,view,...currentFields()},{focus:'#compare-filter [name="'+key+'"]'});
         });
         remove.setAttribute('aria-label',label+' の絞り込みを解除');
@@ -690,7 +708,7 @@
     else ({timeline,network,intervals,sources,reviews})[view](rows);
   }
   function filter() {
-    const keep=view==='evidence'?{...state,p:''}:{};
+    const keep=view==='evidence'||view==='reviews'?{...state,p:''}:{};
     const fields=currentFields();
     if(fields.type!==state.type&&fields.type) {
       if(fields.type==='研究不正の認定') { delete keep.path; delete keep.issue; }

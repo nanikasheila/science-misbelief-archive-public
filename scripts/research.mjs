@@ -30,7 +30,8 @@ export const researchHelp=`  collect <語句> [--from=both|europepmc|crossref|js
   fulltext [slug...] [--baseline]  要旨・書誌の出典を照合し、PMCの本文候補と公開待ちを抽出
   identifiers --stdin            全件の照合結果をPubMedで確認し、検索用の識別子対応表を提案
   retractions <CSV> [--stdin]   Retraction WatchのCSVを原報・通知の両側から照合（通信なし）
-  review [--days=180] [--limit=25] [--as-of=YYYY-MM-DD] [--stdin] [--differences]  再確認の順番を提案
+  review [--days=180] [--limit=25] [--as-of=YYYY-MM-DD] [--stdin] [--differences]
+         [--type=類型] [--path=支持の経緯] [--without-history]  再確認の順番を提案
   maturity [--days=180] [--as-of=YYYY-MM-DD]  収録の偏り、出典・再評価、収録回別の比較を集計`;
 function requireValue(valid,message) {
   if(!valid) throw new Error(message);
@@ -53,11 +54,11 @@ function parseArgs(command,args) {
   const positionals=[];
   const keys={collect:['from','limit','stdin'],citations:['since','until','limit','offset','baseline'],
     gaps:['stdin'],monitor:['web','papers','baseline','resume','checkpoint'],fulltext:['baseline'],identifiers:['stdin'],retractions:['stdin'],
-    review:['stdin','days','limit','as-of','differences'],maturity:['days','as-of']};
+    review:['stdin','days','limit','as-of','differences','type','path','without-history'],maturity:['days','as-of']};
   for (const arg of args) {
     if (!arg.startsWith('--')) {positionals.push(arg);continue;}
     const [name,...rest]=arg.slice(2).split('=');
-    const isFlag=['stdin','web','papers','baseline','resume','differences'].includes(name);
+    const isFlag=['stdin','web','papers','baseline','resume','differences','without-history'].includes(name);
     requireValue(keys[command]?.includes(name)&&!Object.hasOwn(options,name)&&
       (isFlag?!rest.length:rest.length===1&&rest[0]),'オプションを確認してください '+arg);
     options[name]=isFlag?true:rest[0];
@@ -216,5 +217,6 @@ export async function research(root,command,args,{stream=process.stdin,...servic
   const path=join(root,'docs','notice-review.json');
   const notes=options.stdin&&existsSync(path)?JSON.parse(readFileSync(path,'utf8')):[];
   return reviewQueue(archive.cases,{days:options.days,limit:options.limit,asOf:options['as-of'],
+    type:options.type,path:options.path,withoutHistory:options['without-history'],
     reports:Array.isArray(input)?input:[input],notes,differencesOnly:options.differences});
 }

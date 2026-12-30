@@ -58,6 +58,19 @@ node scripts/manage.mjs trace --gaps --kind=missing --section=現在の評価
 | `history`・`publications` | 再評価の各回・論文別の確認に使った共通資料を示す箇所 |
 | `sourceNote`・`related` | 別の出典番号を挙げた注記・番号を挙げた関連記事の説明 |
 
+### 判断の逆転や未決着の議論を再調査する
+
+```sh
+node scripts/manage.mjs review --path=本人の転換 --without-history
+node scripts/manage.mjs review --path=objections --limit=100
+node scripts/manage.mjs review --type=未決着 --without-history
+```
+
+- `--type` は類型を一つ、`--path` は[支持の経緯](comparison.md)を一つ指定する。`objections` では「本人の転換」と「異論の後に支持」の両方を調べる。`--without-history` は再評価履歴のない確認済み記事を選ぶ。複数の条件を付けた場合、すべてを満たした記事が対象。
+- `selection` に条件、`counts.flagged` に表示制限前の対象記事数、`queue` に候補が入る。通常の通知や優先度がなくても条件を満たす記事を表示する。`--differences` を併用すると記載差のある記事に絞る。ほかの集計や論文への通知は全体を示す。
+- `turn` と `assessment` は転機と現在の判断に使った出典番号を含む。`historyDates` は履歴のある日数、`latestHistory` は最新の履歴の日付。履歴がないことだけでは根拠の不足を示さない。本人の記録、後の要約、別の観測を読み比べ、再検証で確認した内容を出典番号付きで残す。
+- `maturity` と [coverage.json](https://nanikasheila.github.io/science-misbelief-archive-public/data/coverage.json) の `supportPaths` では経緯別に資料と再評価の厚みを数える。[公開集計](https://nanikasheila.github.io/science-misbelief-archive-public/coverage.html#reversals)の数字から、独立した観測のある記事や履歴のある記事に移れる。
+
 ### 資料の違いを再照合する
 
 ```sh

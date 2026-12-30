@@ -15,6 +15,8 @@
 
 ## 調査する
 
+- `node scripts/manage.mjs review --path=objections --without-history` で、具体的な異論を経て支持され、再評価履歴がない記事を選べる。未決着の記事は `review --type=未決着 --without-history`。転機と現在の判断で参照した出典を確認し、異論を誰がどこまで改めたかを見分ける。
+
 - `node scripts/manage.mjs maturity` で分類・分野・年代ごとの資料と再評価の偏り、収録回ごとに増えた比較を確認する。追加記事では前の回までの関連記事と比べ、[収録比較](docs/research-tools.md#収録状況を集計する)に理由を書く。分野が新しいことだけで「新しい仕組み」にしない。
 
 - `node scripts/manage.mjs review --limit=10` で、分野・類型・比較軸の件数と、出典の補強や再確認が必要な記事を調べる。未検証候補を件数目標に含めない。

@@ -1,4 +1,6 @@
-import {validDate} from './comparison.mjs';
+import {validDate,outcomes} from './comparison.mjs';
+import {supportPaths} from './evidence.mjs';
+import X from '../site/compare.js';
 import {classify} from './presentation.mjs';
 import {sourceKey,recordKeys} from './identity.mjs';
 import {noticeKinds} from './publications.mjs';
@@ -74,10 +76,14 @@ function pageReason(row) {
   if(row.textChanged===true) return '公開資料の抽出テキストに変化';
   return row.textChanged===false?sameText:'公開資料に変化';
 }
-export function reviewQueue(cases,{asOf=new Date().toISOString().slice(0,10),days=180,limit=25,reports=[],notes=[],differencesOnly=false}={}) {
+export function reviewQueue(cases,{asOf=new Date().toISOString().slice(0,10),days=180,limit=25,reports=[],notes=[],
+  differencesOnly=false,type='',path='',withoutHistory=false}={}) {
   if(!validDate(asOf)||!Number.isInteger(days)||days<1||!Number.isInteger(limit)||limit<1) {
     throw new Error('日付・日数・表示件数を確認してください');
   }
+  if(type&&!Object.hasOwn(outcomes,type)) throw new Error('類型を確認してください '+type);
+  if(path&&!X.supportPath(path,supportPaths)) throw new Error('支持の経緯を確認してください '+path);
+  const focused=!!(type||path||withoutHistory);
   const notifications=new Map();
   // Article sources and a paper-level register may reuse the same numbers.
   const sourceAlerts=new Map();
@@ -170,14 +176,23 @@ export function reviewQueue(cases,{asOf=new Date().toISOString().slice(0,10),day
     const keys=refs.flatMap(r=>[...new Set(r.urls.map(sourceKey).filter(Boolean))]);
     if(keys.length>new Set(keys).size) flag(15,'複数の出典番号で同じ識別子');
     if(refs.some(r=>r.scope==='書誌のみ')) flag(6,'書誌のみの出典あり');
-    if(reasons.length&&(!differencesOnly||differences?.length)) queue.push({
+    // Keep global monitoring totals intact. An explicit editorial selection also
+    // includes fresh articles, with no additional weight for meeting the filter.
+    if((type&&!c.comparison?.types.includes(type))||!X.matchesPath(c.evidence,path)||
+      (withoutHistory&&c.history.length)||(differencesOnly&&!differences?.length)) continue;
+    if(focused&&!reasons.length) flag(0,withoutHistory?'再評価履歴なし':'指定した条件に該当');
+    if(reasons.length) queue.push({
       slug:c.slug,title:c.title,reviewed:c.meta['最終確認日'],priority,reasons,
+      ...(focused?{types:c.comparison?.types??[],path:c.evidence?.path??null,focus:c.comparison?.focus??'',
+        historyDates:new Set(c.history.map(h=>h.date)).size,latestHistory:c.history.at(-1)?.date??null,
+        turn:c.evidence?.turn??null,assessment:c.evidence?.assessment??null}:{}),
       ...(differences?{differences}:{}),
       ...(differencesOnly?{sources:refs.filter(ref=>differences.some(d=>d.sources.includes(ref.number)))}:{})
     });
   }
   queue.sort((a,b)=>b.priority-a.priority||a.reviewed.localeCompare(b.reviewed)||a.slug.localeCompare(b.slug));
-  return {asOf,days,...(differencesOnly?{filter:'differences'}:{}),counts:{confirmed:checked.length,candidates:candidates.length,
+  return {asOf,days,...(differencesOnly?{filter:'differences'}:{}),...(focused?{selection:{type,path,withoutHistory}}:{}),
+    counts:{confirmed:checked.length,candidates:candidates.length,
     differenceArticles,differenceRows,alertedDifferences,
     oneSource:one,abstractOrBibliographyOnly:onlyAbstract,singleAbstract:oneAbstract,
     oneBeyondAbstract,linkedPaperNotices:linkedPaperNotices.length,

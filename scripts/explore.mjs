@@ -9,7 +9,7 @@ export function explorerData(records,table) {
   const {articles,definitions,counts}=records;
   const included=new Set(articles.filter(a=>a.status==='出典確認済み'&&a.comparison).map(a=>a.slug));
   return {counts,definitions,readingPairs:records.readingPairs,articles:articles.filter(a=>included.has(a.slug)).map(a=>({
-    slug:a.slug,title:a.title,subjects:a.subjects,tags:a.categories,aliases:a.aliases,
+    slug:a.slug,title:a.title,subjects:a.subjects,tags:a.categories,aliases:a.aliases,reviewed:a.reviewed,
     ...a.comparison,period:firstPeriod(a.comparison.events),history:a.history,...searchIdentifiers(a,table,true),
     ...(a.evidence?{evidence:a.evidence}:{}),
     refs:a.references.map(r=>({number:r.number,scope:r.scope,description:plain(r.description)})),

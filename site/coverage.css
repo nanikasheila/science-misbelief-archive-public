@@ -3,7 +3,7 @@
 .coverage header { display:flex; justify-content:space-between; align-items:end; gap:.75rem 2rem; flex-wrap:wrap }
 .coverage header a { font-size:.89rem }
 .coverage h1,.coverage h2 { font-family:var(--serif); line-height:1.45 }
-.coverage h2,.coverage .matrix th { text-wrap:balance }
+.coverage h2,.coverage .period-grid th { text-wrap:balance }
 .coverage h1 { font-size:clamp(1.65rem,4vw,2.45rem); margin:.25rem 0 0 }
 .coverage h2 { font-size:clamp(1.36rem,3vw,1.8rem) }
 .coverage h3 { font-size:1.13rem; margin-top:1.65rem }
@@ -29,19 +29,19 @@
 .coverage tbody th a,.coverage .dist td a { text-decoration-thickness:1px; text-decoration-color:#a1bcb6 }
 .coverage .dist tbody td:first-of-type { font-weight:700 }
 .coverage :is(.dist,.waves) tr:hover { background:#f0f4ef }
-.coverage .matrix { margin:.4rem 0 1rem; border-collapse:separate; border-spacing:4px }
-.coverage .matrix th,.coverage .matrix td { border:0; padding:0; line-height:1.4 }
-.coverage .matrix th { width:18% }
-.coverage .matrix thead th { width:auto; padding-bottom:.36rem }
-.coverage .matrix thead th:first-child { width:21% }
-.coverage .matrix tbody th a { text-decoration:none; display:block; padding:.58rem 0 }
-.coverage .matrix tbody th a:hover { text-decoration:underline }
-.matrix td { border-radius:5px; font-weight:650 }
-.matrix td a { display:block; padding:.57rem 0; color:inherit; text-decoration:none; border-radius:inherit }
-.matrix td a:hover { box-shadow:inset 0 0 0 2px currentColor; text-decoration:underline }
-.matrix td a:focus-visible { outline:3px solid #a03e00; outline-offset:2px }
-.matrix tfoot { font-weight:700 }
-.matrix tfoot td,.matrix tfoot th { border-top:4px solid var(--paper)!important }
+.coverage .period-grid { margin:.4rem 0 1rem; border-collapse:separate; border-spacing:4px }
+.coverage .period-grid th,.coverage .period-grid td { border:0; padding:0; line-height:1.4 }
+.coverage .period-grid th { width:18% }
+.coverage .period-grid thead th { width:auto; padding-bottom:.36rem }
+.coverage .period-grid thead th:first-child { width:21% }
+.coverage .period-grid tbody th a { text-decoration:none; display:block; padding:.58rem 0 }
+.coverage .period-grid tbody th a:hover { text-decoration:underline }
+.period-grid td { border-radius:5px; font-weight:650 }
+.period-grid td a { display:block; padding:.57rem 0; color:inherit; text-decoration:none; border-radius:inherit }
+.period-grid td a:hover { box-shadow:inset 0 0 0 2px currentColor; text-decoration:underline }
+.period-grid td a:focus-visible { outline:3px solid #a03e00; outline-offset:2px }
+.period-grid tfoot { font-weight:700 }
+.period-grid tfoot td,.period-grid tfoot th { border-top:4px solid var(--paper)!important }
 .scale { display:flex; justify-content:flex-end; margin-top:1rem; gap:.22rem; font-size:.78rem }
 .scale span { padding:.15rem .75rem; border-radius:5px }
 .tone-0 { color:#596564; background:#eceeea }
@@ -82,7 +82,7 @@
 .growth-pairs { padding-left:1.4rem; font-size:.9rem }
 @media (max-width:850px) {
   .reach { grid-template-columns:1fr 1fr }
-  .coverage .matrix tbody th,.coverage .matrix thead th:first-child { width:23% }
+  .coverage .period-grid tbody th,.coverage .period-grid thead th:first-child { width:23% }
   .measures>div { padding:.85rem }
 }
 @media (max-width:650px) {
@@ -97,13 +97,13 @@
   .scale { font-size:.72rem }
   .scale span { padding:.12rem .48rem }
   .coverage table,.coverage .growth-notes p { font-size:.82rem }
-  .coverage .matrix { border-spacing:2px }
-  .coverage .matrix tbody th,.coverage .matrix thead th:first-child { width:26% }
-  .coverage table.matrix-wide thead th:first-child { width:21% }
-  .coverage .matrix tbody th { font-size:.76rem }
-  .coverage .matrix th,.coverage .matrix td { line-height:1.3 }
-  .coverage .matrix thead th,.coverage thead th { font-size:clamp(.66rem,2.8vw,.78rem) }
-  .coverage .matrix td a { padding:.79rem 0 }
+  .coverage .period-grid { border-spacing:2px }
+  .coverage .period-grid tbody th,.coverage .period-grid thead th:first-child { width:26% }
+  .coverage table.period-grid-wide thead th:first-child { width:21% }
+  .coverage .period-grid tbody th { font-size:.76rem }
+  .coverage .period-grid th,.coverage .period-grid td { line-height:1.3 }
+  .coverage .period-grid thead th,.coverage thead th { font-size:clamp(.66rem,2.8vw,.78rem) }
+  .coverage .period-grid td a { padding:.79rem 0 }
   .coverage :is(td,th) { padding:.5rem .06rem }
   .coverage .dist th:first-child { width:34% }
   .coverage :is(.dist,.waves) th a { font-size:.77rem }

@@ -10,18 +10,32 @@ const archiveExplorer = (() => {
       ...(e.findings?.flatMap(r=>[r.intent,r.note])??[]),...e.checks.flatMap(c=>[c.relation,c.note])]:[];
     return [a.slug,{title:a.title,aliases:a.aliases,meta:[a.focus,...(a.tags??[]),...(a.types??[])].join(' '),
       years:[...new Set(events.map(item=>item.year))],
-      text:[a.focus,...notes,...events.map(item=>item.label)].join('\n'),identifiers:a.identifiers,sourceURLs:a.sourceURLs}];
+      text:[a.focus,...notes,...events.map(item=>item.label),...(a.history??[]).map(h=>h.note)].join('\n'),identifiers:a.identifiers,sourceURLs:a.sourceURLs}];
   }));
+  const supportPath=(path,paths)=>path==='objections'||Object.hasOwn(paths,path)?path:'';
+  const matchesPath=(e,path)=>path==='objections'?['本人の転換','異論の後に支持'].includes(e?.path):!path||path===e?.path;
+  function reviewList(rows,state,definitions) {
+    const path=supportPath(state.path,definitions.supportPaths);
+    const history=['missing','repeated'].includes(state.history)?state.history:'';
+    const group=rows.filter(a=>matchesPath(a.evidence,path));
+    const missing=group.filter(a=>!a.history.length)
+      .sort((a,b)=>(a.reviewed??'').localeCompare(b.reviewed??'')||bySlug(a,b));
+    // Two changes on one date do not constitute a second day of review.
+    const repeated=group.filter(a=>new Set(a.history.map(h=>h.date)).size>=2);
+    const selected=history==='repeated'?repeated:history==='missing'?[]:group;
+    const records=selected.flatMap(a=>a.history.map(h=>({...h,a}))).sort((x,y)=>y.date.localeCompare(x.date));
+    return {path,history,group,missing,repeated,records};
+  }
   // A pinned pair can cross disciplines. Filters change the list used to
   // pick the next case, never the evidence displayed for either pinned case.
   function evidenceList(rows,articles,state,definitions) {
     const index=new Map(articles.filter(a=>a.evidence).map(a=>[a.slug,a]));
-    const path=state.path==='objections'||Object.hasOwn(definitions.supportPaths,state.path)?state.path:'';
+    const path=supportPath(state.path,definitions.supportPaths);
     const relation=Object.hasOwn(definitions.evidenceRelations,state.relation)?state.relation:'';
     const intent=Object.hasOwn(definitions.intentFindings??{},state.intent)?state.intent:'';
     const issue=Object.hasOwn(definitions.issueKinds??{},state.issue)?state.issue:'';
     const choices=rows.filter(({evidence:e})=>e&&
-      (path==='objections'?['本人の転換','異論の後に支持'].includes(e.path):!path||path===e.path)&&
+      matchesPath(e,path)&&
       (!intent||e.findings?.some(r=>r.intent===intent))&&
       (!relation||e.checks.some(c=>c.relation===relation)));
     const issueOptions=Object.keys(definitions.issueKinds??{}).map(k=>
@@ -163,6 +177,6 @@ const archiveExplorer = (() => {
     }
     return groups;
   }
-  return {year,searchIndex,select,evidenceList,evidencePeers,timeline,timelineSelection,bands,decade,lengths,duration,neighbors,regions,markers};
+  return {year,searchIndex,select,evidenceList,evidencePeers,supportPath,matchesPath,reviewList,timeline,timelineSelection,bands,decade,lengths,duration,neighbors,regions,markers};
 })();
 if (typeof module!=='undefined') module.exports=archiveExplorer;

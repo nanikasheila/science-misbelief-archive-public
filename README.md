@@ -14,14 +14,15 @@ Science Misbelief & Pseudoscience Boundary Archive
 
 同じ車で道を変えると排出量はどうなるか。[路上と試験室](https://nanikasheila.github.io/science-misbelief-archive-public/cases/dieselgate-road-test.html?measure-nox=1.1#measure-nox)では車と基準を、[捕鯨記録](https://nanikasheila.github.io/science-misbelief-archive-public/cases/soviet-whaling-records.html#measure-north)では種と集計時点を選べます。[測定表のCSV](https://nanikasheila.github.io/science-misbelief-archive-public/data.html#measurements)に比較に使った数値を収録しました。
 
-2026年12月25日に出典確認済みの事例が**500件**に達しました。未検証候補はこの数に含めません。最新の数は[事例一覧](https://nanikasheila.github.io/science-misbelief-archive-public/)に表示します。
+2026年12月25日に出典確認済みの事例が500件、第61回の追加調査で**700件**に達しました。未検証候補はこの数に含めません。最新の数は[事例一覧](https://nanikasheila.github.io/science-misbelief-archive-public/)に表示します。
 
-[500件の次に何を集めるか](docs/after-500.md)に、602件時点での評価、[追加調査104件とその出典](docs/collection-pilot.md)、[優先した20件の再調査](docs/priority-review.md)をまとめました。[その後の収録状況](https://nanikasheila.github.io/science-misbelief-archive-public/coverage.html#growth)では、追加した記事が過去のどの事例とどう違うかを、出典に戻りながら比較できます。
+[500件の次に何を集めるか](docs/after-500.md)では、追加した200件のうち9件に見つかった新しい仕組みと、再調査の優先順位をまとめました。[候補104件とその出典](docs/collection-pilot.md)、[優先した20件の再調査](docs/priority-review.md)、[各回の収録状況と比較先](https://nanikasheila.github.io/science-misbelief-archive-public/coverage.html#growth)から調査の過程をたどれます。
 
 [出典と訂正・撤回の点検](docs/notice-review.md)には、500件の根拠をどこまで確認したか、再調査が必要な資料を記録しました。[論文別の確認記録](https://nanikasheila.github.io/science-misbelief-archive-public/data.html#publications)から、個別の原報と掲載誌の対応をたどれます。
 
 - [年表](https://nanikasheila.github.io/science-misbelief-archive-public/explore.html)・[世界地図](https://nanikasheila.github.io/science-misbelief-archive-public/explore.html?view=map)・[関連図](https://nanikasheila.github.io/science-misbelief-archive-public/explore.html?view=network)・[年差](https://nanikasheila.github.io/science-misbelief-archive-public/explore.html?view=intervals)・[出典](https://nanikasheila.github.io/science-misbelief-archive-public/explore.html?view=sources)・[再評価](https://nanikasheila.github.io/science-misbelief-archive-public/explore.html?view=reviews)から、同じ事例を異なる視点でたどれます。
 - [後に支持された説](https://nanikasheila.github.io/science-misbelief-archive-public/index.html?type=後に支持#browse)や[未決着の論点](https://nanikasheila.github.io/science-misbelief-archive-public/index.html?type=未決着#browse)を含め、評価の変化を12の類型から探せます。
+- [何が判断を変えたか](https://nanikasheila.github.io/science-misbelief-archive-public/coverage.html#reversals)では、疑っていた本人が意見を変えた例と、予測を後の観測で確かめた例を区別し、[再評価の履歴](https://nanikasheila.github.io/science-misbelief-archive-public/explore.html?view=reviews&path=objections#ex-output)をたどれます。
 - [12の問いから選ぶ](https://nanikasheila.github.io/science-misbelief-archive-public/data.html#outcomes)と、例えば[予防策が効けば、病気の原因まで分かるか](https://nanikasheila.github.io/science-misbelief-archive-public/explore.html?view=evidence&case=takaki-navy-beriberi&pair=semmelweis-handwashing)を海軍の脚気と産褥熱で比べられます。
 - [判断の変化を比べる](https://nanikasheila.github.io/science-misbelief-archive-public/explore.html?view=evidence&case=continental-drift&pair=helicobacter-pylori)では、大陸移動説とピロリ菌のように、分野を越えて当初の見方、転機、現在の評価と出典を並べられます。[異論が記録された後に支持された事例](https://nanikasheila.github.io/science-misbelief-archive-public/explore.html?view=evidence&path=objections)に絞ることもできます。
 - [産総研の調査対象42編](https://nanikasheila.github.io/science-misbelief-archive-public/cases/aist-scale-bars.html#publications)では、取下げ勧告の後に撤回を確認できた論文と、処理を確認できなかった論文を分けています。

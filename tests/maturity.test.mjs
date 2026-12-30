@@ -9,6 +9,7 @@ import {firstPeriod,maturity} from '../scripts/maturity.mjs';
 import {maturityPage} from '../scripts/maturity-page.mjs';
 import {research} from '../scripts/research.mjs';
 import {reviewQueue} from '../scripts/review.mjs';
+import {supportPaths} from '../scripts/evidence.mjs';
 import X from '../site/compare.js';
 
 const root=fileURLToPath(new URL('..',import.meta.url));
@@ -118,6 +119,45 @@ test('the comparison must cite a related, previously confirmed case from an earl
     assert.throws(()=>checkIntakes([bad,base],fail),/収録比較/);
 });
 
+test('follow support paths from the distribution to individual changes, including a first review',()=>{
+  const record=date=>({date,note:'原本に戻った',sources:[1]});
+  const day=record('2024-02-20'),next=record('2024-02-21');
+  const entry=(slug,path,history=[],reviewed='2024-03-01')=>sample(slug,{
+    reviewed,comparison:{types:['後に支持'],focus:'何が変わったか'},references:[{scope:'原資料',urls:[]},{scope:'原著本文',urls:[]}],
+    history,evidence:{path,checks:[],turn:day,assessment:next,before:day}
+  });
+  const cases=[entry('one','本人の転換',[day,day]),entry('many','本人の転換',[day,next]),
+    entry('new','本人の転換'),entry('other','予測の確認'),entry('old','異論の後に支持',[],'2024-02-01')];
+  const report=maturity(group(cases));
+  const changed=report.supportPaths.find(r=>r.name==='本人の転換');
+  assert.deepEqual([changed.articles,changed.withHistory,changed.multipleHistoryDates],[3,2,1]);
+  const page=maturityPage(report,{articles:[]});
+  assert(!maturityPage(maturity(group([sample('none')])),{articles:[]}).includes('#reversals'));
+  assert.match(page,/id="reversals"/);
+  // Per-article classification tables use .matrix with a uniform cell background.
+  assert.match(page,/class="period-grid/);
+  assert(!page.includes('class="matrix"'));
+  assert(page.includes('view=reviews&amp;path='+encodeURIComponent(changed.name)+'&amp;history=missing#ex-output'));
+  const selected=(path,history)=>X.reviewList(cases,{path,history},{supportPaths});
+  assert.deepEqual(selected('objections','missing').missing.map(a=>a.slug),['old','new']);
+  assert.deepEqual(selected('本人の転換','repeated').records.map(r=>r.a.slug),['many','many']);
+  assert.equal(selected('本人の転換','missing').records.length,0);
+  assert.equal(selected('本人の転換','').records.length,4);
+  assert.equal(selected('constructor','unknown').group.length,5);
+  assert.match(X.searchIndex(cases).many.text,/原本に戻った/);
+  const options={asOf:'2024-03-02',path:'objections',withoutHistory:true};
+  const queue=reviewQueue(cases,options);
+  assert.equal(queue.counts.flagged,2);
+  assert.equal(queue.counts.withHistory,2);
+  assert.deepEqual(queue.queue.map(r=>r.slug),['new','old']);
+  assert.equal(queue.queue[0].priority,0);
+  assert.equal(queue.queue[0].turn.note,day.note);
+  assert.equal(reviewQueue(cases,{...options,differencesOnly:true}).queue.length,0);
+  assert.equal(reviewQueue(cases,{...options,type:'未決着'}).queue.length,0);
+  assert.throws(()=>reviewQueue(cases,{path:'toString'}),/経緯/);
+  assert.throws(()=>reviewQueue(cases,{type:'異論の後に支持'}),/類型/);
+});
+
 test('CLI agrees with the published counts, review queue and field/topic survey',async()=>{
   const archive=loadArchive(root),report=maturity(archive);
   const actual=await research(root,'maturity',['--as-of='+report.asOf,'--days=180']);
@@ -125,6 +165,13 @@ test('CLI agrees with the published counts, review queue and field/topic survey'
   assert.equal(report.waves.at(-1).subjectTopicCount,coverage(archive.cases,[]).coveredPairs);
   const rev=reviewQueue(archive.cases,{asOf:report.asOf}).counts;
   for(const key of ['withHistory','oneBeyondAbstract','stale']) assert.equal(report.totals[key],rev[key]);
+  const selection=await research(root,'review',['--path=objections','--without-history','--type=後に支持','--limit=1000']);
+  assert.deepEqual(selection.selection,{path:'objections',type:'後に支持',withoutHistory:true});
+  assert.equal(selection.counts.flagged,report.supportPaths.filter(a=>X.matchesPath({path:a.name},'objections'))
+    .reduce((total,a)=>total+a.articles-a.withHistory,0));
+  assert(selection.queue.every(r=>r.historyDates===0&&r.latestHistory===null&&r.assessment));
+  for (const args of [['--without-history=no'],['--type='],['--path=unknown']])
+    await assert.rejects(research(root,'review',args));
   const notes=archive.cases.filter(c=>c.pattern),index=searchData(notes);
   for(const c of notes) assert(!index[c.slug].text.includes(c.meta['収録比較']));
   assert(!JSON.stringify(report).includes('"candidate":'));

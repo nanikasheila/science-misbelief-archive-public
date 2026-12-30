@@ -1,5 +1,6 @@
 import {escapeHTML as esc} from './annotations.mjs';
 import {patternKinds} from './intake.mjs';
+import X from '../site/compare.js';
 
 const fmt=n=>n.toLocaleString('ja-JP');
 const explore=(params,text,title='',hash='')=>'<a href="explore.html?'+
@@ -22,7 +23,7 @@ function matrix({periods,subjects}) {
   };
   const label=p=>({'early':'〜1499','2000':'2000〜','undated':'年の<br>記録なし'})[p.code]??
     p.name.replace('〜','<br>〜').replace('年','');
-  return `<table class="matrix${visible.length>5?' matrix-wide':''}">
+  return `<table class="period-grid${visible.length>5?' period-grid-wide':''}">
     <caption class="sr">年表の最初の記録で分けた分野別の事例数</caption>
     ${head(['分野／年',...visible.map(label)])}
     <tbody>${sorted(subjects).map(r=>'<tr><th scope="row">'+(r.articles?explore({subject:r.name},r.name):esc(r.name))+
@@ -41,6 +42,29 @@ function distribution(rows,filter,label) {
         i===3?explore({view:'evidence',relation:'独立した観測',[filter]:r.name},n,r.name+'の独立した観測 '+n+'件'):
         i===4?explore({view:'reviews',[filter]:r.name},n,r.name+'の再評価履歴がある記事 '+n+'件'):n)+'</td>').join('')+'</tr>';
   }).join('')}</tbody></table>`;
+}
+
+function support(rows) {
+  const total=rows.reduce((sum,r)=>sum+r.articles,0);
+  if(!total) return '';
+  const objections=rows.filter(r=>X.matchesPath({path:r.name},'objections')).reduce((sum,r)=>sum+r.articles,0);
+  const cell=(n,params,label)=>'<td>'+(n?explore(params,n,label+' '+n+'件','#ex-output'):'0')+'</td>';
+  const row=({name:path,articles,withIndependentObservation,withHistory,multipleHistoryDates})=>{
+    const evidence={view:'evidence',path},reviews={view:'reviews',path};
+    return '<tr><th scope="row">'+(articles?explore(evidence,path,'','#ex-output'):esc(path))+'</th>'+
+      cell(articles,evidence,path+'の事例')+
+      cell(withIndependentObservation,{...evidence,relation:'独立した観測'},path+'の独立した観測')+
+      cell(withHistory,reviews,path+'の再評価履歴がある記事')+
+      cell(multipleHistoryDates,{...reviews,history:'repeated'},path+'の複数の日に再評価した記事')+
+      cell(articles-withHistory,{...reviews,history:'missing'},path+'の再評価履歴がない記事')+'</tr>';
+  };
+  return `<section id="reversals"><h2>何が判断を変えたか</h2>
+    <p>「後に支持」のうち経緯を記録した${total}件を、当時の異論と後の証拠に注目して分けました。具体的な異論を確かめたのは${objections?explore({view:'evidence',path:'objections'},objections+'件','','#ex-output'):'0件'}です。これには疑った本人が見方を変えた事例も含みます。予測が当たっただけでは、当初反対されていたかどうかは分かりません。</p>
+    <table class="dist"><caption class="sr">支持に至る経緯別の記事数と再評価の状況</caption>
+    ${head(['支持の経緯','収録','別の<br>観測','履歴<br>あり','うち<br>複数日','履歴<br>なし'])}
+    <tbody>${rows.map(row).join('')}</tbody></table>
+    <p>数字から該当記事を読めます。「別の観測」は少なくとも一つの論点に独立した観測がある記事です。「複数日」は再評価の記録が異なる日付で残る記事を数えています。<a href="data.html#evidence">経緯の分け方を読む</a></p>
+    </section>`;
 }
 
 function trend(collection) {
@@ -121,6 +145,7 @@ export function maturityPage(report,records) {
   const stat=(label,n,suffix)=>'<div><dt>'+label+'</dt><dd>'+fmt(n)+'<span>'+suffix+'</span></dd></div>';
   const metric=(n,explain)=>'<div><dt>'+explain+'</dt><dd>'+fmt(n)+'<span>件</span></dd></div>';
   const low=fewest(categories),few=fewest(subjects);
+  const reversals=support(report.supportPaths);
   return `<main id="main" class="wrap coverage">
     <header>
       <div><p class="kicker">ARCHIVE COVERAGE</p><h1>収録の広がりと課題</h1></div>
@@ -133,7 +158,7 @@ export function maturityPage(report,records) {
       ${stat('関連する国・地域',t.regions,t.placed+'件に記載')}
       ${stat('再評価履歴がある記事',t.withHistory,'件')}
     </dl>
-    <div class="jump"><a href="#periods">分野と年代</a><a href="#depth">出典と再評価</a><a href="#classes">分類の内訳</a><a href="#growth">収録ごとの違い</a></div>
+    <div class="jump"><a href="#periods">分野と年代</a><a href="#depth">出典と再評価</a>${reversals?'<a href="#reversals">支持の経緯</a>':''}<a href="#classes">分類の内訳</a><a href="#growth">収録ごとの違い</a></div>
     <section id="periods"><h2>分野と年代の分布</h2>
     <p>記事の年表で最初に記録した年で分けています。数字を選ぶと該当する事例の年表が開きます。複数の分野に属する記事も、最下段では一度だけ数えます。</p>
     <div class="scale" aria-label="色が濃いほど収録数が多い">${['0','1〜4','5〜9','10〜24','25件以上'].map((s,i)=>'<span class="tone-'+i+'">'+s+'</span>').join('')}</div>
@@ -150,6 +175,7 @@ export function maturityPage(report,records) {
     <h3>過去の記事の再確認</h3>
     <p>${explore({view:'reviews'},'再評価履歴')}は延べ${t.histories}件です。複数の日に履歴がある記事は${t.multipleHistoryDates}件です。基準日を含む直近${days}日間に履歴がある記事は${t.withRecentHistory}件、最終確認日から${days}日以上経った記事は${t.stale}件です。初回確認だけの記事もあるため、確認日の新しさだけでは再検証の頻度を判断できません。</p>
     </section>
+    ${reversals}
     <section id="classes"><h2>分類ごとに見た資料の厚み</h2>
     <p>${low&&few&&t.articles?'最も少ない分類は'+low+'、分野は'+few+'です。':''}件数の少ない順に並べました。複数の分類や分野を持つ記事はそれぞれで数えています。</p>
     <p>「複数資料」は要旨・書誌より先まで2項目以上読めた記事、「出典照合」は資料同士の関係を記した記事、「別の観測」は独立した観測を確認した記事の数です。</p>
