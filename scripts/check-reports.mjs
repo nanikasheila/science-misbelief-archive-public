@@ -309,8 +309,9 @@ const sources=[
   ['www.marxists.org',/^\/reference\/archive\/lysenko\/works\/1940s\/report\.htm$/],
   ['nhess.copernicus.org',/^\/articles\/(?:13\/91\/2013\/nhess-13-91-2013|15\/1061\/2015\/nhess-15-1061-2015)\.pdf$/],
   ['obamawhitehouse.archives.gov',/^\/sites\/default\/files\/microsites\/ostp\/PCAST\/pcast_forensic_science_report_final\.pdf$/],
-  ['talkorigins.org',/^\/faqs\/(?:mclean-v-arkansas|dover\/kitzmiller_v_dover_decision2?)\.html$/],
+  ['talkorigins.org',/^\/faqs\/(?:archaeopteryx\/forgery|mclean-v-arkansas|dover\/kitzmiller_v_dover_decision2?)\.html$/],
   ['law.justia.com',/^\/cases\/federal\/(?:district-courts\/new-york\/nysdce\/1:2022cv01461\/575368\/54\/|appellate-courts\/ca7\/07-1662\/07-1662-2008-01-03-opinion-2011-02-25\.html)$/],
+  ['comptes-rendus.academie-sciences.fr',/^\/biologies\/item\/10\.1016\/j\.crvi\.2006\.03\.002\.pdf$/],
   ['arxiv.org',/^\/(?:abs|html|pdf)\/(?:\d{4}\.\d{4,5}|[a-z.-]+\/\d{7})(?:v\d+)?(?:\.pdf)?\/?$/i]
 ];
 const paths=new Map(sources);
