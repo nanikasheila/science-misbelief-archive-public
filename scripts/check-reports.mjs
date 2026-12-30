@@ -110,7 +110,7 @@ const sources=[
   ['www.cdc.gov',/^\/(?:mmwr\/preview\/mmwrhtml\/\d+\.htm|mmwr\/PDF\/wk\/mm\d{4}\.pdf|vaccine-safety\/historical-concerns\/index\.html|niosh\/bulletin\/\d{4}\/[a-z-]+\.html)$/],
   ['acmelab.yale.edu',/^\/sites\/default\/files\/1996_automaticity_of_social_behavior\.pdf$/],
   ['www.atsdr.cdc.gov',/^\/(?:toxprofiles\/tp\d+(?:-c\d+)?|toxfaqs\/tfacts\d+)\.pdf$/],
-  ['www.accessdata.fda.gov',/^\/(?:cdrh_docs\/pdf(\d\d)\/P\1\d{4}B\.pdf|drugsatfda_docs\/label\/20\d\d\/\d{6}s\d{3}lbl\.pdf)$/],
+  ['www.accessdata.fda.gov',/^\/(?:cdrh_docs\/pdf(\d\d)\/P\1\d{4}B\.pdf|drugsatfda_docs\/label\/20\d\d\/\d{6}(?:s\d{3}){0,3}lbl\.pdf)$/],
   ['clinicaltrials.gov',/^\/api\/v2\/studies\/NCT\d{8}$/],
   ['biolincc.nhlbi.nih.gov',/^\/studies\/[a-z0-9_]+\/$/],
   ['safetosleep.nichd.nih.gov',/^\/campaign\/history$/],
@@ -121,6 +121,7 @@ const sources=[
   ['www.psychologicalscience.org',/^\/news\/releases\/[a-z0-9-]+\.html$/],
   ['www.fda.gov',new RegExp('^/(?:'+[
     'news-events/press-announcements/[a-z0-9-]+',
+    'cosmetics/cosmetics-news-events/fda-releases-data-agencys-2023-testing-talc-containing-cosmetic-products-asbestos',
     'consumers/consumer-updates/breast-cancer-screening-thermogram-no-substitute-mammogram',
     'inspections-compliance-enforcement-and-criminal-investigations/warning-letters/(?:total-thermal-imaging-inc-567742-02222019|colloidal-vitality-llcvital-silver-604885-03062020)',
     'safety/recalls-market-withdrawals-safety-alerts/mcdaniel-life-line-llc-issues-voluntary-worldwide-recall-indian-herb',
@@ -232,7 +233,7 @@ const sources=[
   ['embryo.asu.edu',/^\/pages\/[a-z0-9-]+$/],
   ['www.aaaai.org',/^\/tools-for-the-public\/conditions-library\/allergies\/[a-z-]+$/],
   ['www.thyroid.org',/^\/american-thyroid-association-statement-on-[a-z-]+\/$/],
-  ['www.icmje.org',/^\/recommendations\/browse\/[a-z-]+\/[a-z-]+\.html$/],
+  ['www.icmje.org',/^\/(?:recommendations\/browse\/[a-z-]+\/[a-z-]+\.html|icmje-recommendations\.pdf)$/],
   ['aapor.org',/^\/standards-and-ethics\/[a-z-]+\/$/],
   ['mathshistory.st-andrews.ac.uk',/^\/(?:Biographies|HistTopics)\//],
   ['digital.csic.es',/^\/bitstream\/10261\/\d+\/\d+\/[A-Za-z0-9_-]+\.pdf$/],
@@ -260,6 +261,7 @@ const sources=[
   ['www.gla.ac.uk',/^\/news\/archiveofnews\/2024\/june\/headline_1086643_en\.html$/],
   ['bhi.co.uk',/^\/wp-content\/uploads\/(?:2020\/12\/BHI-Antikythera-Mechanism-Evidence-of-a-Lunar-Calendar|2024\/06\/07-HJJuly24-AOTM-2)\.pdf$/],
   ['papers.ssrn.com',/^\/sol3\/papers\.cfm$/],
+  ['journals.plos.org',/^\/plos(?:medicine|one)\/article(?:\/(?:file|comment))?$/],
   ['www.huduser.gov',/^\/portal\/sites\/default\/files\/publications\/pdf\/MTOFHD_fullreport_v2\.pdf$/],
   ['www.ojp.gov',/^\/pdffiles1\/nij\/grants\/(?:304645|247180)\.pdf$/],
   ['cases.justia.com',/^\/texas\/court-of-criminal-appeals\/2018-wr-84-091-01\.pdf$/],
@@ -282,6 +284,14 @@ export function reportURL(raw) {
     if(!universityPapers.get(u.hostname).test(u.search)) return '';
   } else if(u.hostname==='papers.ssrn.com') {
     if(!/^\?abstract_id=[1-9]\d{0,9}$/.test(u.search)) return '';
+  } else if(u.hostname==='journals.plos.org') {
+    if(u.pathname.endsWith('/comment')) {
+      if(!/^\?id=10\.1371\/annotation\/[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/.test(u.search)) return '';
+    } else {
+      const match=/^\?id=10\.1371\/journal\.(pmed|pone)\.\d{7}(&type=printable)?$/.exec(u.search);
+      if(!match||match[1]!==(u.pathname.startsWith('/plosone/')?'pone':'pmed')||
+        Boolean(match[2])!==u.pathname.endsWith('/file')) return '';
+    }
   } else if(u.hostname==='darwin-online.org.uk') {
     if(!/^\?basepage=1&itemID=F\d+&hitpage=1&viewtype=text$/.test(u.search)) return '';
   } else if(u.hostname==='www.fsc.go.jp') {
@@ -446,6 +456,7 @@ async function inspect(url,request,required) {
   // Older scanned reports can take longer to transfer. Keep the byte cap.
   const law=url.startsWith('https://laws.e-gov.go.jp/api/1/lawdata/');
   const pdf=/\.pdf(?:$|\?)/i.test(url)||(url.startsWith('https://www.jstage.jst.go.jp/')&&url.includes('/_pdf'))||
+    (url.startsWith('https://journals.plos.org/')&&url.includes('/article/file?'))||
     url.startsWith('https://europepmc.org/api/getPdf?pmcid=')||
     url.startsWith('https://iopscience.iop.org/article/')||url.startsWith('https://www.cambridge.org/core/services/')||
     ['https://iiif.wellcomecollection.org/pdf/','https://articles.adsabs.harvard.edu/pdf/',

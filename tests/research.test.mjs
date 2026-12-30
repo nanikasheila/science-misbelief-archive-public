@@ -523,6 +523,8 @@ test('field reports, journal and university copies use document paths and requir
     'https://www.pref.fukushima.lg.jp/uploaded/attachment/700909.pdf',
     'https://www.pref.fukushima.lg.jp/uploaded/attachment/768875.pdf',
     'https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/210132s013lbl.pdf',
+    'https://www.accessdata.fda.gov/drugsatfda_docs/label/2018/210365lbl.pdf',
+    'https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/210365s024s029s030lbl.pdf',
     'https://discovery.ucl.ac.uk/id/eprint/10184202/1/tc-2023-058253.R1_Proof_hi.pdf',
     'https://www.jstage.jst.go.jp/article/geosoc/119/Supplement/119_2013.0029/_pdf',
     'https://www.jstage.jst.go.jp/article/jaqua/55/2/55_59/_pdf',
@@ -543,6 +545,8 @@ test('field reports, journal and university copies use document paths and requir
     'https://repository.library.noaa.gov/view/noaa/62878/noaa_62878_DS1.pdf',
     'https://oig.justice.gov/sites/default/files/archive/special/s1105.pdf',
     'https://cases.justia.com/texas/court-of-criminal-appeals/2018-wr-84-091-01.pdf',
+    'https://journals.plos.org/plosmedicine/article/file?id=10.1371/journal.pmed.0040019&type=printable',
+    'https://www.icmje.org/icmje-recommendations.pdf',
     'https://www.ojp.gov/pdffiles1/nij/grants/247180.pdf',
     'https://www.ojp.gov/pdffiles1/nij/grants/304645.pdf',
     'https://www.huduser.gov/portal/sites/default/files/publications/pdf/MTOFHD_fullreport_v2.pdf',
@@ -563,10 +567,17 @@ test('field reports, journal and university copies use document paths and requir
   for(const url of [europe,europe+'?pdf=render&ref=a',europe+'?pdf=1',europe+'?pdf=render&pdf=render'])
     assert.equal(reportURL(url),'');
   const ssrn='https://papers.ssrn.com/sol3/papers.cfm';
+  const plos='https://journals.plos.org/plosone/article';
+  const comment='/comment?id=10.1371/annotation/9dafbd6f-91ab-4479-ae56-27e983d6e077';
+  const id='?id=10.1371/journal.pone.0303032';
+  for(const suffix of ['',id+'&type=printable','/file'+id,'/file'+id+'&type=supplementary',
+    id.replace('pone','pmed'),'/comment'+id,comment.slice(0,-1),comment+'&redirect=external'])
+    assert.equal(reportURL(plos+suffix),'');
   for(const suffix of ['','?abstract_id=0','?id=1234','?abstract_id=5711653&v=1','?abstract_id=abc'])
     assert.equal(reportURL(ssrn+suffix),'');
   for(const url of [...docs,index,'https://www.env.go.jp/kijun/oto2.html',
     ssrn+'?abstract_id=5711653',
+    plos+id,plos+comment,plos+'/file'+id+'&type=printable',
     'https://www.gla.ac.uk/news/archiveofnews/2024/june/headline_1086643_en.html',
     'https://publications.gc.ca/site/eng/9.942219/publication.html',
     'https://publications.gc.ca/site/eng/9.963381/publication.html',
@@ -690,6 +701,7 @@ test('additional archive and research URLs follow tightly scoped path and query 
     'www.socialscienceregistry.org/trials/2197','epic.uchicago.in/publication/maharashtra-star-ratings/',
     'epic.uchicago.in/wp-content/uploads/2020/11/Information-Disclosure.pdf',
     'www.mext.go.jp/content/20250924-mxt_kyokasyo01-000045017_1.pdf',
+    'www.fda.gov/cosmetics/cosmetics-news-events/fda-releases-data-agencys-2023-testing-talc-containing-cosmetic-products-asbestos',
     'www.fda.gov/news-events/press-announcements/fda-converts-novel-alzheimers-disease-treatment-traditional-approval',
     'www.iwanami.co.jp/news/n29826.html',
     'www.eso.org/public/news/eso2208-eht-mw/','opentextbc.ca/physicalgeology2ed/chapter/10-3-geological-renaissance-of-the-mid-20th-century/',
@@ -702,6 +714,7 @@ test('additional archive and research URLs follow tightly scoped path and query 
   for(const path of ['www.gutenberg.org/cache/epub/1234/pg123.txt','www.bpo.gr.jp/?p=11824&meta_key=other',
     'www.socialscienceregistry.org/trials/search','epic.uchicago.in/wp-content/uploads/2020/21/test.pdf',
     'www.mext.go.jp/content/20250924-mxt_kyokasyo01-000045017_1.html',
+    'www.accessdata.fda.gov/drugsatfda_docs/label/2026/210365s024s029s030s000lbl.pdf',
     'www.fda.gov/news-events/other/article','www.iwanami.co.jp/news/catalog.html',
     'www.accessdata.fda.gov/cdrh_docs/pdf22/P210026B.pdf','publications.parliament.uk/pa/cm200910/cmselect/cmsctech/45/46.pdf',
     'www.osti.gov/servlets/purl/example','yoda.yale.edu/wp-content/uploads/2023/01/other.pdf',
