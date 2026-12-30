@@ -699,6 +699,7 @@ test('field reports, journal and university copies use document paths and requir
     'https://economics.mit.edu/sites/default/files/publications/spandana_Mar14_final.pdf',
     'https://www.srf.or.jp/wordpress/wp-content/uploads/2026/06/report2025_01.pdf',
     'https://sites.pitt.edu/~jdnorton/papers/Phys_Content_Gen_Cov.pdf',
+    'https://spiral.imperial.ac.uk/server/api/core/bitstreams/909f319a-d291-4d70-85b1-2312aad737dc/content',
     'https://pure.bond.edu.au/ws/files/149049346/AM_Corrigendum_Supports_Therapeutic_Contribution_of_Acupoint_Tapping.pdf',
     'https://jyx.jyu.fi/bitstreams/dcaa73a4-311c-4190-8849-fad1e1187362/download',
     'https://pearl.plymouth.ac.uk/cgi/viewcontent.cgi?article=1169&context=gees-research',
