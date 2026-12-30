@@ -2,17 +2,17 @@
 
 - 年代: 1992〜2020年の報告
 - 分野: 古生物学、分子進化学
-- 検索語: コハク, コーパル, 半化石樹脂, シロアリ, ハリナシバチ, amber DNA
+- 検索語: コハク, コーパル, 半化石樹脂, シロアリ, ハリナシバチ, amber DNA, ドミニカ共和国, 東アフリカ
 - カテゴリ: 実験汚染
 - 事例区分: 試料の由来と再現性の争点
 - 類型: 未決着
 - 比較軸: 資料の真正性
 - 比較の焦点: 形が保たれた昆虫では分子の由来も確かか
-- 関連地域: CO[3], MG[4]
+- 関連地域: DO[2], CO[3], MG[4]
 - 年表: 1992 琥珀中のシロアリの配列を報告[1] | 1997 別の昆虫で古い配列を検出できず[2] | 2013 より新しい樹脂中のハチを検討[3] | 2020 マダガスカルで2年と6年が経過した樹脂の甲虫を調査した結果が公表[4]
 - 年差: 1→2 報告から再検討
 - 検証状態: 出典確認済み
-- 最終確認日: 2026-12-29
+- 最終確認日: 2026-12-30
 
 ## 概要（Overview）
 
@@ -28,7 +28,9 @@
 
 ## 反証と終息（Refutation）
 
-1997年にはハチとハエで真正な古代の昆虫DNAを検出できなかった。[2] 2013年には、もっと新しいコロンビアの半化石樹脂に入ったハチ2点が調べられた。新しい方は60年未満で、細菌などとの一致はあったが、ハチ自身の配列だという確かな証拠は得られなかった。約1万600年前の方では、得られた信号は解析上の人工物と判断された。[3]
+1997年に調べたのはドミニカ共和国の琥珀中のハチ10点とハエ2点、東アフリカの半化石樹脂中のハチ3点だった。読み取れた配列も、同じ標本を繰り返し調べたときに一致しなかった。研究者らは古代の昆虫自身のDNAを確認できなかったと報告した。[2]
+
+2013年には、もっと新しいコロンビアの半化石樹脂に入ったハチ2点が調べられた。新しい方は60年未満で、細菌などとの一致はあったが、ハチ自身の配列だという確かな証拠は得られなかった。約1万600年前の方では、得られた信号は解析上の人工物と判断された。[3]
 
 ## 社会的影響（Impact）
 
@@ -51,19 +53,20 @@
 ## 出典（Sources）
 
 1. 〔要旨〕DeSalle R et al. (1992), DNA sequences from a fossil termite in Oligo-Miocene amber and their phylogenetic implications. [Europe PMC](https://europepmc.org/article/MED/1411508)。収載要旨を確認。
-2. 〔要旨〕Austin JJ et al. (1997), Problems of reproducibility--does geologically ancient DNA survive in amber-preserved insects? [Europe PMC](https://europepmc.org/article/MED/9149422)。収載要旨を確認。
+2. 〔原著本文〕Austin JJ et al. (1997), Problems of reproducibility--does geologically ancient DNA survive in amber-preserved insects? [Europe PMC](https://europepmc.org/article/MED/9149422)（[公開本文](https://pmc.ncbi.nlm.nih.gov/articles/PMC1688388/)）（[DOI](https://doi.org/10.1098/rspb.1997.0067)）。公開PDFの表1で試料数と産地を確認。結果と考察で、同じ標本から得た配列がそろわなかったこと、初期の研究と比較できる範囲を確認。
 3. 〔原著本文〕Penney D et al. (2013), Absence of ancient DNA in sub-fossil insect inclusions preserved in 'Anthropocene' Colombian copal. [公開本文](https://pmc.ncbi.nlm.nih.gov/articles/PMC3770633/) / [書誌・要旨](https://europepmc.org/article/MED/24039876)。標本の年代と考察における新旧2点の結果の違いを確認。
 
 4. 〔原著本文〕Peris D et al. (2020), [DNA from resin-embedded organisms: Past, present and future](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0239521)。DOI 10.1371/journal.pone.0239521。序論、結果と結論で、樹脂の年代と保存期間についての留保を確認。
 
 ## 留保・未確認事項（Limitations）
 
-地図には[3][4]で調べた樹脂の産地を記した。初報の混入源を特定したとはいえず、あらゆる樹脂、年代での保存を否定しない。
+地図には[2][3][4]で調べた樹脂の産地のうち、国を特定できたものを記した。初報の混入源を特定したとはいえず、あらゆる樹脂、年代での保存を否定しない。
 
 ## 再評価履歴（Review History）
 
 - 2026-12-29 2013年の論文本文で比較標本の年代を確認した。新しい方と古い方で異なる判断を分け、初報の標本への一般化を避けた。[3]
 - 2026-12-29 マダガスカルの現代の樹脂で昆虫由来のDNAが報告された条件を追加した。数年と数千万年で、支持できる範囲を区別した。[1][3][4]
+- 2026-12-30 1997年の原報の表1に戻り、琥珀と半化石樹脂の産地や標本の内訳を分け、同一標本での再現性を追記した。[2]
 
 ## 判断の変化（Evidence）
 

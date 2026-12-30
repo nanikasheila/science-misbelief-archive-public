@@ -11,7 +11,7 @@
 - 年表: 2016 文字と数字の課題による多施設追試と論評[1][3][4] | 2021 別の課題を使った二つの多施設研究[2][5]
 - 関連地域: AU[3], BE[3], CA[3], ID[3], SE[3], US[3]
 - 検証状態: 出典確認済み
-- 最終確認日: 2026-12-29
+- 最終確認日: 2026-12-30
 
 ## 概要（Overview）
 
@@ -27,11 +27,13 @@
 
 ## 反証と終息（Refutation）
 
-Haggerらの追試（23研究室、2,141人）では、標準化した差は0.04、95％信頼区間は−0.07から0.15だった。Dangらがストループ課題と、刺激と反対の方向を見る課題を組み合わせて検証すると（12研究室、1,775人）、差は0.10と小さいが統計的に有意だった。無作為に回答した可能性のある人を除くと差は0.16だった。[1][2]
+Haggerらの追試（23研究室、2,141人）では、標準化した差は0.04、95％信頼区間は−0.07から0.15だった。Dangらがストループ課題と、刺激と反対の方向を見る課題を組み合わせて検証すると（12研究室、1,775人）、反応時間でも誤答率でも差は0.10と小さいが統計的に有意だった。[1][2]
+
+誤答が多く、無作為に回答した可能性のある340人を除くと、二つの指標はどうなったか。反応時間の差は0.16（95％信頼区間0.05〜0.26）に広がったが、誤答率の差は0.10（同0.00〜0.21）のままだった。[2]
 
 ## 社会的影響（Impact）
 
-さらにVohsらは36研究室、3,531人の共同研究を報告した。事前の計画に沿った検証では差が0.06で有意ではなかった。同じ研究で除外基準を適用せず全員を含めて探索的に調べると、差は0.08で有意になった。[5]
+さらにVohsらは36研究室、3,531人の共同研究を報告した。事前に定めた基準で1,068人を除いた2,463人の検証では差が0.06（95％信頼区間−0.02〜0.14）で有意ではなかった。同じ研究で除外基準を適用せず全員を含めて探索的に調べると、差は0.08で有意になった。[5]
 
 ## 現在の評価（Current Assessment）
 
@@ -48,10 +50,10 @@ Haggerらの追試（23研究室、2,141人）では、標準化した差は0.04
 ## 出典（Sources）
 
 1. 〔要旨〕Hagger MS et al. (2016), A Multilab Preregistered Replication of the Ego-Depletion Effect. [Europe PMC](https://europepmc.org/article/MED/27474142)。収載要旨の該当記述を確認。
-2. 〔要旨〕Dang J et al. (2021), A Multilab Replication of the Ego Depletion Effect. [Europe PMC](https://europepmc.org/article/MED/34113424)。収載要旨の該当記述を確認。
+2. 〔原著本文〕Dang J et al. (2021), A Multilab Replication of the Ego Depletion Effect. [Europe PMC](https://europepmc.org/article/MED/34113424)（[公開本文](https://pmc.ncbi.nlm.nih.gov/articles/PMC8186735/)）（[DOI](https://doi.org/10.1177/1948550619887702)）。表3と本文で、反応時間と誤答率の標準化した差、無作為回答の可能性を考えた除外人数と再集計を確認。
 3. 〔機関解説〕[Association for Psychological Science、Replication Project Investigates Self-Control as Limited Resource（2016年7月29日）](https://www.psychologicalscience.org/news/releases/replication-project-investigates-self-control-as-limited-resource.html)。文字と数字の課題、参加国の例を確認。研究室数は論文要旨と異なる。
 4. 〔総説・論評本文〕Dang J. (2016), Commentary: A Multilab Preregistered Replication of the Ego-Depletion Effect. [公開本文](https://pmc.ncbi.nlm.nih.gov/articles/PMC4971805/) / [書誌・要旨](https://europepmc.org/article/MED/27535004)。23研究室との記載、元の課題が意図した負荷をかけたかという論点とデータを再利用した分析を確認。
-5. 〔要旨〕Vohs KD et al. (2021), A Multisite Preregistered Paradigmatic Test of the Ego-Depletion Effect. [Europe PMC](https://europepmc.org/article/MED/34520296)。36研究室の検証と参加者の除外条件を変えた探索的解析を確認。
+5. 〔原著本文〕Vohs KD et al. (2021), A Multisite Preregistered Paradigmatic Test of the Ego-Depletion Effect. [Europe PMC](https://europepmc.org/article/MED/34520296)（[公開本文](https://pmc.ncbi.nlm.nih.gov/articles/PMC12422598/)）（[DOI](https://doi.org/10.1177/0956797621989733)）。参加者の除外基準と合計人数、表4と本文の事前に計画した結果、全員を含めた探索的解析の記述を確認。
 
 ## 留保・未確認事項（Limitations）
 
@@ -62,3 +64,12 @@ Haggerらの追試（23研究室、2,141人）では、標準化した差は0.04
 ## 再評価履歴（Review History）
 
 - 2026-12-29 2016年の課題と資料間の研究室数の違いを補い、36研究室の別研究で事前計画と探索的解析の結論が分かれた点を追記した。[1][3][4][5]
+- 2026-12-30 除外後に差が0.16になったのは反応時間だと明記し、誤答率とは別に記載した。36研究室の検証で除外した人数も加えた。[2][5]
+
+## 判断の変化（Evidence）
+
+- 当初: 一度自制したあとは次の課題の成績が下がるという仮説を、複数の研究室で同じ手順を使って試した。[1][3]
+- 転機: 使う課題を替えた追試で小さな差を報告した。どの成績を測るかで、参加者の除外がもたらす変化にも違いがあった。[1][2]
+- 現在: 別の共同研究でも差は小さく、事前計画か全員を含めた探索かによって統計的な有意性が変わった。[5]
+- 照合: 根拠の重なり｜研究団体の解説が紹介する追試はハガーらの研究で、同じ結果を別に紹介している。[1][3]
+- 照合: 独立した観測｜12研究室と36研究室のプロジェクトは別に参加者を集めた。何を理由に参加者を除くかや、どの解析を事前に計画したかはそれぞれ確認する必要がある。[2][5]
