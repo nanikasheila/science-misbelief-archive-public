@@ -340,6 +340,13 @@ export function reportURL(raw) {
 }
 
 const MB=1024*1024;
+// Only these scans need more space. Retain the PDF header for type checks,
+// hash the rest in the stream and keep limits on other response types intact.
+const largeScans=new Map([
+  ['https://damfailures.org/sites/default/files/wp-pdf/IR_St.-Francis.pdf',64],
+  ['https://www.govinfo.gov/content/pkg/FR-1977-09-09/pdf/FR-1977-09-09.pdf',64],
+  ['https://www.govinfo.gov/content/pkg/FR-1978-03-17/pdf/FR-1978-03-17.pdf',112]
+]);
 // A secondary signal for triage, never a substitute for comparing the bytes.
 // Do not render, execute, or fetch anything referenced by the document.
 function htmlFingerprint(bytes,contentType) {
@@ -500,7 +507,7 @@ async function inspect(url,request,required) {
   const figshare=url.startsWith(figshareRoot);
   const doaj=url.startsWith('https://doaj.org/api/articles/');
   const opinion=url.startsWith('https://static.case.law/');
-  const timeout=url.startsWith('https://nvlpubs.nist.gov/')?300000:(pdf||sheet||zip)?90000:25000;
+  const timeout=url.startsWith('https://nvlpubs.nist.gov/')||largeScans.has(url)?300000:(pdf||sheet||zip)?90000:25000;
   const r=await request(url,{redirect:'manual',signal:AbortSignal.timeout(timeout),
     headers:{'user-agent':'ScienceMisbeliefArchive/1.0 (https://github.com/nanikasheila/science-misbelief-archive-public)'}});
   const status=r.status;
@@ -522,10 +529,7 @@ async function inspect(url,request,required) {
   }
   let length=0;
   const html=mime==='text/html'||mime==='application/xhtml+xml';
-  // This 1928 report is a 50 MiB scan. Hash only the stream, keeping the
-  // header for type checks. Don't enlarge the allowance for HTML or JSON.
-  const largeScan=url==='https://damfailures.org/sites/default/files/wp-pdf/IR_St.-Francis.pdf';
-  const limit=(largeScan&&mime==='application/pdf'?64:(mime==='application/pdf'||sheet)?32:12)*MB;
+  const limit=(mime==='application/pdf'?(largeScans.get(url)??32):sheet?32:12)*MB;
   const hash=createHash('sha256');
   const sample=[];
   for await(const chunk of r.body) {

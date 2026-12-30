@@ -507,6 +507,24 @@ test('accident reports include only approved documents and reject partial replie
   }
   assert.equal((await feed(200,{'content-type':'text/html'})).pages[0].state,'unexpected-content');
 });
+test('whole-issue PDF limits are specific to two Federal Register scans',async()=>{
+  const chunk=Buffer.alloc(1024*1024);
+  chunk.write('%PDF-1.4');
+  for(const [date,limit] of [['1977-09-09',64],['1978-03-17',112],['1978-03-16',32]]) {
+    const url=`https://www.govinfo.gov/content/pkg/FR-${date}/pdf/FR-${date}.pdf`;
+    for(const extra of [false,true]) {
+      async function* scan() {
+        for(let i=0;i<limit;i++) yield chunk;
+        if(extra) yield chunk.subarray(0,1);
+      }
+      const r=await monitorReports([article('register',[url+'#page=207'])],{pause:echo,
+        request:async()=>({ok:true,status:200,headers:new Headers({'content-type':'application/pdf'}),body:scan()})});
+      assert.equal(r.pages[0].state,extra?'oversize':'retrieved');
+      if(!extra) assert.equal(r.pages[0].bytes,limit*chunk.length);
+    }
+  }
+});
+
 test('check excavation documents, matching Cambridge supplements and park releases on narrow paths',async()=>{
   const portal='https://birkaportalen.historiska.se/wp-content/uploads/2025/04/';
   const paper='https://www.cambridge.org/core/services/aop-cambridge-core/content/view/S0003598X18002582';
