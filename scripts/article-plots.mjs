@@ -7,6 +7,7 @@ import {ephemeris} from './horizons.mjs';
 import {focData,focIndex,focSeries} from './foc.mjs';
 import {touchData,touchIndex,touchSeries} from './touch.mjs';
 import {mercuryData,mercuryIndex,mercurySeries} from './mercury.mjs';
+import {salmonData,salmonIndex,salmonSeries} from './salmon.mjs';
 
 export const studies=[
   {name:'clouds',anchor:'windows',label:'雲と地震の時刻',section:'clouds',
@@ -20,7 +21,9 @@ export const studies=[
   {name:'touch',anchor:'touch',label:'手の位置と正答数',section:'touch',
    field:'touchSeries',series:touchSeries,build:touchData,index:touchIndex},
   {name:'mercury',anchor:'mercury',label:'魚の水銀濃度',section:'mercury',
-   field:'mercurySeries',series:mercurySeries,build:mercuryData,index:mercuryIndex}
+   field:'mercurySeries',series:mercurySeries,build:mercuryData,index:mercuryIndex},
+  {name:'salmon',anchor:'salmon',label:'サケの遡上と濃度',section:'salmon',title:'遡上と残留汚染物質',
+   field:'salmonSeries',series:salmonSeries,build:salmonData,index:salmonIndex}
 ];
 
 export function plotMetadata(article){

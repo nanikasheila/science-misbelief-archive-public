@@ -354,6 +354,7 @@ const paths=new Map(sources);
 // The public file endpoint requires the item ID as well as the file ID.
 // Verify each pair in the article record before adding it here.
 const figshareItems=new Map([
+  ['4141645',['2498770']],['3719563',['2086345']],
   ['43576896',['24742710']],['70706786',['34802492']],['5114980',['3277234']],
   ['24704428',['12967918']],['43957491',['24962187']],['69677571',['34078374']],
   ['4759240',['3053572']],['13184939',['7166573','xlsx']],['386019',['136146','xls']]
