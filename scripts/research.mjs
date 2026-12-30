@@ -13,9 +13,10 @@ import {coverage} from './coverage.mjs';
 import {publicationSources,noticeKinds} from './publications.mjs';
 import {readTable} from './identifier-table.mjs';
 import {verifyIdentifiers} from './verify-identifiers.mjs';
+import {fulltext} from './fulltext.mjs';
 import {maturity} from './maturity.mjs';
 
-export const researchCommands=['collect','citations','gaps','monitor','identifiers','retractions','review','maturity'];
+export const researchCommands=['collect','citations','gaps','monitor','fulltext','identifiers','retractions','review','maturity'];
 export const researchHelp=`  collect <語句> [--from=both|europepmc|crossref|jstage|kokkai] [--limit=6]  公開資料から候補を収集
   collect --from=jstage <題名の一部>  J-STAGEの論文（営利利用は要事前承認、利用条件は docs/research-tools.md）
   collect --from=kokkai <発言中の語句>  国会会議録の発言（連続照会は数秒空ける）
@@ -26,6 +27,7 @@ export const researchHelp=`  collect <語句> [--from=both|europepmc|crossref|js
   monitor --papers [slug...] [--baseline]  論文別の確認記録の原報・通知を照合
   monitor [--papers] [slug...] --checkpoint=名前  24時間以内の同じ照会結果を再利用
   monitor --web [slug...] [--baseline|--resume]  前回JSONと比較、または未取得・新規の資料だけ点検
+  fulltext [slug...] [--baseline]  要旨・書誌の出典を照合し、PMCの本文候補と公開待ちを抽出
   identifiers --stdin            全件の照合結果をPubMedで確認し、検索用の識別子対応表を提案
   retractions <CSV> [--stdin]   Retraction WatchのCSVを原報・通知の両側から照合（通信なし）
   review [--days=180] [--limit=25] [--as-of=YYYY-MM-DD] [--stdin]  再確認の順番を提案
@@ -50,7 +52,7 @@ function parseArgs(command,args) {
   const options={};
   const positionals=[];
   const keys={collect:['from','limit','stdin'],citations:['since','until','limit','offset','baseline'],
-    gaps:['stdin'],monitor:['web','papers','baseline','resume','checkpoint'],identifiers:['stdin'],retractions:['stdin'],
+    gaps:['stdin'],monitor:['web','papers','baseline','resume','checkpoint'],fulltext:['baseline'],identifiers:['stdin'],retractions:['stdin'],
     review:['stdin','days','limit','as-of'],maturity:['days','as-of']};
   for (const arg of args) {
     if (!arg.startsWith('--')) {positionals.push(arg);continue;}
@@ -176,10 +178,12 @@ export async function research(root,command,args,{stream=process.stdin,...servic
       ...(Object.hasOwn(credits,options.from)?{attribution:credits[options.from]}:{}),
       count:items.length,errors:result.errors,conflicts:result.conflicts??[],items};
   }
-  if(command==='monitor') {
+  if(command==='monitor'||command==='fulltext') {
     const slugs=new Set(positionals);
     const cases=slugs.size?archive.cases.filter(c=>slugs.has(c.slug)):archive.cases;
     requireValue(!slugs.size||cases.length===slugs.size,'該当しないslugがあります');
+    if(command==='fulltext') return fulltext(cases,readTable(root),{
+      ...services,previous:options.baseline?await inputJSON(stream):undefined});
     requireValue(!options.web||!options.papers,'--papers と --web は別々に実行してください');
     requireValue(!options.checkpoint||!(options.web||options.baseline),'--checkpoint は --web、--baseline と分けて指定します');
     requireValue(!options.resume||(options.web&&!options.baseline),'--resume は monitor --web で --baseline と分けて指定します');

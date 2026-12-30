@@ -151,7 +151,7 @@ if (process.argv[1] && path.resolve(process.argv[1])===fileURLToPath(import.meta
       if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,summary+'\n');
     } else if (researchCommands.includes(command)) {
       const report=await research(root,command,args);
-      if(command==='monitor'||command==='citations'||command==='identifiers') report.checkedAt=new Date().toISOString();
+      if(['monitor','fulltext','citations','identifiers'].includes(command)) report.checkedAt=new Date().toISOString();
       console.log(JSON.stringify(report,null,2));
       if (report.errors?.length) process.exitCode=2;
     } else console.log(JSON.stringify(manage(root,command,args),null,2));

@@ -24,6 +24,11 @@ export const citationId=value=>typeof value==='string'&&value.length<=220&&
   /^(?:pmid:[1-9]\d{0,9}|doi:10\.\d{4,9}\/[\w.+():=-]+(?:\/[\w.+():=-]+)*)$/.test(value)&&
   !value.split('/').some(segment=>segment==='.'||segment==='..');
 const idConverter='https://pmc.ncbi.nlm.nih.gov/tools/idconv/api/v1/articles/';
+export const pmcLookup=ids=>idConverter+'?ids='+ids.join(',')+'&format=json&versions=yes&tool=ScienceMisbeliefArchive';
+function lookupEndpoint(target) {
+  const ids=target.searchParams.get('ids')?.split(',');
+  return ids?.length<=80&&ids.every(id=>/^[1-9]\d{0,9}$/.test(id))&&target.href===pmcLookup(ids);
+}
 export const pubmedSummary='https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&retmode=json&tool=ScienceMisbeliefArchive&id=';
 const clean=value=>String(value??'').replace(/<[^>]*>/g,' ').replaceAll('&amp;','&')
   .replaceAll('&lt;','<').replaceAll('&gt;','>').replaceAll('&quot;','"').replace(/\s+/g,' ').trim();
@@ -145,7 +150,8 @@ export async function readMetadata(url,{request=fetch,pause=delay}={},search=tru
       (target.href.startsWith(pubmedSummary)&&String(url)===target.href&&
        /^[1-9]\d{0,9}(?:,[1-9]\d{0,9}){0,79}$/.test(target.href.slice(pubmedSummary.length))) ||
       (target.origin+target.pathname===idConverter&&target.searchParams.getAll('ids').length===1&&
-       /^PMC[1-9]\d{0,9}(?:,PMC[1-9]\d{0,9}){0,24}$/.test(target.searchParams.get('ids'))) ||
+       (/^PMC[1-9]\d{0,9}(?:,PMC[1-9]\d{0,9}){0,24}$/.test(target.searchParams.get('ids'))||
+        (String(url)===target.href&&lookupEndpoint(target)))) ||
       (target.href.startsWith(datacite)&&String(url)===target.href&&
        /^10\.\d{4,9}\/[^?#]+$/.test(target.href.slice(datacite.length))) ||
       (String(url)===target.href&&jalcEndpoint(target.href)) ||

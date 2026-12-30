@@ -174,6 +174,24 @@ node scripts/manage.mjs citations 10.1103/PhysRevLett.58.1972 --baseline < /tmp/
 
 引用の有無を支持や反証の判定に使わない。索引に含まれない出版物や表記の異なる識別子があり、同じ著作の版同士が常に正しく結び付くとは限らない。書誌の対応を確認し、調査方法と結果を原報・後続研究で比較する。
 
+### 要旨や書誌から本文候補を探す
+
+`fulltext` は確認範囲が「要旨」「書誌のみ」の出典が対象。slugを省くと全記事を点検する。原稿のURLと照合済みの識別子対応表から一意に特定できたPMIDだけを、80件ずつ米国国立医学図書館の [PMC ID Converter](https://pmc.ncbi.nlm.nih.gov/tools/id-converter-api/) に送る。原稿、検索語、ファイル名は送信しない。外部の論文本文、既存の点検結果のURLは取得しない。
+
+```sh
+node scripts/manage.mjs fulltext cancer-screening-news
+node scripts/manage.mjs fulltext > /tmp/pmc-before.json
+# 後日、正常終了した前回の結果と照合する。入出力には別のファイルを使う。
+node scripts/manage.mjs fulltext --baseline < /tmp/pmc-before.json > /tmp/pmc-after.json
+```
+
+- `candidate` は現行版の登録がある本文候補。`references` の記事・出典番号ごとに、題名、著者、訂正・撤回、本文や図表で確認した範囲を照合する。スキャン画像だけの場合や著者最終稿の場合もある。登録は本文を読めた証拠にならない。
+- `scheduled` は未公開で公開予定日があるもの。`releaseDate` はPMC側の予定で、日付を過ぎても公開状態を再照会する。`change` が `scheduled-to-candidate` や `notFound-to-candidate` なら、前回は公開待ちか該当なしだった本文の候補。`not-in-baseline` は前回対象外で、新たに公開されたとは限らない。
+- `check` には、別の論文のDOIも同じ出典にある、以前の識別子と一致しない、現行版を決められないといった保留理由を記録する。`notFound` はPMCで見つからなかったPMID。出版社や機関リポジトリなどで入手できる場合もある。
+- `unmapped` はPMIDが不明か複数ある出典。`counts.references` と `unmappedReferences` は出典欄の項目数、それ以外は重複を除いたPMID数。応答の欠落や通信エラーは `errors` と `failed` に分け、終了コード2を返す。エラーが残る結果は次の比較に使わない。
+
+本文まで照合できた場合に限り、原稿の該当箇所に根拠を添え、出典の確認範囲、確認日、再評価履歴を編集する。`fulltext` 自体は原稿・公開サイト・識別子対応表を書き換えない。訂正や撤回は続けて `monitor` で点検する。
+
 ## 3　訂正・撤回・資料の変化を調べる
 
 ```sh
