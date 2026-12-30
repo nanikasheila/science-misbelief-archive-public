@@ -109,7 +109,7 @@ const sources=[
   ['www.osha.gov',/^\/(?:laws-regs\/federalregister\/\d{4}-\d\d-\d\d|publications\/hib\d+)$/],
   ['www.cdc.gov',/^\/(?:mmwr\/preview\/mmwrhtml\/\d+\.htm|mmwr\/PDF\/wk\/mm\d{4}\.pdf|vaccine-safety\/historical-concerns\/index\.html|niosh\/bulletin\/\d{4}\/[a-z-]+\.html)$/],
   ['acmelab.yale.edu',/^\/sites\/default\/files\/1996_automaticity_of_social_behavior\.pdf$/],
-  ['www.atsdr.cdc.gov',/^\/(?:toxprofiles\/tp\d+(?:-c\d+)?|toxfaqs\/tfacts\d+)\.pdf$/],
+  ['www.atsdr.cdc.gov',/^\/(?:HAC\/hair_analysis\/hairanalysis|toxprofiles\/tp\d+(?:-c\d+)?|toxfaqs\/tfacts\d+)\.pdf$/],
   ['www.accessdata.fda.gov',/^\/(?:cdrh_docs\/pdf(\d\d)\/P\1\d{4}B\.pdf|drugsatfda_docs\/label\/20\d\d\/\d{6}(?:s\d{3}){0,3}lbl\.pdf)$/],
   ['clinicaltrials.gov',/^\/api\/v2\/studies\/NCT\d{8}$/],
   ['biolincc.nhlbi.nih.gov',/^\/studies\/[a-z0-9_]+\/$/],

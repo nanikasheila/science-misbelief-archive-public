@@ -693,6 +693,7 @@ test('no textual equality is claimed for documents without extractable text',asy
 test('additional archive and research URLs follow tightly scoped path and query rules',()=>{
   for(const path of ['www.gutenberg.org/cache/epub/1234/pg1234.txt','www.gutenberg.org/files/123/123-h/123-h.htm',
     'www.riken.jp/en/news_pubs/research_news/pr/2014/20140401_2/','www.atsdr.cdc.gov/toxprofiles/tp66.pdf',
+    'www.atsdr.cdc.gov/HAC/hair_analysis/hairanalysis.pdf',
     'publications.parliament.uk/pa/cm200910/cmselect/cmsctech/45/45.pdf','www.osti.gov/servlets/purl/5144772',
     'www.accessdata.fda.gov/cdrh_docs/pdf22/P220026B.pdf','www.jstage.jst.go.jp/article/jjpsy/85/2/85_85.13016/_pdf/-char/ja',
     'www.legislation.gov.uk/wsi/2012/2978/made','yoda.yale.edu/wp-content/uploads/2023/01/York-rhBMP-2-Final-Report.pdf',
