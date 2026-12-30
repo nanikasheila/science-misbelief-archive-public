@@ -2,16 +2,16 @@
 
 - 年代: 2006–2017年
 - 分野: 循環器医学、栄養疫学
-- 検索語: ホモシステイン, ビタミンB, 脳梗塞
+- 検索語: ホモシステイン, ビタミンB, 脳梗塞, 葉酸, ビタミンB12, HOPE-2, VITATOPS, 抗血小板薬, 併用薬
 - カテゴリ: 原因帰属・モデルの不完全さ
 - 事例区分: 予防仮説の限定
 - 類型: 範囲・解釈の修正
 - 比較軸: 代理指標
 - 比較の焦点: 血液の指標を変えるとどの疾患を防げるか
-- 年表: 2006 濃度を下げる介入の試験[1] | 2015 12試験を含むレビューを公表[3] | 2017 3試験を加え転帰ごとに再評価[2]
-- 年差: 1→3 報告から再検討
+- 年表: 2006 濃度を下げる介入の試験[1] | 2012 VITATOPS試験で抗血小板薬の使用別に事後解析[5] | 2015 12試験を含むレビューを公表[3] | 2017 3試験を加え転帰ごとに再評価[2]
+- 年差: 1→4 報告から再検討
 - 検証状態: 出典確認済み
-- 最終確認日: 2026-12-29
+- 最終確認日: 2026-12-30
 
 ## 概要（Overview）
 
@@ -39,6 +39,8 @@
 
 一方、心筋梗塞の12試験46,699人ではリスク比1.02、95％信頼区間0.95〜1.10だった。全死亡の減少も確かめられず、心血管疾患の転帰を一括して改善したとはいえない。[2]
 
+一緒に使う薬で違いは出るか。脳卒中などを経験した人のVITATOPS試験を後から分けて調べると、抗血小板薬を使っていなかった人では、脳卒中、心筋梗塞、血管系の病気による死亡を合わせた転帰がビタミンB群で17％、偽薬群で21％だった。使っていた人では15％と16％。両者で効果が異なる可能性は示されたが、抗血小板薬を使うかどうかは無作為に割り付けておらず、背景も違った。薬をやめた場合の比較にはならない。[5]
+
 ## 教訓（Lessons）
 
 複合転帰の内訳を読み、一つの項目の改善で主要評価全体の成功を宣言しない。
@@ -52,7 +54,9 @@
 1. 〔要旨〕Lonn E et al. (2006), Homocysteine lowering with folic acid and B vitamins in vascular disease. [Europe PMC](https://europepmc.org/article/MED/16531613)。収載要旨の該当記述を確認。
 2. 〔総説・論評本文〕Martí-Carvajal AJ et al. (2017), Homocysteine-lowering interventions for preventing cardiovascular events. [PMC公開版](https://pmc.ncbi.nlm.nih.gov/articles/PMC6483699/) / [書誌と要旨](https://europepmc.org/article/MED/28816346)。追加試験の数、解析1.1と1.2、全死亡に関する比較、著者の結論を確認。
 3. 〔要旨〕Martí-Carvajal AJ et al. (2015), Homocysteine-lowering interventions for preventing cardiovascular events. [Europe PMC](https://europepmc.org/article/MED/25590290)。2015年版の試験数、脳卒中と心筋梗塞のリスク比と信頼区間を確認。
-4. 〔書誌のみ〕The New England Journal of Medicine（2006年8月17日）、[Homocysteine Lowering with Folic Acid and B Vitamins in Vascular Disease](https://doi.org/10.1056/NEJMx060041)。原報の訂正欄とCrossrefの題名、355巻746頁を照合。
+4. 〔書誌のみ〕The New England Journal of Medicine（2006年8月17日）、[Homocysteine Lowering with Folic Acid and B Vitamins in Vascular Disease](https://doi.org/10.1056/NEJMx060041)。原報の訂正欄とCrossrefの題名、355巻746頁を照合。Europe PMCで同じDOIが付くロシア語の別誌の記事（PMID 16858361）は、誌名と頁が一致しないため訂正の根拠に含めていない。
+
+5. 〔原著本文〕G. J. Hankey ほか（2012年）、[Antiplatelet therapy and the effects of B vitamins in patients with previous stroke or transient ischaemic attack: a post-hoc subanalysis of VITATOPS, a randomised, placebo-controlled trial](https://pmc.ncbi.nlm.nih.gov/articles/PMC3361667/)。方法と使用別の成績、考察。開始時に抗血小板薬あり6,609人、なし1,463人。背景因子の調整後に交互作用のp値は0.0204。探索的な比較である。
 
 ## 留保・未確認事項（Limitations）
 
@@ -61,3 +65,12 @@
 ## 再評価履歴（Review History）
 
 - 2026-12-29 2015年版と2017年版を照合。脳卒中で信頼区間の端が動いたことと、心筋梗塞では減少を確認できなかったことを比較し、転帰別の分母を追加した。[2][3] 試験の訂正は書誌の範囲を明記した。[1][4]
+- 2026-12-30 レビューに含むVITATOPSの事後解析を照合した。抗血小板薬の使用別に違いが報告されたのは複合転帰で、脳卒中単独の統合結果と分けた。[2][5]
+
+## 判断の変化（Evidence）
+
+- 当初: 血中ホモシステイン濃度を下げることで、心血管系の病気を予防できると期待された。[1]
+- 転機: 主要な複合転帰の減少を確認できなかった。試験を追加して統合し直すと、脳卒中には小さな減少が見られた。[1][2][3]
+- 現在: 心筋梗塞や総死亡にも同じ結果は当てはまらない。併用薬による差については事後解析という制約がある。[2][5]
+- 照合: 根拠の重なり｜2017年版は2015年版を更新したもの。試験を追加したときに推定値と区間がどう動いたかを比較できる。[2][3]
+- 照合: 根拠の重なり｜抗血小板薬の使用で分けたのは統合評価にも入るVITATOPSの参加者。新しい独立試験として追加しない。[2][5]
