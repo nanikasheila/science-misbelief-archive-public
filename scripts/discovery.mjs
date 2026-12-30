@@ -1,4 +1,4 @@
-import {classify} from './presentation.mjs';
+import {classify,subjectIndex} from './presentation.mjs';
 import {links,markdownLink,plain} from './archive.mjs';
 import {printedIdentifiers,sourceKey} from './identity.mjs';
 import finder from '../site/finder.js';
@@ -58,7 +58,7 @@ function searchableBody(c) {
 export function searchData(cases,table) {
   return Object.fromEntries(cases.map(c=>[c.slug,{
     title:c.title, aliases:c.aliases, tags:c.tags, status:c.meta['検証状態'],
-    subjects:classify(c.meta['分野']).subjects,
+    ...subjectIndex(c.meta['分野']),
     types:c.comparison?.types??[],topic:c.comparison?.topic??'',
     years:[...new Set(c.comparison?.events.map(e=>e.year)??[])],
     places:c.comparison?.places.map(p=>p.code)??[],

@@ -70,6 +70,10 @@
   let matches = [];
   const help = document.querySelector('#search-help');
   const hints = new Map(cards.map(card=>[card,card.querySelector('.hint')]));
+  const labels = cards.map(card=>{
+    const label=card.querySelector('.meta > :first-child');
+    return {label,initial:label.textContent,item:data[card.dataset.slug]};
+  });
   function renderHint(hint,hit) {
     hint.hidden=!hit?.hints.length&&!hit?.anchors?.length;
     hint.textContent=hit?.hints.length?'近い語で一致「'+hit.hints.join('」「')+'」':'';
@@ -83,12 +87,20 @@
     }
   }
   let previousQuery = null;
+  let previousSubject='';
   let ranking;
   function filter() {
     const {q,subject,category,status,type,topic,place,scope} = fields;
     const countExtra=extra.filter(field=>field.value).length;
     document.querySelector('#more-count').textContent=countExtra?'（指定 '+countExtra+'）':'';
     const query=q.value.trim();
+    if(previousSubject!==subject.value) {
+      for(const {label,initial,item} of labels) {
+        const term=item.subjectTerms?.[item.subjects.indexOf(subject.value)]??initial;
+        if(label.textContent!==term) label.textContent=term;
+      }
+      previousSubject=subject.value;
+    }
     if (query!==previousQuery) {
       ranking=new Map(find(query).map((hit,index)=>[hit.slug,{...hit,index}]));
       // Moving focus from the input to a result also fires change.

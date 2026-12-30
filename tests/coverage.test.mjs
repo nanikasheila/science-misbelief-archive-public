@@ -11,6 +11,7 @@ import {loadArchive,readInput} from '../scripts/archive.mjs';
 import {pilotMarkdown,priorityReview,pilotQueue,writePilotReports} from '../scripts/pilot.mjs';
 import {parseIntake,checkIntakes} from '../scripts/intake.mjs';
 import {searchData} from '../scripts/discovery.mjs';
+import {classify,fieldGroups,subjectIndex} from '../scripts/presentation.mjs';
 
 const root=path.resolve(fileURLToPath(new URL('..',import.meta.url)));
 const sample={subject:'天文・宇宙',topic:'信号と背景',title:'測光と空の明るさ'};
@@ -18,6 +19,27 @@ const present={slug:'origin',title:'対象の同定',references:[],aliases:[],co
   meta:{分野:'物理学、化学、心理学',検証状態:'出典確認済み'}};
 const pending={...present,slug:'pending',comparison:null,meta:{分野:'天文学',検証状態:'未検証候補'}};
 const stream=r=>({stream:Readable.from([JSON.stringify(r)])});
+
+test('複合分野を横断して検索し、同じ分野は1件にまとめる',()=>{
+  assert.deepEqual(classify('環境経済学、環境政策、行政評価').subjects,['環境・安全','経済・政策']);
+  assert.deepEqual(classify('産業安全、港湾史、リスクコミュニケーション').subjects,
+    ['環境・安全','考古・歴史','法科学・社会']);
+  assert.deepEqual(classify('教育経済学').subjects,['経済・政策','法科学・社会']);
+  assert.deepEqual(classify('生物統計、整形外科、医療情報').subjects,['科学史・方法論','医学・健康']);
+  assert.deepEqual(classify('医学、医療情報学').subjects,['医学・健康','AI・情報']);
+  assert.deepEqual(classify('AIDSと医療情報').subjects,['医学・健康']);
+  assert.deepEqual(classify('生成AI、AI評価').subjects,['AI・情報']);
+  assert.equal(classify('海洋学、自然史').subject,'生物・地球');
+  assert.equal(classify('写真史、科学と社会').subject,'考古・歴史');
+  assert.equal(classify('未知の分野').subject,'その他');
+  assert.deepEqual(subjectIndex(' 生物統計，整形外科、医療情報'),{
+    subjects:['科学史・方法論','医学・健康'],subjectTerms:['生物統計','整形外科']
+  });
+  assert.deepEqual(subjectIndex('環境経済学、行政評価').subjectTerms,['環境経済学','環境経済学']);
+  assert.deepEqual(fieldGroups(' 経済学、,  未整理，未整理、'),[
+    {term:'経済学',names:['経済・政策']},{term:'未整理',names:[]}
+  ]);
+});
 
 test('分野を重複させず比較し、未検証候補は重複調査にだけ含める',()=>{
   const result=coverage([present,pending],[sample,{...sample,decision:'新規候補'},

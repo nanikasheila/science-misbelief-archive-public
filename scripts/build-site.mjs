@@ -118,7 +118,8 @@ function badge(c) {
   const candidate = c.meta['検証状態']==='未検証候補';
   return `<span class="badge${candidate?' candidate':''}">${icon(candidate?'alert':'check')}${esc(c.meta['検証状態'])}</span>`;
 }
-const tags = c => '<div class="tags">'+c.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')+'</div>';
+const facetLink=(key,value)=>`<a class="tag" href="../index.html?${key}=${encodeURIComponent(value)}#browse">${esc(value)}<span class="sr">の事例を探す</span>${icon('arrow')}</a>`;
+const tags = c => '<div class="tags">'+c.tags.map(t=>facetLink('category',t)).join('')+'</div>';
 const allTags = [...new Set(cases.flatMap(c=>c.tags))].sort((a,b)=>a.localeCompare(b,'ja'));
 const subjects = [...new Set(cases.flatMap(c=>c.subjects))].sort((a,b)=>a.localeCompare(b,'ja'));
 // A varied starting selection. The complete collection remains discoverable from Markdown.
@@ -217,6 +218,7 @@ function connections(c) {
 }
 for(const c of cases) {
   c.html+=connections(c);
+  c.html+=`<div class="subject-links"><strong>同じ分野の事例</strong><div class="tags">${c.subjects.map(s=>facetLink('subject',s)).join('')}</div></div>`;
   const toc='<aside class="toc" aria-label="記事の目次"><details open><summary>この記事の目次</summary>'+c.toc.map(h=>`<a href="#${h.id}">${esc(h.label)}</a>`).join('')+'</details></aside>';
   outputs.set('cases/'+c.slug+'.html',page(c.title,`<main id="main" class="wrap"><header class="article-header"><div class="breadcrumb"><a href="../index.html#browse">← 事例一覧へ戻る</a></div>${badge(c)}<span class="kind">${esc(c.meta['事例区分']??'主張と検証の記録')}</span><h1>${esc(c.title)}</h1><div class="article-meta"><span>${esc(c.meta['年代'])}</span><span>${esc(c.meta['分野'])}</span><span>最終確認 ${esc(c.meta['最終確認日'])}</span></div>${tags(c)}</header><div class="reading-layout"><article class="prose">${c.html}<p class="back"><a href="../index.html#browse">← 事例一覧へ戻る</a></p></article>${toc}</div></main>`,'../','<script src="../search.js" defer></script>'));
 }

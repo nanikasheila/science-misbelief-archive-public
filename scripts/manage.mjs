@@ -9,6 +9,7 @@ import {readTable} from './identifier-table.mjs';
 import finder from '../site/finder.js';
 import {research,researchCommands,researchHelp} from './research.mjs';
 import {trace} from './trace.mjs';
+import {fieldGroups} from './presentation.mjs';
 
 const root=path.resolve(fileURLToPath(new URL('..',import.meta.url)));
 const help=`node scripts/manage.mjs
@@ -36,6 +37,7 @@ function summary(c) {
 }
 export function audit({cases,categories},nodes) {
   const titles=new Map(), duplicates=[], unreferenced=[];
+  const unknown=new Map();
   let backlinks=0, suggested=0;
   for (const c of cases) {
     const key=finder.normalize(c.title);
@@ -46,6 +48,11 @@ export function audit({cases,categories},nodes) {
     suggested+=node.suggestions.length;
     const unused=c.references.filter(r=>!c.citedIds.includes(r.number)).map(r=>String(r.number));
     if (unused.length) unreferenced.push({file:c.file,unused});
+    for(const {term,names} of fieldGroups(c.meta['分野'])) {
+      if(names.length) continue;
+      if(!unknown.has(term)) unknown.set(term,[]);
+      unknown.get(term).push(c.slug);
+    }
   }
   const counts=categories.map(({number,name})=>{
     const articles=cases.filter(c=>c.tags.includes(name));
@@ -55,6 +62,8 @@ export function audit({cases,categories},nodes) {
     total:cases.length,counts,backlinks,suggestedPairs:suggested/2,
     candidates:cases.filter(c=>c.meta['検証状態']==='未検証候補').map(summary),
     missingAliases:cases.filter(c=>!c.aliases.length).map(c=>c.file),
+    unmatchedFields:[...unknown].map(([term,slugs])=>({term,slugs}))
+      .sort((a,b)=>b.slugs.length-a.slugs.length||a.term.localeCompare(b.term,'ja')),
     withoutEditorialLinks:cases.filter(c=>!nodes.get(c.slug).outgoing.length).map(c=>c.file),
     duplicateTitles:duplicates,unreferenced
   };

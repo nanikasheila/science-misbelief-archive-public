@@ -109,6 +109,10 @@ label .icon { position:absolute; pointer-events:none; color:#455959 }
 .card-foot { margin-top:auto; color:var(--accent) }
 .tags { display:flex; gap:.4rem; flex-wrap:wrap }
 .tag { font-size:.75rem; color:#405f5c; background:#edf3ef; padding:.14em .6em; border-radius:4px }
+a.tag { display:inline-flex; align-items:center; gap:.45em; min-height:2rem; padding:.15em .7em; color:var(--accent); font-size:.82rem; text-decoration:none }
+a.tag:hover,a.tag:focus-visible { background:#dcece6; text-decoration:underline }
+a.tag .icon { flex:none; width:.9em; height:.9em }
+.subject-links { display:flex; flex-wrap:wrap; gap:.65em 1.2em; align-items:center; font-size:.92rem; border-top:1px solid var(--rule); padding-top:1.4em; margin-top:2.4em }
 
 .compact { display:block; border-top:1px solid var(--rule) }
 .compact .card { border-radius:0; border:0; border-bottom:1px solid var(--rule); background:none }
@@ -129,6 +133,8 @@ label .icon { position:absolute; pointer-events:none; color:#455959 }
 .kind { font-size:.84rem; margin-left:1em; color:var(--muted) }
 .article-header h1,.about h1 { font:700 clamp(1.6rem,3vw,2.45rem)/1.55 var(--serif); margin:.5em 0; max-width:26em; text-wrap:pretty; overflow-wrap:anywhere }
 .article-meta { display:flex; flex-wrap:wrap; gap:.4em 1.5em; margin-bottom:1rem; font-size:.88rem; color:var(--muted) }
+.article-meta span { text-wrap:balance }
+.subject-links + .back { margin-top:1.3rem }
 .reading-layout { display:grid; grid-template-columns:minmax(0,45rem) 1fr; gap:8%; align-items:start; padding-top:2rem }
 .prose { font-size:1.0625rem; line-height:2; overflow-wrap:anywhere }
 .prose h2 { margin:2em 0 .75em; font:700 1.4rem/1.55 var(--serif); border-left:4px solid var(--accent); padding-left:.6em; scroll-margin:1.5rem }

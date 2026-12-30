@@ -379,6 +379,7 @@ test('editor workflow supports drafts, backlinks, safe updates and JSON audit',t
   assert.match(read(root,draft),/^# 下書きの題名/);
   assert.throws(()=>m('new','next','再作成'));
   assert.equal(m('audit').total,2);
+  assert.deepEqual(m('audit').unmatchedFields,[{term:'検査用の架空資料',slugs:['alpha','beta']}]);
   assert.equal(m('find','下書き').length,0);
   const prior=read(root,'cases/beta.md');
   assert(!m('link','alpha','beta','比較理由').written);

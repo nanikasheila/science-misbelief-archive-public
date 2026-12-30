@@ -162,6 +162,10 @@ for(const c of archive.cases){
    assert.equal(actual.filter(s=>s===slug).length,1,c.slug+' duplicate automatic link to '+slug);
  assert(data[c.slug].text&&data[c.slug].status===c.meta['検証状態'],c.slug+' searchable metadata');
  assert.deepEqual(data[c.slug].tags,c.tags,c.slug+' current categories');
+ const facets=[...article.matchAll(/<a class="tag" href="\.\.\/index\.html\?(category|subject)=([^"#]+)#browse"/g)];
+ assert.deepEqual(facets.map(([,key,value])=>[key,decodeURIComponent(value)]),[
+   ...c.tags.map(t=>['category',t]),...data[c.slug].subjects.map(s=>['subject',s])
+ ],c.slug+' links to matching categories and subjects');
 }
 const catalog=fs.readFileSync(path.join(out,'catalog.md'),'utf8');
 assert.equal(catalog,catalogMarkdown(archive),'Catalog is generated from the same article source');
