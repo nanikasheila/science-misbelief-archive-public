@@ -385,6 +385,7 @@ const sources=[
   ['clintonwhitehouse4.archives.gov',/^\/textonly\/New\/Remarks\/Fri\/19970516-898\.html$/],
   ['sitearchives.georgetown.edu',/^\/kie-pcsbi\/sites\/default\/files\/Ethically%20Impossible%20%28with%20linked%20historical%20documents%29%202\.7\.13\.pdf$/],
   ['hal.science',/^\/hal-\d{8}$/],
+  ['www.lorentz.leidenuniv.nl',/^\/history\/Friedmann_archive\/(?:On_the_curvature_of_space\/Friedmann_translation\.txt|Friedmann_1922_letter_manuscript\/(?:Pages\/Friedmann_1922_b11|letter\/Pages\/Friedmann_May_June_1922_0)\.html)?$/],
   ['arxiv.org',/^\/(?:abs|html|pdf)\/(?:\d{4}\.\d{4,5}|[a-z.-]+\/\d{7})(?:v\d+)?(?:\.pdf)?\/?$/i]
 ];
 const paths=new Map(sources);
