@@ -777,6 +777,8 @@ test('field reports, journal and university copies use document paths and requir
     'https://talkorigins.org/faqs/mclean-v-arkansas.html',
     'https://law.justia.com/cases/federal/appellate-courts/ca7/07-1662/07-1662-2008-01-03-opinion-2011-02-25.html',
     'https://talkorigins.org/faqs/archaeopteryx/forgery.html',
+    'https://www.bco-dmo.org/dataset/831202/description',
+    'https://roderic.uv.es/items/960acb18-4e79-46e9-94d0-46985717c86f',
     'https://www.asha.org/policy/tr2004-00260/',
     'https://www.asha.org/policy/ps2004-00218/',
     'https://www.nice.org.uk/guidance/cg170/chapter/Recommendations',
@@ -865,6 +867,29 @@ test('Figshare table metadata must match the registered extension and MIME type'
       {name:'a.pdf',mimetype:'application/pdf'}]) assert.equal(await run(bad),'unexpected-content');
   }
 });
+test('CaltechAUTHORS checks the cited public PDF record and never requests temporary storage',async()=>{
+  const url='https://authors.library.caltech.edu/records/mgsba-68448/files/jgrd766.pdf';
+  const endpoint=url.replace('/records/','/api/records/');
+  const item={key:'jgrd766.pdf',status:'completed',mimetype:'application/pdf',access:{hidden:false},
+    links:{self:endpoint},size:925004,checksum:'md5:'+'a'.repeat(32)};
+  assert.equal(reportURL(url+'#page=5'),endpoint);
+  assert.equal(reportURL(endpoint),'');
+  const run=(changes,previous)=>monitorReports([article('snow',[url])],{pause:echo,previous,
+    request:async(target,options)=>{
+      assert.equal(target,endpoint);
+      assert.equal(options.redirect,'manual');
+      return Response.json({...item,...changes});
+    }});
+  const before=await run({});
+  assert.equal(before.counts.retrieved,1);
+  assert.equal((await run({updated:'new'},before)).pages[0].changed,false);
+  for(const change of [{size:100},{checksum:'md5:'+'b'.repeat(32)}])
+    assert.equal((await run(change,before)).pages[0].changed,true);
+  for(const change of [{key:'other.pdf'},{access:{hidden:true}},{links:{self:'other'}},{status:'pending'},
+    {checksum:null},{size:0},{mimetype:'text/html'}])
+    assert.equal((await run(change)).pages[0].state,'unexpected-content');
+});
+
 test('MIT download references monitor the stable PDF record without following storage links',async()=>{
   const id='1a054e38-29b9-49f6-91ed-1283807d4df3';
   const url='https://dspace.mit.edu/server/api/core/bitstreams/'+id;
@@ -1262,11 +1287,15 @@ test('historical journals, a letter and natural history texts use the cited edit
   const darwin='https://darwin-online.org.uk/content/contentblock';
   const opts='?basepage=1&itemID=F800&hitpage=1&viewtype=text';
   for(const url of [darwin+opts,'https://www.darwinproject.ac.uk/view/letters/DCP-LETT-3411',
+    'https://www.nasonline.org/wp-content/uploads/2024/06/patterson-clair-c.pdf',
+    'https://authors.library.caltech.edu/records/5q1f7-93x50',
     'https://people.wku.edu/charles.smith/wallace/S140.htm','https://www.nasonline.org/wp-content/uploads/2024/06/griffin-donald.pdf',
     ...['1917PASP...29..206C','1935ApJ....81..336V','1945MNRAS.105..138M','1995PASP..107.1133T'].map(bib=>'https://articles.adsabs.harvard.edu/pdf/'+bib)])
     assert.equal(reportURL(url),url);
   for(const url of [darwin,darwin+opts+'&itemID=F801',darwin+opts.replace('text','images'),
     'https://www.darwinproject.ac.uk/view/letters/DCP-LETT-x','https://people.wku.edu/charles.smith/wallace/test.htm',
+    'https://authors.library.caltech.edu/records/5q1f7-93x50/files/blah.pdf',
+    'https://roderic.uv.es/items/a',
     'https://www.nasonline.org/wp-content/uploads/2024/06/news.pdf',
     'https://articles.adsabs.harvard.edu/pdf/1917PASP...29..206','https://articles.adsabs.harvard.edu/pdf/1925PA....33..252H'])
     assert.equal(reportURL(url),'');

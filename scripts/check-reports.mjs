@@ -25,7 +25,7 @@ const sources=[
   ['www.darwinproject.ac.uk',/^\/view\/letters\/DCP-LETT-\d+$/],
   ['darwin-online.org.uk',/^\/content\/contentblock$/],
   ['people.wku.edu',/^\/charles\.smith\/wallace\/S\d+\.htm$/],
-  ['www.nasonline.org',/^\/wp-content\/uploads\/\d{4}\/(?:0[1-9]|1[0-2])\/[a-z]+-[a-z]+\.pdf$/],
+  ['www.nasonline.org',/^\/wp-content\/uploads\/\d{4}\/(?:0[1-9]|1[0-2])\/[a-z]+-[a-z]+(?:-[a-z])?\.pdf$/],
   ['www.harvardmagazine.com',/^\/2020\/04\/feature-vita-cecila-payne-gaposchkin$/],
   ['articles.adsabs.harvard.edu',/^\/pdf\/\d{4}(?:ASSB\.|ApJ\.\.|PASP\.|PA\.\.\.|JHA\.\.|LPSC\.|MNRAS)(?=[.\d]{9}[A-Z]$)\.{0,3}\d{1,4}\.{1,4}\d{1,4}[A-Z]$/],
   ['birkaportalen.historiska.se',/^\/wp-content\/uploads\/\d{4}\/(?:0[1-9]|1[0-2])\/(?:Stolpe\d{4}|Bok\d+)\.pdf$/],
@@ -313,6 +313,9 @@ const sources=[
   ['law.justia.com',/^\/cases\/federal\/(?:district-courts\/new-york\/nysdce\/1:2022cv01461\/575368\/54\/|appellate-courts\/ca7\/07-1662\/07-1662-2008-01-03-opinion-2011-02-25\.html)$/],
   ['comptes-rendus.academie-sciences.fr',/^\/biologies\/item\/10\.1016\/j\.crvi\.2006\.03\.002\.pdf$/],
   ['www.ema.europa.eu',/^\/en\/documents\/product-information\/herceptin-epar-product-information_en\.pdf$/],
+  ['roderic.uv.es',/^\/items\/[\da-f]{8}(?:-[\da-f]{4}){3}-[\da-f]{12}$/],
+  ['authors.library.caltech.edu',/^\/records\/[a-z0-9]{5}-[a-z0-9]{5}(?:\/files\/(?:jgr[cd]\d+|Patterson_CC_1964)\.pdf)?$/],
+  ['www.bco-dmo.org',/^\/dataset\/[1-9]\d{5,6}\/description$/],
   ['arxiv.org',/^\/(?:abs|html|pdf)\/(?:\d{4}\.\d{4,5}|[a-z.-]+\/\d{7})(?:v\d+)?(?:\.pdf)?\/?$/i]
 ];
 const paths=new Map(sources);
@@ -387,6 +390,7 @@ export function reportURL(raw) {
   if(u.hostname==='hdl.handle.net') return nvaRoot+encodeURIComponent(u.pathname.slice(1));
   if(u.hostname==='huggingface.co') u.pathname=u.pathname.replace('/blob/','/raw/');
   if(u.hostname==='dspace.mit.edu') u.pathname=u.pathname.replace(/\/content$/,'');
+  if(u.hostname==='authors.library.caltech.edu'&&u.pathname.includes('/files/')) u.pathname='/api'+u.pathname;
   if(u.hostname==='ndownloader.figshare.com') {
     const id=u.pathname.split('/').at(-1);
     const item=figshareItems.get(id)?.[0];
@@ -522,6 +526,14 @@ function mitListing(bytes,id) {
   const data=JSON.stringify([id,file.name,file.sizeBytes,algorithm,value]);
   return createHash('sha256').update(data).digest('hex');
 }
+function caltechListing(bytes,url) {
+  let file;
+  try {file=JSON.parse(bytes.toString('utf8'));} catch {return null;}
+  if(file?.links?.self!==url||file.key!==url.split('/').at(-1)||file.access?.hidden!==false||
+    file.status!=='completed'||file.mimetype!=='application/pdf'||!Number.isSafeInteger(file.size)||file.size<1||
+    typeof file.checksum!=='string'||!/^md5:[a-f0-9]{32}$/.test(file.checksum)) return null;
+  return createHash('sha256').update(JSON.stringify([url,file.size,file.checksum])).digest('hex');
+}
 function figshareListing(bytes,id) {
   let file;
   try {file=JSON.parse(bytes.toString('utf8'));} catch {return null;}
@@ -592,6 +604,7 @@ async function inspect(url,request,required) {
   const zip=url.startsWith('https://pmc-oa-opendata.s3.amazonaws.com/')&&url.endsWith('.zip');
   const archive=url.startsWith(archiveRoot);
   const mit=url.startsWith('https://dspace.mit.edu/server/api/core/bitstreams/');
+  const caltech=url.startsWith('https://authors.library.caltech.edu/api/records/');
   const figshare=url.startsWith(figshareRoot);
   const doaj=url.startsWith('https://doaj.org/api/articles/');
   const nva=url.startsWith(nvaRoot);
@@ -611,7 +624,7 @@ async function inspect(url,request,required) {
   const trialId=url.startsWith('https://clinicaltrials.gov/api/v2/studies/')?url.split('/').at(-1):null;
   const documentTypes=['application/pdf','text/html','application/xhtml+xml','text/plain'];
   const valid=mit?['application/hal+json','application/json'].includes(mime):
-    trialId||archive||opinion||figshare||doaj||nva||sky?mime==='application/json':readme?mime==='text/plain':
+    trialId||archive||opinion||caltech||figshare||doaj||nva||sky?mime==='application/json':readme?mime==='text/plain':
     xls?mime==='application/vnd.ms-excel':sheet?mime===spreadsheetType:
     zip?['application/zip','application/octet-stream','binary/octet-stream'].includes(mime):
     law?['application/xml','text/xml'].includes(mime):documentTypes.includes(mime);
@@ -625,7 +638,7 @@ async function inspect(url,request,required) {
   const hash=createHash('sha256');
   const sample=[];
   for await(const chunk of r.body) {
-    if(ndl||trialId||html||archive||opinion||mit||figshare||doaj||nva||sky) sample.push(chunk);
+    if(ndl||trialId||html||archive||opinion||mit||caltech||figshare||doaj||nva||sky) sample.push(chunk);
     else if(length<16000) sample.push(chunk.subarray(0,16000-length));
     length+=chunk.byteLength;
     if(length>limit) return {status,state:'oversize',mime};
@@ -645,8 +658,8 @@ async function inspect(url,request,required) {
   const registry=registryField(url);
   if(registry&&(!html||registry.field.exec(bytes.toString('utf8'))?.[1]!==registry.expected))
     return {status,state:'unexpected-content',mime};
-  if(nva) {
-    const sha256=nvaListing(bytes,url);
+  if(nva||caltech) {
+    const sha256=caltech?caltechListing(bytes,url):nvaListing(bytes,url);
     if(!sha256) return {status,state:'unexpected-content',mime};
     return {status,state:'retrieved',mime,bytes:length,sha256};
   }
