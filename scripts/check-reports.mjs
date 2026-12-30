@@ -70,7 +70,7 @@ const sources=[
   ['ndlsearch.ndl.go.jp',/^\/books\/R\d+-I\d+$/],
   ['www.kyoshin.bosai.go.jp',/^\/ja\/knetascii\/$/],
   ['www.pref.toyama.jp',/^\/documents\/\d+\/[a-z_-]+\d{4}\.pdf$/],
-  ['www.jstage.jst.go.jp',/^\/article\/(?:(?:jjpsy|jaesjb|jaem|jjseg1960|jriet1972|seikatsueisei1957|jhs|oleoscience|bunsekikagaku|yukigoseikyokaishi|membrane|ase1911|jaqua1957|chitoka|geosocabst|pacjpa|jfw|shokueishi|mibyou1998|cookeryscience|fiber1968|kobunshi1952|pjab1945|cytologia1929|driftological|jhej1951|synth|jgeography|jaqua)\/(\d+)\/\d+\/\1_[a-zA-Z0-9_.]+|geosoc\/(\d+)\/Supplement\/\2_\d{4}\.\d+)\/(?:_pdf(?:\/-char\/ja)?|_article\/-char\/ja\/)$/],
+  ['www.jstage.jst.go.jp',/^\/article\/(?:(?:jjpsy|jaesjb|jaem|jjseg1960|jriet1972|seikatsueisei1957|jhs|oleoscience|bunsekikagaku|yukigoseikyokaishi|membrane|ase1911|jaqua1957|chitoka|geosocabst|pacjpa|jfw|shokueishi|mibyou1998|cookeryscience|fiber1968|kobunshi1952|pjab1945|cgafa|cytologia1929|driftological|jhej1951|synth|jgeography|jaqua)\/(\d+)\/\d+\/\1_[a-zA-Z0-9_.]+|geosoc\/(\d+)\/Supplement\/\2_\d{4}\.\d+)\/(?:_pdf(?:\/-char\/ja)?|_article\/-char\/ja\/)$/],
   ...Array.from(universityPapers.keys(),host=>[host,/^\/cgi\/viewcontent\.cgi$/]),
   ['pure.bond.edu.au',/^\/ws\/files\/149049346\/AM_Corrigendum_Supports_Therapeutic_Contribution_of_Acupoint_Tapping\.pdf$/],
   ['jyx.jyu.fi',/^\/bitstreams\/dcaa73a4-311c-4190-8849-fad1e1187362\/download$/],

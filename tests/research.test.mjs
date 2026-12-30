@@ -537,6 +537,7 @@ test('field reports, journal and university copies use document paths and requir
     'https://www.jmlr.org/papers/volume23/20-1335/20-1335.pdf',
     'https://www.jstage.jst.go.jp/article/jhej1951/18/6/18_6_434/_pdf/-char/ja',
     'https://www.jstage.jst.go.jp/article/fiber1968/4/5/4_5_257/_pdf',
+    'https://www.jstage.jst.go.jp/article/cgafa/20/1/20_KJ00001537006/_pdf/-char/ja',
     'https://www.jstage.jst.go.jp/article/kobunshi1952/19/3/19_3_231/_pdf',
     'https://www.biochemia-medica.com/assets/images/upload/xml_tif/Lima-Oliveira_G_et_al_-_Sample_contamination_by_EDTA.pdf',
     'https://he02.tci-thaijo.org/index.php/sirirajmedj/article/download/205234/142876',
