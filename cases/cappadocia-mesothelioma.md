@@ -2,16 +2,16 @@
 
 - 年代: 1975年の現地調査、1978〜2017年の報告
 - 分野: 地質学、環境疫学
-- 検索語: トルコ, カライン村, トゥズキョイ, エリオナイト, 毛沸石, 悪性胸膜中皮腫, 繊維状鉱物, 家族集積
+- 検索語: トルコ, カライン村, トゥズキョイ, エリオナイト, 毛沸石, 悪性胸膜中皮腫, 繊維状鉱物, 家族集積, 飲料水説, ゼオライト
 - カテゴリ: 原因帰属・モデルの不完全さ
 - 事例区分: 診断と環境要因の再検討
 - 類型: 範囲・解釈の修正
 - 比較軸: 競合する説明
 - 比較の焦点: 既知の原因が少ない地域の患者の集積を何が説明するか
 - 関連地域: TR[1]
-- 年表: 1975 カライン村で現地調査[1] | 1978 中皮腫の集積を報告[2]
+- 年表: 1975 カライン村で現地調査[1] | 1978 中皮腫の集積と水中の石綿の仮説を報告[2] | 1981 村の空気と別の村の患者の肺を調べた2報[4][5] | 2006 鉱物の組成と家系を比較[3]
 - 検証状態: 出典確認済み
-- 最終確認日: 2026-12-25
+- 最終確認日: 2026-12-30
 
 ## 概要（Overview）
 
@@ -19,7 +19,7 @@
 
 ## 当時信じられていた主張（Claims）
 
-周辺地域では石綿と中皮腫の関係が調べられていた。ところが同じように調べた村と比べて、カラインにはとりわけ石綿が多いわけではなかった。[1]
+周辺地域では石綿と中皮腫の関係が調べられていた。ところがカラインにはとりわけ石綿が多いわけではなかった。[1] 1978年の報告は、水に少量見つかった石綿の繊維を飲み込んだり、乾いた後に吸い込んだりする可能性を検討した。[2]
 
 ## 誤認の原因構造（Cause Analysis）
 
@@ -27,7 +27,11 @@
 
 ## 反証と終息（Refutation）
 
-1978年の報告は1975〜1976年に村で胸膜中皮腫による死者が11人いたと記録した。[2] 続く調査で繊維状の鉱物エリオナイトが村の空気や患者の肺組織に見つかった。[1]
+1978年の報告は、住民575人のカラインで1975〜1976年に胸膜中皮腫による死者が11人いたと記録した。水中の繊維の役割は仮説にとどまった。[2]
+
+1981年の比較調査で、カラインの空気中に鉱物エリオナイトと組成の似た繊維が見つかった。この時点では測定濃度が低く、著者らは病気の原因とまで言えるか留保した。[4]
+
+別の村トゥズキョイでは、中皮腫患者2人の肺組織からエリオナイトの繊維が見つかった。繊維の周りに鉄を含む物質が付いた小体は、光学顕微鏡では石綿を核にした小体と同じ形に見えた。[5]
 
 ## 社会的影響（Impact）
 
@@ -35,7 +39,7 @@
 
 ## 現在の評価（Current Assessment）
 
-家系と鉱物の両面を調べた研究では、エリオナイトへの曝露に加え、発病しやすさの個人差が家族内での集積に関わる可能性が示された。[3]
+同じ村でも患者が多い家には特別な種類のエリオナイトがあるのか。2006年の研究では、調べた家の全てにエリオナイトがあり、発病の多寡を組成の違いで説明できなかった。家系の検討も踏まえ、著者らは曝露に加えて発病しやすさの個人差が関わる可能性を示した。[3]
 
 ## 教訓（Lessons）
 
@@ -48,9 +52,24 @@
 ## 出典（Sources）
 
 1. 〔総説・論評本文〕Emri SA（2017年）、[The Cappadocia mesothelioma epidemic: its influence in Turkey and abroad](https://pmc.ncbi.nlm.nih.gov/articles/PMC5497117/)。調査当事者の回顧のうちKarainでの診断、石綿との比較、エリオナイトの同定とTuzkoyの移転を確認。
-2. 〔要旨〕Baris YI et al. (1978), An outbreak of pleural mesothelioma and chronic fibrosing pleurisy in the village of Karain/Urgüp in Anatolia. [Europe PMC](https://europepmc.org/article/MED/663877)。収載要旨を確認。
-3. 〔要旨〕Dogan AU et al. (2006), Genetic predisposition to fiber carcinogenesis causes a mesothelioma epidemic in Turkey. [Europe PMC](https://europepmc.org/article/MED/16707428)。収載要旨を確認。
+2. 〔原著本文〕Baris YI et al. (1978), An outbreak of pleural mesothelioma and chronic fibrosing pleurisy in the village of Karain/Urgüp in Anatolia. [Europe PMC](https://europepmc.org/article/MED/663877)（[公開本文](https://europepmc.org/articles/PMC470868?pdf=render)）。村の人口と2年間の死者、水の調査、190〜191頁で石綿の摂取と吸入の可能性、追加調査の必要性を確認。
+3. 〔原著本文〕Dogan AU et al. (2006), Genetic predisposition to fiber carcinogenesis causes a mesothelioma epidemic in Turkey. [Europe PMC](https://europepmc.org/article/MED/16707428)（[アンカラ大学所蔵の本文](https://avesis.ankara.edu.tr/publication/details/b7429ea0-b9d1-45a3-aac6-403e44771ff8/oai/document.pdf)）。4村の鉱物の比較と家系に関する結果、考察で家ごとの組成の違いと遺伝だけで説明する仮説を検討した箇所を確認。
+
+4. 〔要旨〕Y. I. Baris ほか（1981年）、[Malignant mesothelioma and radiological chest abnormalities in two villages in Central Turkey. An epidemiological and environmental investigation](https://europepmc.org/article/MED/6112395)。2村での浮遊繊維の比較、測定濃度の低さへの留保を要旨で確認。
+5. 〔要旨〕P. Sebastien ほか（1981年）、[Zeolite bodies in human lungs from Turkey](https://europepmc.org/article/MED/6262566)。トゥズキョイの患者2人の肺、光学顕微鏡による見分けに関する記載を要旨で確認。
 
 ## 留保・未確認事項（Limitations）
 
 診断の経緯には調査当事者の回顧を用いた。村の患者全員が結核と誤診されたとはいえず、家系だけで個人の発病を予測することもできない。
+
+## 再評価履歴（Review History）
+
+- 2026-12-30 初報の水中石綿の仮説を確認した。空気の比較と肺の観察は別の村で、家ごとの発病の違いの研究は別の問いを扱うことを追記した。[2][3][4][5]
+
+## 判断の変化（Evidence）
+
+- 当初: 結核を疑われた患者に中皮腫が見つかり、村の水から検出された石綿も原因候補になった。[1][2]
+- 転機: カラインの空気とトゥズキョイの患者の肺の両方から、別の鉱物に注目する理由が得られた。[4][5]
+- 現在: 何に曝露したかと、同じ村の家ごとに発病の頻度が違うのはなぜかを分けて調べる必要がある。[1][3]
+- 照合: 別の方法｜村の空気の分析と別の村の患者の肺の分析では、対象者と測った場所の両方が違う。[4][5]
+- 照合: 問いの違い｜集積の原因を探った村の調査と、家ごとの違いを調べた鉱物・家系の比較とでは対象の単位が違う。[2][3]

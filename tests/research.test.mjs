@@ -533,6 +533,7 @@ test('field reports, journal and university copies use document paths and requir
     'https://semspub.epa.gov/work/02/704674.pdf',
     'https://treaties.un.org/doc/Publication/UNTS/Volume%201302/volume-1302-I-21623-English.pdf',
     'https://treaties.un.org/doc/Publication/UNTS/Volume%201480/volume-1480-I-25247-English.pdf',
+    'https://economics.mit.edu/sites/default/files/2022-08/nejmp1609533.pdf',
     'https://www.hse.gov.uk/statistics/assets/docs/mesothelioma.pdf',
     'https://pure.iiasa.ac.at/id/eprint/7368/1/IR-04-082.pdf',
     'https://repository.library.noaa.gov/view/noaa/62878/noaa_62878_DS1.pdf',

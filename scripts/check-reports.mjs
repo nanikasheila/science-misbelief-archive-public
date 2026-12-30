@@ -215,6 +215,7 @@ const sources=[
   ['publikationen.bibliothek.kit.edu',/^\/\d{10}\/\d+$/],
   ['aclanthology.org',/^\/(?:\d{4}\.[a-z0-9-]+\.\d+|[A-Z]\d{2}-\d{4})(?:\/|\.pdf)$/],
   ['proceedings.neurips.cc',/^\/paper_files\/paper\/\d{4}\/file\/[0-9a-f]{32}-Paper\.pdf$/],
+  ['economics.mit.edu',/^\/sites\/default\/files\/2022-08\/nejmp1609533\.pdf$/],
   ['dam-prod.media.mit.edu',/^\/x\/\d{4}\/\d\d\/\d\d\/[A-Z]+-\d\d_paper_\d+\.pdf$/],
   ['dspace.mit.edu',/^\/(?:entities\/publication\/[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}|server\/api\/core\/bitstreams\/[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}\/content)$/],
   ['blogs.microsoft.com',/^\/(?:blog|on-the-issues)\/\d{4}\/\d\d\/\d\d\/[a-z0-9-]+\/$/],
