@@ -299,6 +299,12 @@ const sources=[
   ['www.rba.gov.au',/^\/publications\/bulletin\/2018\/sep\/money-in-the-australian-economy\.html$/],
   ['www.aeaweb.org',/^\/conference\/2010\/retrieve\.php$/],
   ['www.fenimorefarm.org',/^\/explore\/$/],
+  ['www.e-rara.ch',/^\/zut\/download\/pdf\/23964717$/],
+  ['www.spektrum.de',/^\/kolumne\/johann-beringer-und-die-wuerzburger-luegensteine\/1734820$/],
+  ['www.luegensteinmuseum-wuerzburg.com',/^\/ueber-die-luegensteine\/$/],
+  ['devonian.stratigraphy.org',/^\/archive\/SDS-Newsletter-11\.pdf$/],
+  ['palaeontologicalsociety.in',/^\/vol58_14\/11\.pdf$/],
+  ['upload.wikimedia.org',/^\/wikiversity\/en\/1\/13\/The_Himalayan_fossil_hoax\.pdf$/],
   ['arxiv.org',/^\/(?:abs|html|pdf)\/(?:\d{4}\.\d{4,5}|[a-z.-]+\/\d{7})(?:v\d+)?(?:\.pdf)?\/?$/i]
 ];
 const paths=new Map(sources);
@@ -390,6 +396,7 @@ const MB=1024*1024;
 // Only these scans need more space. Retain the PDF header for type checks,
 // hash the rest in the stream and keep limits on other response types intact.
 const largeScans=new Map([
+  ['https://www.e-rara.ch/zut/download/pdf/23964717',64],
   ['https://damfailures.org/sites/default/files/wp-pdf/IR_St.-Francis.pdf',64],
   ['https://www.govinfo.gov/content/pkg/FR-1977-09-09/pdf/FR-1977-09-09.pdf',64],
   ['https://www.govinfo.gov/content/pkg/FR-1978-03-17/pdf/FR-1978-03-17.pdf',112]
@@ -559,7 +566,7 @@ async function inspect(url,request,required) {
     (url.startsWith('https://journals.plos.org/')&&url.includes('/article/file?'))||
     url.startsWith('https://europepmc.org/api/getPdf?pmcid=')||
     url.startsWith('https://iopscience.iop.org/article/')||url.startsWith('https://www.cambridge.org/core/services/')||
-    ['https://iiif.wellcomecollection.org/pdf/','https://articles.adsabs.harvard.edu/pdf/',
+    ['https://www.e-rara.ch/zut/download/pdf/','https://iiif.wellcomecollection.org/pdf/','https://articles.adsabs.harvard.edu/pdf/',
     'https://www.fsc.go.jp/fsciis/','https://publikationen.bibliothek.kit.edu/',
     'https://smw.ch/index.php/smw/article/download/','https://njl-admin.nihr.ac.uk/document/download/',
     'https://spiral.imperial.ac.uk/server/api/core/bitstreams/',
