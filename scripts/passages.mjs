@@ -4,6 +4,7 @@ import {plain} from './archive.mjs';
 import {citations,historyTitle} from './comparison.mjs';
 import {stages,evidenceTitle} from './evidence.mjs';
 import {publicationTitle} from './publications.mjs';
+import {ephemeris} from './horizons.mjs';
 
 export const sourceTitle='出典（Sources）';
 const relatedTitle='関連事件（Related Cases）';
@@ -48,8 +49,9 @@ export function articleLayout(c) {
     passages.push({anchor,kind,label,line,text,sources:[...new Set(sources)]});
   };
   const d=c.comparison,e=c.evidence;
+  const sky=ephemeris(c);
   let heading='',section=0,index=0,annotationsAdded=false;
-  // The two panels follow the overview, even when their input is elsewhere.
+  // The panels follow the overview, even when their input is elsewhere.
   function panels(){
     if(annotationsAdded) return;
     annotationsAdded=true;
@@ -66,6 +68,7 @@ export function articleLayout(c) {
       e.groupTables?.forEach((r,i)=>add('groups-'+(i+1),'groups','群別表・'+r.title,line++,
         r.note+'（全'+r.total+r.unit+'）',r.sources));
     }
+    if(sky) add('sky','ephemeris','天体暦で確かめる',null,sky.body+'の地心天体暦（'+sky.start+'〜'+sky.end+'）',[sky.source]);
     if(d) {
       const eventLine=header.findIndex(s=>s.startsWith('- 年表:'))+1;
       const placeLine=header.findIndex(s=>s.startsWith('- 関連地域:'))+1;
@@ -104,6 +107,8 @@ export function articleLayout(c) {
       add(item.anchor,kind,titleLabel(heading),item.line,plain(item.text),ids);
     }
   }
+  // The daily plot is generated from the cited query in the sources section.
+  if(sky) passages.find(p=>p.kind==='ephemeris').line=sourceLines.get(sky.source);
   return {rows,passages,sourceLines};
 }
 

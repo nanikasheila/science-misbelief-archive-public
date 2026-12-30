@@ -15,15 +15,17 @@ import {maturityPage} from './maturity-page.mjs';
 import {sourceKey} from './identity.mjs';
 import {bySource} from './passages.mjs';
 import {matrixPanel,groupPanel} from './annotations.mjs';
+import {skyData,skyIndex} from './sky-panel.mjs';
 const root=path.resolve(process.argv[2]??fileURLToPath(new URL('..',import.meta.url)));
 const out=path.join(root,'_site');
 const archive=loadArchive(root);
 const table=readTable(root);
 checkEvidenceLinks(archive.cases,table,sourceKey);
 const slugs=archive.cases.map(c=>c.slug);
+const sky=skyData(root,archive.cases);
 const expected=['.nojekyll','explore.html','explore-data.js','compare.js','explore.js','explore.css','land.svg','data.html',
   'coverage.html','coverage.css','data/coverage.json',...exportNames,'index.html','catalog.md','about.html','style.css',
-  'observatory.webp','plates.webp','finder.js','search.js','search-data.js',...slugs.map(s=>'cases/'+s+'.html')].sort();
+  'observatory.webp','plates.webp','finder.js','search.js','search-data.js',...sky.files.keys(),...slugs.map(s=>'cases/'+s+'.html')].sort();
 function walk(dir){return fs.readdirSync(path.join(out,dir),{withFileTypes:true}).flatMap(e=>{assert(!e.isSymbolicLink(),'No output symlinks');const p=path.posix.join(dir,e.name);return e.isDirectory()?walk(p):[p];});}
 assert.deepEqual(walk('').sort(),expected,'Only allowlisted output files may be published');
 const anchors=new Map();
@@ -67,6 +69,9 @@ assert.deepEqual(Object.keys(data).sort(),[...slugs].sort());
 assert.deepEqual(data,searchData(archive.cases,table),'Index matches the current articles');
 const network=graph(archive.cases);
 const records=publicRecords(archive,network);
+for(const [file,content] of sky.files)
+  assert.equal(fs.readFileSync(path.join(out,file),'utf8'),content,file+' stale sky data or asset');
+assert(fs.readFileSync(path.join(out,'data.html'),'utf8').includes(skyIndex(records.articles)),'Missing Horizons links');
 const passageSets=new Map(records.articles.map(c=>[c.slug,c.passages]));
 const report=maturity(archive);
 assert.deepEqual(JSON.parse(fs.readFileSync(path.join(out,'data/coverage.json'),'utf8')),report,'Coverage data is stale');
@@ -94,6 +99,9 @@ for (const [name,content] of exportData(records)) {
 assert.deepEqual(JSON.parse(fs.readFileSync(path.join(out,'data/archive.json'),'utf8')),records,'Complete machine-readable data');
 for(const c of archive.cases){
  const article=fs.readFileSync(path.join(out,'cases',c.slug+'.html'),'utf8');
+ assert.equal(article.includes('src="../sky.js"'),sky.panels.has(c.slug),c.slug+' Horizons script');
+ assert.equal(article.includes('href="../sky.css"'),sky.panels.has(c.slug),c.slug+' Horizons CSS');
+ if(sky.panels.has(c.slug)) assert(article.includes(sky.panels.get(c.slug)),c.slug+' stale Horizons dates or plots');
  for(const targets of Object.values({...data[c.slug].identifiers,...data[c.slug].sourceURLs})) {
    assert(targets.length && targets.length===new Set(targets).size,c.slug+' identifier targets');
    for(const id of targets) {

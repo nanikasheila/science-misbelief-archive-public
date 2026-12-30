@@ -22,7 +22,8 @@
 | `_site/cases/*.html` | 本文、比較の視点、出典と確認範囲、目次、関連記事、再評価履歴 |
 | `_site/search-data.js` | 記事の本文とメタデータから生成する検索データ |
 | `_site/data.html` | データの読み方、類型と出典区分、ダウンロード |
-| `_site/data/` | `archive.json` と `articles`、`events`、`places`、`sources`、`history`、`links`、`publications`、`evidence`、`findings`、`issues`、`passages` のCSV |
+| `_site/data/` | `archive.json` と `articles`、`events`、`places`、`sources`、`history`、`links`、`publications`、`evidence`、`findings`、`issues`、`passages`、`matrices`、`groups` のCSV |
+| `_site/data/mars.csv`・`moon.csv`・`saturn.csv` | NASA・JPLの地心天体暦。各記事の `ephemeris` に対象、日付、時刻、列名、出典番号とファイルへの相対パスを記録。図は `?date=2024-03-10#sky` のような日付指定に対応 |
 
 [比較情報と出典の記録方法](comparison.md)と `scripts/public-data.mjs` を参照。データには未検証候補も含む。記事ごとの `status` を照合する。比較情報は確認済みの記事に限る。
 

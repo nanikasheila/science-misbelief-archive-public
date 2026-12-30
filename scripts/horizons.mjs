@@ -27,6 +27,16 @@ export function horizonQuery({target,start,end,quantities}) {
 }
 export const skyByURL=new Map(skies.map(s=>[horizonQuery(s),s]));
 export const skyFile=s=>'data/'+s.body.toLowerCase()+'.csv';
+const bySlug=new Map(skies.map(s=>[s.slug,s]));
+export function ephemeris(article) {
+  const s=bySlug.get(article.slug);
+  if(!s||(article.status??article.meta?.検証状態)!=='出典確認済み') return;
+  const query=horizonQuery(s);
+  const ref=article.references.find(r=>r.urls.includes(query));
+  if(!ref||ref.scope!=='原資料') throw Error(s.slug+': missing Horizons citation');
+  return {body:s.name,start:s.start,end:s.end,days:count(s),timeUT:'00:00',center:'500@399',
+    file:skyFile(s),columns:['date_ut',...s.header.split(',')],source:ref.number};
+}
 const day=86400000;
 const dateAt=(sky,i)=>new Date(Date.parse(sky.start)+i*day).toISOString().slice(0,10);
 const month='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');

@@ -2,6 +2,7 @@ import {explorerData,explorerScript,explorerPage,exploreShortcuts} from './explo
 import explorer from '../site/compare.js';
 import {plain, graph, searchData} from './discovery.mjs';
 import {readTable} from './identifier-table.mjs';
+import {skyData} from './sky-panel.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -21,6 +22,7 @@ import {markdownLink, readBytes, loadArchive, readInput, catalogMarkdown, nonPub
 const root = path.resolve(process.argv[2] ?? fileURLToPath(new URL('..', import.meta.url)));
 const out = path.join(root, '_site');
 const archive = loadArchive(root);
+const sky=skyData(root,archive.cases);
 const table = readTable(root);
 const pairs = readingPairs(archive.cases);
 checkEvidenceLinks(archive.cases,table,sourceKey);
@@ -81,10 +83,12 @@ function render(markdown,record=null) {
     const second=toc[1];
     const marker='<h2 id="'+second.id+'">';
     toc.splice(1,0,{id:'comparison',label:'比較の視点'});
+    const skyPanel=sky.panels.get(record.slug);
+    if(skyPanel) toc.splice(1,0,{id:'sky',label:'天体暦で確かめる'});
     if(record.evidence?.groupTables) toc.splice(1,0,{id:'many-tests',label:'何通りも比べたら'});
     if(record.evidence?.matrices) toc.splice(1,0,{id:'counts',label:'件数で確かめる'});
     if(record.evidence) toc.splice(1,0,{id:'evidence',label:'判断の変化'});
-    return {html:html.replace(marker,()=>evidencePanel(record,pairs,peers.get(record.slug))+matrixPanel(record)+groupPanel(record)+comparisonPanel(record)+marker),toc};
+    return {html:html.replace(marker,()=>evidencePanel(record,pairs,peers.get(record.slug))+matrixPanel(record)+groupPanel(record)+(skyPanel??'')+comparisonPanel(record)+marker),toc};
   }
   return {html,toc};
 }
@@ -95,12 +99,12 @@ const records=publicRecords(archive,network);
 const judgments=explorerData(records).articles.filter(a=>a.evidence);
 const peers=new Map(judgments.map(a=>[a.slug,explorer.evidencePeers(judgments,a,pairs)]));
 for (const c of cases) Object.assign(c,render(c.body,c));
-function page(name,content,prefix='',scripts='') {
+function page(name,content,prefix='',scripts='',hasSky=false) {
   const home = name === '事例を探す';
   return `<!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="科学的誤認・疑似科学・境界領域と、危険認識や安全対策の問題を出典からたどる日本語の資料集。">
-<title>${esc(name)} | ${title}</title><link rel="stylesheet" href="${prefix}style.css">${name==='事例を比べる'?'<link rel="stylesheet" href="explore.css">':name==='収録状況'?'<link rel="stylesheet" href="coverage.css">':''}</head>
+<title>${esc(name)} | ${title}</title><link rel="stylesheet" href="${prefix}style.css">${name==='事例を比べる'?'<link rel="stylesheet" href="explore.css">':name==='収録状況'?'<link rel="stylesheet" href="coverage.css">':''}${hasSky?'<link rel="stylesheet" href="../sky.css"><script src="../sky.js" defer></script>':''}</head>
 <body><a class="skip" href="#main">本文へ移動</a>
 <header class="masthead"><div class="wrap">
   <a class="brand" href="${prefix}index.html">${icon('logo')}${title}</a>
@@ -202,6 +206,7 @@ outputs.set('explore.html',page('事例を比べる',explorerPage(records),'',
 outputs.set('explore-data.js',explorerScript(records,table));
 for (const name of ['compare.js','explore.js','explore.css','land.svg']) outputs.set(name,read('site/'+name));
 for (const [name,content] of exportData(records)) outputs.set(name,content);
+for (const [name,content] of sky.files) outputs.set(name,content);
 function connections(c) {
   const {outgoing,incoming,suggestions}=network.get(c.slug);
   const backlinks=incoming.filter(slug=>!outgoing.includes(slug));
@@ -222,7 +227,7 @@ for(const c of cases) {
   c.html+=connections(c);
   c.html+=`<div class="subject-links"><strong>同じ分野の事例</strong><div class="tags">${c.subjects.map(s=>facetLink('subject',s)).join('')}</div></div>`;
   const toc='<aside class="toc" aria-label="記事の目次"><details open><summary>この記事の目次</summary>'+c.toc.map(h=>`<a href="#${h.id}">${esc(h.label)}</a>`).join('')+'</details></aside>';
-  outputs.set('cases/'+c.slug+'.html',page(c.title,`<main id="main" class="wrap"><header class="article-header"><div class="breadcrumb"><a href="../index.html#browse">← 事例一覧へ戻る</a></div>${badge(c)}<span class="kind">${esc(c.meta['事例区分']??'主張と検証の記録')}</span><h1>${esc(c.title)}</h1><div class="article-meta"><span>${esc(c.meta['年代'])}</span><span>${esc(c.meta['分野'])}</span><span>最終確認 ${esc(c.meta['最終確認日'])}</span></div>${tags(c)}</header><div class="reading-layout"><article class="prose">${c.html}<p class="back"><a href="../index.html#browse">← 事例一覧へ戻る</a></p></article>${toc}</div></main>`,'../','<script src="../search.js" defer></script>'));
+  outputs.set('cases/'+c.slug+'.html',page(c.title,`<main id="main" class="wrap"><header class="article-header"><div class="breadcrumb"><a href="../index.html#browse">← 事例一覧へ戻る</a></div>${badge(c)}<span class="kind">${esc(c.meta['事例区分']??'主張と検証の記録')}</span><h1>${esc(c.title)}</h1><div class="article-meta"><span>${esc(c.meta['年代'])}</span><span>${esc(c.meta['分野'])}</span><span>最終確認 ${esc(c.meta['最終確認日'])}</span></div>${tags(c)}</header><div class="reading-layout"><article class="prose">${c.html}<p class="back"><a href="../index.html#browse">← 事例一覧へ戻る</a></p></article>${toc}</div></main>`,'../','<script src="../search.js" defer></script>',sky.panels.has(c.slug)));
 }
 const about=read('site/about.md');
 outputs.set('about.html',page('この資料集について',`<main id="main" class="wrap"><article class="about prose"><h1>この資料集について</h1>${render(about.replace(/^# .+\n/,'')).html}</article></main>`));
