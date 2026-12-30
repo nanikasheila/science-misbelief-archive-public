@@ -16,6 +16,7 @@ import {sourceKey} from './identity.mjs';
 import {bySource} from './passages.mjs';
 import {matrixPanel,groupPanel} from './annotations.mjs';
 import {cloudData,cloudIndex} from './clouds.mjs';
+import {leadData,leadIndex} from './lead.mjs';
 import {skyData,skyIndex} from './sky-panel.mjs';
 const root=path.resolve(process.argv[2]??fileURLToPath(new URL('..',import.meta.url)));
 const out=path.join(root,'_site');
@@ -25,9 +26,10 @@ checkEvidenceLinks(archive.cases,table,sourceKey);
 const slugs=archive.cases.map(c=>c.slug);
 const sky=skyData(root,archive.cases);
 const clouds=cloudData(root,archive.cases);
+const lead=leadData(root,archive.cases);
 const expected=['.nojekyll','explore.html','explore-data.js','compare.js','explore.js','explore.css','land.svg','data.html',
   'coverage.html','coverage.css','data/coverage.json',...exportNames,'index.html','catalog.md','about.html','style.css',
-  'observatory.webp','plates.webp','finder.js','search.js','search-data.js',...sky.files.keys(),...clouds.files.keys(),...slugs.map(s=>'cases/'+s+'.html')].sort();
+  'observatory.webp','plates.webp','finder.js','search.js','search-data.js',...sky.files.keys(),...clouds.files.keys(),...lead.files.keys(),...slugs.map(s=>'cases/'+s+'.html')].sort();
 function walk(dir){return fs.readdirSync(path.join(out,dir),{withFileTypes:true}).flatMap(e=>{assert(!e.isSymbolicLink(),'No output symlinks');const p=path.posix.join(dir,e.name);return e.isDirectory()?walk(p):[p];});}
 assert.deepEqual(walk('').sort(),expected,'Only allowlisted output files may be published');
 const anchors=new Map();
@@ -74,6 +76,9 @@ const records=publicRecords(archive,network);
 for(const [file,content] of clouds.files)
   assert.equal(fs.readFileSync(path.join(out,file),'utf8'),content,file+' stale cloud study data or asset');
 assert(fs.readFileSync(path.join(out,'data.html'),'utf8').includes(cloudIndex(records.articles)),'Missing cloud study links');
+for(const [file,content] of lead.files)
+  assert.equal(fs.readFileSync(path.join(out,file),'utf8'),content,file+' stale GI04 file');
+assert(fs.readFileSync(path.join(out,'data.html'),'utf8').includes(leadIndex(records.articles)),'Missing GI04 links');
 for(const [file,content] of sky.files)
   assert.equal(fs.readFileSync(path.join(out,file),'utf8'),content,file+' stale sky data or asset');
 assert(fs.readFileSync(path.join(out,'data.html'),'utf8').includes(skyIndex(records.articles)),'Missing Horizons links');
@@ -109,6 +114,9 @@ for(const c of archive.cases){
  assert.equal(article.includes('src="../clouds.js"'),clouds.panels.has(c.slug),c.slug+' cloud study script');
  assert.equal(article.includes('href="../clouds.css"'),clouds.panels.has(c.slug),c.slug+' cloud study CSS');
  if(clouds.panels.has(c.slug)) assert(article.includes(clouds.panels.get(c.slug)),c.slug+' stale cloud plot');
+ assert.equal(article.includes('src="../lead.js"'),lead.panels.has(c.slug),c.slug+' GI04 script');
+ assert.equal(article.includes('href="../lead.css"'),lead.panels.has(c.slug),c.slug+' GI04 stylesheet');
+ if(lead.panels.has(c.slug)) assert(article.includes(lead.panels.get(c.slug)),c.slug+' stale GI04 plot');
  if(sky.panels.has(c.slug)) assert(article.includes(sky.panels.get(c.slug)),c.slug+' stale Horizons dates or plots');
  for(const targets of Object.values({...data[c.slug].identifiers,...data[c.slug].sourceURLs})) {
    assert(targets.length && targets.length===new Set(targets).size,c.slug+' identifier targets');

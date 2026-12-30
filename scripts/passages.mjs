@@ -5,6 +5,7 @@ import {citations,historyTitle} from './comparison.mjs';
 import {stages,evidenceTitle} from './evidence.mjs';
 import {publicationTitle} from './publications.mjs';
 import {cloudSeries} from './clouds.mjs';
+import {leadSeries} from './lead.mjs';
 import {ephemeris} from './horizons.mjs';
 
 export const sourceTitle='出典（Sources）';
@@ -52,6 +53,7 @@ export function articleLayout(c) {
   const d=c.comparison,e=c.evidence;
   const sky=ephemeris(c);
   const observations=cloudSeries(c);
+  const profile=leadSeries(c);
   let heading='',section=0,index=0,annotationsAdded=false;
   // The panels follow the overview, even when their input is elsewhere.
   function panels(){
@@ -71,6 +73,7 @@ export function articleLayout(c) {
         r.note+'（全'+r.total+r.unit+'）',r.sources));
     }
     if(observations) add('windows','cloudSeries','雲と地震の時刻',null,'イタリア周辺の雲23期間と地震14件（2010〜2013年）',[observations.source]);
+    if(profile) add('lead','leadSeries','深さと鉛濃度',null,'白鳳丸の11地点、185試料と論文表の照合',[profile.source,profile.table,profile.report]);
     if(sky) add('sky','ephemeris','天体暦で確かめる',null,sky.body+'の地心天体暦（'+sky.start+'〜'+sky.end+'）',[sky.source]);
     if(d) {
       const eventLine=header.findIndex(s=>s.startsWith('- 年表:'))+1;
@@ -112,6 +115,7 @@ export function articleLayout(c) {
   }
   // The daily plot is generated from the cited query in the sources section.
   if(observations) passages.find(p=>p.kind==='cloudSeries').line=sourceLines.get(observations.source);
+  if(profile) passages.find(p=>p.kind==='leadSeries').line=sourceLines.get(profile.source);
   if(sky) passages.find(p=>p.kind==='ephemeris').line=sourceLines.get(sky.source);
   return {rows,passages,sourceLines};
 }

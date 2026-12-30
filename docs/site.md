@@ -25,6 +25,7 @@
 | `_site/data/` | `archive.json` と `articles`、`events`、`places`、`sources`、`history`、`links`、`publications`、`evidence`、`findings`、`issues`、`passages`、`matrices`、`groups` のCSV |
 | `_site/data/mars.csv`・`moon.csv`・`saturn.csv` | NASA・JPLの地心天体暦。各記事の `ephemeris` に対象、日付、時刻、列名、出典番号とファイルへの相対パスを記録。図は `?date=2024-03-10#sky` のような日付指定に対応 |
 | `_site/data/clouds.csv` | 地震雲の記事の `cloudSeries` に対象期間、出典番号、DOI、表の列名とファイルの相対パスを記録。図は `?days=10&mag=5.5#windows` のように1〜90日と規模の下限（5.0、5.5、6.0）を指定できる |
+| `_site/data/lead.csv` | 海水の鉛の記事の `leadSeries` に出典番号、DOI、公開版、元のCSVのライセンスとハッシュ、照合数、列名とパスを記録。[元データと出典](../site/gi04/README.md)。`?station=ER-8&filter=source&depth=200&sample=ER1049#lead` のように地点、表示対象（base・source・all）、深さの上限（200・6000）、試料を指定。`table=off` は比較図の表1の点を隠す |
 
 [比較情報と出典の記録方法](comparison.md)と `scripts/public-data.mjs` を参照。データには未検証候補も含む。記事ごとの `status` を照合する。比較情報は確認済みの記事に限る。
 
