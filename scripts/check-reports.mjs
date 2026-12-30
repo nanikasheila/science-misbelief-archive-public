@@ -277,7 +277,10 @@ const sources=[
 const paths=new Map(sources);
 // The public file endpoint requires the item ID as well as the file ID.
 // Verify each pair in the article record before adding it here.
-const figshareItems=new Map([['43576896','24742710'],['70706786','34802492'],['5114980','3277234']]);
+const figshareItems=new Map([
+  ['43576896','24742710'],['70706786','34802492'],['5114980','3277234'],
+  ['24704428','12967918'],['43957491','24962187'],['69677571','34078374']
+]);
 const figshareRoot='https://api.figshare.com/v2/articles/';
 if(paths.size!==sources.length) throw new Error('出典点検のホストが重複しています。同じホストのパスは一つにまとめてください');
 export function reportURL(raw) {
