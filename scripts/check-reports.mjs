@@ -316,6 +316,7 @@ const sources=[
   ['roderic.uv.es',/^\/items\/[\da-f]{8}(?:-[\da-f]{4}){3}-[\da-f]{12}$/],
   ['authors.library.caltech.edu',/^\/records\/[a-z0-9]{5}-[a-z0-9]{5}(?:\/files\/(?:jgr[cd]\d+|Patterson_CC_1964)\.pdf)?$/],
   ['www.bco-dmo.org',/^\/dataset\/[1-9]\d{5,6}\/description$/],
+  ['www.musictherapy.org.nz',/^\/journal\/2021-2\/$/],
   ['arxiv.org',/^\/(?:abs|html|pdf)\/(?:\d{4}\.\d{4,5}|[a-z.-]+\/\d{7})(?:v\d+)?(?:\.pdf)?\/?$/i]
 ];
 const paths=new Map(sources);

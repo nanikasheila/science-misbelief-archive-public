@@ -782,6 +782,7 @@ test('field reports, journal and university copies use document paths and requir
     'https://www.asha.org/policy/tr2004-00260/',
     'https://www.asha.org/policy/ps2004-00218/',
     'https://www.nice.org.uk/guidance/cg170/chapter/Recommendations',
+    'https://www.musictherapy.org.nz/journal/2021-2/',
     'https://animaldiversity.org/accounts/Salamandra_salamandra/',
     'https://medlineplus.gov/ency/article/002404.htm',
     'https://publications.gc.ca/site/eng/9.610673/publication.html',
