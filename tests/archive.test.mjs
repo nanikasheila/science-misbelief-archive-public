@@ -495,6 +495,33 @@ test('passage review separates absent numbers, metadata and abstract, with an ex
     ['--gaps','--kind=all'],['--gaps','--offset=-1'],['--gaps','--source=1'],['--gaps','--section=不明'],
     ['alpha','--limit=1'],['--gaps','--limit=101'],['--gaps','--gaps'],['--value=1']]) assert.throws(()=>run(...args));
 });
+test('source tables are traceable in HTML, JSON and CSV and stale formulas are detected',t=>{
+  const root=describedFixture(t);
+  const record=name=>described(name)
+    .replace('外部アクセスはしない。','外部アクセスはしない。\n2. 〔要旨〕[記録B](https://example.org/another)')
+    .replace('文章。[1]','文章。[1][2]')+
+    '\n## 判断の変化（Evidence）\n\n'+[
+      '- 経緯: 異論の後に支持','- 当初: 異論。[2]',
+      '- 転機: 観測を追加した。[2][1]','- 現在: 範囲。[1]',
+      '- 照合: 根拠の重なり｜再分析した対象。[1][2]'].join('\n')+'\n';
+  const table='- 判定表: 観測A｜件｜高／低｜あり／なし｜10,4,2,15｜31｜図2の件数。[1]';
+  const first=record('alpha')+table+'\n';
+  write(root,'cases/alpha.md',first);
+  write(root,'cases/beta.md',record('beta'));
+  build(root);
+  const {articles}=JSON.parse(read(root,'_site/data/archive.json'));
+  assert.equal(articles[0].evidence.matrices[0].fp,4);
+  assert(!articles[1].evidence.matrices);
+  const trace=manage(root,'trace',['alpha','--source=1']);
+  const passage=trace.passages.find(p=>p.kind==='matrix');
+  assert.equal(first.split('\n')[passage.line-1],table);
+  assert(read(root,'_site/data/matrices.csv').includes('"alpha","matrix-1","観測A","件","高","低","あり","なし","10","4","2","15","31","図2の件数。","1"'));
+  const page=read(root,'_site/cases/alpha.html');
+  assert(page.includes('href="#matrix-1"')&&page.includes('10 ÷ 14'));
+  assert(read(root,'_site/data.html').includes('href="cases/alpha.html#counts"'));
+  write(root,'_site/cases/alpha.html',page.replace('10 ÷ 14','10 ÷ 22'));
+  assert.match(run(root,'check-site.mjs').stderr,/decision table results/);
+});
 test('judgement changes link each step, preserve existing anchors and export only editorial evidence',t=>{
   const root=describedFixture(t);
   const withNotes=name=>described(name)

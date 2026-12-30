@@ -6,12 +6,14 @@ import {readingPairs} from './reading-pairs.mjs';
 import {classify} from './presentation.mjs';
 import {plain} from './discovery.mjs';
 import {articleLayout} from './passages.mjs';
+import {rates} from './matrices.mjs';
 
 export const csvFiles = {
   'articles.csv':'事例一覧', 'events.csv':'出典付き年表', 'sources.csv':'出典と確認範囲',
   'links.csv':'手動リンクと自動推薦', 'history.csv':'再評価履歴', 'places.csv':'関連地域の根拠',
   'publications.csv':'論文別の確認記録', 'evidence.csv':'判断の変化と出典の照合',
-  'findings.csv':'研究不正と故意の扱い','issues.csv':'未決着の争点','passages.csv':'記述と出典番号の対応'
+  'findings.csv':'研究不正と故意の扱い','issues.csv':'未決着の争点','passages.csv':'記述と出典番号の対応',
+  'matrices.csv':'判定の内訳と分母'
 };
 export const exportNames=['archive.json',...Object.keys(csvFiles)].map(name=>'data/'+name);
 
@@ -55,7 +57,7 @@ export function publicRecords(archive,network) {
     schemaVersion:1,
     latestReview:articles.map(a=>a.reviewed).sort().at(-1),
     counts:{total:articles.length,confirmed:confirmed.length,candidates:articles.length-confirmed.length},
-    definitions:{outcomes,scopes,topics,intervals,supportPaths,evidenceRelations,intentFindings,issueKinds,stages,categories:archive.categories,
+    definitions:{outcomes,scopes,topics,intervals,supportPaths,evidenceRelations,intentFindings,issueKinds,stages,rates,categories:archive.categories,
       regions:[...regions.values()].filter(r=>used.has(r.code))},
     readingPairs:readingPairs(confirmed),articles
   };
@@ -91,6 +93,10 @@ export function exportData(data) {
     ]:[])));
   files.set('data/findings.csv',csv(['slug','intent','note','sourceNumbers'],
     a.flatMap(item=>item.evidence?.findings?.map(r=>[item.slug,r.intent,r.note,ids(r.sources)])??[])));
+  files.set('data/matrices.csv',csv(
+    ['slug','anchor','title','unit','predictedYes','predictedNo','observedYes','observedNo','tp','fp','fn','tn','total','note','sourceNumbers'],
+    a.flatMap(c=>c.evidence?.matrices?.map((r,i)=>[c.slug,'matrix-'+(i+1),r.title,r.unit,
+      ...r.predicted,...r.observed,r.tp,r.fp,r.fn,r.tn,r.total,r.note,ids(r.sources)])??[])));
   files.set('data/issues.csv',csv(['slug','kind','assessment','assessmentSources','issue','issueSources'],
     a.filter(c=>c.evidence?.issue).map(({slug,evidence:{assessment,issue}})=>
       [slug,issue.kind,assessment.note,ids(assessment.sources),issue.note,ids(issue.sources)])));

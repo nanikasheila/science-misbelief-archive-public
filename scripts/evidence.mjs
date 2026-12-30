@@ -1,6 +1,7 @@
 // An editor describes one change in judgement and the relationship of
 // specific sources. Neither agreement nor independence follows from a URL.
 import {citations} from './comparison.mjs';
+import {parseMatrix} from './matrices.mjs';
 
 export const evidenceTitle='判断の変化（Evidence）';
 export const supportPaths={
@@ -90,10 +91,11 @@ export function parseEvidence(comparison,refs,section,fail) {
     if(findings.every(row=>row.intent==='認定に至らず')) return invalid('不正が認定された行為の故意の扱いも必要');
     result.findings=findings;
   }
-  if(!lines.length) return invalid('照合が必要');
+  if(!lines[0]?.startsWith('- 照合:')) return invalid('照合が必要');
   result.checks=[];
   const pairs=new Set();
-  for(const line of lines) {
+  while(lines[0]?.startsWith('- 照合:')) {
+    const line=lines.shift();
     const [,relation,body]=line.match(/^- 照合: ([^｜]+)｜(.+)$/)??[];
     const entry=claim(body);
     if(!Object.hasOwn(evidenceRelations,relation)||entry?.sources.length!==2) return invalid('照合の分類・説明・出典2項目');
@@ -101,6 +103,18 @@ export function parseEvidence(comparison,refs,section,fail) {
     if(pairs.has(pair)) return invalid('同じ出典の組み合わせ '+pair);
     pairs.add(pair);
     result.checks.push({relation,...entry});
+  }
+  if(lines.length) {
+    const titles=new Set();
+    result.matrices=lines.map(line=>{
+      if(!line.startsWith('- 判定表: ')) return invalid('照合の後は判定表のみ');
+      const row=parseMatrix(line,claim,refs);
+      if(!row) return invalid('判定表の見出し・単位・2種のラベル・件数・総数・説明・原表の出典');
+      if(titles.has(row.title)) return invalid('判定表の見出しが重複');
+      titles.add(row.title);
+      return row;
+    });
+    if(result.matrices.includes(null)) return null;
   }
   return result;
 }

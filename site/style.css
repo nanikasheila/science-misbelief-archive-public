@@ -324,6 +324,54 @@ a.tag .icon { flex:none; width:.9em; height:.9em }
   .source-uses a { grid-template-columns:minmax(0,1fr) }
 }
 @media print { .source-uses,.source-return { display:none } }
+
+/* The controls only appear after enhancement. The raw tables, formulas
+   and all metric results remain readable with scripting disabled. */
+.matrix-panel { margin-bottom:2em; font-size:.96rem; line-height:1.75 }
+.matrix-panel .matrix-choice { display:flex; align-items:center; flex-wrap:wrap; gap:.4em 1.4em; margin-bottom:.8em; color:var(--muted); font-size:.87rem }
+.matrix-choice label { display:inline-flex; align-items:center; gap:.7em; color:var(--ink); font-weight:600 }
+.matrix-choice select { appearance:auto; width:auto; min-height:44px; padding:.4em .75em; border-radius:7px; border:1px solid #739693; background:white; color:var(--accent); font-size:1rem }
+.matrix { background:white; border:1px solid var(--rule); border-radius:10px; margin:.55rem 0; scroll-margin:1.5rem }
+.matrix[open] { border-color:#90b0ab }
+.matrix:target { outline:2px solid var(--accent); outline-offset:2px }
+.matrix summary { display:flex; align-items:center; flex-wrap:wrap; gap:.15em .8em; padding:.8em 1em; color:var(--accent) }
+.matrix summary::-webkit-details-marker { display:none }
+.matrix summary::before { content:""; width:.44em; height:.44em; margin-right:.1em; border:solid currentColor; border-width:0 2px 2px 0; transform:rotate(-45deg) }
+.matrix[open] summary::before { transform:rotate(45deg) }
+.matrix summary:hover strong { text-decoration:underline; text-underline-offset:.22em }
+.matrix summary strong { flex:1; color:var(--ink) }
+.matrix .ratio,.matrix-static dd { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0 .7em; color:var(--muted); font-variant-numeric:tabular-nums; font-size:.89rem }
+.matrix .ratio b,.matrix-static b { min-width:4.7em; text-align:right; font-size:1.17rem; color:var(--accent) }
+.matrix-body { padding:0 1em 1em }
+.matrix-question { border-top:1px solid var(--rule); padding-top:.75em; font-weight:600; text-wrap:balance }
+.matrix table { width:100%; border-collapse:separate; border-spacing:3px; table-layout:fixed; margin:.46em 0; text-align:center; line-height:1.46; font-size:.86rem }
+.matrix caption { color:var(--muted); text-align:left; font-size:.81rem; margin-bottom:.3em }
+.matrix th,.matrix td { background:#f1f4f2; padding:.45em .2em; border-radius:5px }
+.matrix thead td { color:var(--muted); font-size:.78rem; background:transparent }
+.matrix thead td span { display:inline-block; font-weight:normal; font-size:inherit }
+.matrix td span { font-size:1rem; font-variant-numeric:tabular-nums; font-weight:bold }
+.matrix small { display:block; font-size:.75rem }
+.matrix [data-part=top] { background:#096963; color:white }
+.matrix [data-part=base] { background:#d7eee8; color:#144c48 }
+.matrix [data-part=other] { color:var(--muted); background:#f8f9f8 }
+.matrix-note { font-size:.86rem; color:var(--muted) }
+.matrix-static { font-size:.85rem }
+.matrix-static div { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap }
+.matrix-static dd { margin:0 }
+.matrix-more { font-size:.87rem }
+.matrix-choice[hidden] ~ details .ratio .sr { position:static; width:auto; height:auto; clip-path:none }
+@media(max-width:580px) {
+  .matrix summary { padding:.75em; gap:.25em .6em }
+  .matrix .ratio { flex-basis:100%; padding-left:1.2em }
+  .matrix-body { padding:0 .75em .75em }
+  .matrix table { font-size:.78rem }
+  .matrix td span { font-size:.89rem }
+}
+@media print {
+  .matrix-panel .matrix-choice { display:none }
+  .matrix .matrix-static[hidden] { display:block!important }
+  .matrix td[data-part] { color:inherit }
+}
 .prose .scope-label { font-size:.79rem; vertical-align:.1em }
 .related-suggestions li>span:not(.badge) { display:block; font-size:.87rem; margin:.2em 0 }
 .report-title { padding:2.6rem 0 1.5rem; border-bottom:1px solid var(--rule) }

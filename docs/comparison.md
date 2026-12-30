@@ -134,6 +134,19 @@
 - 「資料では不明」は不正の認定を確認できても故意についての判断が読み取れない場合に使う。「認定に至らず」は調査が明記した留保などを記す追加の行。認定した内容も必ず記す。行数は不正の件数や人数を表さない。
 - [区分の定義と該当記事数](https://nanikasheila.github.io/science-misbelief-archive-public/data.html#findings)も参照。公開JSONは `definitions.intentFindings` と記事別の `evidence.findings[]`（`intent`、`note`、`sources`）。`findings.csv` では `slug` と `sourceNumbers` で出典をたどる。区分と説明を一緒に使う。
 
+### 件数で確かめる
+
+確認した資料で二つの判定と二つの結果を対応付けられるときは、最後の `- 照合:` の下に `- 判定表:` を加える。同じ記事に複数あれば、読者が選んだ指標で全表を比較できる。[AI文章判定の例](https://nanikasheila.github.io/science-misbelief-archive-public/cases/workado-text-detection.html?rate=fpr#counts)では、人の文をAIとした件数を、全体の件数と人の文だけの件数で割った結果を区別する。
+
+```markdown
+- 判定表: 百科事典の導入文｜件｜AI文と判定／人の文と判定｜AIの文／人の文｜11973,960,10527,21540｜45000｜卒業論文の図7.13。学術文で学習したモデルを別の文章で評価した。[5]
+```
+
+1. 全角の `｜` で、表の見出し、単位、行の名前、列の名前、四つの件数、総数、出典を付けた説明に分ける。見出しは記事内で重ならないようにする。
+2. 行は機械などの判定、列は正解の基準として使った記録。どちらも陽性を先にし、全角の `／` で区切る。件数は上段の左と右、下段の左と右の順に半角カンマで区切る。上の例で「人の文をAI文とした」のは960件。原表の軸と並びが逆の場合は入れ替える。
+3. 同じ集団、時点、判定条件にそろえる。件数は原表か、出典の正確な件数の差から得る。丸められた比率から逆算しない。総数は原資料と照合し、どこを見たか、除外や計算があれば説明を書く。原著の本文・全文、原資料、公的調査報告、調査委員会報告の少なくとも1点が必要。空の行・列がある場合や、合計が一致しない場合は本文で事情を説明する。
+4. `node scripts/manage.mjs trace workado-text-detection --source=5` で対応箇所、`node scripts/manage.mjs info workado-text-detection` で内訳を確認する。公開JSONの `evidence.matrices` と `matrices.csv` は元の整数、`definitions.rates` は指標ごとの分子と分母の欄を示す。表同士の対象が重なっていれば足し合わせない。
+
 ## 検査と出力
 
 `node scripts/manage.mjs info mars-canals` で解析結果を確認し、`node scripts/manage.mjs check` で全テスト、生成、公開対象とリンクの検査を実行する。範囲と時点の妥当性、出典間の独立性は人や編集担当のエージェントが資料を読んで判断する。

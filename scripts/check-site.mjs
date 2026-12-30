@@ -14,6 +14,7 @@ import {maturity} from './maturity.mjs';
 import {maturityPage} from './maturity-page.mjs';
 import {sourceKey} from './identity.mjs';
 import {bySource} from './passages.mjs';
+import {matrixPanel} from './annotations.mjs';
 const root=path.resolve(process.argv[2]??fileURLToPath(new URL('..',import.meta.url)));
 const out=path.join(root,'_site');
 const archive=loadArchive(root);
@@ -104,6 +105,9 @@ for(const c of archive.cases){
  assert.equal(article.includes('explore.html?view=network&amp;case='+c.slug+'"'),Boolean(c.comparison),c.slug+' network');
  assert.equal(article.includes('id="comparison"'),Boolean(c.comparison),c.slug+' comparison');
  assert.equal(article.includes('id="evidence"'),Boolean(c.evidence),c.slug+' judgement');
+ assert.equal(article.includes('id="counts"'),Boolean(c.evidence?.matrices),c.slug+' decision tables');
+ assert.equal((article.match(/<details class="matrix"/g)??[]).length,c.evidence?.matrices?.length??0,c.slug+' table count');
+ if(c.evidence?.matrices) assert(article.includes(matrixPanel(c)),c.slug+' decision table results');
  if(c.evidence) {
    const block=article.match(/<section class="evidence-box"[^>]*>([\s\S]*?)<\/section>/)?.[1]??'';
    const cited=[...block.matchAll(/href="#source-(\d+)"/g)].map(m=>+m[1]);

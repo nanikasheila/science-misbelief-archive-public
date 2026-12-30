@@ -5,6 +5,44 @@
   if (!form) {
     const toc = document.querySelector('.toc details');
     if (toc && matchMedia('(max-width: 800px)').matches) toc.open = false;
+    const panel=document.querySelector('.matrix-panel');
+    if(panel) {
+      const choice=panel.querySelector('.matrix-choice');
+      const select=choice.querySelector('select');
+      const status=choice.querySelector('[role="status"]');
+      const boxes=[...panel.querySelectorAll('details.matrix')];
+      function expandTarget(){
+        const target=boxes.find(el=>'#'+el.id===location.hash);
+        if(target) target.open=true;
+      }
+      function showRate(announce){
+        const current=select.selectedOptions[0];
+        const top=current.dataset.top.split(' '),base=current.dataset.base.split(' ');
+        for(const item of panel.querySelectorAll('[data-rate]')) item.hidden=item.dataset.rate!==select.value;
+        for(const cell of panel.querySelectorAll('[data-cell]')) {
+          const key=cell.dataset.cell;
+          const role=top.includes(key)?'top':base.includes(key)?'base':'other';
+          cell.dataset.part=role;
+          cell.querySelector('small').textContent={top:'分子',base:'分母の残り',other:'対象外'}[role];
+        }
+        if(announce) {
+          status.textContent=current.textContent+'。'+boxes.map(box=>box.querySelector('strong').textContent+
+            ' '+box.querySelector('.ratio:not([hidden]) b').textContent).join('、');
+          const url=new URL(location.href);
+          url.searchParams.set('rate',select.value);
+          url.hash='counts';
+          try { history.replaceState(null,'',url); } catch { /* local file or sandbox */ }
+        }
+      }
+      const initial=new URLSearchParams(location.search).get('rate');
+      if([...select.options].some(opt=>opt.value===initial)) select.value=initial;
+      showRate(false);
+      expandTarget();
+      window.addEventListener('hashchange',expandTarget);
+      select.addEventListener('change',()=>showRate(true));
+      panel.querySelectorAll('.matrix-static').forEach(list=>list.hidden=true);
+      choice.hidden=false;
+    }
     // Keep fragment links native. Direct visits and JavaScript-free readers
     // can still use the complete list of passages beside each reference.
     document.querySelector('article.prose')?.addEventListener('click',event=>{

@@ -61,6 +61,8 @@ export function articleLayout(c) {
       if(e.issue) add('evidence-issue','issue','争点・'+e.issue.kind,line++,e.issue.note,e.issue.sources);
       e.findings?.forEach((r,i)=>add('finding-'+(i+1),'finding',r.intent,line++,r.note,r.sources));
       e.checks.forEach((r,i)=>add('check-'+(i+1),'check','照合・'+r.relation,line++,r.note,r.sources));
+      e.matrices?.forEach((r,i)=>add('matrix-'+(i+1),'matrix','判定表・'+r.title,line++,
+        r.note+'（全'+r.total+r.unit+'）',r.sources));
     }
     if(d) {
       const eventLine=header.findIndex(s=>s.startsWith('- 年表:'))+1;

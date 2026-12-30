@@ -1,6 +1,7 @@
 import {csvFiles} from './public-data.mjs';
 import {scopes} from './comparison.mjs';
 import {publicationOutcomes} from './publications.mjs';
+import {fraction,rates} from './matrices.mjs';
 import {stages,evidenceRelations,supportPaths,intentFindings,issueKinds} from './evidence.mjs';
 
 export const escapeHTML = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -58,6 +59,56 @@ export function evidencePanel(c,pairs=[],peers=[]) {
     '<h2 id="evidence">判断の変化</h2>'+(e.path?'<a href="'+url({path:e.path})+'" title="'+esc(supportPaths[e.path])+'">'+esc(e.path)+'</a>':'')+
     '</div><dl class="evidence-steps">'+steps+'</dl>'+findings+'<dl class="evidence-notes" aria-label="出典どうしの関係">'+checks+'</dl>'+
     guide+shortcuts+'<a href="'+url({case:c.slug})+'">別の記事と判断の根拠を比べる →</a></section>';
+}
+
+const num=n=>n.toLocaleString('ja-JP');
+function ratioText(n,d) {
+  if(n>0&&n/d<.0001) return '0.01%未満';
+  if(n<d&&n/d>.9999) return '99.99%超';
+  return (n/d).toLocaleString('ja-JP',{style:'percent',maximumFractionDigits:2});
+}
+const fractionText=({numerator:n,denominator:d})=>`<span>${num(n)} ÷ ${num(d)}</span> <b>${ratioText(n,d)}</b>`;
+function matrixTable(row,index) {
+  const entries=Object.entries(rates);
+  const [yes,no]=row.predicted.map(esc),[match,other]=row.observed.map(esc);
+  const question={
+    ppv:`「${yes}」と判定した中で「${match}」だった割合`,
+    sensitivity:`「${match}」の中で「${yes}」と判定した割合`,
+    fpr:`「${other}」の中で「${yes}」と判定した割合`,
+    fnr:`「${match}」の中で「${no}」と判定した割合`,
+    accuracy:'全体のうち、判定と基準が一致した割合'
+  };
+  const cells=keys=>keys.map(key=>`<td data-cell="${key}"><span>${num(row[key])}</span><small></small></td>`).join('');
+  const results=entries.map(([id,metric])=>`<span class="ratio" data-rate="${id}"${id==='ppv'?'':' hidden'}><span class="sr">${metric.label} </span>${fractionText(fraction(row,metric))}</span>`).join('');
+  return `<details class="matrix" id="matrix-${index+1}" tabindex="-1"${index===0?' open':''}>
+    <summary><strong>${esc(row.title)}</strong>${results}</summary>
+    <div class="matrix-body">
+      <div class="matrix-question">${entries.map(([id])=>`<span data-rate="${id}"${id==='ppv'?'':' hidden'}>${question[id]}</span>`).join('')}</div>
+      <table>
+        <caption>${esc(row.title)}　全${num(row.total)}${esc(row.unit)}</caption>
+        <thead><tr><td><span>判定 ↓</span> <span>基準 →</span></td><th scope="col">${match}</th><th scope="col">${other}</th></tr></thead>
+        <tbody><tr><th scope="row">${yes}</th>${cells(['tp','fp'])}</tr>
+        <tr><th scope="row">${no}</th>${cells(['fn','tn'])}</tr></tbody>
+      </table>
+      <div class="matrix-note">${esc(row.note)}${cite(row.sources)}</div>
+      <dl class="matrix-static">${entries.map(([,rate])=>`<div><dt>${rate.label}</dt><dd>${fractionText(fraction(row,rate))}</dd></div>`).join('')}</dl>
+    </div>
+  </details>`;
+}
+
+export function matrixPanel(c) {
+  const rows=c.evidence?.matrices;
+  if(!rows) return '';
+  const choices=Object.entries(rates).map(([id,r])=>`<option value="${id}" data-top="${r.numerator.join(' ')}" data-base="${r.denominator.join(' ')}">${r.label}</option>`).join('');
+  return `<section class="matrix-panel" aria-labelledby="counts">
+    <h2 id="counts">件数で確かめる</h2>
+    <div class="matrix-choice" hidden><label>指標を選ぶ <select>${choices}</select></label>
+      <span>分子の合計に「分母の残り」を足すと分母になります。</span>
+      <span class="sr" role="status"></span>
+    </div>
+    ${rows.map(matrixTable).join('')}
+    <a class="matrix-more" href="../data.html#matrices">指標の読み方とほかの事例を見る →</a>
+  </section>`;
 }
 
 export function comparisonPanel(c) {
@@ -124,6 +175,16 @@ function issuesIndex(items) {
       return `<div><dt>${label} <span>${n}</span></dt><dd>${esc(desc)}</dd></div>`;
     }).join('')}</dl>
     <p><code>issues.csv</code> は現在の評価と争点にそれぞれの出典番号を添えています。JSONでは <code>evidence.assessment</code> と <code>evidence.issue</code> に対応します。</p>`;
+}
+
+function matrixIndex(articles) {
+  const list=articles.filter(a=>a.evidence?.matrices);
+  if(!list.length) return '';
+  return `<h2 id="matrices">判定の内訳と分母</h2>
+    <p>同じ集計でも、何を分母にするかで答えが変わります。記事の「件数で確かめる」で指標を選ぶと、計算に使った部分が表の中で分かります。各表の行は機械などの判定、列は比較に使った記録です。記録が実態をどこまで捉えるかも記事ごとに確かめてください。</p>
+    <ul>${list.map(a=>`<li><a href="${esc(a.url)}#counts">${esc(a.title)}</a>（${a.evidence.matrices.length}表）</li>`).join('')}</ul>
+    <dl class="glossary">${Object.values(rates).map(r=>`<div><dt>${r.label}</dt><dd>${r.explain}</dd></div>`).join('')}</dl>
+    <p><code>matrices.csv</code> と JSON の <code>evidence.matrices</code> に、二つの行と列の名前、四つの件数、総数、出典番号を収録しました。上の行から順に、左から右へ真陽性（tp）、偽陽性（fp）、偽陰性（fn）、真陰性（tn）です。各指標の分子・分母に足す欄は JSON の <code>definitions.rates</code> にあります。</p>`;
 }
 
 function evidenceIndex(articles) {
@@ -204,6 +265,7 @@ export function dataPage(data) {
   ${dictionary('outcome',definitions.outcomes,name=>confirmed.filter(c=>c.comparison.types.includes(name)).length,
     name=>pairExample(data.readingPairs?.find(p=>p.type===name)))}
   ${evidenceIndex(confirmed)}
+  ${matrixIndex(confirmed)}
   <h2 id="sources">出典の確認範囲</h2>
   <p>全記事の出典 ${refs.length.toLocaleString('ja-JP')} 項目を、読んだ資料と範囲で区別しています。同じ資料の再掲も数えています。資料の区分や数だけで結論の確かさや出典間の独立性は判断できません。<a href="explore.html?view=sources">確認範囲ごとに出典を読む</a></p>
   ${dictionary('scope',definitions.scopes,name=>refs.filter(r=>r.scope===name).length)}
@@ -218,6 +280,8 @@ export function dataPage(data) {
   <h2 id="reuse">利用について</h2>
   <p>本文のライセンスは未決定です。公開データの提供による新たなライセンスの付与はありません。引用先の資料の権利は各提供元に従います。</p>
   </article><aside class="toc" aria-label="このページの目次"><details open><summary>このページの目次</summary>
-    <a href="#download">ダウンロード</a><a href="#outcomes">類型の定義</a>${confirmed.some(a=>a.evidence)?'<a href="#evidence">判断の変化と照合</a>':''}${confirmed.some(a=>a.evidence?.issue)?'<a href="#issues">未決着の争点</a>':''}${confirmed.some(a=>a.evidence?.findings)?'<a href="#findings">研究不正と故意</a>':''}<a href="#sources">出典の確認範囲</a>${papers.length?'<a href="#publications">論文別の確認記録</a>':''}<a href="#comparison">年表・年差・地域</a><a href="#reviews">再評価履歴</a><a href="#reuse">利用について</a>
+    <a href="#download">ダウンロード</a><a href="#outcomes">類型の定義</a>${confirmed.some(a=>a.evidence)?'<a href="#evidence">判断の変化と照合</a>':''}
+    ${confirmed.some(a=>a.evidence?.matrices)?'<a href="#matrices">判定の内訳と分母</a>':''}
+    ${confirmed.some(a=>a.evidence?.issue)?'<a href="#issues">未決着の争点</a>':''}${confirmed.some(a=>a.evidence?.findings)?'<a href="#findings">研究不正と故意</a>':''}<a href="#sources">出典の確認範囲</a>${papers.length?'<a href="#publications">論文別の確認記録</a>':''}<a href="#comparison">年表・年差・地域</a><a href="#reviews">再評価履歴</a><a href="#reuse">利用について</a>
   </details></aside></div></main>`;
 }
