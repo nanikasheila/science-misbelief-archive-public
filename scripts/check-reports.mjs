@@ -30,7 +30,7 @@ const sources=[
   ['birkaportalen.historiska.se',/^\/wp-content\/uploads\/\d{4}\/(?:0[1-9]|1[0-2])\/(?:Stolpe\d{4}|Bok\d+)\.pdf$/],
   ['www.cambridge.org',/^\/core\/services\/aop-cambridge-core\/content\/view\/S\d{7}[\dX]\d{8}$/],
   ['static.cambridge.org',/^\/content\/id\/urn:cambridge\.org:id:article:(S\d{7}[\dX]\d{8})\/resource\/name\/\1sup\d{3}\.pdf$/],
-  ['pompeiisites.org',/^\/en\/(?:archaeological-site|comunicati)\/[a-z-]+\/$/],
+  ['pompeiisites.org',/^\/(?:en\/(?:archaeological-site|comunicati)\/[a-z-]+\/|wp-content\/uploads\/E-Journal-Insula-10_def_2532024\.pdf)$/],
   ['damfailures.org',/^\/(?:case-study\/[a-z0-9-]+|sites\/default\/files\/wp-pdf\/(?:IR_St\.-Francis|120_Reassessment-of-the-St\.-Francis-Dam-Failure)\.pdf)$/],
   ['www.usbr.gov',/^\/ssle\/damsafety\/risk\/BestPractices\/Chapters\/[A-Z]\d+-[a-zA-Z0-9-]+\.pdf$/],
   ['iopscience.iop.org',/^\/article\/10\.1088\/1361-6498\/[a-z0-9]+\/pdf$/],
@@ -257,6 +257,9 @@ const sources=[
   ['publications.gc.ca',/^\/site\/eng\/9\.(?:942219|963381)\/publication\.html$/],
   ['pure.iiasa.ac.at',/^\/id\/eprint\/7368\/1\/IR-04-082\.pdf$/],
   ['repository.library.noaa.gov',/^\/view\/noaa\/62878\/noaa_62878_DS1\.pdf$/],
+  ['www.gla.ac.uk',/^\/news\/archiveofnews\/2024\/june\/headline_1086643_en\.html$/],
+  ['bhi.co.uk',/^\/wp-content\/uploads\/(?:2020\/12\/BHI-Antikythera-Mechanism-Evidence-of-a-Lunar-Calendar|2024\/06\/07-HJJuly24-AOTM-2)\.pdf$/],
+  ['papers.ssrn.com',/^\/sol3\/papers\.cfm$/],
   ['arxiv.org',/^\/(?:abs|html|pdf)\/(?:\d{4}\.\d{4,5}|[a-z.-]+\/\d{7})(?:v\d+)?(?:\.pdf)?\/?$/i]
 ];
 const paths=new Map(sources);
@@ -274,6 +277,8 @@ export function reportURL(raw) {
     return 'https://europepmc.org/api/getPdf?pmcid='+u.pathname.split('/')[2];
   } else if(universityPapers.has(u.hostname)) {
     if(!universityPapers.get(u.hostname).test(u.search)) return '';
+  } else if(u.hostname==='papers.ssrn.com') {
+    if(!/^\?abstract_id=[1-9]\d{0,9}$/.test(u.search)) return '';
   } else if(u.hostname==='darwin-online.org.uk') {
     if(!/^\?basepage=1&itemID=F\d+&hitpage=1&viewtype=text$/.test(u.search)) return '';
   } else if(u.hostname==='www.fsc.go.jp') {

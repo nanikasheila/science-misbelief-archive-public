@@ -533,6 +533,9 @@ test('field reports, journal and university copies use document paths and requir
     'https://semspub.epa.gov/work/02/704674.pdf',
     'https://treaties.un.org/doc/Publication/UNTS/Volume%201302/volume-1302-I-21623-English.pdf',
     'https://treaties.un.org/doc/Publication/UNTS/Volume%201480/volume-1480-I-25247-English.pdf',
+    'https://bhi.co.uk/wp-content/uploads/2020/12/BHI-Antikythera-Mechanism-Evidence-of-a-Lunar-Calendar.pdf',
+    'https://bhi.co.uk/wp-content/uploads/2024/06/07-HJJuly24-AOTM-2.pdf',
+    'https://pompeiisites.org/wp-content/uploads/E-Journal-Insula-10_def_2532024.pdf',
     'https://economics.mit.edu/sites/default/files/2022-08/nejmp1609533.pdf',
     'https://www.hse.gov.uk/statistics/assets/docs/mesothelioma.pdf',
     'https://pure.iiasa.ac.at/id/eprint/7368/1/IR-04-082.pdf',
@@ -553,7 +556,12 @@ test('field reports, journal and university copies use document paths and requir
   assert.equal(reportURL(europe+'?pdf=render#page=3'),'https://europepmc.org/api/getPdf?pmcid=PMC5502906');
   for(const url of [europe,europe+'?pdf=render&ref=a',europe+'?pdf=1',europe+'?pdf=render&pdf=render'])
     assert.equal(reportURL(url),'');
+  const ssrn='https://papers.ssrn.com/sol3/papers.cfm';
+  for(const suffix of ['','?abstract_id=0','?id=1234','?abstract_id=5711653&v=1','?abstract_id=abc'])
+    assert.equal(reportURL(ssrn+suffix),'');
   for(const url of [...docs,index,'https://www.env.go.jp/kijun/oto2.html',
+    ssrn+'?abstract_id=5711653',
+    'https://www.gla.ac.uk/news/archiveofnews/2024/june/headline_1086643_en.html',
     'https://publications.gc.ca/site/eng/9.942219/publication.html',
     'https://publications.gc.ca/site/eng/9.963381/publication.html',
     'https://www.dfo-mpo.gc.ca/fisheries-peches/decisions/fm-2024-gp/atl-30-eng.html',
