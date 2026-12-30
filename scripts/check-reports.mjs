@@ -30,7 +30,29 @@ function hasDeeLeaves(bytes) {
   });
 }
 
+// Public-domain volumes at the National Diet Library. The viewer is a
+// JavaScript shell. Check all listed frames in one IIIF request per book.
+const ndlBooks=new Map([
+  ['759894',{title:'千里眼実験録',count:87}],
+  ['951182',{title:'透視と念写',count:207}]
+]);
+const ndlIndex=id=>'https://dl.ndl.go.jp/api/iiif/'+id+'/manifest.json';
+const ndlIndexes=new Map([...ndlBooks].map(([id,book])=>[ndlIndex(id),{id,...book}]));
+function hasBookFrames(bytes,url,book){
+  let data;
+  try { data=JSON.parse(bytes.toString('utf8')); } catch { return false; }
+  const frames=data?.sequences?.[0]?.canvases;
+  const meta=label=>data?.metadata?.find(m=>m?.label===label)?.value;
+  if(!Array.isArray(frames)||frames.length!==book.count||!Array.isArray(data.metadata)||
+     data['@id']!==url||data.label!==book.title||meta('Persistent ID')!=='info:ndljp/pid/'+book.id||
+     meta('Access Restrictions')!=='PDM') return false;
+  const base=url.slice(0,-'manifest.json'.length);
+  return frames.every((c,i)=>c?.label===String(i+1)&&c['@id']===base+'canvas/'+(i+1)&&
+    c.images?.[0]?.resource?.['@id']===base+'R'+String(i+1).padStart(7,'0')+'/full/full/0/default.jpg');
+}
+
 const sources=[
+  ['dl.ndl.go.jp',/^\/pid\/[1-9]\d{4,7}\/1\/[1-9]\d{0,4}$/],
   ['quackwatch.org',/^\/related\/(?:tt|ttresponse|ttdata)\/$/],
   ['cudl.lib.cam.ac.uk',new RegExp('^/view/'+deeVolume+'/(?:21|271)$')],
   ['mss-cat.trin.cam.ac.uk',/^\/Manuscript\/O\.9\.39$/],
@@ -93,7 +115,7 @@ const sources=[
   ['ndlsearch.ndl.go.jp',/^\/books\/R\d+-I\d+$/],
   ['www.kyoshin.bosai.go.jp',/^\/ja\/knetascii\/$/],
   ['www.pref.toyama.jp',/^\/documents\/\d+\/[a-z_-]+\d{4}\.pdf$/],
-  ['www.jstage.jst.go.jp',/^\/article\/(?:(?:jjpsy|jaesjb|jaem|jjseg1960|jriet1972|seikatsueisei1957|jhs|oleoscience|bunsekikagaku|yukigoseikyokaishi|membrane|ase1911|jaqua1957|chitoka|geosocabst|pacjpa|jfw|shokueishi|mibyou1998|cookeryscience|fiber1968|kobunshi1952|pjab1945|cgafa|cytologia1929|driftological|jhej1951|synth|jgeography|jaqua|ajscs)\/(\d+)\/\d+\/\1_[a-zA-Z0-9_.]+|geosoc\/(\d+)\/Supplement\/\2_\d{4}\.\d+)\/(?:_pdf(?:\/-char\/ja)?|_article\/-char\/ja\/?)$/],
+  ['www.jstage.jst.go.jp',/^\/article\/(?:(?:jjpsy|jaesjb|jaem|jjseg1960|jriet1972|seikatsueisei1957|jhs|oleoscience|bunsekikagaku|yukigoseikyokaishi|membrane|ase1911|jaqua1957|chitoka|geosocabst|pacjpa|jfw|shokueishi|mibyou1998|cookeryscience|fiber1968|kobunshi1952|pjab1945|cgafa|cytologia1929|jsppj|driftological|jhej1951|synth|jgeography|jaqua|ajscs)\/(\d+)\/\d+\/\1_[a-zA-Z0-9_.]+|geosoc\/(\d+)\/Supplement\/\2_\d{4}\.\d+)\/(?:_pdf(?:\/-char\/ja)?|_article\/-char\/ja\/?)$/],
   ...Array.from(universityPapers.keys(),host=>[host,/^\/cgi\/viewcontent\.cgi$/]),
   ['pure.bond.edu.au',/^\/ws\/files\/149049346\/AM_Corrigendum_Supports_Therapeutic_Contribution_of_Acupoint_Tapping\.pdf$/],
   ['jyx.jyu.fi',/^\/bitstreams\/dcaa73a4-311c-4190-8849-fad1e1187362\/download$/],
@@ -427,6 +449,10 @@ export function reportURL(raw) {
     if (!/^\?id=\d+$/.test(u.search)) return '';
   } else if (u.search) return '';
   if(u.hostname==='cudl.lib.cam.ac.uk') return deeManifest;
+  if(u.hostname==='dl.ndl.go.jp') {
+    const [,,id,,frame]=u.pathname.split('/');
+    return Number(frame)<=ndlBooks.get(id)?.count?ndlIndex(id):'';
+  }
   if(u.hostname==='kokkai.ndl.go.jp') {
     const [,session,speech]=u.pathname.match(/^\/txt\/([A-Z0-9]+)\/(\d+)\/?$/i);
     return 'https://kokkai.ndl.go.jp/api/speech?speechID='+session+'_'+speech.padStart(3,'0')+'&recordPacking=json';
@@ -669,7 +695,8 @@ async function inspect(url,request,required) {
   const zip=pmcObject&&url.endsWith('.zip');
   const docx=pmcObject&&/\.docx$/i.test(url);
   const archive=url.startsWith(archiveRoot);
-  const dee=url===deeManifest;
+  const book=ndlIndexes.get(url);
+  const iiif=url===deeManifest||!!book;
   const mit=url===mitBundle||url.startsWith('https://dspace.mit.edu/server/api/core/bitstreams/');
   const caltech=url.startsWith('https://authors.library.caltech.edu/api/records/');
   const figshare=url.startsWith(figshareRoot);
@@ -691,7 +718,7 @@ async function inspect(url,request,required) {
   const trialId=url.startsWith('https://clinicaltrials.gov/api/v2/studies/')?url.split('/').at(-1):null;
   const documentTypes=['application/pdf','text/html','application/xhtml+xml','text/plain'];
   const valid=mit?['application/hal+json','application/json'].includes(mime):
-    trialId||archive||opinion||caltech||figshare||doaj||nva||sky||dee?mime==='application/json':readme?mime==='text/plain':
+    trialId||archive||opinion||caltech||figshare||doaj||nva||sky||iiif?mime==='application/json':readme?mime==='text/plain':
     xls?mime==='application/vnd.ms-excel':sheet?mime===spreadsheetType||(supplement&&mime==='application/octet-stream'):
     zip||docx?['application/zip','application/octet-stream','binary/octet-stream'].includes(mime)||
       (docx&&mime==='application/vnd.openxmlformats-officedocument.wordprocessingml.document'):
@@ -707,7 +734,7 @@ async function inspect(url,request,required) {
   const hash=createHash('sha256');
   const sample=[];
   for await(const chunk of r.body) {
-    if(ndl||trialId||html||archive||opinion||mit||caltech||figshare||doaj||nva||sky||docx||dee||supplement) sample.push(chunk);
+    if(ndl||trialId||html||archive||opinion||mit||caltech||figshare||doaj||nva||sky||docx||iiif||supplement) sample.push(chunk);
     else if(length<16000) sample.push(chunk.subarray(0,16000-length));
     length+=chunk.byteLength;
     if(length>limit) return {status,state:'oversize',mime};
@@ -717,7 +744,7 @@ async function inspect(url,request,required) {
   if(supplement&&(!bytes.includes('[Content_Types].xml')||!bytes.includes('xl/workbook.xml')||
      !bytes.includes('xl/worksheets/sheet1.xml')||!bytes.includes('PK\x05\x06')))
     return {status,state:'unexpected-content',mime};
-  if(dee&&!hasDeeLeaves(bytes)) return {status,state:'unexpected-content',mime};
+  if(iiif&&!(book?hasBookFrames(bytes,url,book):hasDeeLeaves(bytes))) return {status,state:'unexpected-content',mime};
   // A supplementary DOCX needs Word package parts, not just a generic ZIP
   // signature. Look only for names in the archive, without extracting them.
   if(docx&&(!bytes.includes('[Content_Types].xml')||!bytes.includes('word/document.xml')||
@@ -878,7 +905,7 @@ export async function monitorReports(cases,{request=fetch,pause=delay,previous=n
   const ok=pages.filter(p=>p.state==='retrieved').length;
   const reused=pages.filter(p=>p.reused).length;
   const deferred=pages.filter(p=>p.state==='deferred').length;
-  return {guidance:'arXivは要旨ページ、NASA技術報告書と国立極地研究所は書誌ページ、Internet Archiveは書誌とPDF一覧、国会会議録は会議録APIで日付・発言者・発言本文を照合します。ClinicalTrials.govは登録番号を照合し、trialChanges に試験計画・結果・文書情報の差を示します。reused は以前の取得結果です。changed は書式の変更も含みます。textChanged はHTMLから抽出できた文字列の比較で、リンク先や図の変更を見逃します。null は比較不能です。資料の同一性や主張の根拠は別途確認してください。',
+  return {guidance:'arXivは要旨ページ、NASA技術報告書と国立極地研究所は書誌ページ、Internet Archiveは書誌とPDF一覧、国立国会図書館の登録図書とケンブリッジの写本はIIIF目録の画像識別子、国会会議録は会議録APIで日付・発言者・発言本文を照合します。ClinicalTrials.govは登録番号を照合し、trialChanges に試験計画・結果・文書情報の差を示します。reused は以前の取得結果です。changed は書式の変更も含みます。textChanged はHTMLから抽出できた文字列の比較で、リンク先や図の変更を見逃します。null は比較不能です。資料の同一性や主張の根拠は別途確認してください。',
     counts:{totalReferences:all,eligibleReferences:covered,targets:pages.length,retrieved:ok,
       reused,deferred,requested:pages.length-reused-deferred,
       unverified:pages.length-ok,changed:pages.filter(p=>p.changed).length,

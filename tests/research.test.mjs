@@ -644,6 +644,7 @@ test('field reports, journal and university copies use document paths and requir
     'https://www.iqwig.de/download/a05-20c_abschlussbericht_bupropion_mirtazapin_und_reboxetin_bei_depressionen.pdf',
     'https://www.iqwig.de/download/a05-20c_abschlussbericht_1-1_bupropion_mirtazapin_und_reboxetin_bei_depressionen.pdf',
     'https://www.jmlr.org/papers/volume23/20-1335/20-1335.pdf',
+    'https://www.jstage.jst.go.jp/article/jsppj/5/1/5_KJ00001491034/_pdf/-char/ja',
     'https://www.jstage.jst.go.jp/article/jhej1951/18/6/18_6_434/_pdf/-char/ja',
     'https://www.jstage.jst.go.jp/article/fiber1968/4/5/4_5_257/_pdf',
     'https://www.jstage.jst.go.jp/article/cgafa/20/1/20_KJ00001537006/_pdf/-char/ja',
@@ -1617,6 +1618,40 @@ test('Cambridge manuscript viewer links share a manifest, checking both the insc
   canvases[20].label='1:17';
   canvases[270].images=[];
   assert.equal(await run(),'unexpected-content');
+});
+
+test('NDL checks the public book and its full frame list once, without downloading linked images',async()=>{
+  const pid='759894';
+  const viewer='https://dl.ndl.go.jp/pid/'+pid+'/1/';
+  const root='https://dl.ndl.go.jp/api/iiif/'+pid+'/';
+  const url=root+'manifest.json';
+  const canvases=Array.from({length:87},(_,i)=>({
+    label:String(i+1),'@id':root+'canvas/'+(i+1),
+    images:[{resource:{'@id':root+'R'+String(i+1).padStart(7,'0')+'/full/full/0/default.jpg'}}]
+  }));
+  const manifest={'@id':url,label:'千里眼実験録',sequences:[{canvases}],metadata:[
+    {label:'Persistent ID',value:'info:ndljp/pid/'+pid},{label:'Access Restrictions',value:'PDM'}]};
+  for(const suffix of ['','1/2','1?next=abc','0','01','88']) assert.equal(reportURL(viewer+suffix),'');
+  assert.equal(reportURL(viewer.replace(pid,'999999')+'42'),'');
+  assert.equal(reportURL(viewer+'87'),url);
+  assert.equal(reportURL(viewer.replace(pid,'951182')+'207'),url.replace(pid,'951182'));
+  assert.equal(reportURL(url),'');
+  const run=async(data,contentType='application/json')=>{
+    const calls=[];
+    const result=await monitorReports([article('box',[viewer+'20',viewer+'36'])],{request:async target=>{
+      calls.push(target);
+      return new Response(JSON.stringify(data),{headers:{'content-type':contentType}});
+    }});
+    assert.deepEqual(calls,[url]);
+    return result.pages[0].state;
+  };
+  assert.equal(await run(manifest),'retrieved');
+  assert.equal(await run(manifest,'text/html'),'unexpected-type');
+  assert.equal(await run({...manifest,label:'別の本'}),'unexpected-content');
+  assert.equal(await run({...manifest,metadata:[] }),'unexpected-content');
+  assert.equal(await run({...manifest,sequences:[{canvases:canvases.slice(0,-1)}]}),'unexpected-content');
+  canvases[35].images[0].resource['@id']='https://example.org/elsewhere';
+  assert.equal(await run(manifest),'unexpected-content');
 });
 
 test('vinyl chloride rules are limited to the standard and dated register issues',()=>{
