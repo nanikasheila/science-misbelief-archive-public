@@ -533,10 +533,16 @@ test('field reports, journal and university copies use document paths and requir
     'https://semspub.epa.gov/work/02/704674.pdf',
     'https://treaties.un.org/doc/Publication/UNTS/Volume%201302/volume-1302-I-21623-English.pdf',
     'https://treaties.un.org/doc/Publication/UNTS/Volume%201480/volume-1480-I-25247-English.pdf',
+    'https://pure.bond.edu.au/ws/files/149049346/AM_Corrigendum_Supports_Therapeutic_Contribution_of_Acupoint_Tapping.pdf',
+    'https://jyx.jyu.fi/bitstreams/dcaa73a4-311c-4190-8849-fad1e1187362/download',
+    'https://digitalcommons.chapman.edu/cgi/viewcontent.cgi?article=1161&context=psychology_articles',
+    'https://scholarship.claremont.edu/cgi/viewcontent.cgi?article=1213&context=pitzer_fac_pub',
     'https://scholarworks.boisestate.edu/cgi/viewcontent.cgi?article=1098&context=chem_facpubs'];
-  const boise=docs.at(-1);
-  for(const url of [boise.split('?')[0],boise.replace('1098','new'),boise+'&next=1',
-    boise.replace('chem_facpubs','other')]) assert.equal(reportURL(url),'');
+  for(const paper of docs.slice(-3)){
+    for(const url of [paper.split('?')[0],paper.replace(/article=\d+/,'article=new'),paper+'&next=1',
+      paper.replace(/context=.*/,'context=other')]) assert.equal(reportURL(url),'');
+  }
+  assert.equal(reportURL(docs.at(-2).replace('pitzer_fac_pub','psychology_articles')),'');
   const europe='https://europepmc.org/articles/PMC5502906';
   assert.equal(reportURL(europe+'?pdf=render#page=3'),'https://europepmc.org/api/getPdf?pmcid=PMC5502906');
   for(const url of [europe,europe+'?pdf=render&ref=a',europe+'?pdf=1',europe+'?pdf=render&pdf=render'])

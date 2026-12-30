@@ -8,10 +8,11 @@
 - 類型: 範囲・解釈の修正, 未決着
 - 比較軸: 一般化の範囲
 - 比較の焦点: 一つの予測の検証は研究分野全体について何を教えるか
-- 年表: 2014 複数の特徴をまとめた解析[1] | 2018 顔の好みを同じ人で繰り返し調査[2] | 2021 体の画像への評定を比較[6] | 2022 対面での好みと再会の申し出を調査[7] | 2026 個別の仮説を反証できることの意味を議論[3][4][5]
+- 関連地域: DE[8]
+- 年表: 2014 複数の特徴をまとめた解析[1] | 2018 顔の好みを同じ人で繰り返し調査[2] | 2019 理想の相手の特徴と性欲の強さを分けて質問[8] | 2021 体の画像への評定を比較[6] | 2022 対面での好みと再会の申し出を調査[7] | 2026 個別の仮説を反証できることの意味を議論[3][4][5]
 - 年差: 1→2 報告から再検討
 - 検証状態: 出典確認済み
-- 最終確認日: 2026-12-29
+- 最終確認日: 2026-12-30
 
 ## 概要（Overview）
 
@@ -29,13 +30,15 @@
 
 2018年の調査には女性584人が参加し、このうち519人は5回以上評価した。男性的な特徴を強めた顔は全般に好まれる傾向があった。一方、検査時にホルモン避妊法を使っていなかった351人について、同じ人のホルモンの変化と、その特徴への好みの変化とが連動する有力な根拠は得られなかった。[2]
 
+2019年にはドイツの研究で、理想の相手の特徴と、自分の性欲の強さを分けて尋ねた。78人の延べ184回の回答のうち、排卵期として採用したのは、尿の黄体形成ホルモン検査で陽性と回答した47回。妊娠しやすい時期に性欲の評点が上がった一方、理想の相手について特徴を二つの尺度にまとめた得点には、明瞭な周期変化がなかった。[8]
+
 2021年に公表された事前登録研究は、257人が一周期に4回、男性と女性の体、物の画像の魅力を評価した。男性の体全般への評価が高くなる弱い証拠はあったが、好む特徴が変わるという予測を一貫して支持しなかった。[6]
 
 2022年の報告は、短時間ずつ相手を替えて話す催しで、女性100人、男性132人による850回の対面を分析した。顔の寸法の比などと相手への評価の関係には予測どおりの変化があった一方、実際にもう一度会いたいと申し出るかには、予測した変化がなかった。[7]
 
 ## 社会的影響（Impact）
 
-2026年にコステロらは検証で退けられた仮説の例に周期説を挙げた。ムーアは、一部の反証が可能でも中心的な前提まで試せるとは限らないと指摘した。[3][4]
+2026年にコステロらは、検証で退けられた仮説の例に、周期に応じて相手の好みが変わるとする説を挙げた。ムーアは、個別の予測に反する結果が出たとき、中心的な前提を残して周辺の仮説だけを直せるなら、何が反証されたのかを区別すべきだと論じた。ムーアの論評は顔の好みを測った追試ではない。[3][4]
 
 ## 現在の評価（Current Assessment）
 
@@ -54,11 +57,13 @@
 1. 〔要旨〕Gildersleeve K et al. (2014), Do women's mate preferences change across the ovulatory cycle? A meta-analytic review. [Europe PMC](https://europepmc.org/article/MED/24564172)。収載要旨を確認。
 2. 〔原著本文〕Jones BC et al. (2018), No Compelling Evidence that Preferences for Facial Masculinity Track Changes in Women's Hormonal Status. [公開本文](https://europepmc.org/articles/PMC6099988?pdf=render) / [書誌・要旨](https://europepmc.org/article/MED/29708849)。参加回数、ホルモンの変化と好みを比較した解析の対象者、他の顔の特徴についての探索的な所見を確認。
 3. 〔要旨〕Costello W et al. (2026), Evolutionary psychology hypotheses are testable and falsifiable. [Europe PMC](https://europepmc.org/article/MED/41609601)。収載要旨を確認。
-4. 〔要旨〕Moore DS. (2026), Components of evolutionary psychology are falsifiable, but does that make it a good theory? Commentary on Costello et al. (2026). [Europe PMC](https://europepmc.org/article/MED/41609603)。収載要旨を確認。
+4. 〔総説・論評本文〕Moore DS. (2026), Components of evolutionary psychology are falsifiable, but does that make it a good theory? Commentary on Costello et al. (2026). [Europe PMC](https://europepmc.org/article/MED/41609603)（[大学所蔵稿](https://scholarship.claremont.edu/cgi/viewcontent.cgi?article=1213&context=pitzer_fac_pub)）。中心的な前提と下位の仮説を分けた議論を確認。大学所蔵稿では題名の対象論文の年が2025、収載書誌では2026。
 5. 〔要旨〕Costello W et al. (2026), Beyond falsifiability: Evolutionary psychology's many theoretical strengths-Reply to Geary (2026) and Moore (2026). [Europe PMC](https://europepmc.org/article/MED/41609604)。収載要旨を確認。
 
 6. 〔要旨〕J. Stern ほか（2021年）[A longitudinal evaluation of ovulatory cycle shifts in women’s mate attraction and preferences](https://europepmc.org/article/MED/33385373)。DOI 10.1016/j.yhbeh.2020.104916。事前登録、参加者、画像の種類、魅力全般と特徴の好みに関する結果を確認。
 7. 〔要旨〕K. Wu ほか（2022年）[Handsome or Rugged? A Speed-Dating Study of Ovulatory Shifts in Women’s Preferences for Masculinity in Men](https://europepmc.org/article/MED/36495427)。DOI 10.1007/s12110-022-09434-y。対面数、分析対象、顔の寸法と評価の関係、再会の申し出を確認。
+
+8. 〔原著本文〕K. R. van Stein ほか（2019年）、[Ovulatory Shifts in Sexual Desire But Not Mate Preferences: An LH-Test-Confirmed, Longitudinal Study](https://pmc.ncbi.nlm.nih.gov/articles/PMC10480889/)。参加者の除外条件、時期別の回答数、表2〜4と理想の相手の二つの合成尺度の結果を確認。
 
 ## 留保・未確認事項（Limitations）
 
@@ -68,6 +73,7 @@
 
 - 2026-12-29 参加者全体、5回以上の参加者、ホルモンの変化を分析した対象を区別し、事前予測になかった結果への留保を補った。[2]
 - 2026-12-29 同じ人が画像の魅力を繰り返し評定した研究と、対面で相手にもう一度会いたいかも調べた研究を追加した。評定と実際の申し出を分けた。[6][7]
+- 2026-12-30 同じ質問票で性欲と理想の相手を分けた研究を追加した。ムーアの論評の公開稿で、反証可能性をめぐる指摘がどの前提に向けられたかを確認した。[4][8]
 
 ## 判断の変化（Evidence）
 
@@ -77,3 +83,4 @@
 - 争点: 効果の範囲｜特定の顔立ちを好む傾向は、同じ人の周期に伴ってどの条件で変わるか。画像や対面での評定と、再会の申し出で結果はそろうか。[2][6][7]
 - 照合: 問いの違い｜顔立ちと体の画像では手掛かりが異なる。相手一般への評価が上がることも、特定の特徴をより好むこととは違う。[2][6]
 - 照合: 問いの違い｜ホルモンを測りながら画像の好みを尋ねる課題と、対面で相手に再会を申し出る行動では結果を左右する条件が違う。[2][7]
+- 照合: 問いの違い｜顔画像の好みを繰り返し測る研究と、理想の相手の特徴を言葉で選ぶ調査では、同じ特徴を提示していない。[2][8]

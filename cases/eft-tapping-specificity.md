@@ -1,6 +1,6 @@
 # 心理療法に加えた「ツボをたたく」部分だけの効果は測れたか
 
-- 年代: 2018〜2024年の論争
+- 年代: 2018〜2026年の論争
 - 分野: 臨床心理学、統計学
 - 検索語: 感情解放テクニック, タッピング, エネルギー心理学, 経絡, Emotional Freedom Techniques, EFT
 - カテゴリ: 解析ミス・統計錯誤, 疑似科学への接近
@@ -8,10 +8,10 @@
 - 類型: 未決着
 - 比較軸: 分析の選択
 - 比較の焦点: 数値の誤りの訂正と比較する時点の変更の影響を分けたか
-- 年表: 2018 固有の効果を支持する統合分析[1] | 2020 標準偏差などを訂正し再解析[2][3] | 2022 再解析をめぐる反論と応答[4][5] | 2024 根拠を再評価[6]
+- 年表: 2018 固有の効果を支持する統合分析[1] | 2020 標準偏差などを訂正し再解析[2][3] | 2022 再解析をめぐる反論と応答[4][5] | 2024 根拠を再評価[6] | 2026 七つの要素を組み合わせた理論を提案[7]
 - 年差: 1→2 報告から再検討
 - 検証状態: 出典確認済み
-- 最終確認日: 2026-12-29
+- 最終確認日: 2026-12-30
 
 ## 概要（Overview）
 
@@ -31,11 +31,17 @@
 
 ## 社会的影響（Impact）
 
-追跡の時期のばらつきや事後的な変更をめぐり、2022年にも批判と反論が出た。[4][5]
+追跡時期のばらつきや事後的な変更をめぐり、2022年にも批判と反論が出た。チャーチらの応答の改訂表3には、3研究の計6指標を開始前から追跡時まで比べた値が並ぶ。[4][5]
+
+例えばチャーチとネルムズの研究で、不安の平均点はツボをたたく群で58から終了時52、追跡時51へ、腹式呼吸を使う比較群で55から50、56へと推移した。両群の変化量の差を標準化した効果量は、終了時までで0.07、追跡時までで1.13。後者の差が開いたのは、比較群の得点が開始時付近に戻った影響もある。[5]
+
+別のウェルズらの研究では、当初の両群18人と17人に対し、半年後の追跡は12人と9人だった。追跡まで残った人については、開始時の平均点も別に示されている。[5]
 
 ## 現在の評価（Current Assessment）
 
 2024年にボネスらは、ツボへの刺激だけを取り出して比べられない研究が含まれることや、訂正で評価時点が治療終了時から追跡時へ変わったことを指摘した。経絡を流れるエネルギーという説明を疑似科学的と評し、たたく場所に固有の効果を示す証拠にも疑問を呈した。[6]
+
+2026年にシュワルツとステープルトンは、七つの要素が組み合わさって働くとする理論を提示した。各要素の寄与を実験で切り分けるための提案で、刺激する場所だけを変えた新たな比較試験の結果は示していない。[7]
 
 ## 教訓（Lessons）
 
@@ -51,8 +57,10 @@
 2. 〔要旨〕Spielmans GI et al. (2020), Tapping Away at a Misleading Meta-analysis: No Evidence for Specificity of Acupoint Tapping. [Europe PMC](https://europepmc.org/article/MED/32740560)。収載要旨を確認。
 3. 〔要旨〕Church D et al. (2020), Corrigendum to: Is Tapping on Acupuncture Points an Active Ingredient in Emotional Freedom Techniques: A Systematic Review and Meta-Analysis of Comparative Studies. [Europe PMC](https://europepmc.org/article/MED/32740561)。収載要旨を確認。
 4. 〔要旨〕Spielmans GI, Rosen GM. (2022), Corrigendum Compounds Errors and Again Fails to Support the Specificity of Acupoint Tapping. [Europe PMC](https://europepmc.org/article/MED/35080521)。収載要旨を確認。
-5. 〔要旨〕Church D et al. (2022), Corrigendum Supports Therapeutic Contribution of Acupoint Tapping to EFTs' Observed Effects: Response to Spielmans (2021). [Europe PMC](https://europepmc.org/article/MED/35080522)。収載要旨を確認。
+5. 〔総説・論評本文〕Church D et al. (2022), Corrigendum Supports Therapeutic Contribution of Acupoint Tapping to EFTs' Observed Effects: Response to Spielmans (2021). [Europe PMC](https://europepmc.org/article/MED/35080522)（[大学所蔵稿](https://pure.bond.edu.au/ws/files/149049346/AM_Corrigendum_Supports_Therapeutic_Contribution_of_Acupoint_Tapping.pdf)）。大学が公開する最終版前の原稿で、追跡時を重視した理由、改訂表3の両群の平均点、効果量、脚注の人数を確認。
 6. 〔総説・論評本文〕Boness CL et al. (2024), Acupressure in Psychotherapy as an Unsinkable Rubber Duck: A reply to Feinstein (2023). [公開本文](https://pmc.ncbi.nlm.nih.gov/articles/PMC11244757/) / [書誌・要旨](https://europepmc.org/article/MED/39006869)。著者原稿で、ツボへの刺激を独立に評価できる比較条件、訂正前後の測定時点と反対の結果を報告した研究への言及を確認。
+
+7. 〔総説・論評本文〕R. Schwarz、P. Stapleton（2026年）、[Theoretical and clinical insights into the psychological mechanisms and active ingredients of emotional freedom techniques](https://pmc.ncbi.nlm.nih.gov/articles/PMC13098207/)。Hypothesis and Theory。ボネスらへの言及、七つの要素と四つの仕組みの提案、結論と報酬についての利益相反開示を確認。
 
 ## 留保・未確認事項（Limitations）
 
@@ -61,6 +69,7 @@
 ## 再評価履歴（Review History）
 
 - 2026-12-29 2024年の論評の対象と書名を補い、比較条件と、訂正によって評価時点が変わったことへの批判を明記した。[6]
+- 2026-12-30 著者の応答の表で、終了時と追跡時で差が変わる例と、追跡で人数が減った例を確認した。2026年の理論提案と比較試験の結果を分けた。[5][7]
 
 ## 判断の変化（Evidence）
 
@@ -70,3 +79,5 @@
 - 争点: 効果の範囲｜たたく場所だけを変えた比較で、特定のツボを刺激すること自体に上乗せ効果はあるか。終了直後とその後で答えは変わるか。[2][3][4][5][6]
 - 照合: 根拠の重なり｜最初の集計と訂正には同じ研究の参加者が含まれる。計算の修正で新しい参加者の結果が得られたわけではない。[1][3]
 - 照合: 問いの違い｜治療終了時の差と、開始前から後日の追跡時までの変化では、効果を判定する期間が違う。[2][3]
+- 照合: 根拠の重なり｜ボネスらが時点の違いを指摘した著者側の応答には、同じ研究の終了時と追跡時の比較が並ぶ。[5][6]
+- 照合: 問いの違い｜個別の刺激の効果を切り分けた試験の有無と、複数の要素が一緒に働くという理論の提案は区別する。[6][7]

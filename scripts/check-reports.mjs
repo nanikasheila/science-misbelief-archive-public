@@ -4,6 +4,11 @@
 import {createHash} from 'node:crypto';
 import {setTimeout as delay} from 'node:timers/promises';
 
+const universityPapers=new Map([
+  ['scholarworks.boisestate.edu',/^\?article=\d+&context=chem_facpubs$/],
+  ['digitalcommons.chapman.edu',/^\?article=\d+&context=psychology_articles$/],
+  ['scholarship.claremont.edu',/^\?article=\d+&context=pitzer_fac_pub$/]
+]);
 const sources=[
   ['www.texascitytx.gov',/^\/(?:461\/Fire-on-the-Grandcamp|460\/The-Grandcamp-Arrives)$/],
   ['www.tshaonline.org',/^\/handbook\/entries\/[a-z0-9-]+$/],
@@ -65,7 +70,9 @@ const sources=[
   ['www.kyoshin.bosai.go.jp',/^\/ja\/knetascii\/$/],
   ['www.pref.toyama.jp',/^\/documents\/\d+\/[a-z_-]+\d{4}\.pdf$/],
   ['www.jstage.jst.go.jp',/^\/article\/(?:(?:jjpsy|jaesjb|jaem|jjseg1960|jriet1972|seikatsueisei1957|jhs|oleoscience|bunsekikagaku|yukigoseikyokaishi|membrane|ase1911|jaqua1957|chitoka|geosocabst|pacjpa|jfw|shokueishi|mibyou1998|cookeryscience|fiber1968|kobunshi1952|pjab1945|cytologia1929|synth|jgeography|jaqua)\/(\d+)\/\d+\/\1_[a-zA-Z0-9_.]+|geosoc\/(\d+)\/Supplement\/\2_\d{4}\.\d+)\/(?:_pdf(?:\/-char\/ja)?|_article\/-char\/ja\/)$/],
-  ['scholarworks.boisestate.edu',/^\/cgi\/viewcontent\.cgi$/],
+  ...Array.from(universityPapers.keys(),host=>[host,/^\/cgi\/viewcontent\.cgi$/]),
+  ['pure.bond.edu.au',/^\/ws\/files\/149049346\/AM_Corrigendum_Supports_Therapeutic_Contribution_of_Acupoint_Tapping\.pdf$/],
+  ['jyx.jyu.fi',/^\/bitstreams\/dcaa73a4-311c-4190-8849-fad1e1187362\/download$/],
   ['he02.tci-thaijo.org',/^\/index\.php\/sirirajmedj\/article\/download\/\d+\/\d+$/],
   ['www.biochemia-medica.com',/^\/assets\/images\/upload\/xml_tif\/[A-Za-z0-9_-]+\.pdf$/],
   ['jtsb.mlit.go.jp',/^\/(?:railway|aircraft|ship|jtsb|kaisetsu|fukuchiyama)\//],
@@ -259,8 +266,8 @@ export function reportURL(raw) {
   if(u.hostname==='europepmc.org') {
     if(u.search!=='?pdf=render') return '';
     return 'https://europepmc.org/api/getPdf?pmcid='+u.pathname.split('/')[2];
-  } else if(u.hostname==='scholarworks.boisestate.edu') {
-    if(!/^\?article=\d+&context=chem_facpubs$/.test(u.search)) return '';
+  } else if(universityPapers.has(u.hostname)) {
+    if(!universityPapers.get(u.hostname).test(u.search)) return '';
   } else if(u.hostname==='darwin-online.org.uk') {
     if(!/^\?basepage=1&itemID=F\d+&hitpage=1&viewtype=text$/.test(u.search)) return '';
   } else if(u.hostname==='www.fsc.go.jp') {
@@ -432,7 +439,8 @@ async function inspect(url,request,required) {
     'https://smw.ch/index.php/smw/article/download/','https://njl-admin.nihr.ac.uk/document/download/',
     'https://edepot.wur.nl/','https://open.uct.ac.za/server/api/core/bitstreams/',
     'https://he02.tci-thaijo.org/index.php/sirirajmedj/article/download/',
-    'https://scholarworks.boisestate.edu/cgi/viewcontent.cgi?',
+    'https://jyx.jyu.fi/bitstreams/',
+    ...Array.from(universityPapers.keys(),host=>`https://${host}/cgi/viewcontent.cgi?`),
     'https://www.sahumanities.org/index.php/sah/article/download/'].some(prefix=>url.startsWith(prefix));
   const xls=url.startsWith('https://www.mhlw.go.jp/')&&url.endsWith('.xls');
   const sheet=xls||(url.startsWith('https://files.ontario.ca/')&&url.endsWith('.xlsx'));

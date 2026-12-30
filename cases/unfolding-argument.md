@@ -2,7 +2,7 @@
 
 - 年代: 2019〜2026年の論争
 - 分野: 計算神経科学、科学哲学
-- 検索語: 展開論法, 展開論証, unfolding argument, 再帰型ネットワーク, フィードフォワード, 可塑性, 因果構造
+- 検索語: 展開論法, 展開論証, unfolding argument, 再帰型ネットワーク, フィードフォワード, 可塑性, 因果構造, 統合情報理論, IIT, 反証可能性
 - カテゴリ: 検証困難・反証不能性
 - 事例区分: 入出力の同等性を前提とする批判と応答
 - 類型: 未決着
@@ -11,7 +11,7 @@
 - 年表: 2019 回路の展開に基づく批判[1] | 2020 脳の状態を検査に使うことをめぐる反論[2] | 2021 時間変化や介入後の応答に関する反論[3] | 2022 体験報告の位置付けをめぐる再反論[4] | 2026 素早く変化する結合の条件を検討[5]
 - 年差: 1→2 報告から再検討
 - 検証状態: 出典確認済み
-- 最終確認日: 2026-12-29
+- 最終確認日: 2026-12-30
 
 ## 概要（Overview）
 
@@ -19,11 +19,11 @@
 
 ## 当時信じられていた主張（Claims）
 
-2019年にドーリグらは、戻り道のある回路の働きを一方向の回路へ展開できることから、因果構造で意識を説明する理論は、誤りか科学の範囲外かのいずれかだと論じた。[1][3]
+2019年にドーリグらは、信号の戻り道がある回路の入出力の関係を、一方向の回路でも必要な精度で近似できるとした。ここから、統合情報理論（IIT）など、内部の因果構造で意識を説明する理論は誤りか科学の範囲外かのいずれかだと論じた。[1]
 
 ## 誤認の原因構造（Cause Analysis）
 
-振る舞いだけを意識の物差しにし、振る舞いは同じだとすると、内部構造に基づく意識の違いはその物差しに表れない。
+「見えた」という本人の返事や、その返事と対応すると確かめた指標だけで意識の有無を判定するなら、同じ振る舞いをする二つの回路の違いは判定に表れない。では脳活動で見分ければよいか。ドーリグらは、何が意識を生むかを調べる前に特定の脳活動を意識の印と決めてしまう問題を挙げた。[1][4]
 
 ## 反証と終息（Refutation）
 
@@ -31,7 +31,9 @@
 
 ## 社会的影響（Impact）
 
-批判側からも、本人の体験報告を理論の根拠として信頼できるか、という再反論が出た。[4]
+2022年、最初の論文の著者のうち3人は「反証」という語が混乱を招いたと説明した。例に挙げたロボットで実験して予測が外れたという意味ではなく、通常の入出力の観察だけに限れば理論は誤りか循環論法になる、という主張だと明記した。[1][4]
+
+また、体験そのものは本人にしか分からず、他の人がその報告を受け取れた時点で、報告は外から観察できる出力になる、と応じた。内部構造の違いがいつも観測可能な応答の違いにつながるなら、自分たちの論証は弱まるとも述べている。[4]
 
 ## 現在の評価（Current Assessment）
 
@@ -47,10 +49,10 @@
 
 ## 出典（Sources）
 
-1. 〔要旨〕Doerig A et al. (2019), The unfolding argument: Why IIT and other causal structure theories cannot explain consciousness. [Europe PMC](https://europepmc.org/article/MED/31078047)。収載要旨を確認。
+1. 〔原著本文〕Doerig A et al. (2019), The unfolding argument: Why IIT and other causal structure theories cannot explain consciousness. [Europe PMC](https://europepmc.org/article/MED/31078047)（[大学公開版](https://digitalcommons.chapman.edu/cgi/viewcontent.cgi?article=1161&context=psychology_articles)）。1.1節の主観報告と脳活動の位置付け、図2でどの関係を近似するか、因果構造への批判の条件を確認。
 2. 〔要旨〕Kleiner J. (2020), Brain states matter. A reply to the unfolding argument. [Europe PMC](https://europepmc.org/article/MED/32980665)。収載要旨を確認。
 3. 〔要旨〕Usher M. (2021), Refuting the unfolding-argument on the irrelevance of causal structure to consciousness. [Europe PMC](https://europepmc.org/article/MED/34627098)。収載要旨を確認。
-4. 〔要旨〕Herzog MH et al. (2022), First-person experience cannot rescue causal structure theories from the unfolding argument. [Europe PMC](https://europepmc.org/article/MED/35032833)。収載要旨を確認。
+4. 〔原著本文〕Herzog MH et al. (2022), First-person experience cannot rescue causal structure theories from the unfolding argument. [Europe PMC](https://europepmc.org/article/MED/35032833)（[大学公開版](https://digitalcommons.chapman.edu/cgi/viewcontent.cgi?article=1296&context=psychology_articles)）。1.1節で反証という語の説明、2.1節の体験と報告の区別、Usherへの応答で入出力の違いが観測できる場合の留保を確認。
 5. 〔原著本文〕O'Reilly-Shah VN et al. (2026), A caveat regarding the unfolding argument: implications of plasticity. [公開本文](https://europepmc.org/articles/PMC13271385) / [書誌・要旨](https://europepmc.org/article/MED/42311779)。一定の時点での入出力と外から変化を加えた後の応答を区別する議論、時間尺度に関する限界を確認。
 
 ## 留保・未確認事項（Limitations）
@@ -60,6 +62,7 @@
 ## 再評価履歴（Review History）
 
 - 2026-12-29 2020〜2022年の反論を年表に追加し、2026年の理論的な検討で同じとみなす応答と、脳への適用に残る条件を分けた。[2][3][4][5]
+- 2026-12-30 提案者側が後に区別した論理的な主張と実験的な反証を明記し、主観的な体験と外から観察できる報告を分けた。[1][4]
 
 ## 判断の変化（Evidence）
 
@@ -69,3 +72,4 @@
 - 争点: 反証の条件｜同じ入力に同じ答えを返す回路でも、学習による内部の変化や途中で加えた刺激の影響を比べれば、意識に必要な構造を絞り込めるか。[1][2][3][5]
 - 照合: 史料の照合｜脳活動を経験的な検査に使えないという前提が、最初の批判のどこに関わるかを反論と照合した。[1][2]
 - 照合: 問いの違い｜決められた入出力の対応をまねることと、学習が進む途中に加えた変化の影響まで一つの回路で再現することは違う。[1][5]
+- 照合: 史料の照合｜2019年の論文の著者のうち3人が、ロボットの例で使った「反証」の意味を後の応答で限定した。[1][4]

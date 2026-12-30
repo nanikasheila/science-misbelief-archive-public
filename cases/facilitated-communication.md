@@ -2,16 +2,16 @@
 
 - 年代: 2014年の検証、2018年の学会声明、その後の研究
 - 分野: 心理学、コミュニケーション支援
-- 検索語: FC法, 筆談支援, 無意識の誘導, 介助者
+- 検索語: FC法, ファシリテイテッドコミュニケーション, 支援付きタイピング, 筆談支援, 無意識の誘導, 介助者
 - カテゴリ: 疑似科学への接近, 技術的誤伝・概念誤解
 - 事例区分: 支援技法の検証
 - 類型: 裏付け不足
 - 比較軸: 期待と暗示
 - 比較の焦点: 本人の動作への参加と情報の発信を区別できるか
 - 関連地域: FI[1], US[3]
-- 年表: 2014 支援者の知識の影響を検討[1][2] | 2018 学会声明[3] | 2020 入力中の動きを測定[4]
+- 年表: 2014 支援者の知識の影響を検討[1][2] | 2018 学会声明[3] | 2021 入力中の動きを測った症例を公表[4] | 2022 症例を引用した支持側の論評[5]
 - 検証状態: 出典確認済み
-- 最終確認日: 2026-12-25
+- 最終確認日: 2026-12-30
 
 ## 概要（Overview）
 
@@ -27,7 +27,9 @@
 
 ## 反証と終息（Refutation）
 
-フィンランドの二校で11人の子どもを対象に、提示情報を支援者が知る条件と知らない条件を比べた研究は、どの参加者についてもFCの妥当性を確認できなかった。実験研究を選んだ系統的レビューも支援者の強い影響を報告した。[1][2]
+フィンランドの2校で、FCの使用歴が1〜3年の子ども11人に、物や絵の名前と文字などを入力する課題を出した。一部の参加者は全ての課題を行ったわけではない。[1]
+
+文字を見て入力する課題で、本人と支援者が同じ文字列を見たときは28試行中18回でその文字列が出た。別の文字列を見たときは、72試行中、本人の側の正答・部分正答は2回、支援者が見た文字列が出たのは35回だった。実験研究を選んだ系統的レビューも支援者の強い影響を報告した。[1][2]
 
 ## 社会的影響（Impact）
 
@@ -35,7 +37,9 @@
 
 ## 現在の評価（Current Assessment）
 
-後の加速度測定研究は本人による入力への寄与を論じた。身体を動かした割合だけでは、支援者の知らない内容を本人が伝えたかまでは決まらない。[4]
+2021年の症例報告は、本人と支援者の人さし指にセンサーを付けた。手を支えた条件で、加速度のピークは83％で本人の方が先だった。著者らは支援のある条件で共同の書き手になっていると解釈し、他の人でも再現するかを確かめるよう求めた。[4]
+
+2022年の論評はこの測定を本人が入力に参加する根拠として取り上げた。ただし、先に動いた指を特定するだけでは、支援者が知らない情報を本人が伝えたかは分からない。[1][4][5]
 
 ## 教訓（Lessons）
 
@@ -47,11 +51,25 @@
 
 ## 出典（Sources）
 
-1. 〔要旨〕Saloviita T et al. (2014), Authorship in facilitated communication: an analysis of 11 cases. [Europe PMC](https://europepmc.org/article/MED/24946681)。収載要旨の該当記述を確認。
+1. 〔原著本文〕Saloviita T et al. (2014), Authorship in facilitated communication: an analysis of 11 cases. [Europe PMC](https://europepmc.org/article/MED/24946681)（[大学所蔵稿](https://jyx.jyu.fi/bitstreams/dcaa73a4-311c-4190-8849-fad1e1187362/download)）。フィンランドの2校での手順、表2と本文のReadingで、同じ課題を見せた試行と異なる課題を見せた試行、部分正答の例を確認。
 2. 〔要旨〕Schlosser RW et al. (2014), Facilitated communication and authorship: a systematic review. [Europe PMC](https://europepmc.org/article/MED/25384895)。収載要旨の該当記述を確認。
 3. 〔原資料〕米国言語聴覚協会（ASHA、2018年）、[Facilitated Communication](https://www.asha.org/policy/ps2018-00352/)。公式見解の根拠、疑似科学とする評価、適用範囲を確認。
-4. 〔要旨〕Faure P et al. (2020), Evidence of Authorship on Messages in Facilitated Communication: A Case Report Using Accelerometry. [Europe PMC](https://europepmc.org/article/MED/33519537)。収載要旨の該当記述を確認。
+4. 〔原著本文〕P. Faure ほか、[Evidence of Authorship on Messages in Facilitated Communication: A Case Report Using Accelerometry](https://pmc.ncbi.nlm.nih.gov/articles/PMC7840699/)（[Europe PMC](https://europepmc.org/article/MED/33519537)）。収載年は2020年、論文の公開日は2021年1月14日。対象、図3A、支え方ごとのピークの順序と結びの解釈を確認。
+
+5. 〔総説・論評本文〕M. Heyworth ほか（2022年）、[Perspective: Presuming Autistic Communication Competence and Reframing Facilitated Communication](https://pmc.ncbi.nlm.nih.gov/articles/PMC8960292/)。FCの捉え直しを提案する論評で、Faureらの症例をどう解釈したかを確認。
 
 ## 留保・未確認事項（Limitations）
 
 対象は身体を支えて入力するFCであり、本人が独立に使う文字盤や補助機器一般ではない。個人の潜在能力も判定していない。
+
+## 再評価履歴（Review History）
+
+- 2026-12-30 入力した文字列が誰に見せたものと一致したかと、指の加速の順序を区別した。症例報告の年表は収載年から論文に明記された公開年に直した。[1][4][5]
+
+## 判断の変化（Evidence）
+
+- 当初: 支援者が手や腕を支えることで、本人が持っていた読み書きの力を発揮できるとする見方があった。[3]
+- 転機: 異なる文字列を見せると、本人に見せたものより支援者に見せたものが多く入力された。[1]
+- 現在: 本人が指を動かすことと、伝えた内容を本人が決めたことには、それぞれ別の確認が要る。[1][3][4]
+- 照合: 問いの違い｜誰が答えを知っているかを変えた課題と、人さし指の加速度を測った症例は別の点を検証している。[1][4]
+- 照合: 根拠の重なり｜2022年の論評が紹介した指の動きの研究は、同じ1例の報告である。[4][5]
