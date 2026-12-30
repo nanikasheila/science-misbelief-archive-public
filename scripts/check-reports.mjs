@@ -41,7 +41,7 @@ const sources=[
   ['archive.varsity.co.uk',/^\/[1-9]\d{2,3}\.pdf$/],
   ['pmc-oa-opendata.s3.amazonaws.com',/^\/PMC(?:9691824\.1\/bmjebm-2021-111846supp001\.pdf|13323591\.1\/JAH3-15-e049081-s002\.pdf|[1-9]\d{5,9}\.[1-9]\d?\/(?:ehp\d{4,6}\.s\d{3}\.codeanddata\.acco\.zip|Data_Sheet_[1-9]\d?\.(?:DOCX|docx)))$/],
   ['www.nature.com',/^\/articles\/(?:s\d{5}-\d{3}-\d{4,5}-[a-z0-9]|nature(?:\d+|\.20\d\d\.\d{4,6})|d41586-\d{3}-\d{5}-[a-z0-9]|news\d{6}-\d+|\d{8}|\d{6}[a-z]\d?)(?:\.pdf)?$/],
-  ['static-content.springer.com',/^\/esm\/art%3A10\.1038%2Fs(\d{5})-0(\d{2})-0([1-9]\d{3})-[a-z0-9]\/MediaObjects\/\1_20\2_\3_MOESM[1-9]\d?_ESM\.pdf$/],
+  ['static-content.springer.com',/^\/esm\/art%3A10\.1038%2F(?:s(\d{5})-0(\d{2})-0([1-9]\d{3})-[a-z0-9]\/MediaObjects\/\1_20\2_\3_MOESM[1-9]\d?_ESM\.pdf|s41586-021-04222-7\/MediaObjects\/41586_2021_4222_MOESM4_ESM\.xlsx)$/],
   ['nzmj.org.nz',/^\/media\/pages\/journal\/vol-\d+-no-\d+\/([a-z0-9-]+)\/[a-f0-9]{10}-\d{10}\/\1\.pdf$/],
   ['www.ices.on.ca',/^\/publications\/journal-articles\/[a-z0-9-]+\/$/],
   ['www.darwinproject.ac.uk',/^\/view\/letters\/DCP-LETT-\d+$/],
@@ -343,7 +343,7 @@ const sources=[
   ['www.musictherapy.org.nz',/^\/journal\/2021-2\/$/],
   ['www.noaa.gov',/^\/news-release\/noaa-and-partners-find-smaller-than-anticipated-hypoxic-zone-in-gulf-of-america$/],
   ['cdn.coastalscience.noaa.gov',/^\/page-attachments\/Forecast\/2026GulfofAmericaHypoxiaOnePager\.pdf$/],
-  ['www.iisd.org',/^\/ela\/blog\/algal-blooms-matter\/$/],
+  ['www.iisd.org',/^\/ela\/(?:blog\/algal-blooms-matter|research_projects\/atmospheric-mercury)\/$/],
   ['gulfwatchalaska.org',/^\/monitoring\/lingering-oil\/lingering-oil-weathering-and-tracking\/$/],
   ['pure.mpg.de',/^\/rest\/items\/item_2098699_8\/component\/file_2098698\/content$/],
   ['briandeer.com',/^\/(?:mmr\/lancet-(?:paper\.htm|retraction\.pdf)|solved\/lancet-retraction-2010\.pdf)$/],
@@ -655,7 +655,8 @@ async function inspect(url,request,required) {
     ...Array.from(universityPapers.keys(),host=>`https://${host}/cgi/viewcontent.cgi?`),
     'https://www.sahumanities.org/index.php/sah/article/download/'].some(prefix=>url.startsWith(prefix));
   const xls=url.startsWith('https://www.mhlw.go.jp/')&&url.endsWith('.xls');
-  const sheet=xls||(url.startsWith('https://files.ontario.ca/')&&url.endsWith('.xlsx'));
+  const supplement=url.startsWith('https://static-content.springer.com/')&&url.endsWith('.xlsx');
+  const sheet=xls||supplement||(url.startsWith('https://files.ontario.ca/')&&url.endsWith('.xlsx'));
   // Hash the supplementary download as supplied. Never unpack data or run code.
   const pmcObject=url.startsWith('https://pmc-oa-opendata.s3.amazonaws.com/');
   const zip=pmcObject&&url.endsWith('.zip');
@@ -684,7 +685,7 @@ async function inspect(url,request,required) {
   const documentTypes=['application/pdf','text/html','application/xhtml+xml','text/plain'];
   const valid=mit?['application/hal+json','application/json'].includes(mime):
     trialId||archive||opinion||caltech||figshare||doaj||nva||sky||dee?mime==='application/json':readme?mime==='text/plain':
-    xls?mime==='application/vnd.ms-excel':sheet?mime===spreadsheetType:
+    xls?mime==='application/vnd.ms-excel':sheet?mime===spreadsheetType||(supplement&&mime==='application/octet-stream'):
     zip||docx?['application/zip','application/octet-stream','binary/octet-stream'].includes(mime)||
       (docx&&mime==='application/vnd.openxmlformats-officedocument.wordprocessingml.document'):
     law?['application/xml','text/xml'].includes(mime):documentTypes.includes(mime)||
@@ -695,17 +696,20 @@ async function inspect(url,request,required) {
   }
   let length=0;
   const html=mime==='text/html'||mime==='application/xhtml+xml';
-  const limit=(mime==='application/pdf'?(largeScans.get(url)??32):sheet?32:12)*MB;
+  const limit=(supplement?1:mime==='application/pdf'?(largeScans.get(url)??32):sheet?32:12)*MB;
   const hash=createHash('sha256');
   const sample=[];
   for await(const chunk of r.body) {
-    if(ndl||trialId||html||archive||opinion||mit||caltech||figshare||doaj||nva||sky||docx||dee) sample.push(chunk);
+    if(ndl||trialId||html||archive||opinion||mit||caltech||figshare||doaj||nva||sky||docx||dee||supplement) sample.push(chunk);
     else if(length<16000) sample.push(chunk.subarray(0,16000-length));
     length+=chunk.byteLength;
     if(length>limit) return {status,state:'oversize',mime};
     hash.update(chunk);
   }
   const bytes=Buffer.concat(sample);
+  if(supplement&&(!bytes.includes('[Content_Types].xml')||!bytes.includes('xl/workbook.xml')||
+     !bytes.includes('xl/worksheets/sheet1.xml')||!bytes.includes('PK\x05\x06')))
+    return {status,state:'unexpected-content',mime};
   if(dee&&!hasDeeLeaves(bytes)) return {status,state:'unexpected-content',mime};
   // A supplementary DOCX needs Word package parts, not just a generic ZIP
   // signature. Look only for names in the archive, without extracting them.

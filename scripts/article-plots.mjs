@@ -6,6 +6,7 @@ import {skyData,skyIndex} from './sky-panel.mjs';
 import {ephemeris} from './horizons.mjs';
 import {focData,focIndex,focSeries} from './foc.mjs';
 import {touchData,touchIndex,touchSeries} from './touch.mjs';
+import {mercuryData,mercuryIndex,mercurySeries} from './mercury.mjs';
 
 export const studies=[
   {name:'clouds',anchor:'windows',label:'雲と地震の時刻',section:'clouds',
@@ -17,7 +18,9 @@ export const studies=[
   {name:'foc',anchor:'foc',label:'星の光の集まり方',section:'foc',
    field:'focSeries',series:focSeries,build:focData,index:focIndex},
   {name:'touch',anchor:'touch',label:'手の位置と正答数',section:'touch',
-   field:'touchSeries',series:touchSeries,build:touchData,index:touchIndex}
+   field:'touchSeries',series:touchSeries,build:touchData,index:touchIndex},
+  {name:'mercury',anchor:'mercury',label:'魚の水銀濃度',section:'mercury',
+   field:'mercurySeries',series:mercurySeries,build:mercuryData,index:mercuryIndex}
 ];
 
 export function plotMetadata(article){

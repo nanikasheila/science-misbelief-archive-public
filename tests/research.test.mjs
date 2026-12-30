@@ -822,6 +822,7 @@ test('field reports, journal and university copies use document paths and requir
     'https://briandeer.com/mmr/lancet-paper.htm',
     'https://www.who.int/news/item/11-12-2025-statement-gacvs-vaccines-autism',
     'https://www.fda.gov/drugs/fraudulent-products/fda-warns-about-heavy-metal-poisoning-associated-certain-unapproved-ayurvedic-drug-products',
+    'https://www.iisd.org/ela/research_projects/atmospheric-mercury/',
     'https://animaldiversity.org/accounts/Salamandra_salamandra/',
     'https://medlineplus.gov/ency/article/002404.htm',
     'https://publications.gc.ca/site/eng/9.610673/publication.html',
@@ -1633,6 +1634,19 @@ test('the Japanese 2006 food poisoning table requires an XLS MIME type and compo
   assert.equal(await run(mime,'PK\x03\x04sample'),'unexpected-content');
   assert.equal(await run(mime,bytes.subarray(0,7)),'unexpected-content');
   assert.equal(await run(mime,bytes),'retrieved');
+});
+
+test('Lake 658 source data must be the cited spreadsheet with workbook parts',async()=>{
+  const url='https://static-content.springer.com/esm/art%3A10.1038%2Fs41586-021-04222-7/MediaObjects/41586_2021_4222_MOESM4_ESM.xlsx';
+  assert.equal(reportURL(url),url);
+  for(const wrong of ['MOESM3','MOESM40']) assert.equal(reportURL(url.replace('MOESM4',wrong)),'');
+  for(const wrong of ['xlsm','zip']) assert.equal(reportURL(url.replace('xlsx',wrong)),'');
+  const run=async body=>(await monitorReports([article('lake',[url])],{
+    request:async()=>new Response(body,{headers:{'content-type':'application/octet-stream'}})})).pages[0].state;
+  const sheet='PK\x03\x04[Content_Types].xml xl/workbook.xml xl/worksheets/sheet1.xml PK\x05\x06';
+  assert.equal(await run('PK\x03\x04sample'),'unexpected-content');
+  assert.equal(await run(sheet.replace('workbook','wrong')),'unexpected-content');
+  assert.equal(await run(sheet),'retrieved');
 });
 
 test('Ontario workbook checks require the data path, a spreadsheet type and a ZIP header',async()=>{
