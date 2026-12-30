@@ -583,6 +583,8 @@ test('additional archive and research URLs follow tightly scoped path and query 
     'www.socialscienceregistry.org/trials/2197','epic.uchicago.in/publication/maharashtra-star-ratings/',
     'epic.uchicago.in/wp-content/uploads/2020/11/Information-Disclosure.pdf',
     'www.mext.go.jp/content/20250924-mxt_kyokasyo01-000045017_1.pdf',
+    'www.fda.gov/news-events/press-announcements/fda-converts-novel-alzheimers-disease-treatment-traditional-approval',
+    'www.iwanami.co.jp/news/n29826.html',
     'www.eso.org/public/news/eso2208-eht-mw/','opentextbc.ca/physicalgeology2ed/chapter/10-3-geological-renaissance-of-the-mid-20th-century/',
     'www.nasa.gov/history/a-new-discovery/','www.bpo.gr.jp/?p=11824&meta_key=2023']) {
     const url='https://'+path;
@@ -593,6 +595,7 @@ test('additional archive and research URLs follow tightly scoped path and query 
   for(const path of ['www.gutenberg.org/cache/epub/1234/pg123.txt','www.bpo.gr.jp/?p=11824&meta_key=other',
     'www.socialscienceregistry.org/trials/search','epic.uchicago.in/wp-content/uploads/2020/21/test.pdf',
     'www.mext.go.jp/content/20250924-mxt_kyokasyo01-000045017_1.html',
+    'www.fda.gov/news-events/other/article','www.iwanami.co.jp/news/catalog.html',
     'www.accessdata.fda.gov/cdrh_docs/pdf22/P210026B.pdf','publications.parliament.uk/pa/cm200910/cmselect/cmsctech/45/46.pdf',
     'www.osti.gov/servlets/purl/example','yoda.yale.edu/wp-content/uploads/2023/01/other.pdf',
     'www.povertyactionlab.org/sites/default/files/research-paper/33%2Ftest.pdf','www.osti.gov/search/123']) {

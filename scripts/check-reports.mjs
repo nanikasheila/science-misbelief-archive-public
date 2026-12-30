@@ -57,6 +57,7 @@ const sources=[
   ['www.kyoto-u.ac.jp',/^\/(?:sites\/default\/files\/embed\/[a-z_]+\d{6}\.pdf|uni_int\/kitei\/reiki_honbun\/\w+\.html)$/],
   ['www.kmu.ac.jp',/^\/research\/discipline\/organization\/\w+-att\/report\d{8}\.pdf$/],
   ['www.seigakuin-univ.ac.jp',/^\/uploads\/\d{4}\/\d{2}\/surveyresultsreport\d{6}\.pdf$/],
+  ['www.iwanami.co.jp',/^\/news\/n\d+\.html$/],
   ['ds0n.cc.yamaguchi-u.ac.jp',/^\/~ken-san\/fuseiboushi\/kisoku\.pdf$/],
   ['catalog.lib.kyushu-u.ac.jp',/^\/opac_download_md\/\d+\/p\d+\.pdf$/],
   ['nipr.repo.nii.ac.jp',/^\/(?:record\/\d+\/files\/KJ\d+\.pdf|records\/\d+)$/],
@@ -108,6 +109,7 @@ const sources=[
   ['www.endocrine.org',/^\/patient-engagement\/endocrine-library\/[a-z-]+$/],
   ['www.psychologicalscience.org',/^\/news\/releases\/[a-z0-9-]+\.html$/],
   ['www.fda.gov',new RegExp('^/(?:'+[
+    'news-events/press-announcements/[a-z0-9-]+',
     'consumers/consumer-updates/breast-cancer-screening-thermogram-no-substitute-mammogram',
     'inspections-compliance-enforcement-and-criminal-investigations/warning-letters/(?:total-thermal-imaging-inc-567742-02222019|colloidal-vitality-llcvital-silver-604885-03062020)',
     'safety/recalls-market-withdrawals-safety-alerts/mcdaniel-life-line-llc-issues-voluntary-worldwide-recall-indian-herb',
