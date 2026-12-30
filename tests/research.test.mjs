@@ -700,6 +700,7 @@ test('field reports, journal and university copies use document paths and requir
     'https://www.srf.or.jp/wordpress/wp-content/uploads/2026/06/report2025_01.pdf',
     'https://sites.pitt.edu/~jdnorton/papers/Phys_Content_Gen_Cov.pdf',
     'https://spiral.imperial.ac.uk/server/api/core/bitstreams/909f319a-d291-4d70-85b1-2312aad737dc/content',
+    'https://pure.mpg.de/rest/items/item_2098699_8/component/file_2098698/content',
     'https://www.ntsb.gov/safety/safety-recs/recletters/A-15-019-026.pdf',
     'https://www.e-rara.ch/zut/download/pdf/23964717',
     'https://devonian.stratigraphy.org/archive/SDS-Newsletter-11.pdf',
@@ -728,6 +729,7 @@ test('field reports, journal and university copies use document paths and requir
     'https://cdn.coastalscience.noaa.gov/page-attachments/Forecast/2026GulfofAmericaHypoxiaOnePager.pdf',
     'https://www.waterboards.ca.gov/board_decisions/adopted_orders/water_quality/1985/wq1985_01.pdf',
     'https://www.waterboards.ca.gov/board_decisions/adopted_orders/water_quality/1987/wq1987_03.pdf',
+    'https://biolincc.nhlbi.nih.gov/media/studies/cast/Analysis_Notes.pdf',
     'https://pure.bond.edu.au/ws/files/149049346/AM_Corrigendum_Supports_Therapeutic_Contribution_of_Acupoint_Tapping.pdf',
     'https://jyx.jyu.fi/bitstreams/dcaa73a4-311c-4190-8849-fad1e1187362/download',
     'https://pearl.plymouth.ac.uk/cgi/viewcontent.cgi?article=1169&context=gees-research',
@@ -750,6 +752,10 @@ test('field reports, journal and university copies use document paths and requir
   const plos='https://journals.plos.org/plosone/article';
   const comment='/comment?id=10.1371/annotation/9dafbd6f-91ab-4479-ae56-27e983d6e077';
   const id='?id=10.1371/journal.pone.0303032';
+  const comp=plos.replace('plosone','ploscompbiol'),compId='?id=10.1371/journal.pcbi.1007258';
+  assert.equal(reportURL(comp+compId),comp+compId);
+  for(const bad of [plos+compId,comp+id,comp+comment,comp+compId+'&type=other',comp+'/file'+compId])
+    assert.equal(reportURL(bad),'');
   for(const suffix of ['',id+'&type=printable','/file'+id,'/file'+id+'&type=supplementary',
     id.replace('pone','pmed'),'/comment'+id,comment.slice(0,-1),comment+'&redirect=external'])
     assert.equal(reportURL(plos+suffix),'');

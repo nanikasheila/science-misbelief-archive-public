@@ -558,5 +558,15 @@
     "status": "書誌確認",
     "finding": "訂正先は論文別の記録1番の撤回通知（10.1038/nature13598）。Crossrefで登録の向きと日付を確認。訂正の本文は未確認。",
     "key": "edb2c9acdc22ad5d6d31a052e58ccda686d83df4e777f91f4d84e63bee31f9f0"
+  },
+  {
+    "slug": "cast-arrhythmia",
+    "kind": "source",
+    "number": 7,
+    "identifier": "pmid:1904891",
+    "checked": "2026-12-30",
+    "status": "書誌確認",
+    "finding": "18巻3号888頁の訂正参照を確認。Crossrefで同号888〜889頁のCorrectionsを確認したが複数の文献が同頁から始まる。訂正本文と変更箇所は未確認。",
+    "key": "d2334ed57caa1cf4cadf53ad10e36a8c2ab1c5506e1230d34ac5820187947f43"
   }
 ]

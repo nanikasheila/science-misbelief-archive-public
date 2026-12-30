@@ -117,7 +117,7 @@ const sources=[
   ['en.irct.ir',/^\/trial\/86685$/],
   ['cris.nih.go.kr',/^\/cris\/search\/detailSearch\.do$/],
   ['trialsearch.who.int',/^\/Trial2\.aspx$/],
-  ['biolincc.nhlbi.nih.gov',/^\/studies\/[a-z0-9_]+\/$/],
+  ['biolincc.nhlbi.nih.gov',/^\/(?:studies\/[a-z0-9_]+\/|media\/studies\/cast\/Analysis_Notes\.pdf)$/],
   ['safetosleep.nichd.nih.gov',/^\/campaign\/history$/],
   ['www.nlm.nih.gov',/^\/exhibition\/[a-z-]+\/index\.html$/],
   ['yoda.yale.edu',/^\/(?:medtronic-systematic-reviews\/|wp-content\/uploads\/\d{4}\/\d\d\/(?:OHSU|York)-rhBMP-2-Final-Report\.pdf)$/],
@@ -267,7 +267,7 @@ const sources=[
   ['www.gla.ac.uk',/^\/news\/archiveofnews\/2024\/june\/headline_1086643_en\.html$/],
   ['bhi.co.uk',/^\/wp-content\/uploads\/(?:2020\/12\/BHI-Antikythera-Mechanism-Evidence-of-a-Lunar-Calendar|2024\/06\/07-HJJuly24-AOTM-2)\.pdf$/],
   ['papers.ssrn.com',/^\/sol3\/papers\.cfm$/],
-  ['journals.plos.org',/^\/plos(?:medicine|one)\/article(?:\/(?:file|comment))?$/],
+  ['journals.plos.org',/^\/plos(?:medicine|one|compbiol)\/article(?:\/(?:file|comment))?$/],
   ['www.huduser.gov',/^\/portal\/sites\/default\/files\/publications\/pdf\/MTOFHD_fullreport_v2\.pdf$/],
   ['www.ojp.gov',/^\/pdffiles1\/nij\/grants\/(?:304645|247180)\.pdf$/],
   ['cases.justia.com',/^\/texas\/court-of-criminal-appeals\/2018-wr-84-091-01\.pdf$/],
@@ -321,6 +321,7 @@ const sources=[
   ['cdn.coastalscience.noaa.gov',/^\/page-attachments\/Forecast\/2026GulfofAmericaHypoxiaOnePager\.pdf$/],
   ['www.iisd.org',/^\/ela\/blog\/algal-blooms-matter\/$/],
   ['gulfwatchalaska.org',/^\/monitoring\/lingering-oil\/lingering-oil-weathering-and-tracking\/$/],
+  ['pure.mpg.de',/^\/rest\/items\/item_2098699_8\/component\/file_2098698\/content$/],
   ['arxiv.org',/^\/(?:abs|html|pdf)\/(?:\d{4}\.\d{4,5}|[a-z.-]+\/\d{7})(?:v\d+)?(?:\.pdf)?\/?$/i]
 ];
 const paths=new Map(sources);
@@ -371,10 +372,12 @@ export function reportURL(raw) {
     if(!/^\?abstract_id=[1-9]\d{0,9}$/.test(u.search)) return '';
   } else if(u.hostname==='journals.plos.org') {
     if(u.pathname.endsWith('/comment')) {
+      if(u.pathname.startsWith('/ploscompbiol/')) return '';
       if(!/^\?id=10\.1371\/annotation\/[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/.test(u.search)) return '';
     } else {
-      const match=/^\?id=10\.1371\/journal\.(pmed|pone)\.\d{7}(&type=printable)?$/.exec(u.search);
-      if(!match||match[1]!==(u.pathname.startsWith('/plosone/')?'pone':'pmed')||
+      const journal={plosone:'pone',plosmedicine:'pmed',ploscompbiol:'pcbi'}[u.pathname.split('/')[1]];
+      const match=/^\?id=10\.1371\/journal\.(pmed|pone|pcbi)\.\d{7}(&type=printable)?$/.exec(u.search);
+      if(!match||match[1]!==journal||
         Boolean(match[2])!==u.pathname.endsWith('/file')) return '';
     }
   } else if(u.hostname==='darwin-online.org.uk') {
@@ -613,7 +616,7 @@ async function inspect(url,request,required) {
     ['https://www.e-rara.ch/zut/download/pdf/','https://iiif.wellcomecollection.org/pdf/','https://articles.adsabs.harvard.edu/pdf/',
     'https://www.fsc.go.jp/fsciis/','https://publikationen.bibliothek.kit.edu/',
     'https://smw.ch/index.php/smw/article/download/','https://njl-admin.nihr.ac.uk/document/download/',
-    'https://spiral.imperial.ac.uk/server/api/core/bitstreams/',
+    'https://spiral.imperial.ac.uk/server/api/core/bitstreams/','https://pure.mpg.de/rest/items/',
     'https://edepot.wur.nl/','https://open.uct.ac.za/server/api/core/bitstreams/',
     'https://he02.tci-thaijo.org/index.php/sirirajmedj/article/download/',
     'https://jyx.jyu.fi/bitstreams/','https://www.aeaweb.org/conference/2010/retrieve.php?',
