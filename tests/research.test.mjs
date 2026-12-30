@@ -890,6 +890,42 @@ test('CaltechAUTHORS checks the cited public PDF record and never requests tempo
     assert.equal((await run(change)).pages[0].state,'unexpected-content');
 });
 
+test('the cruise data and expedition report share a listing with the exact file, checksum and link',async()=>{
+  const csv='https://datadocs.bco-dmo.org/dataset/831202/file/YVVZwrVhg5QMzw/Pb.csv';
+  const pdf='https://datadocs.bco-dmo.org/docs/302/geotraces/KH-09-5/data_docs/hakuhomaru_kh-09-5.pdf';
+  const target='https://www.bco-dmo.org/dataset/831202/description';
+  const listing='<strong>Pb.csv</strong><span>MD5:'+'a'.repeat(32)+'</span><a href="'+pdf+'">Report</a>';
+  for(const url of [csv,pdf]){
+    assert.equal(reportURL(url),target);
+    assert.equal(reportURL(url+'?download=1'),'');
+  }
+  const run=body=>monitorReports([article('water',[csv,pdf])],{pause:echo,request:async url=>{
+    assert.equal(url,target);
+    return new Response(body,{headers:{'content-type':'text/html'}});
+  }});
+  const found=await run(listing);
+  assert.equal(found.counts.retrieved,1);
+  for(const bad of ['Pb.csv','MD5:',pdf]) assert.equal((await run(listing.replace(bad,''))).pages[0].state,'unexpected-content');
+});
+test('the GI04 manuscript must occur exactly once in the cited MIT bundle',async()=>{
+  const id='88b0383f-44b7-44e8-a36b-22ada3cfd703';
+  const url='https://dspace.mit.edu/server/api/core/bitstreams/'+id+'/content';
+  const target='https://dspace.mit.edu/server/api/core/bundles/7bb540d3-2ceb-4b8d-87ac-9387ea30eef3/bitstreams';
+  assert.equal(reportURL(url+'#page=42'),target);
+  assert.equal(reportURL(target),'');
+  const record={id,type:'bitstream',name:'Impact.pdf',bundleName:'ORIGINAL',sizeBytes:900,
+    checkSum:{checkSumAlgorithm:'MD5',value:'d'.repeat(32)}};
+  const run=(bitstreams,href=target)=>monitorReports([article('water',[url])],{pause:echo,
+    request:async ref=>{
+      assert.equal(ref,target);
+      return Response.json({_links:{self:{href}},_embedded:{bitstreams}});
+    }});
+  assert.equal((await run([record])).counts.retrieved,1);
+  for(const rows of [[],[record,record],[{...record,id:'none'}],[{...record,bundleName:'LICENSE'}]])
+    assert.equal((await run(rows)).pages[0].state,'unexpected-content');
+  assert.equal((await run([record],url)).pages[0].state,'unexpected-content');
+});
+
 test('MIT download references monitor the stable PDF record without following storage links',async()=>{
   const id='1a054e38-29b9-49f6-91ed-1283807d4df3';
   const url='https://dspace.mit.edu/server/api/core/bitstreams/'+id;

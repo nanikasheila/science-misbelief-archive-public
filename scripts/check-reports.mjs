@@ -327,6 +327,12 @@ const figshareItems=new Map([
   ['4759240',['3053572']],['13184939',['7166573','xlsx']],['386019',['136146','xls']]
 ]);
 const figshareRoot='https://api.figshare.com/v2/articles/';
+// Neither of the two Hakuho Maru files has a permanent storage URL.
+const cruiseReport='https://datadocs.bco-dmo.org/docs/302/geotraces/KH-09-5/data_docs/hakuhomaru_kh-09-5.pdf';
+const cruiseCSV='https://datadocs.bco-dmo.org/dataset/831202/file/YVVZwrVhg5QMzw/Pb.csv';
+const cruiseRecord='https://www.bco-dmo.org/dataset/831202/description';
+const mitFile='88b0383f-44b7-44e8-a36b-22ada3cfd703';
+const mitBundle='https://dspace.mit.edu/server/api/core/bundles/7bb540d3-2ceb-4b8d-87ac-9387ea30eef3/bitstreams';
 if(paths.size!==sources.length) throw new Error('出典点検のホストが重複しています。同じホストのパスは一つにまとめてください');
 function registryField(url) {
   if(url.startsWith('https://trialsearch.who.int/'))
@@ -339,6 +345,7 @@ function registryField(url) {
 }
 export function reportURL(raw) {
   if (skyByURL.has(raw)) return raw;
+  if(raw===cruiseReport||raw===cruiseCSV) return cruiseRecord;
   let u;
   try { u=new URL(raw); } catch { return ''; }
   if (u.protocol!=='https:'||u.port||u.username||u.password||!paths.get(u.hostname)?.test(u.pathname)) return '';
@@ -390,6 +397,7 @@ export function reportURL(raw) {
   if(u.hostname==='hdl.handle.net') return nvaRoot+encodeURIComponent(u.pathname.slice(1));
   if(u.hostname==='huggingface.co') u.pathname=u.pathname.replace('/blob/','/raw/');
   if(u.hostname==='dspace.mit.edu') u.pathname=u.pathname.replace(/\/content$/,'');
+  if(u.hostname==='dspace.mit.edu'&&u.pathname==='/server/api/core/bitstreams/'+mitFile) return mitBundle;
   if(u.hostname==='authors.library.caltech.edu'&&u.pathname.includes('/files/')) u.pathname='/api'+u.pathname;
   if(u.hostname==='ndownloader.figshare.com') {
     const id=u.pathname.split('/').at(-1);
@@ -518,6 +526,14 @@ function opinionMatches(bytes,url) {
 function mitListing(bytes,id) {
   let file;
   try {file=JSON.parse(bytes.toString('utf8'));} catch {return null;}
+  if(id==='bitstreams'){
+    const entries=file?._embedded?.bitstreams;
+    if(file?._links?.self?.href!==mitBundle||!Array.isArray(entries)) return null;
+    const matches=entries.filter(item=>item?.id===mitFile);
+    if(matches.length!==1) return null;
+    id=mitFile;
+    file=matches[0];
+  }
   if(file?.id!==id||file.type!=='bitstream'||file.bundleName!=='ORIGINAL'||
     typeof file.name!=='string'||!/^.+\.pdf$/i.test(file.name)||
     !Number.isSafeInteger(file.sizeBytes)||file.sizeBytes<1) return null;
@@ -603,7 +619,7 @@ async function inspect(url,request,required) {
   // Hash the supplementary download as supplied. Never unpack data or run code.
   const zip=url.startsWith('https://pmc-oa-opendata.s3.amazonaws.com/')&&url.endsWith('.zip');
   const archive=url.startsWith(archiveRoot);
-  const mit=url.startsWith('https://dspace.mit.edu/server/api/core/bitstreams/');
+  const mit=url===mitBundle||url.startsWith('https://dspace.mit.edu/server/api/core/bitstreams/');
   const caltech=url.startsWith('https://authors.library.caltech.edu/api/records/');
   const figshare=url.startsWith(figshareRoot);
   const doaj=url.startsWith('https://doaj.org/api/articles/');
@@ -645,6 +661,9 @@ async function inspect(url,request,required) {
     hash.update(chunk);
   }
   const bytes=Buffer.concat(sample);
+  if(url===cruiseRecord&&(!html||!bytes.includes('href="'+cruiseReport+'"')||
+    !/Pb\.csv[\s\S]{0,500}MD5:[a-f0-9]{32}/i.test(bytes.toString('utf8'))))
+    return {status,state:'unexpected-content',mime};
   if(sky) {
     try {
       const table=extractTable(sky,JSON.parse(bytes.toString('utf8')));
