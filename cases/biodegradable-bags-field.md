@@ -1,6 +1,6 @@
 # 「生分解性」の袋は海でも土でも早く消えるか
 
-- 年代: 2019年公表の3年間の比較
+- 年代: 2015〜2018年の比較、2019年の報告と2022年の用語整理
 - 分野: 高分子材料、海洋環境
 - 検索語: 生分解性プラスチック, 酸化型生分解, レジ袋, コンポスト, 海洋ごみ
 - カテゴリ: 長期残留物質に対する誤評価, 技術的誤伝・概念誤解
@@ -9,9 +9,9 @@
 - 比較軸: 一般化の範囲
 - 比較の焦点: 分解するという表示の試験条件は実際に置かれる環境と合うか
 - 関連地域: GB[2]
-- 年表: 2019 屋外での比較結果を報告[1]
+- 年表: 2015 屋外試験を開始[1] | 2018 3年後の袋の状態を確認[1] | 2019 比較結果を公表[1][2] | 2022 欧州委員会が表示に関する方針を採択[3]
 - 検証状態: 出典確認済み
-- 最終確認日: 2026-12-25
+- 最終確認日: 2026-12-30
 
 ## 概要（Overview）
 
@@ -27,15 +27,17 @@
 
 ## 反証と終息（Refutation）
 
-海中では堆肥化可能とされた袋が3か月以内に試験装置から消えた。同じ種類が土中では27か月後も残った。生分解性や酸化型生分解性の袋などには、海や土に3年置いても荷物を運べるものがあった。[1][2]
+プリマスの研究では袋を切った試験片を9、18、27か月後に調べ、同時に袋を丸ごと網に入れて約3年間観察した。堆肥化可能とされた製品は海中では3か月以内に網から消えたと著者らは報告した。最初の定期回収は9か月後で、消えた袋がどんな物質や破片になったかまでは確認できていない。[1]
+
+同種の袋を土に埋めると27か月後も残り、荷物を入れると破れた。一方、生分解性1種、酸化型生分解性2種、従来品1種は、海中や土中に3年置いた後も2.25キログラムの買い物を入れて破れなかった。著者らはこの確認を、使えるかを見る定性的な試験と位置付けた。[1][2]
 
 ## 社会的影響（Impact）
 
-一方、屋外で空気にさらした材料は全種類が9か月で断片化した。研究者は海洋ごみの削減という目的から表示への期待を問い直した。[1][2]
+屋外で空気にさらした材料は全種類が9か月で断片化し、破片の多くは5ミリメートル未満だった。研究者は、海洋ごみを減らすという目的から、製品の表示にどこまで期待できるかを問い直した。[1][2]
 
 ## 現在の評価（Current Assessment）
 
-この比較で全ての自然環境で一様に大きく劣化するといえる袋はなかった。[1]
+この比較で、全ての環境で一様に大きく劣化するといえる袋はなかった。欧州委員会も、バイオ由来は原料を指し、生分解には条件があり、堆肥化には通常、回収して工業用施設に運ぶ必要があると区別している。2022年の政策文書自体は法的な義務を課すものではない。[1][3]
 
 ## 教訓（Lessons）
 
@@ -47,9 +49,23 @@
 
 ## 出典（Sources）
 
-1. 〔要旨〕Napper IE, Thompson RC. (2019), Environmental Deterioration of Biodegradable, Oxo-biodegradable, Compostable, and Conventional Plastic Carrier Bags in the Sea, Soil, and Open-Air Over a 3-Year Period. [Europe PMC](https://europepmc.org/article/MED/31030509)。収載要旨を確認。
+1. 〔原著本文〕Napper IE, Thompson RC. (2019), Environmental Deterioration of Biodegradable, Oxo-biodegradable, Compostable, and Conventional Plastic Carrier Bags in the Sea, Soil, and Open-Air Over a 3-Year Period. [Europe PMC](https://europepmc.org/article/MED/31030509)（[大学所蔵稿](https://pearl.plymouth.ac.uk/cgi/viewcontent.cgi?article=2209&context=bms-research)）。大学所蔵稿の方法の設置日と回収予定、図1、結果の荷物の重さ、考察の海中での消失と分解生成物に関する留保を確認。
 2. 〔二次資料〕プリマス大学（2019年）、[Biodegradable bags can hold a full load of shopping three years after being discarded in the environment](https://www.plymouth.ac.uk/news/biodegradable-bags-can-hold-a-full-load-of-shopping-three-years-after-being-discarded-in-the-environment)。対象製品、調べた変化と研究者の解釈を確認。
+
+3. 〔機関解説〕欧州委員会、[Bio-based, biodegradable and compostable plastics](https://environment.ec.europa.eu/topics/plastics/bio-based-biodegradable-and-compostable-plastics_en)。What are these plastics? の原料と分解条件の区別、政策枠組みの採択日と法的性質を確認。
 
 ## 留保・未確認事項（Limitations）
 
 装置から消えたことを完全な生分解とは読み替えない。試験対象外の材料や工業用堆肥化施設の性能も判定していない。
+
+## 再評価履歴（Review History）
+
+- 2026-12-30 試験片の回収と袋全体の観察を分け、破片の大きさと荷物を入れた試験の条件を追記した。欧州委員会の用語の区別も照合した。[1][3]
+
+## 判断の変化（Evidence）
+
+- 当初: 通常の袋より劣化の早い製品がごみを減らすと期待された。[1]
+- 転機: 海中から消えた製品も土中に残り、別の製品は3年後にも荷物を運べた。[1]
+- 現在: 原料、劣化する環境、断片化の程度、何に分解されたかは別々に確かめる必要がある。[1][3]
+- 照合: 根拠の重なり｜大学の発表は同じ研究室の3年間の試験を紹介したものだ。[1][2]
+- 照合: 問いの違い｜特定製品を屋外に置いた結果と、用語がどの処理条件を指すかを区別する。[1][3]

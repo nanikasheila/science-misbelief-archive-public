@@ -5,6 +5,7 @@ import {createHash} from 'node:crypto';
 import {setTimeout as delay} from 'node:timers/promises';
 
 const universityPapers=new Map([
+  ['pearl.plymouth.ac.uk',/^\?article=\d+&context=(?:bms|gees)-research$/],
   ['scholarworks.boisestate.edu',/^\?article=\d+&context=chem_facpubs$/],
   ['digitalcommons.chapman.edu',/^\?article=\d+&context=psychology_articles$/],
   ['scholarship.claremont.edu',/^\?article=\d+&context=pitzer_fac_pub$/]
@@ -153,7 +154,7 @@ const sources=[
   ['www.imf.org',/^\/(?:en\/Publications\/WP\/Issues\/\d{4}\/\d\d\/\d\d\/[a-zA-Z0-9-]+|-\/media\/websites\/imf\/imported-full-text-pdf\/external\/pubs\/ft\/wp\/20(\d\d)\/_wp\1\d{1,3}\.pdf)$/],
   ['www.sec.gov',/^\/(?:files\/litigation\/admin\/\d{4}\/ia-\d+\.pdf|newsroom\/press-releases\/\d{4}-\d+)$/],
   ['www.unscear.org',/^\/unscear\/en\/areas-of-work\/[a-z-]+\.html$/],
-  ['www.hse.gov.uk',/^\/comah\/sragtech\/case\w+\.htm$/],
+  ['www.hse.gov.uk',/^\/(?:comah\/sragtech\/case\w+\.htm|statistics\/assets\/docs\/mesothelioma\.pdf)$/],
   ['weather.metoffice.gov.uk',/^\/learn-about\/weather\/case-studies\/[a-z-]+$/],
   ['www.aafp.org',/^\/afp\/2018\/1015\/p525$/],
   ['www.aor.org.uk',/^\/home\/about-us\/what-is-reflexology\/$/],
@@ -250,7 +251,11 @@ const sources=[
   ['treaties.un.org',/^\/doc\/Publication\/UNTS\/Volume%20(?:1302\/volume-1302-I-21623|1480\/volume-1480-I-25247)-English\.pdf$/],
   ['www.nies.go.jp',/^\/gio\/archive\/nir\/(?:jqjm1000001v3c7t-att\/NIR-JPN-2023|qu9bd60000050ys2-att\/NID-JPN-2026)-v3\.0_J_gioweb\.pdf$/],
   ['semspub.epa.gov',/^\/work\/02\/704674\.pdf$/],
-  ['api.parliament.uk',/^\/historic-hansard\/(?:written-answers\/1953\/jan\/21\/hospitals-deaths-and-admissions|commons\/1955\/feb\/04\/clean-air-bill)$/],
+  ['api.parliament.uk',/^\/historic-hansard\/(?:written-answers\/1953\/jan\/21\/hospitals-deaths-and-admissions|commons\/(?:1934\/nov\/15\/industrial-diseases-asbestosis|1955\/feb\/04\/clean-air-bill|1967\/jul\/10\/asbestos-regulations))$/],
+  ['www.dfo-mpo.gc.ca',/^\/fisheries-peches\/decisions\/fm-(?:2024-gp\/atl-30|2025-gp\/atl-20|2026-gp\/atl-32)-eng\.html$/],
+  ['publications.gc.ca',/^\/site\/eng\/9\.(?:942219|963381)\/publication\.html$/],
+  ['pure.iiasa.ac.at',/^\/id\/eprint\/7368\/1\/IR-04-082\.pdf$/],
+  ['repository.library.noaa.gov',/^\/view\/noaa\/62878\/noaa_62878_DS1\.pdf$/],
   ['arxiv.org',/^\/(?:abs|html|pdf)\/(?:\d{4}\.\d{4,5}|[a-z.-]+\/\d{7})(?:v\d+)?(?:\.pdf)?\/?$/i]
 ];
 const paths=new Map(sources);

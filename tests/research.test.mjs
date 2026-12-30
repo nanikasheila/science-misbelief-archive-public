@@ -533,12 +533,17 @@ test('field reports, journal and university copies use document paths and requir
     'https://semspub.epa.gov/work/02/704674.pdf',
     'https://treaties.un.org/doc/Publication/UNTS/Volume%201302/volume-1302-I-21623-English.pdf',
     'https://treaties.un.org/doc/Publication/UNTS/Volume%201480/volume-1480-I-25247-English.pdf',
+    'https://www.hse.gov.uk/statistics/assets/docs/mesothelioma.pdf',
+    'https://pure.iiasa.ac.at/id/eprint/7368/1/IR-04-082.pdf',
+    'https://repository.library.noaa.gov/view/noaa/62878/noaa_62878_DS1.pdf',
     'https://pure.bond.edu.au/ws/files/149049346/AM_Corrigendum_Supports_Therapeutic_Contribution_of_Acupoint_Tapping.pdf',
     'https://jyx.jyu.fi/bitstreams/dcaa73a4-311c-4190-8849-fad1e1187362/download',
+    'https://pearl.plymouth.ac.uk/cgi/viewcontent.cgi?article=1169&context=gees-research',
+    'https://pearl.plymouth.ac.uk/cgi/viewcontent.cgi?article=2209&context=bms-research',
     'https://digitalcommons.chapman.edu/cgi/viewcontent.cgi?article=1161&context=psychology_articles',
     'https://scholarship.claremont.edu/cgi/viewcontent.cgi?article=1213&context=pitzer_fac_pub',
     'https://scholarworks.boisestate.edu/cgi/viewcontent.cgi?article=1098&context=chem_facpubs'];
-  for(const paper of docs.slice(-3)){
+  for(const paper of docs.slice(-5)){
     for(const url of [paper.split('?')[0],paper.replace(/article=\d+/,'article=new'),paper+'&next=1',
       paper.replace(/context=.*/,'context=other')]) assert.equal(reportURL(url),'');
   }
@@ -548,6 +553,13 @@ test('field reports, journal and university copies use document paths and requir
   for(const url of [europe,europe+'?pdf=render&ref=a',europe+'?pdf=1',europe+'?pdf=render&pdf=render'])
     assert.equal(reportURL(url),'');
   for(const url of [...docs,index,'https://www.env.go.jp/kijun/oto2.html',
+    'https://publications.gc.ca/site/eng/9.942219/publication.html',
+    'https://publications.gc.ca/site/eng/9.963381/publication.html',
+    'https://www.dfo-mpo.gc.ca/fisheries-peches/decisions/fm-2024-gp/atl-30-eng.html',
+    'https://www.dfo-mpo.gc.ca/fisheries-peches/decisions/fm-2025-gp/atl-20-eng.html',
+    'https://www.dfo-mpo.gc.ca/fisheries-peches/decisions/fm-2026-gp/atl-32-eng.html',
+    'https://api.parliament.uk/historic-hansard/commons/1934/nov/15/industrial-diseases-asbestosis',
+    'https://api.parliament.uk/historic-hansard/commons/1967/jul/10/asbestos-regulations',
     'https://api.parliament.uk/historic-hansard/written-answers/1953/jan/21/hospitals-deaths-and-admissions',
     'https://api.parliament.uk/historic-hansard/commons/1955/feb/04/clean-air-bill']){
     assert.equal(reportURL(url+'#page=3'),url);
