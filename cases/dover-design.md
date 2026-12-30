@@ -49,8 +49,8 @@
 
 ## 出典（Sources）
 
-1. 〔原資料〕米国ペンシルベニア中部地区連邦地裁（2005年12月20日）、[Kitzmiller v. Dover Area School District](https://www.talkorigins.org/faqs/dover/kitzmiller_v_dover_decision.html)。TalkOrigins転載の判決文、学区の決議と声明を確認。
-2. 〔原資料〕同判決、[米国政府出版局公開の判決原本PDF](https://www.govinfo.gov/content/pkg/USCOURTS-pamd-4_04-cv-02688/pdf/USCOURTS-pamd-4_04-cv-02688-12.pdf)（事件4:04-cv-02688、文書342）。科学的検証、競合する説明についての議論と82頁の尋問記録への参照、138〜139頁の命令を照合。[同じ判決の転載](https://www.talkorigins.org/faqs/dover/kitzmiller_v_dover_decision2.html)。
+1. 〔原資料〕米国ペンシルベニア中部地区連邦地裁（2005年12月20日）、[Kitzmiller v. Dover Area School District](https://talkorigins.org/faqs/dover/kitzmiller_v_dover_decision.html)。TalkOrigins転載の判決文、学区の決議と声明を確認。
+2. 〔原資料〕同判決、[米国政府出版局公開の判決原本PDF](https://www.govinfo.gov/content/pkg/USCOURTS-pamd-4_04-cv-02688/pdf/USCOURTS-pamd-4_04-cv-02688-12.pdf)（事件4:04-cv-02688、文書342）。科学的検証、競合する説明についての議論と82頁の尋問記録への参照、138〜139頁の命令を照合。[同じ判決の転載](https://talkorigins.org/faqs/dover/kitzmiller_v_dover_decision2.html)。
 
 3. 〔原資料〕[第12日午後の尋問記録](https://ncse.ngo/files/pub/legal/kitzmiller/trial_transcripts/2005_1019_day12_pm.pdf)（2005年10月19日）。NCSE掲載の裁判記録、49〜50頁。Michael Beheの推論の強さと数値化に関する応答を確認。
 4. 〔原資料〕[第21日午前の尋問記録](https://ncse.ngo/files/pub/legal/kitzmiller/trial_transcripts/2005_1104_day21_am.pdf)（2005年11月4日）。NCSE掲載の裁判記録、59頁。Scott Minnichが設計の量を示す客観的な尺度について答えた箇所を確認。

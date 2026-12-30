@@ -2,16 +2,16 @@
 
 - 年代: 1978年の産業事故調査から2026年の総説まで
 - 分野: 時間生物学、事故統計
-- 検索語: バイオリズム, 要注意日, 危険日, 誕生日占い, 体内時計
+- 検索語: バイオリズム, 要注意日, 危険日, 誕生日占い, 体内時計, 生年月日, バイオリズム占い, 事故予測, 23日周期, 28日周期, 33日周期, biorhythm, critical days
 - カテゴリ: 疑似科学への接近, 技術的誤伝・概念誤解
 - 事例区分: 周期説の予測検証
 - 類型: 裏付け不足
 - 比較軸: 検証可能な予測
 - 比較の焦点: 生年月日から割り出した日付に事故や病気が集中するか
-- 年表: 1978 産業事故で検証[1] | 2011 心筋梗塞の入院日で検証[2] | 2018 バス運転者の行動を比較した論文を掲載[4] | 2023 端末の操作記録から多様な周期を抽出[5] | 2026 バイオリズム説を回顧[3]
+- 年表: 1978 産業事故400件で検証[1] | 1998 公刊・未公刊の134研究を総覧[6] | 2011 心筋梗塞の入院日で検証[2] | 2018 バス運転者の行動を比較した論文を掲載[4] | 2023 端末の操作記録から多様な周期を抽出[5] | 2026 バイオリズム説を回顧[3]
 - 関連地域: IR[4]
 - 検証状態: 出典確認済み
-- 最終確認日: 2026-12-29
+- 最終確認日: 2026-12-30
 
 ## 概要（Overview）
 
@@ -27,9 +27,13 @@
 
 ## 反証と終息（Refutation）
 
-1978年の報告は二つの産業で事故のあった人を調べた。個人の危険日と事故が重なる数は偶然からの予想と有意に違わず、周期の上り下りでも差は見つからなかった。[1]
+1978年の報告は二つの産業で起きた鉱山事故計400件を調べた。個人の危険日と事故が重なる数は偶然からの予想と有意に違わず、周期の上り下りでも差は見つからなかった。[1]
 
-一方、イランのシーラーズでバス運転者224人を調べた研究では、計算上の危険日が一つ以上ある群とない群で、観察項目のうち危険とされた行動の平均割合に差が出た（58.72％と52.03％）。朝の勤務中に30分間ずつ行動を観察した結果で、同じ人の事故がいつ起きるかを追跡した結果とは違う。[4]
+1998年にハインズは、公刊・未公刊の研究134件をまとめた。固定周期説を何らかの形で支持した研究が35件、支持しなかった研究が99件あった。ハインズは、支持する結果を方法や統計上の問題で説明できると判断した。[6]
+
+一方、イランのシーラーズでバス運転者224人を調べた研究では、計算上の危険日が一つ以上ある群とない群で、観察項目のうち危険とされた行動の平均割合に差が出た（58.72％と52.03％）。朝の勤務中に30分間ずつ行動を観察した結果で、同じ人の事故がいつ起きるかを追った研究ではない。[4]
+
+この論文には数字が合わない箇所もある。本文の記述に従い、危険日ありを64人、残る160人をなしとして、表3の平均を人数で重み付けすると全体は約53.94％になる。本文の54.08％とは合わない。危険日の有無による比較の p 値も表3では0.001、表5では0.0001と異なる。[4]
 
 ## 社会的影響（Impact）
 
@@ -48,19 +52,31 @@
 ## 関連事件（Related Cases）
 
 - [13日の金曜日](friday-thirteenth.md) — 特定の日を先に指定し、その日に偶然どれだけの事象が集まるかを見積もる。
+- [星座と膝の手術](zodiac-knee-outcomes.md) — 誕生日で群を分ける方法と、同じ人の日を周期で分ける方法を比べる。
 
 ## 出典（Sources）
 
-1. 〔要旨〕Persinger MA et al. (1978), No evidence for relationship between biorhythms and industrial accidents. [Europe PMC](https://europepmc.org/article/MED/662540)。収載要旨を確認。
+1. 〔要旨〕Persinger MA et al. (1978), No evidence for relationship between biorhythms and industrial accidents. [Europe PMC](https://europepmc.org/article/MED/662540)。要旨で鉱山事故の件数と、危険日、上昇期と下降期の検討結果を確認。
 2. 〔要旨〕Joncas SX et al. (2011), Biorhythm theory does not predict admission for acute myocardial infarction. [Europe PMC](https://europepmc.org/article/MED/21299417)。収載要旨を確認。
 3. 〔要旨〕Touitou Y et al. (2026), The biorhythm concept revisited: A narrative critical review and epistemological analysis of a persisting but scientifically invalid term in chronobiology. [Europe PMC](https://europepmc.org/article/MED/41902722)。収載要旨を確認。
-4. 〔原著本文〕Kamari Ghanavati F et al. (2018), The effect of biological rhythms and personality traits on the incidence of unsafe behaviors among bus drivers in Shiraz, Iran. [公開本文](https://pmc.ncbi.nlm.nih.gov/articles/PMC5801607/) / [書誌・要旨](https://europepmc.org/article/MED/29103063)。運転者の分類と観察時間、表3、表5、表7で検討した指標を確認。
+4. 〔原著本文〕Kamari Ghanavati F et al. (2018), The effect of biological rhythms and personality traits on the incidence of unsafe behaviors among bus drivers in Shiraz, Iran. [公開本文](https://pmc.ncbi.nlm.nih.gov/articles/PMC5801607/) / [書誌・要旨](https://europepmc.org/article/MED/29103063)。運転者の分類と観察時間、表3、表5、表7で検討した指標を確認。本文の全体平均、表3の2群の平均、表3と表5の比較結果を照合。
 5. 〔原著本文〕Ceolini E, Ghosh A. (2023), Common multi-day rhythms in smartphone behavior. [公開本文](https://pmc.ncbi.nlm.nih.gov/articles/PMC10036334/) / [書誌・要旨](https://europepmc.org/article/MED/36959382)。スマートフォンの操作記録の規模、図3の周期の分布を確認。
+
+6. 〔要旨〕T. M. Hines（1998年）、[Comprehensive review of biorhythm theory](https://europepmc.org/article/MED/9775660)（[DOI](https://doi.org/10.2466/pr0.1998.83.1.19)）。要旨で周期の定義、公刊・未公刊の研究の内訳、著者の結論を確認。
 
 ## 留保・未確認事項（Limitations）
 
-事故、入院、運転中の行動はそれぞれ異なる指標だ。特定の勤務日に観察された群間差から、事故の予測精度は求められない。[1][2][4] 総説は系統的レビューではない。[3]
+事故、入院、運転中の行動はそれぞれ異なる指標だ。特定の勤務日に観察された群間差から、事故の予測精度は求められない。[1][2][4] 運転者の集計でどの数字が正しいかは公表された表だけでは決められない。[4] 2026年の総説は系統的レビューではない。[3] 1998年の総説は要旨までで、個々の研究への批判は未照合。[6]
 
 ## 再評価履歴（Review History）
 
 - 2026-12-29 危険日と運転行動の関連を報告した研究も確認し、実際の事故日を調べた比較と操作記録からの周期の推定を区別した。[1][4][5]
+- 2026-12-30 134研究の総説と鉱山事故の要旨を照合した。運転者の人数と2群の平均を使って全体平均を検算し、集計上の留保を追記した。[1][4][6]
+
+## 判断の変化（Evidence）
+
+- 当初: 誕生日に始まる固定周期から、その人が事故を起こしやすい日をあらかじめ割り出せるとされた。[1][6]
+- 転機: 事故日と危険日が重なる頻度を偶然の予想と比べた研究では差が見つからず、134研究をまとめた総説は支持例の方法にも問題を指摘した。[1][6]
+- 現在: 特定の勤務日の行動に群間差があったとしても、誕生日から将来の事故を予測できるかは別に検証が必要だ。実際に観察される生体リズムとも区別する。[3][4][5]
+- 照合: 問いの違い｜鉱山で事故が起きた日と、バスの運転者を観察して危険な行動を数えた日では、調べた結果が違う。[1][4]
+- 照合: 問いの違い｜誕生日で周期を固定して入院日を調べるのと、操作の記録から周期そのものを探すのとでは、出発点が異なる。[2][5]
