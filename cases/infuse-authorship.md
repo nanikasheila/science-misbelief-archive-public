@@ -2,7 +2,7 @@
 
 - 年代: 2011年の米上院調査開始、2013年の報告と研究統合
 - 分野: 整形外科、医療機器、研究公正
-- 検索語: インフューズ, INFUSE, メドトロニック, rhBMP-2, 骨形成タンパク質, 脊椎固定術, 腸骨移植, YODA
+- 検索語: インフューズ, INFUSE, メドトロニック, rhBMP-2, 骨形成タンパク質, 脊椎固定術, 腸骨移植, YODA, 有害事象の未報告, 代筆, ゴーストライティング, 腰痛, ICBG, ODI
 - カテゴリ: 社会的・政治的圧力, 危険認識・安全管理の不備
 - 事例区分: 有害事象の報告と研究費提供者の関与を検討した事例
 - 類型: 範囲・解釈の修正
@@ -11,7 +11,7 @@
 - 関連地域: US[1]
 - 年表: 2011 米上院委員会が企業に資料を請求[1][4] | 2013 患者データを用いた再評価の公表[2][3][6][7]
 - 検証状態: 出典確認済み
-- 最終確認日: 2026-12-29
+- 最終確認日: 2026-12-30
 
 ## 概要（Overview）
 
@@ -23,11 +23,15 @@
 
 ## 誤認の原因構造（Cause Analysis）
 
-研究者が気付いた出来事、製品に関連すると判断した出来事、論文に載った出来事にはそれぞれ差があり得る。
+術後の痛みなどを記録することと、その原因を製品に帰すことは別の判断だ。論文が製品に関連すると判断した出来事だけを載せれば、患者の記録との間に差が生じる。[1][7]
 
 ## 反証と終息（Refutation）
 
 委員会スタッフは企業が医師名義の論文の起草や編集に深く関与し、関連の可能性がある有害事象の全リストを公表しないよう社員が勧めたと報告した。[1]
+
+どの程度の差があったか。ヨーク大学は、企業が提供した無作為化試験の参加者別データと、公表文献から拾える有害事象を比べた。表20の全試験のうち無作為化試験の行で、骨形成材料を使った群は記録1,517件に対し文献288件、自分の骨を使った群では1,367件に対し245件。合計では2,884件に対し533件で、約18.5%に相当する。[7]
+
+この集計は製品に原因があるとされたものに限らず、両群に起きた出来事を広く含む。同じ出来事が複数の文献に載れば、文献側で二重に数えた可能性もある。人数や発生率を比べた値でも、一致した記録の正確な割合でもない。[7]
 
 効果の伝え方にも問題があった。オレゴン健康科学大学の再検討によると、腰椎のある試験の論文は、骨がつながった割合を製品群94.5％、自分の骨を移植した群88.7％と繰り返し示した。その差が統計的に有意でなかったことは要旨と結果欄に記していなかった。[6]
 
@@ -37,7 +41,9 @@
 
 ## 現在の評価（Current Assessment）
 
-別の研究統合も、腰椎では主な成績に大きな違いがなく、手術部位によっては害に注意が必要とした。先行報告での選択的な記載を問題にした。[3]
+別の研究統合も、腰椎では主な成績に大きな違いがなく、手術部位によっては害に注意が必要とした。先行報告での選択的な記載を問題にした。[3][6]
+
+症状については、ヨーク大学の表3で、企業提供の11試験のうち24か月後のODIが欠けている割合は材料を使った群9.5%、自分の骨の群13.5%だった。著者らは理由までは分からなかったと記している。公表の段階で省略した出来事とは区別する。[7]
 
 ## 教訓（Lessons）
 
@@ -49,13 +55,13 @@
 
 ## 出典（Sources）
 
-1. 〔要旨〕United States Senate Finance Committee. (2013), Staff report on Medtronic's influence on INFUSE clinical studies. [Europe PMC](https://europepmc.org/article/MED/23684264)。収載要旨を確認。
-2. 〔要旨〕Simmonds MC et al. (2013), Safety and effectiveness of recombinant human bone morphogenetic protein-2 for spinal fusion: a meta-analysis of individual-participant data. [Europe PMC](https://europepmc.org/article/MED/23778905)。収載要旨を確認。
-3. 〔要旨〕Fu R et al. (2013), Effectiveness and harms of recombinant human bone morphogenetic protein-2 in spine fusion: a systematic review and meta-analysis. [Europe PMC](https://europepmc.org/article/MED/23778906)。収載要旨を確認。
+1. 〔要旨〕United States Senate Finance Committee. (2013), Staff report on Medtronic's influence on INFUSE clinical studies. [Europe PMC](https://europepmc.org/article/MED/23684264)（[DOI](https://doi.org/10.1179/2049396713y.0000000020)）。収載要旨を確認。
+2. 〔要旨〕Simmonds MC et al. (2013), Safety and effectiveness of recombinant human bone morphogenetic protein-2 for spinal fusion: a meta-analysis of individual-participant data. [Europe PMC](https://europepmc.org/article/MED/23778905)（[DOI](https://doi.org/10.7326/0003-4819-158-12-201306180-00005)）。収載要旨を確認。
+3. 〔要旨〕Fu R et al. (2013), Effectiveness and harms of recombinant human bone morphogenetic protein-2 in spine fusion: a systematic review and meta-analysis. [Europe PMC](https://europepmc.org/article/MED/23778906)（[DOI](https://doi.org/10.7326/0003-4819-158-12-201306180-00006)）。収載要旨を確認。
 4. 〔原資料〕[米上院財政委員長らの資料請求に関する発表（2011年6月22日）](https://www.grassley.senate.gov/news/news-releases/information-sought-medtronic-unreported-side-effects-financial-ties-clinical)。有害事象の報告と金銭的な関係をめぐり、前日に企業に資料を求めたことを確認。
 5. 〔機関解説〕[Yale大学 YODA Project、Medtronic – Systematic Reviews](https://yoda.yale.edu/medtronic-systematic-reviews/)。独立した2チームに同じ企業データへのアクセスを認めた経緯と評価項目を確認。
 6. 〔総説・論評本文〕[Oregon Health & Science University、YODA最終報告（2013年6月、PDF）](https://yoda.yale.edu/wp-content/uploads/2023/01/OHSU-rhBMP-2-Final-Report.pdf)。腰椎前方固定術のStudy 2で骨癒合率と有意差がどのように報告されたかを確認。
-7. 〔総説・論評本文〕[University of York、YODA最終報告（2013年5月、PDF）](https://yoda.yale.edu/wp-content/uploads/2023/01/York-rhBMP-2-Final-Report.pdf)。図5とその解説で24か月後のODIの差と不確実性を確認。
+7. 〔総説・論評本文〕[University of York、YODA最終報告（2013年5月、PDF）](https://yoda.yale.edu/wp-content/uploads/2023/01/York-rhBMP-2-Final-Report.pdf)。要約の試験数と人数、表3の欠測、図5のODIの差、9.3節と107頁の表20および脚注で文献の件数の集計法と重複の可能性を確認。
 
 ## 留保・未確認事項（Limitations）
 
@@ -64,3 +70,14 @@
 ## 再評価履歴（Review History）
 
 - 2026-12-29 米上院の資料請求と後年の報告を区別し、二つの再解析のデータの重なり、個別試験の報告の偏り、症状の改善幅を確認した。[4][5][6][7]
+- 2026-12-30 ヨーク大学の表20から両群の有害事象の件数を比較した。論文での報告範囲と24か月後の症状の記録の欠測、報告書と収載要旨の人数差を区別した。[2][7]
+
+## 判断の変化（Evidence）
+
+- 当初: 論文に製品に関連した有害事象の報告がなければ、そうした出来事がなかったと読める。[1]
+- 転機: 米上院の調査は企業の原稿への関与を指摘した。別の再解析では、文献から拾えた事象は両群とも参加者別データより少なかった。[1][7]
+- 現在: 発生、因果関係の判定、公表の段階を分けて確認する必要がある。効果についても画像上の骨癒合と当事者が感じる支障は区別する。[6][7]
+- 照合: 根拠の重なり｜オレゴンとヨークのチームは別々に解析したが、企業が提供した試験の参加者データが重なる。[6][7]
+- 照合: 問いの違い｜米上院委員会スタッフは原稿作成への関与、ヨーク大学は参加者別データと公表文献での事象の数を調べた。[1][7]
+- 照合: 根拠の重なり｜ヨーク大学の最終報告と同チームの論文は、同じ11試験に他の1試験を加えて統合した。記載人数には差が残る。[2][7]
+- 記載差: trials｜人数と件数｜ヨーク大学が有効性の評価に用いた12試験の参加者数｜論文の収載要旨は企業からの11試験1,302人と他の1試験106人で計1,408人。[2]｜最終報告の要約には12試験1,409人とある。[7]｜この1人の差は未解決。12試験での効果の評価と、有害事象を比較した表20の件数を混ぜない。[2][7]

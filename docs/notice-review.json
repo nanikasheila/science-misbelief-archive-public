@@ -14,10 +14,10 @@
     "kind": "source",
     "number": 2,
     "identifier": "pmid:18728265",
-    "checked": "2026-12-29",
+    "checked": "2026-12-30",
     "status": "書誌確認",
     "finding": "JAMA 300巻1652頁に複数の訂正あり。原報に対応する題名はIncorrect Numbers in Text。どの数値を直したかは本文未確認。",
-    "key": "9ae2c7a89754cd4af135473a1572c1ec9e1a05697bebf158fb50be3872f8d117"
+    "key": "09dff49b8b09987658ccb0cb51cff4fd2d56c673aec66f2130e338718e7bcace"
   },
   {
     "slug": "bem-precognition",
@@ -354,10 +354,10 @@
     "kind": "source",
     "number": 4,
     "identifier": "pmid:22071824",
-    "checked": "2026-12-29",
+    "checked": "2026-12-30",
     "status": "旧版照合",
     "finding": "コクランレビューCD005476。2006年版（PMID 16625640）から2011年版（PMID 22071824）への改訂を双方向で照合。",
-    "key": "94e2bc933f03dd48a9db35f2af0a67884bcb9e0e03def574fd8e497634b93664"
+    "key": "7b815efb5951bbf698607d08ff4765ead539d2d5fd4b7fda2639ce6bd6b31663"
   },
   {
     "slug": "mmr-wakefield",
@@ -568,5 +568,25 @@
     "status": "書誌確認",
     "finding": "18巻3号888頁の訂正参照を確認。Crossrefで同号888〜889頁のCorrectionsを確認したが複数の文献が同頁から始まる。訂正本文と変更箇所は未確認。",
     "key": "d2334ed57caa1cf4cadf53ad10e36a8c2ab1c5506e1230d34ac5820187947f43"
+  },
+  {
+    "slug": "mmr-wakefield",
+    "kind": "source",
+    "number": 10,
+    "identifier": "pmid:34806766",
+    "checked": "2026-12-30",
+    "status": "旧版照合",
+    "finding": "2020年版（PMID 32309885）と2021年版のJain 2015の行を比較。5歳時2回接種の1.09と0.56および区間は両版で同じ。米国の原著要旨との数値の違いを記載差に収録。",
+    "key": "8e09e51019f18b117b5df23f68f54f4f3b150c3bb76bc8b6b4937d8cbd14dc84"
+  },
+  {
+    "slug": "homeopathy-trials",
+    "kind": "source",
+    "number": 7,
+    "identifier": "pmid:36511520",
+    "checked": "2026-12-30",
+    "status": "旧版照合",
+    "finding": "コクランレビューCD005974。旧版（2018年、PMID 30196554）の8試験1,562人に3試験251人が加わり、2022年の更新は11試験1,813人。両版の本文を照合。",
+    "key": "49bcbf2fa51724225694a61fc7df7e20befeba692eee401bcbade319e578bb48"
   }
 ]

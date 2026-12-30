@@ -39,7 +39,7 @@ const sources=[
   ['static.case.law',/^\/f2d\/[1-9]\d{0,2}\/cases\/\d{4}-\d{2}\.json$/],
   ['studio.m-anage.com',/^\/gsa\/20\d{2}(?:AM|NE|SE|NC|SC|CD|RM)\/webprogram\/Paper\d{5,6}\.html$/],
   ['archive.varsity.co.uk',/^\/[1-9]\d{2,3}\.pdf$/],
-  ['pmc-oa-opendata.s3.amazonaws.com',/^\/PMC(?:13323591\.1\/JAH3-15-e049081-s002\.pdf|[1-9]\d{5,9}\.[1-9]\d?\/(?:ehp\d{4,6}\.s\d{3}\.codeanddata\.acco\.zip|Data_Sheet_[1-9]\d?\.(?:DOCX|docx)))$/],
+  ['pmc-oa-opendata.s3.amazonaws.com',/^\/PMC(?:9691824\.1\/bmjebm-2021-111846supp001\.pdf|13323591\.1\/JAH3-15-e049081-s002\.pdf|[1-9]\d{5,9}\.[1-9]\d?\/(?:ehp\d{4,6}\.s\d{3}\.codeanddata\.acco\.zip|Data_Sheet_[1-9]\d?\.(?:DOCX|docx)))$/],
   ['www.nature.com',/^\/articles\/(?:s\d{5}-\d{3}-\d{4,5}-[a-z0-9]|nature(?:\d+|\.20\d\d\.\d{4,6})|d41586-\d{3}-\d{5}-[a-z0-9]|news\d{6}-\d+|\d{8}|\d{6}[a-z]\d?)(?:\.pdf)?$/],
   ['static-content.springer.com',/^\/esm\/art%3A10\.1038%2Fs(\d{5})-0(\d{2})-0([1-9]\d{3})-[a-z0-9]\/MediaObjects\/\1_20\2_\3_MOESM[1-9]\d?_ESM\.pdf$/],
   ['nzmj.org.nz',/^\/media\/pages\/journal\/vol-\d+-no-\d+\/([a-z0-9-]+)\/[a-f0-9]{10}-\d{10}\/\1\.pdf$/],
@@ -147,6 +147,7 @@ const sources=[
   ['www.endocrine.org',/^\/patient-engagement\/endocrine-library\/[a-z-]+$/],
   ['www.psychologicalscience.org',/^\/news\/releases\/[a-z0-9-]+\.html$/],
   ['www.fda.gov',new RegExp('^/(?:'+[
+    'drugs/fraudulent-products/fda-warns-about-heavy-metal-poisoning-associated-certain-unapproved-ayurvedic-drug-products',
     'news-events/press-announcements/[a-z0-9-]+',
     'cosmetics/cosmetics-news-events/fda-releases-data-agencys-2023-testing-talc-containing-cosmetic-products-asbestos',
     'consumers/consumer-updates/breast-cancer-screening-thermogram-no-substitute-mammogram',
@@ -205,7 +206,7 @@ const sources=[
   ['www.ftc.gov',/^\/(?:(?:news-events|legal-library)\/|system\/files\/ftc_gov\/pdf\/[\w.-]+\.pdf$|sites\/default\/files\/documents\/(?:cases\/\d{4}\/\d\d\/[a-z0-9]+|reports_annual\/annual-report-(\d{4})\/ar\1_\d+)\.pdf$|system\/files\/documents\/commission_decision_volumes\/volume-(\d{1,3})\/vol\2\.pdf$)/],
   ['www.cancer.gov',/^\/about-cancer\/(?:treatment\/cam\/hp|causes-prevention\/risk\/hormones|screening(?:\/research)?)\/[a-z-]+$/],
   ['www.nccih.nih.gov',/^\/health\/[a-z-]+$/],
-  ['www.who.int',/^\/news-room\/fact-sheets\/detail\/[a-z-]+$/],
+  ['www.who.int',/^\/(?:news-room\/fact-sheets\/detail\/[a-z-]+|news\/item\/11-12-2025-statement-gacvs-vaccines-autism)$/],
   ['www.nobelprize.org',/^\/(?:prizes\/|uploads\/\d{4}\/\d{2}\/[\w.-]+\.pdf$)/],
   ['www.nasa.gov',/^\/(?:history\/[\w\/-]+\.html?|history\/[a-z0-9-]+\/|science-research\/heliophysics\/[a-z0-9-]+\/|wp-content\/uploads\/static\/history\/[\w\/-]+\.pdf|wp-content\/uploads\/2015\/01\/149414main_Genesis_MIB\.pdf|mission\/sts-\d+\/)$/],
   ['ntrs.nasa.gov',/^\/(?:citations\/\d+|api\/citations\/(\d+)\/downloads\/\1\.pdf)$/],
@@ -221,6 +222,7 @@ const sources=[
   ['www.epa.gov',/^\/[a-z0-9-]+\//],
   ['www.eea.europa.eu',/^\/(?:en\/analysis\/)?publications\//],
   ['plato.stanford.edu',/^\/entries\/[a-z0-9-]+\/?$/],
+  ['web.stanford.edu',/^\/class\/archive\/cs\/cs240\/cs240\.1236\/old\/sp2014\/readings\/therac-25\.pdf$/],
   ['opentextbc.ca',/^\/physicalgeology2ed\/chapter\/[a-z0-9-]+\/$/],
   ['www.library.hbs.edu',/^\/hc\/hawthorne\/\d\d\.html$/],
   ['evolution.berkeley.edu',/^\/the-history-of-evolutionary-thought\/[a-z0-9-]+\/[a-z-]+\/$/],
@@ -344,6 +346,8 @@ const sources=[
   ['www.iisd.org',/^\/ela\/blog\/algal-blooms-matter\/$/],
   ['gulfwatchalaska.org',/^\/monitoring\/lingering-oil\/lingering-oil-weathering-and-tracking\/$/],
   ['pure.mpg.de',/^\/rest\/items\/item_2098699_8\/component\/file_2098698\/content$/],
+  ['briandeer.com',/^\/(?:mmr\/lancet-(?:paper\.htm|retraction\.pdf)|solved\/lancet-retraction-2010\.pdf)$/],
+  ['web.mit.edu',/^\/6\.033\/2004\/wwwdocs\/papers\/(?:Therac_[1-5]|Side_bar_2)\.html$/],
   ['arxiv.org',/^\/(?:abs|html|pdf)\/(?:\d{4}\.\d{4,5}|[a-z.-]+\/\d{7})(?:v\d+)?(?:\.pdf)?\/?$/i]
 ];
 const paths=new Map(sources);
