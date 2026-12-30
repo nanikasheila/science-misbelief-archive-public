@@ -320,6 +320,7 @@ const sources=[
   ['www.noaa.gov',/^\/news-release\/noaa-and-partners-find-smaller-than-anticipated-hypoxic-zone-in-gulf-of-america$/],
   ['cdn.coastalscience.noaa.gov',/^\/page-attachments\/Forecast\/2026GulfofAmericaHypoxiaOnePager\.pdf$/],
   ['www.iisd.org',/^\/ela\/blog\/algal-blooms-matter\/$/],
+  ['gulfwatchalaska.org',/^\/monitoring\/lingering-oil\/lingering-oil-weathering-and-tracking\/$/],
   ['arxiv.org',/^\/(?:abs|html|pdf)\/(?:\d{4}\.\d{4,5}|[a-z.-]+\/\d{7})(?:v\d+)?(?:\.pdf)?\/?$/i]
 ];
 const paths=new Map(sources);

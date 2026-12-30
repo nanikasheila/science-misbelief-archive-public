@@ -11,7 +11,7 @@
 - 関連地域: CA[1]
 - 年表: 1970 解析した監視記録の始まり[1] | 2010 解析対象の最終年[1] | 2012 水銀の長期変化を報告[1] | 2024 後続研究を報告[3]
 - 検証状態: 出典確認済み
-- 最終確認日: 2026-12-29
+- 最終確認日: 2026-12-30
 
 ## 概要（Overview）
 
@@ -53,14 +53,25 @@
 2. 〔要旨〕Kinghorn A et al. (2007), Temporal and spatial trends of mercury in fish collected in the English-Wabigoon river system in Ontario, Canada. [Europe PMC](https://europepmc.org/article/MED/17161450)。収載要旨を確認。
 3. 〔要旨〕McGovarin S, Hintelmann H. (2024), Tracking mercury sources in the Wabigoon River: Use of stable mercury isotopes in bioindicator organisms. [Europe PMC](https://europepmc.org/article/MED/39306108)。収載要旨を確認。
 4. 〔原資料〕[オンタリオ州、Metadata for Fish Contaminant Data（PDF）](https://files.ontario.ca/moe_mapping/downloads/metadata/opendata/Fish_Contaminants_metadata_EN.pdf)。1行が表す測定、魚種・体長・部位・単位などの記録項目と、食用魚の調査目的を確認。
-5. 〔原資料〕[オンタリオ州、Fish Contaminants（データ目録）](https://data.ontario.ca/dataset/fish-contaminants)。[1967〜1980年版（Excel）](https://files.ontario.ca/moe_mapping/downloads/2Water/fish_contaminant_data/Fish%20Contaminant%20Data%201967-1980.xlsx)の75行目と[2005〜2018年版（Excel）](https://files.ontario.ca/moe_mapping/downloads/2Water/fish_contaminant_data/Fish%20Contaminant%20Data%202005-2018.xlsx)の3071行目で、クレイ湖のウォールアイの記録と列の違いを確認。提供元はオンタリオ州政府。
+5. 〔原資料〕[オンタリオ州、Fish Contaminants（データ目録）](https://data.ontario.ca/dataset/fish-contaminants)。[1967〜1980年版（Excel）](https://files.ontario.ca/moe_mapping/downloads/2Water/fish_contaminant_data/Fish%20Contaminant%20Data%201967-1980.xlsx)の75行目と[2005〜2018年版（Excel）](https://files.ontario.ca/moe_mapping/downloads/2Water/fish_contaminant_data/Fish%20Contaminant%20Data%202005-2018.xlsx)の3071行目を含む、各ファイルの先頭シートを照合。WATERBODY_CODE、SPECIES_NAME、PORTION_TYPE_CODE、TEST_CODEで選び、PARAMETER_NAMEとUNITの記載を集計。提供元はオンタリオ州政府。
 
 ## 留保・未確認事項（Limitations）
 
-州の表で水域コード50039330のクレイ湖を引くと、1970年と2005年に同じ魚種（ウォールアイ）・部位・検査コード（HGUT）の記録がある。2005年の例には水銀、湿重量1グラムあたりのマイクログラムと記されるが、1970年の例は物質名と単位の欄が空白だった。これらの行が論文の解析対象だったかは特定していない。減少幅は論文の値で、公開表の2行を比べて求めたものではない。[1][4][5]
+州の公開表でクレイ湖（水域コード50039330）のウォールアイ（Walleye）、皮と骨を除いた切り身（SBF）、検査コードHGUTに絞った。1967〜1980年版では該当する435行すべてで物質名と単位の欄が空白だった。2005〜2018年版では118行すべてに水銀、湿重量1グラムあたりのマイクログラムと記されていた。数えたのは測定記録の行数だ。[4][5]
+
+これらの行が論文の解析対象だったかは特定していない。減少幅は論文の値で、公開表から計算し直したものではない。[1][4][5]
 
 現在の個別の魚の摂食判断や、下流の水銀全ての起源を示すものではない。
 
 ## 再評価履歴（Review History）
 
 - 2026-12-29 州のデータ目録、項目定義とクレイ湖の記録例を確認した。論文の長期推計と区別し、古い記録例で単位が空欄だった点を留保した。[1][4][5]
+- 2026-12-30 クレイ湖の記録例2行を起点に、同じ条件の全435行と118行に調査を広げた。2通りの読み取りで物質名・単位欄の記入状況が一致した。[4][5]
+
+## 判断の変化（Evidence）
+
+- 当初: 工場からの排出後に魚の水銀濃度が下がっていけば、同じ速度で低下し続けるのかが問題になった。[1][2]
+- 転機: 40年に及ぶ記録には、魚種や湖によって低下の速度が鈍る兆候があった。[1]
+- 現在: 濃度の推移をたどる問いと、下流にある水銀の由来を調べる問いには別々の証拠が要る。[1][3]
+- 照合: 別の方法｜複数の湖での長期変化を魚種別に追った研究と、下流で同位体を使って由来を見分けた研究。由来が分かっても過去の低下率を確かめたことにはならない。[1][3]
+- 照合: 独立性を保留｜州の公開表は監視記録の項目を調べるのに使った。論文の解析対象と行単位の対応を確認できず、低下率を裏付ける別の調査には数えない。[1][5]

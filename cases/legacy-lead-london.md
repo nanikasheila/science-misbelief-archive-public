@@ -11,7 +11,7 @@
 - 関連地域: GB[1]
 - 年表: 1999 英国が有鉛ガソリンを段階的に廃止[1] | 2021 再飛散の寄与を公表[1]
 - 検証状態: 出典確認済み
-- 最終確認日: 2026-12-25
+- 最終確認日: 2026-12-30
 
 ## 概要（Overview）
 
@@ -28,6 +28,8 @@
 ## 反証と終息（Refutation）
 
 研究者らは2014〜18年に採取した粒子の鉛の同位体組成を比較した。道路の粉じんや表土と似ており、二つの起源の混合を仮定した推定で、過去の燃料由来の寄与はおよそ3〜4割に達した。[1]
+
+なぜ一つの数字に決まらないのか。交通量の多いメリルボーン・ロードで集めた粒子（PM10）について、過去のガソリン以外の鉛を車の部品の摩耗に由来すると置いたときは32±5％だった。もう一方の起源を英国の石炭・鉱石にすると42±4％になった。同じ試料を使っても、どの同位体組成を比較の基準にするかで値が動く。[1]
 
 ## 社会的影響（Impact）
 
@@ -47,9 +49,20 @@
 
 ## 出典（Sources）
 
-1. 〔原著本文〕E. Resongles ほか（2021年）、[Strong evidence for the continued contribution of lead deposited during the 20th century to the atmospheric environment in London of today](https://pmc.ncbi.nlm.nih.gov/articles/PMC8256035/)。PMC掲載版の研究の意義、導入と要旨の同位体混合モデル、寄与率と不確実性を確認。
+1. 〔原著本文〕E. Resongles ほか（2021年）、[Strong evidence for the continued contribution of lead deposited during the 20th century to the atmospheric environment in London of today](https://pmc.ncbi.nlm.nih.gov/articles/PMC8256035/)。PMC掲載版の研究の意義、導入、本文の同位体混合モデル、MR地点のPM10の起源を変えた推定と限界を確認。
 2. 〔公的総括資料〕H. Needleman、D. Gee、欧州環境庁（2013年）、[Late lessons from early warnings, Lead in petrol](https://www.eea.europa.eu/en/analysis/publications/late-lessons-2)。要約版PDF第3章13頁、1925年の警告、研究資金と通常値をめぐる論争、段階的な廃止後の土壌を確認。
 
 ## 留保・未確認事項（Limitations）
 
 寄与率はモデル依存の推定。人為起源の同位体組成には重なりがあり、英国全体で同じ割合とは言えない。[1]
+
+## 再評価履歴（Review History）
+
+- 2026-12-30 同じ地点の粒子でも混合モデルでもう一方の起源を替えると、ガソリン由来の寄与の推定がどう変わるかを原著で確認した。[1]
+
+## 判断の変化（Evidence）
+
+- 当初: 大気中の鉛について、現在の産業活動や車などの排出に注目すると、以前の燃料から土へ落ちた鉛の寄与を見落としやすい。[1]
+- 転機: ロンドンの空気中の粒子は、道路の粉じんや表土とよく似た鉛の同位体組成を示した。[1]
+- 現在: 過去のガソリンの寄与は二つの起源を仮定した推定だ。比較する鉛を替えると同じ地点でも幅が出る。[1]
+- 照合: 問いの違い｜使用削減後に大気や血中の鉛が減った経緯と、現在も大気に残る分の起源を探る調査を分けた。[1][2]
