@@ -26,7 +26,7 @@ const sources=[
   ['people.wku.edu',/^\/charles\.smith\/wallace\/S\d+\.htm$/],
   ['www.nasonline.org',/^\/wp-content\/uploads\/\d{4}\/(?:0[1-9]|1[0-2])\/[a-z]+-[a-z]+\.pdf$/],
   ['www.harvardmagazine.com',/^\/2020\/04\/feature-vita-cecila-payne-gaposchkin$/],
-  ['articles.adsabs.harvard.edu',/^\/pdf\/\d{4}(?:ASSB\.|ApJ\.\.|PASP\.|PA\.\.\.|JHA\.\.|MNRAS)(?=[.\d]{9}[A-Z]$)\.{0,3}\d{1,4}\.{1,4}\d{1,4}[A-Z]$/],
+  ['articles.adsabs.harvard.edu',/^\/pdf\/\d{4}(?:ASSB\.|ApJ\.\.|PASP\.|PA\.\.\.|JHA\.\.|LPSC\.|MNRAS)(?=[.\d]{9}[A-Z]$)\.{0,3}\d{1,4}\.{1,4}\d{1,4}[A-Z]$/],
   ['birkaportalen.historiska.se',/^\/wp-content\/uploads\/\d{4}\/(?:0[1-9]|1[0-2])\/(?:Stolpe\d{4}|Bok\d+)\.pdf$/],
   ['www.cambridge.org',/^\/(?:core\/services\/aop-cambridge-core\/content\/view\/S\d{7}[\dX]\d{8}|engage\/api-gateway\/coe\/assets\/orp\/resource\/item\/[a-f0-9]{24}\/original\/[a-z0-9]+(?:-[a-z0-9]+)*\.pdf)$/],
   ['static.cambridge.org',/^\/content\/id\/urn:cambridge\.org:id:article:(S\d{7}[\dX]\d{8})\/resource\/name\/\1sup\d{3}\.pdf$/],
@@ -278,6 +278,9 @@ const sources=[
   ['faculty.washington.edu',/^\/agg\/pdf\/Gwald_Spang_Pratk_Esk_PsychSci_1991\.OCR\.pdf$/],
   ['www.gao.gov',/^\/assets\/hehs-95-141\.pdf$/],
   ['www.princeton.edu',/^\/~ota\/disk2\/1990\/9044\/9044\.PDF$/],
+  ['ejm.copernicus.org',/^\/articles\/36\/123\/2024\/ejm-36-123-2024\.pdf$/],
+  ['animaldiversity.org',/^\/accounts\/Salamandra_salamandra\/$/],
+  ['medlineplus.gov',/^\/ency\/article\/002404\.htm$/],
   ['arxiv.org',/^\/(?:abs|html|pdf)\/(?:\d{4}\.\d{4,5}|[a-z.-]+\/\d{7})(?:v\d+)?(?:\.pdf)?\/?$/i]
 ];
 const paths=new Map(sources);

@@ -229,6 +229,22 @@ test('Japanese noun phrases find separated terms without breaking up names or id
     assert.equal(find(query).length,0,query);
 });
 
+test('a three-kanji question retains its named compound and needs two strong matches',()=>{
+  const row={title:'水の分布',aliases:['月の石'],text:'水の量は不明',meta:''};
+  const find=finder.prepare({
+    lunar:row,
+    incidental:{...row,title:'酸素'},
+    partial:{...row,aliases:['月','石']},
+    longer:{...row,aliases:['月の石板']}
+  });
+  for(const q of ['月の石の水','月の石と水','水と月の石']) {
+    assert.deepEqual(find(q).map(hit=>hit.slug),['lunar'],q);
+  }
+  assert.deepEqual(find('月の石の水？')[0].hints,['月の石 ＋ 水']);
+  assert.deepEqual(find('月の石ノ水'),[]);
+  assert.deepEqual(find('月の石の火'),[]);
+});
+
 test('years in separated phrases refer to events and preserve the era',()=>{
   const row={title:'ポンペイ',aliases:[],meta:'',text:'報告は2025年。',years:[79]};
   const find=finder.prepare({

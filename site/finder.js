@@ -185,6 +185,11 @@ const archiveFinder = (() => {
     const single=/^(紀元前|西暦)?([1-9]\d{0,3})年$/u.exec(token);
     if(single) return [{label:token,key:token,year:Number(single[2])*(single[1]==='紀元前'?-1:1)}];
     if (token.length>48 || !/[のと]/u.test(token)) return;
+    // Keep a short compound such as 月の石 intact. Require the whole
+    // compound as a curated alias and the other kanji in a strong field.
+    const compound=/^(\p{Script=Han}の\p{Script=Han})(?:の|での|との?)(\p{Script=Han})$/u.exec(token)
+      ??/^(\p{Script=Han})(?:の|での|との?)(\p{Script=Han}の\p{Script=Han})$/u.exec(token);
+    if(compound) return compound.slice(1).map(label=>({label,key:normalize(label),aliasOnly:label.includes('の')}));
     // Leave readings such as かぶと intact.
     const parts=token.split(/での|(?<=[\p{Script=Han}々ァ-ヶーA-Za-z])との?(?=[\p{Script=Han}々ァ-ヶーA-Za-z])|の/u);
     if (parts.length<2 || parts.length>4 || parts.every(part=>part.length<2)) return;
