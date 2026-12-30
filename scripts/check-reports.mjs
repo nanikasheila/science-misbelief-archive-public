@@ -205,7 +205,7 @@ const sources=[
   ['aclanthology.org',/^\/(?:\d{4}\.[a-z0-9-]+\.\d+|[A-Z]\d{2}-\d{4})(?:\/|\.pdf)$/],
   ['proceedings.neurips.cc',/^\/paper_files\/paper\/\d{4}\/file\/[0-9a-f]{32}-Paper\.pdf$/],
   ['dam-prod.media.mit.edu',/^\/x\/\d{4}\/\d\d\/\d\d\/[A-Z]+-\d\d_paper_\d+\.pdf$/],
-  ['dspace.mit.edu',/^\/entities\/publication\/[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/],
+  ['dspace.mit.edu',/^\/(?:entities\/publication\/[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}|server\/api\/core\/bitstreams\/[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}\/content)$/],
   ['blogs.microsoft.com',/^\/(?:blog|on-the-issues)\/\d{4}\/\d\d\/\d\d\/[a-z0-9-]+\/$/],
   ['learn.microsoft.com',/^\/en-us\/azure\/ai-services\/face\/[a-z-]+$/],
   ['blogs.bing.com',/^\/search-quality-insights\/\d{4}\/\d{1,2}\/[A-Za-z0-9-]+\/$/],
@@ -256,6 +256,7 @@ export function reportURL(raw) {
   // Repository downloads lead to temporary storage URLs. Check the stable
   // record, not a signed redirect. The listing can change independently of the PDF.
   if(u.hostname==='archive.org') u.pathname='/metadata/'+u.pathname.split('/')[2];
+  if(u.hostname==='dspace.mit.edu') u.pathname=u.pathname.replace(/\/content$/,'');
   if(u.hostname==='ntrs.nasa.gov') u.pathname=u.pathname.replace(/^\/api\/citations\/(\d+)\/downloads\/\1\.pdf$/,'/citations/$1');
   if(u.hostname==='nipr.repo.nii.ac.jp') u.pathname=u.pathname.replace(/^\/record\/(\d+)\/files\/KJ\d+\.pdf$/,'/records/$1');
   // Check the arXiv version history page once, even if both PDF and HTML are cited.
@@ -364,6 +365,19 @@ function opinionMatches(bytes,url) {
       record.casebody.opinions.some(o=>typeof o.text==='string'&&o.text.trim());
   } catch {return false;}
 }
+// MIT redirects downloads to short-lived signed links. Track the repository
+// record without loading links from it or treating it as a copy of the PDF.
+function mitListing(bytes,id) {
+  let file;
+  try {file=JSON.parse(bytes.toString('utf8'));} catch {return null;}
+  if(file?.id!==id||file.type!=='bitstream'||file.bundleName!=='ORIGINAL'||
+    typeof file.name!=='string'||!/^.+\.pdf$/i.test(file.name)||
+    !Number.isSafeInteger(file.sizeBytes)||file.sizeBytes<1) return null;
+  const {checkSumAlgorithm:algorithm,value}=file.checkSum??{};
+  if(typeof algorithm!=='string'||!algorithm||typeof value!=='string'||!/^[a-f0-9]{32,128}$/i.test(value)) return null;
+  const data=JSON.stringify([id,file.name,file.sizeBytes,algorithm,value]);
+  return createHash('sha256').update(data).digest('hex');
+}
 async function inspect(url,request,required) {
   // Older scanned reports can take longer to transfer. Keep the byte cap.
   const law=url.startsWith('https://laws.e-gov.go.jp/api/1/lawdata/');
@@ -380,6 +394,7 @@ async function inspect(url,request,required) {
   // Hash the supplementary download as supplied. Never unpack data or run code.
   const zip=url.startsWith('https://pmc-oa-opendata.s3.amazonaws.com/')&&url.endsWith('.zip');
   const archive=url.startsWith(archiveRoot);
+  const mit=url.startsWith('https://dspace.mit.edu/server/api/core/bitstreams/');
   const opinion=url.startsWith('https://static.case.law/');
   const timeout=url.startsWith('https://nvlpubs.nist.gov/')?300000:(pdf||sheet||zip)?90000:25000;
   const r=await request(url,{redirect:'manual',signal:AbortSignal.timeout(timeout),
@@ -393,7 +408,8 @@ async function inspect(url,request,required) {
   const ndl=url.startsWith('https://kokkai.ndl.go.jp/api/speech?');
   const trialId=url.startsWith('https://clinicaltrials.gov/api/v2/studies/')?url.split('/').at(-1):null;
   const documentTypes=['application/pdf','text/html','application/xhtml+xml','text/plain'];
-  const valid=trialId||archive||opinion?mime==='application/json':xls?mime==='application/vnd.ms-excel':sheet?mime===spreadsheetType:
+  const valid=mit?['application/hal+json','application/json'].includes(mime):
+    trialId||archive||opinion?mime==='application/json':xls?mime==='application/vnd.ms-excel':sheet?mime===spreadsheetType:
     zip?['application/zip','application/octet-stream','binary/octet-stream'].includes(mime):
     law?['application/xml','text/xml'].includes(mime):documentTypes.includes(mime);
   if(!ndl&&!valid) {
@@ -409,13 +425,18 @@ async function inspect(url,request,required) {
   const hash=createHash('sha256');
   const sample=[];
   for await(const chunk of r.body) {
-    if(ndl||trialId||html||archive||opinion) sample.push(chunk);
+    if(ndl||trialId||html||archive||opinion||mit) sample.push(chunk);
     else if(length<16000) sample.push(chunk.subarray(0,16000-length));
     length+=chunk.byteLength;
     if(length>limit) return {status,state:'oversize',mime};
     hash.update(chunk);
   }
   const bytes=Buffer.concat(sample);
+  if(mit) {
+    const sha256=mitListing(bytes,url.split('/').at(-1));
+    if(!sha256) return {status,state:'unexpected-content',mime};
+    return {status,state:'retrieved',mime,bytes:length,sha256};
+  }
   if(opinion&&!opinionMatches(bytes,url)) return {status,state:'unexpected-content',mime};
   if(archive) {
     const listing=archiveListing(bytes,url.slice(archiveRoot.length),required);

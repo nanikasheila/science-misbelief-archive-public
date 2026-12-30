@@ -531,6 +531,26 @@ test('field reports, journal and university copies use document paths and requir
   assert.equal((await run(true)).counts.retrieved,docs.length);
   assert.deepEqual((await run(false)).pages.map(p=>p.state),docs.map(()=>'unexpected-content'));
 });
+test('MIT download references monitor the stable PDF record without following storage links',async()=>{
+  const id='1a054e38-29b9-49f6-91ed-1283807d4df3';
+  const url='https://dspace.mit.edu/server/api/core/bitstreams/'+id;
+  const file={id,type:'bitstream',bundleName:'ORIGINAL',sizeBytes:100,name:'article.pdf',
+    checkSum:{checkSumAlgorithm:'MD5',value:'a'.repeat(32)}};
+  const run=(data,previous,mime='application/hal+json;charset=UTF-8')=>monitorReports(
+    [article('bar',[url+'/content#page=3'])],{pause:echo,previous,request:async(target,options)=>{
+      assert.equal(target,url);
+      assert.equal(options.redirect,'manual');
+      return new Response(JSON.stringify({...file,...data}),{headers:{'content-type':mime}});
+    }});
+  const before=await run({});
+  assert.equal(before.counts.retrieved,1);
+  assert.equal((await run({_links:{self:'temporary'}},before)).pages[0].changed,false);
+  assert.equal((await run({sizeBytes:101},before)).pages[0].changed,true);
+  assert.equal((await run({checkSum:{...file.checkSum,value:'b'.repeat(32)}},before)).pages[0].changed,true);
+  for(const change of [{id:'other'},{bundleName:'THUMBNAIL'},{checkSum:null},{name:'other.txt'},{sizeBytes:0}])
+    assert.equal((await run(change)).pages[0].state,'unexpected-content');
+  assert.equal((await run({},null,'text/html')).pages[0].state,'unexpected-type');
+});
 test('non-text changes remain in review behind changed HTML text',async()=>{
   const cases=[article('style',[agency]),article('words',[agency.replace('example','changed')])];
   const check=(pass,previous)=>monitorReports(cases,{pause:echo,previous,request:async url=>{
@@ -954,6 +974,8 @@ test('historical sources and agency publications use bounded, matching paths',()
     'www.imf.org/-/media/websites/imf/imported-full-text-pdf/external/pubs/ft/wp/2014/_wp1334.pdf','eprints.gla.ac.uk/170404/13/170504.pdf',
     'proceedings.mlr.press/v119/engstrom20a/other.pdf','escholarship.org/content/qt6h92v832/qt6h92v821.pdf',
     'aclanthology.org/N19-1061.bib','aclanthology.org/other.pdf','dspace.mit.edu/entities/publication/latest',
+    'dspace.mit.edu/server/api/core/bitstreams/latest/content',
+    'dspace.mit.edu/server/api/core/bitstreams/1a054e38-29b9-49f6-91ed-1283807d4df3/metadata',
     'blogs.bing.com/search-quality-insights/2023/2/redirect%2Fnext/','www.anthropic.com/research/login/new',
     'archive.org/metadata/a','archive.org/download/a/x%2Fy.pdf','archive.org/download/a/other/file.pdf','archive.org/details/scan?url=test'];
   for(const path of bad) assert.equal(reportURL('https://'+path),'',path);
