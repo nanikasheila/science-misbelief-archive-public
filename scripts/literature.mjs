@@ -7,6 +7,16 @@ import {japanEndpoint,searchJapan} from './japan.mjs';
 const europe='https://www.ebi.ac.uk/europepmc/webservices/rest/search';
 const crossref='https://api.crossref.org/works';
 const datacite='https://api.datacite.org/dois/';
+const jalc='https://api.japanlinkcenter.org/v2/dois/';
+// The canonical v2 URL encodes the DOI twice, including the prefix separator.
+const jalcURL=doi=>jalc+encodeURIComponent(encodeURIComponent(doiLiteral(doi)));
+function jalcEndpoint(url) {
+  if(!url.startsWith(jalc)) return false;
+  try {
+    const doi=cleanDoi(decodeURIComponent(decodeURIComponent(url.slice(jalc.length))));
+    return Boolean(doi)&&!doi.split('/').some(s=>s==='.'||s==='..')&&jalcURL(doi)===url;
+  } catch {return false;}
+}
 export const citationRoot='https://api.opencitations.net/index/v2/citations/';
 // Keep the identifier a single, literal OpenCitations query. Exclude lists,
 // filters, encoded slashes and traversal even for invalid publisher metadata.
@@ -106,6 +116,19 @@ function dataCiteRecord(data,doi) {
   return {provider:'datacite',doi,title:clean(title),types:[],notices};
 }
 
+// JaLC also exposes records deposited with other registries. Only use its
+// own registrations here. A fullTextPdf relation is not a notice.
+function jalcRecord(reply,doi) {
+  const data=reply?.data;
+  if(reply?.status!=='OK'||reply.apiType!=='doi'||reply.apiVersion!=='v2'||
+    reply.message?.total!==1||data?.ra!=='JaLC'||cleanDoi(data.doi)!==doi)
+    throw new Error('invalid JaLC DOI response');
+  const titles=Array.isArray(data.title_list)&&data.title_list.filter(t=>typeof t?.title==='string'&&clean(t.title));
+  if(!titles?.length) throw new Error('missing JaLC title');
+  return {provider:'jalc',doi,title:clean((titles.find(t=>t.lang==='ja')??titles[0]).title),
+    types:[],notices:[]};
+}
+
 function retryWait(value,attempt) {
   const raw=value?.trim();
   if (!raw) return 3000*2**attempt;
@@ -125,6 +148,7 @@ export async function readMetadata(url,{request=fetch,pause=delay}={},search=tru
        /^PMC[1-9]\d{0,9}(?:,PMC[1-9]\d{0,9}){0,24}$/.test(target.searchParams.get('ids'))) ||
       (target.href.startsWith(datacite)&&String(url)===target.href&&
        /^10\.\d{4,9}\/[^?#]+$/.test(target.href.slice(datacite.length))) ||
+      (String(url)===target.href&&jalcEndpoint(target.href)) ||
       (target.origin===new URL(crossref).origin&&/^\/works(?:\/10\.\d{4,9}\/[^?#]+)?$/.test(target.pathname))))
     throw new Error('unexpected bibliography endpoint');
   for(let attempt=0;attempt<3;attempt++) {
@@ -268,7 +292,8 @@ function noticeState(report) {
         uniq(row.types).sort(),
         uniq(row.links.map(n=>JSON.stringify([n.type,n.relation,n.pmid??'',n.doi??'',n.reference??'']))).sort()
       ]);
-      const entry={slug,number,keys,signature,dataCite:Array.isArray(work.providers)&&work.providers.includes('datacite')};
+      const registry=Array.isArray(work.providers)&&work.providers.find(p=>p==='datacite'||p==='jalc')||'default';
+      const entry={slug,number,keys,signature,registry};
       entries.push(entry);
       for(const key of keys) index.set(key,entry);
     }
@@ -286,9 +311,9 @@ function compareNotices(current,previous) {
   const {index}=noticeState(previous);
   const {entries}=noticeState(current);
   const changes=[];
-  for (const {slug,number,keys,signature,dataCite} of entries) {
+  for (const {slug,number,keys,signature,registry} of entries) {
     // A switch of DOI registry should not look like a withdrawn notice.
-    const before=uniq(keys.map(k=>index.get(k))).filter(row=>row.dataCite===dataCite).map(row=>row.signature);
+    const before=uniq(keys.map(k=>index.get(k))).filter(row=>row.registry===registry).map(row=>row.signature);
     if (!before.length||new Set(before).size!==1||signature===before[0]) continue;
     changes.push({slug,number,change:!before[0]?'appeared':!signature?'not-seen':'updated'});
   }
@@ -311,43 +336,51 @@ export async function monitor(cases,{request=readJSON,pause=delay,previous=null,
   const index=sourceIndex(cases);
   const ids=[...index.keys()].filter(k=>/^(pmid|pmcid|doi):/.test(k)).sort();
   const errors=[],rows=[],failed=new Set();
-  async function receive(provider,batch,lookup,fallback) {
-    const saved=progress?.load(provider,batch)??(fallback&&progress?.load(fallback.provider,batch));
-    if(saved) {rows.push(...saved);return;}
-    let records;
-    try {
-      records=await lookup();
-    } catch(e) {
-      if(e?.status===404&&fallback) return receive(fallback.provider,batch,fallback.lookup);
-      batch.forEach(k=>failed.add(k));
-      errors.push({provider,ids:batch,message:errorText(e)});
+  async function receive(batch,...sources) {
+    for(const {provider} of sources) {
+      const saved=progress?.load(provider,batch);
+      if(saved) {rows.push(...saved);return;}
+    }
+    for(const source of sources) {
+      const {provider,lookup}=source;
+      let records;
+      try {
+        records=await lookup();
+      } catch(e) {
+        if(e?.status===404&&source!==sources.at(-1)) continue;
+        batch.forEach(k=>failed.add(k));
+        errors.push({provider,ids:batch,message:errorText(e)});
+        return;
+      }
+      progress?.save(provider,batch,records);
+      rows.push(...records);
       return;
     }
-    progress?.save(provider,batch,records);
-    rows.push(...records);
   }
   // Bound long OR queries. Keep the same grouping across restarts.
   for (let i=0;i<ids.length;i+=20) {
     const batch=ids.slice(i,i+20);
     const query=batch.map(k=>k.startsWith('pmid:')?'(SRC:MED AND EXT_ID:'+k.slice(5)+')':
       k.startsWith('pmcid:')?'PMCID:'+k.slice(6):'DOI:"'+doiLiteral(k.slice(4))+'"').join(' OR ');
-    await receive('europepmc',batch,async()=>{
+    await receive(batch,{provider:'europepmc',lookup:async()=>{
       if(i) await pause(400);
       return searchEurope(request,query,batch.length*2);
-    });
+    }});
   }
   const resolvedPMC=await lookupMissingPMC(ids,rows,{request,pause,failed,errors});
   for(const id of ids.filter(k=>k.startsWith('doi:'))) {
     const doi=id.slice(4);
     const path=doiLiteral(doi).split('/').map(encodeURIComponent).join('/');
-    await receive('crossref',[id],async()=>{
+    await receive([id],{provider:'crossref',lookup:async()=>{
       await pause(1800);
       const d=await request(crossref+'/'+path);
       if (!d?.message?.DOI||cleanDoi(d.message.DOI)!==doi) throw new Error('DOI mismatch');
       return [crossrefRecord(d.message)];
-    },{provider:'datacite',lookup:async()=>{
+    }},{provider:'datacite',lookup:async()=>{
       const d=await request(datacite+path);
       return [dataCiteRecord(d?.data,doi)];
+    }},{provider:'jalc',lookup:async()=>{
+      return [jalcRecord(await request(jalcURL(doi)),doi)];
     }});
   }
   const matches=new Map(),alerts=[],versions=[];

@@ -185,9 +185,9 @@ BMJ、Nature、Springer（10.1007/BF と8桁の番号を持つ論文とそのPDF
 
 ### 古い刊本やデータのDOI
 
-Crossrefで該当するDOIが見つからないとき（HTTP 404）だけ、同じDOIを[DataCite](https://api.datacite.org/)に照会する。通信障害や番号の不一致があるときは `errors` に残る。`matched[].providers` は一致した情報を返したサービス名。たとえば `node scripts/manage.mjs monitor kepler-solids` で[1596年の刊本](https://doi.org/10.3931/e-rara-445)の登録情報を照合できる。書誌が一致しても、本文で根拠を確かめる作業は別に必要になる。
+Crossrefで該当するDOIが見つからないとき（HTTP 404）だけ、同じDOIを[DataCite](https://api.datacite.org/)に照会する。そこでも404のときは[ジャパンリンクセンター（JaLC）](https://japanlinkcenter.org/)でJaLC自身が登録したDOIと題名を確認する。通信障害や番号の不一致があるときは `errors` に残る。`matched[].providers` は一致した情報を返したサービス名。たとえば `node scripts/manage.mjs monitor kepler-solids okinawa-aircraft-noise` で[1596年の刊本](https://doi.org/10.3931/e-rara-445)と[騒音測定の解説](https://doi.org/10.11372/souonseigyo.47.1_11)の登録情報を照合できる。JaLCでの一致は書誌の照合に限る。訂正や撤回の有無と、本文が主張を裏付けるかは個別に確かめる。
 
-DataCiteの `IsPreviousVersionOf` と `IsObsoletedBy` は新しい版などへの参照を `received` に、`IsNewVersionOf` と `Obsoletes` は前の版への参照を `issued` に記録する。相手にもDOIがある場合が対象。単なる新版の刊行もあるので、訂正や撤回の有無は元の資料に戻って判断する。関係先のURLを自動で開くことはない。`--baseline` で前回から照合先がCrossrefとDataCiteの間で変わった場合、その書誌は通知の増減を比較しない。
+DataCiteの `IsPreviousVersionOf` と `IsObsoletedBy` は新しい版などへの参照を `received` に、`IsNewVersionOf` と `Obsoletes` は前の版への参照を `issued` に記録する。相手にもDOIがある場合が対象。単なる新版の刊行もあるので、訂正や撤回の有無は元の資料に戻って判断する。関係先のURLを自動で開くことはない。`--baseline` で前回からDOI登録機関が変わった場合、その書誌は通知の増減を比較しない。
 
 ### 書誌の点検を途中から再開する
 

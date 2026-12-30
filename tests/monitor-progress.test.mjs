@@ -54,6 +54,54 @@ test('DataCite fills Crossref 404s, saves its own record, and reconnects renumbe
   assert.deepEqual(resumed.alerts.map(a=>a.number),[1,2]);
 });
 
+const jalc='https://api.japanlinkcenter.org/v2/dois/';
+const japanDOI='10.11372/souonseigyo.47.1_11';
+const japanURL=jalc+'10.11372%252Fsouonseigyo.47.1_11';
+const japanReply={status:'OK',apiType:'doi',apiVersion:'v2',message:{total:1},
+  data:{ra:'JaLC',doi:japanDOI,title_list:[{lang:'en',title:'Manual'},{lang:'ja',title:'測定手引き'}],
+    relation_list:[{relation:'fullTextPdf',content:'https://example.com/never-read'}]}};
+
+test('JaLC resolves a Japanese registration after two 404s, with no false notice or duplicate request',async t=>{
+  const dir=temporary(t),requests=[];
+  const run=()=>monitor(catalogue(japanDOI),{pause,progress:openProgress(dir,'japan'),
+    request:url=>readJSON(url,{pause,request:async (u,{redirect})=>{
+      requests.push(u.href);
+      assert.equal(redirect,'error');
+      if(u.host==='www.ebi.ac.uk') return Response.json(noMED);
+      if(u.href===japanURL) return Response.json(japanReply);
+      return new Response(null,{status:404});
+    }})});
+  const a=await run();
+  assert.deepEqual(requests.slice(1),['https://api.crossref.org/works/'+japanDOI,dataCite+japanDOI,japanURL]);
+  assert.deepEqual(a.errors,[]);
+  assert.deepEqual(a.alerts,[]);
+  assert.deepEqual(a.matched[0].providers,['jalc']);
+  assert.equal(a.matched[0].title,'測定手引き');
+  requests.length=0;
+  assert.deepEqual((await run()).matched,a.matched);
+  assert(requests.every(url=>new URL(url).host==='www.ebi.ac.uk'));
+  const previous=await monitor(catalogue(japanDOI),{pause,request:async url=>
+    url.includes('ebi.ac.uk')?noMED:{message:{DOI:japanDOI,'updated-by':[{type:'correction',DOI:notice}]}}});
+  assert.equal(previous.alerts.length,1);
+  const fresh=await monitor(catalogue(japanDOI),{pause,previous,request:async url=>
+    url.includes('ebi.ac.uk')?noMED:url===japanURL?japanReply:missing()});
+  assert.deepEqual(fresh.changes,[]);
+});
+
+test('JaLC only accepts a canonical DOI path, a matching registration and a nonempty title',async()=>{
+  for(const url of [jalc,japanURL+'?q=x',japanURL+'#page',jalc+japanDOI,jalc+'10.1111%252F..%252Fsearch',
+    japanURL.replace('%252F','%2F'),jalc+'broken%','https://api.japanlinkcenter.org/v2/search/']) {
+    await assert.rejects(readJSON(url,{request:assert.fail}),/unexpected bibliography endpoint/);
+  }
+  for(const bad of [{status:'error'},{message:{total:2}},{apiType:'search'},
+    ...[{ra:'Crossref'},{doi:paper},{title_list:[{title:' '}]}].map(d=>({data:{...japanReply.data,...d}}))]) {
+    const r=await monitor(catalogue(japanDOI),{pause,request:async url=>
+      url.includes('ebi.ac.uk')?noMED:url===japanURL?{...japanReply,...bad}:missing()});
+    assert.equal(r.noMatch[0].reason,'request-failed');
+    assert.equal(r.errors[0].provider,'jalc');
+  }
+});
+
 test('Only an actual 404 may switch registries. Failures stay attributed to the failing registry',async()=>{
   for(const problem of [()=>{throw new Error('offline');},()=>{throw new Error('HTTP 404');},
     ()=>{throw Object.assign(new Error('HTTP 503'),{status:503});},()=>({message:{DOI:notice}})]) {
@@ -75,6 +123,15 @@ test('Only an actual 404 may switch registries. Failures stay attributed to the 
     assert.equal(result.noMatch[0].reason,'request-failed');
     assert.equal(result.errors[0].provider,'datacite');
   }
+  let called=false;
+  const result=await monitor(catalogue(japanDOI),{pause,request:async url=>{
+    if(url.includes('ebi.ac.uk')) return noMED;
+    if(url.startsWith(dataCite)) throw Object.assign(new Error('HTTP 429'),{status:429});
+    if(url.startsWith(jalc)) called=true;
+    return missing();
+  }});
+  assert.equal(called,false);
+  assert.equal(result.errors[0].provider,'datacite');
 });
 
 test('A registry change is not a lost correction, and DataCite version changes can be reviewed',async()=>{

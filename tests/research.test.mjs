@@ -507,14 +507,19 @@ test('field reports, journal and university copies use document paths and requir
   const docs=[archive+'wp-content/uploads/2026/05/Waters-et-al.-Rebuttal-to-Surovell-et-al.-2026.pdf',
     'https://open.uct.ac.za/server/api/core/bitstreams/25c8fa28-1bf1-4aac-8f17-9fecef9e8970/content',
     'https://www.sahumanities.org/index.php/sah/article/download/479/749',
-    'https://pure.au.dk/ws/files/333328219/10.1515_pz_2021_2012.pdf'];
-  for(const url of [...docs,index]){
+    'https://pure.au.dk/ws/files/333328219/10.1515_pz_2021_2012.pdf',
+    'https://www.env.go.jp/content/900399368.pdf',
+    'https://www.courts.go.jp/assets/hanrei/hanrei-pdf-35923.pdf',
+    'https://www.pref.okinawa.jp/_res/projects/default_project/_page_/001/036/097/r06_03_futenma.pdf'];
+  for(const url of [...docs,index,'https://www.env.go.jp/kijun/oto2.html']){
     assert.equal(reportURL(url+'#page=3'),url);
     assert.equal(reportURL(url+'?query=1'),'');
     assert.equal(reportURL(url+'extra'),'');
   }
   for(const url of [docs[0].replace('/05/','/15/'),docs[1].replace('/content','/metadata'),
-    docs[2].replace('/download/','/view/'),docs[3].replace('/10.1515','/other')]) assert.equal(reportURL(url),'');
+    docs[2].replace('/download/','/view/'),docs[3].replace('/10.1515','/other'),
+    docs[4].replace('900399368','current'),docs[5].replace('35923','draft'),
+    docs[6].replace('futenma','other')]) assert.equal(reportURL(url),'');
   const run=ok=>monitorReports([article('archaeology',docs)],{pause:echo,request:async()=>
     new Response(ok?'%PDF-1.4':'<p>Sign in</p>',{headers:{'content-type':ok?'application/pdf':'text/html'}})});
   assert.equal((await run(true)).counts.retrieved,docs.length);
