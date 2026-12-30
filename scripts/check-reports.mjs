@@ -98,7 +98,7 @@ const sources=[
   ['nij.ojp.gov',/^\/topics\/articles\/[a-z-]+$/],
   ['wwwnc.cdc.gov',/^\/eid\/article\/\d+\/\d+\/pdfs\/\d+-\d+\.pdf$/],
   ['www.calbar.ca.gov',/^\/(?:Portals|sites\/default\/files\/portals)\/0\/documents\/ethics\/[a-zA-Z-]+\.pdf$/],
-  ['www.waterboards.ca.gov',/^\/losangeles\/water_issues\/programs\/ust\/$/],
+  ['www.waterboards.ca.gov',/^\/(?:losangeles\/water_issues\/programs\/ust\/|board_decisions\/adopted_orders\/water_quality\/(?:1985\/wq1985_01|1987\/wq1987_03)\.pdf)$/],
   ['wsdot.wa.gov',/^\/TNBhistory\/[a-z-]+\.htm$/],
   ['founders.archives.gov',/^\/documents\/[a-zA-Z]+\/[\d-]+$/],
   ['csl.noaa.gov',/^\/assessments\/ozone\/\d{4}\/(?:twentyquestions|executivesummary)\/$/],
@@ -261,7 +261,7 @@ const sources=[
   ['semspub.epa.gov',/^\/work\/02\/704674\.pdf$/],
   ['api.parliament.uk',/^\/historic-hansard\/(?:written-answers\/1953\/jan\/21\/hospitals-deaths-and-admissions|commons\/(?:1934\/nov\/15\/industrial-diseases-asbestosis|1955\/feb\/04\/clean-air-bill|1986\/oct\/24\/food-protection|1967\/jul\/10\/asbestos-regulations))$/],
   ['www.dfo-mpo.gc.ca',/^\/fisheries-peches\/decisions\/fm-(?:2024-gp\/atl-30|2025-gp\/atl-20|2026-gp\/atl-32)-eng\.html$/],
-  ['publications.gc.ca',/^\/site\/eng\/9\.(?:610673|942219|963381)\/publication\.html$/],
+  ['publications.gc.ca',/^\/site\/eng\/9\.(?:610673|942219|963381|926585)\/publication\.html$/],
   ['pure.iiasa.ac.at',/^\/id\/eprint\/7368\/1\/IR-04-082\.pdf$/],
   ['repository.library.noaa.gov',/^\/view\/noaa\/62878\/noaa_62878_DS1\.pdf$/],
   ['www.gla.ac.uk',/^\/news\/archiveofnews\/2024\/june\/headline_1086643_en\.html$/],
@@ -319,6 +319,7 @@ const sources=[
   ['www.musictherapy.org.nz',/^\/journal\/2021-2\/$/],
   ['www.noaa.gov',/^\/news-release\/noaa-and-partners-find-smaller-than-anticipated-hypoxic-zone-in-gulf-of-america$/],
   ['cdn.coastalscience.noaa.gov',/^\/page-attachments\/Forecast\/2026GulfofAmericaHypoxiaOnePager\.pdf$/],
+  ['www.iisd.org',/^\/ela\/blog\/algal-blooms-matter\/$/],
   ['arxiv.org',/^\/(?:abs|html|pdf)\/(?:\d{4}\.\d{4,5}|[a-z.-]+\/\d{7})(?:v\d+)?(?:\.pdf)?\/?$/i]
 ];
 const paths=new Map(sources);
