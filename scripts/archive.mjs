@@ -60,6 +60,7 @@ export function loadArchive(root) {
     const titles = [...text.matchAll(/^# (.+)$/gm)];
     if (titles.length!==1 || !titles[0]?.[1].trim()) fail(relative,'exactly one non-empty title required');
     if (nonPublic.test(text)) fail(relative,'non-public data or internal-document reference');
+    if (/[。！？](?:\[\d+\])*／／/u.test(text)) fail(relative,'文末に残った段落区切りの記号「／／」を空行に直してください');
     if (/\[\[[^\]]+\]\]/.test(text)) fail(relative,'wiki link remains');
     const firstSection = text.search(/^## /m);
     const header = text.slice(0, firstSection<0 ? text.length : firstSection);

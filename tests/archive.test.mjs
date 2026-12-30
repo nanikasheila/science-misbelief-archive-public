@@ -45,6 +45,16 @@ function run(root,script='build.mjs') {
 function build(root){const result=run(root);assert.equal(result.status,0,result.stdout+result.stderr);}
 function search(root){return JSON.parse(read(root,'_site/search-data.js').replace(/^window\.archiveSearch = /,'').replace(/;\s*$/,''));}
 
+test('rejects unfinished paragraph breaks after a sentence or its citations',t=>{
+  const root=fixture(t);
+  for(const ending of ['。','。[1]','？[1][1]']) {
+    write(root,'cases/alpha.md',article('alpha').replace('文章。[1]','文章'+ending+'／／次の文。[1]'));
+    assert.throws(()=>loadArchive(root),/alpha\.md: .*段落区切り/);
+  }
+  write(root,'cases/alpha.md',article('alpha').replace('文章。[1]','文章。[1]\n\n記号「／／」について。[1]'));
+  assert.doesNotThrow(()=>loadArchive(root));
+});
+
 test('adding and deleting one Markdown updates pages, catalog, search and related suggestions',t=>{
   const root=fixture(t);build(root);
   assert(!fs.existsSync(path.join(root,'index.md')),'no hand-maintained index input');
