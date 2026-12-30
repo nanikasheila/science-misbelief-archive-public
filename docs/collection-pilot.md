@@ -4,7 +4,7 @@
 
 調査時点の記録。題名は調べる問いで、分野と比較軸は仮置き。分類番号は調べる出発点を示す。新規候補も記事にする前に[採用基準](../CONTRIBUTING.md)に沿って原報と再検証を照合する。資料の件数には同じ研究の別版や紹介も含む。
 
-初回の判定はそのまま残す。後に独立した記事として収録した77件には掲載先を付けた。現在の調査状況は `node scripts/pilot.mjs --queue` で取得できる。
+初回の判定はそのまま残す。後に独立した記事として収録した80件には掲載先を付けた。現在の調査状況は `node scripts/pilot.mjs --queue` で取得できる。
 
 ## 初回調査で優先した20件
 
@@ -149,6 +149,7 @@
 
 過去に監査された自治体でその後の不正が減った。法的責任と選挙の影響を分ける説明はモデルに依存する。どの事前予測を検証したか原報で確かめる。
 
+- 収録先　[監査の後に汚職が減ったのはなぜか——ブラジルの市長と再選の条件](../cases/brazil-audit-deterrence.md)
 - 比較先　[英国で違法たばこが急増？——空き箱調査と独立統計の食い違い](../cases/uk-tobacco-surveys.md)
 - [1 機関解説・povertyactionlab.org](https://www.povertyactionlab.org/evaluation/impact-exposing-corrupt-politicians-through-government-audits-brazil)
 
@@ -158,6 +159,7 @@
 
 幼児期の働きかけを受けた群で高い所得が報告された。海外に移った参加者を追えなかった影響への対処を確認したが、何を再評価した事例かを絞る必要がある。
 
+- 収録先　[幼児支援の所得効果は25％から37％に伸びたのか——ジャマイカの追跡調査](../cases/jamaica-stimulation-earnings.md)
 - 比較先　[転居支援の効果はいつ分かるか——幼かった子どもが働く年齢に達するまで](../cases/moving-opportunity-age.md)
 - [1 原著本文・pmc.ncbi.nlm.nih.gov](https://pmc.ncbi.nlm.nih.gov/articles/PMC4574862/) ・ [2 機関解説・povertyactionlab.org](https://www.povertyactionlab.org/evaluation/20-year-follow-early-childhood-stimulation-program-jamaica)
 
@@ -501,6 +503,7 @@ GSM1kは掲載済み。同じ問題から作った派生問題に関する別研
 
 国会で214事業の総額には下水道などの区分困難な費用も含むとの留保があり、効果の把握も勧告された。実際に専用予算と読み違えた公表例があるか、評価書の内訳とともに探す。
 
+- 収録先　[バイオマス政策の「6兆円」は何の合計か——214事業の予算と効果](../cases/biomass-budget-scope.md)
 - 比較先　[医療費を正しく予測できても、支援を必要とする人を選べるとは限らない](../cases/health-cost-proxy.md)
 - [1 原資料・kokkai.ndl.go.jp](https://kokkai.ndl.go.jp/txt/117714103X00920110530/24) ・ [2 原資料・kokkai.ndl.go.jp](https://kokkai.ndl.go.jp/txt/117714281X00520110530/11)
 

@@ -108,11 +108,18 @@ export function loadArchive(root) {
     const entries=[...sources.matchAll(/^(\d+)\. /gm)];
     const ids=entries.map(m=>m[1]);
     if (ids.length!==new Set(ids).size) fail(relative,'duplicate source number');
+    const firstLinks=new Map();
     const references=entries.map((entry,i)=>{
       const raw=sources.slice(entry.index+entry[0].length,entries[i+1]?.index??sources.length).trim();
       const urls=links(raw).filter(link=>/^https?:\/\//.test(link));
       if (!urls.length) fail(relative,'source needs an external link: '+ids[i]);
       if (!/^[1-9]\d*$/.test(ids[i]) || !Number.isSafeInteger(+ids[i])) fail(relative,'invalid source number');
+      // Only compare the main link. Two sources can share a supplementary link.
+      if(urls.length&&URL.canParse(urls[0])) {
+        const primary=new URL(urls[0]).href;
+        if(firstLinks.has(primary)) fail(relative,'duplicate source URL in ['+firstLinks.get(primary)+'] and ['+ids[i]+']: '+primary);
+        else firstLinks.set(primary,ids[i]);
+      }
       const prefix=raw.match(/^〔([^〕]+)〕/);
       if (raw.startsWith('〔')&&!prefix) fail(relative,'invalid source scope');
       return {number:+ids[i],scope:prefix?.[1]??null,description:raw.slice(prefix?.[0].length??0).trim(),urls};

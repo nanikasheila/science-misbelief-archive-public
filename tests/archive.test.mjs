@@ -103,7 +103,16 @@ test('only cases Markdown and fixed public assets are published; stale output is
   build(root);assert(!fs.existsSync(path.join(root,'_site/leak.txt')));
 });
 
+test('source URLs are local to an article and retain page anchors and secondary links',t=>{
+  const root=fixture(t);
+  write(root,'cases/alpha.md',article('alpha').replace('外部アクセスはしない。',
+    '外部アクセスはしない。\n2. [別の箇所](https://example.invalid/source#p2)（[出典集](https://example.invalid/source)）。'));
+  assert.doesNotThrow(()=>loadArchive(root));
+});
+
 const invalid=[
+  ['same source URL under two labels',s=>s.replace('外部アクセスはしない。',
+    '外部アクセスはしない。\n2. [別の解説](https://EXAMPLE.invalid:443/source)。'),/duplicate source URL in \[1\] and \[2\]/],
   ['empty title',s=>s.replace('# テスト用記録 alpha','#   '),/non-empty title/],
   ['missing metadata',s=>s.replace(/^- 年代:.*\n/m,''),/invalid metadata: 年代/],
   ['duplicate metadata',s=>s.replace('- 年代: 1900年','- 年代: 1900年\n- 年代: 1901年'),/invalid metadata: 年代/],
