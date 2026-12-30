@@ -3,6 +3,7 @@ import {plotIndex} from './article-plots.mjs';
 import {scopes} from './comparison.mjs';
 import {publicationOutcomes} from './publications.mjs';
 import {fraction,rates} from './matrices.mjs';
+import {shareText} from './selections.mjs';
 import {stages,evidenceRelations,supportPaths,intentFindings,issueKinds,differenceKinds} from './evidence.mjs';
 
 export const escapeHTML = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -184,6 +185,48 @@ export function matrixPanel(c) {
   </section>`;
 }
 
+function selectionTable(r) {
+  const rows=r.stages.map(({name,count,drop},i)=>`<div data-step="${i+1}">
+    <dt><span>${i+1}</span>${esc(name)}</dt>
+    <dd><b>${num(count)}${r.unit}</b>
+      <meter aria-hidden="true" min="0" max="${r.stages[0].count}" value="${count}"></meter>
+      <small>${drop===null?'起点':drop?'−'+num(drop):'変化なし'}</small>
+      <span></span></dd>
+  </div>`);
+  const choices=r.shares.map(({name,base,outcome,excluded,numerator,denominator})=>{
+    const before=num(r.stages[base-1].count);
+    const formula=excluded?'('+before+' − '+num(excluded)+')':before;
+    const top=num(numerator)+r.unit+'（'+r.stages[outcome-1].name+'）';
+    const bottom=num(denominator)+r.unit+'（'+r.stages[base-1].name+
+      (excluded?'、'+before+r.unit+'のうち'+num(excluded)+r.unit+'を除外':'')+'）';
+    return `<div class="selection-stat" data-base="${base}" data-outcome="${outcome}" data-excluded="${excluded}"
+      data-top="${esc(top)}" data-bottom="${esc(bottom)}">
+      <span>${esc(name)}</span><b>${shareText({numerator,denominator})}</b>
+      <small>${num(numerator)} ÷ ${formula}${excluded?'<span class="selection-expanded"> = '+num(numerator)+' ÷ '+num(denominator)+'</span>':''}</small>
+    </div>`;
+  });
+  return `<div class="selection" id="${r.anchor}" tabindex="-1">
+    <h3>${esc(r.title)}</h3>
+    <div class="selection-options">${choices.join('')}</div>
+    <div class="selection-live" role="status" aria-atomic="true" hidden>
+      <div><b>分子</b><span></span></div>
+      <div><b>分母</b><span></span></div>
+    </div>
+    <dl>${rows.join('')}</dl>
+    <div class="selection-note">${esc(r.note)}${cite(r.sources)}</div>
+  </div>`;
+}
+export function selectionPanel(c) {
+  const list=c.evidence?.selections;
+  if(!list) return '';
+  return `<section class="selection-panel" aria-labelledby="selection">
+    <h2 id="selection">どこまでを分母にするか</h2>
+    <p>棒の長さは最初の集団を基準にしています。マイナスの数字は直前の段階から減った数です。<span hidden>割合を選ぶと、式に使う段階が分かります。</span></p>
+    ${list.map(selectionTable).join('')}
+    <a class="matrix-more" href="../data.html#selections">ほかの調査と計算用のCSVを見る →</a>
+  </section>`;
+}
+
 export function comparisonPanel(c) {
   const d=c.comparison;
   if (!d) return '';
@@ -248,6 +291,16 @@ function issuesIndex(items) {
       return `<div><dt>${label} <span>${n}</span></dt><dd>${esc(desc)}</dd></div>`;
     }).join('')}</dl>
     <p><code>issues.csv</code> は現在の評価と争点にそれぞれの出典番号を添えています。JSONでは <code>evidence.assessment</code> と <code>evidence.issue</code> に対応します。</p>`;
+}
+
+function selectionIndex(articles) {
+  const list=articles.filter(c=>c.evidence?.selections);
+  if(!list.length) return '';
+  return `<h2 id="selections">調査の分母をたどる</h2>
+    <p>例えば、依頼を受けた人のうち面接を終えた人の割合と、対象条件を満たす人に絞った回答率とでは、分子も分母も変わります。各記事で計算式を選び、どの段階の件数を使ったかを比べられます。</p>
+    <ul>${list.map(c=>`<li>${esc(c.title)}<br>${c.evidence.selections.map(r=>`<a href="${esc(c.url)}#${r.anchor}">${esc(r.title)}</a>`).join(' ／ ')}</li>`).join('')}</ul>
+    <p><a href="data/selections.csv" download>各段階の件数</a>と<a href="data/shares.csv" download>割合の分子・分母</a>をCSVで取得できます。<code>slug</code> と <code>anchor</code> で対応付けます。JSONでは <code>evidence.selections</code> に両方を収録しています。</p>
+    <p>最初の段階を1とします。<code>outcome</code> の件数が分子、<code>base</code> の件数から <code>excluded</code> を引いた値が分母です。<code>drop</code> は直前からの減少数で、すべてが脱落や拒否とは限りません。原著の定義や対象の選び方は、各表の注記と先頭の出典で確認してください。</p>`;
 }
 
 function groupIndex(articles) {
@@ -372,6 +425,7 @@ export function dataPage(data) {
   ${differences}
   ${matrixIndex(confirmed)}
   ${groupIndex(confirmed)}
+  ${selectionIndex(confirmed)}
   ${charts.map(row=>row.html).join('\n  ')}
   <h2 id="sources">出典の確認範囲</h2>
   <p>全記事の出典 ${refs.length.toLocaleString('ja-JP')} 項目を、読んだ資料と範囲で区別しています。同じ資料の再掲も数えています。資料の区分や数だけで結論の確かさや出典間の独立性は判断できません。<a href="explore.html?view=sources">確認範囲ごとに出典を読む</a></p>
@@ -391,6 +445,7 @@ export function dataPage(data) {
     ${differences?'<a href="#differences">資料の記載の違い</a>':''}
     ${confirmed.some(a=>a.evidence?.matrices)?'<a href="#matrices">判定の内訳と分母</a>':''}
     ${confirmed.some(a=>a.evidence?.groupTables)?'<a href="#group-tables">多重比較の試算</a>':''}
+    ${confirmed.some(a=>a.evidence?.selections)?'<a href="#selections">調査の分母</a>':''}
     ${charts.map(row=>'<a href="#'+row.section+'">'+row.title+'</a>').join('\n    ')}
     ${confirmed.some(a=>a.evidence?.issue)?'<a href="#issues">未決着の争点</a>':''}${confirmed.some(a=>a.evidence?.findings)?'<a href="#findings">研究不正と故意</a>':''}<a href="#sources">出典の確認範囲</a>${papers.length?'<a href="#publications">論文別の確認記録</a>':''}<a href="#comparison">年表・年差・地域</a><a href="#reviews">再評価履歴</a><a href="#reuse">利用について</a>
   </details></aside></div></main>`;

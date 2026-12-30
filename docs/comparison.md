@@ -174,8 +174,22 @@
 3. 各群と残りの群の合計で2×2表を作る。周辺合計を固定し、観測表以下の確率の表をすべて足す両側フィッシャー検定を使う。ボンフェローニ補正では同じ表の群数を掛け、1で打ち切る。0.05未満の判定は丸める前に整数の比で行う。時点や指標を選んだ影響は別途記す。補正後に基準を下回らなくても、差がないとは結論できない。原著の解析と編集部の試算は区別する。
 4. `node scripts/manage.mjs trace zodiac-knee-outcomes --source=2` と `info zodiac-knee-outcomes` で点検する。公開JSONの `evidence.groupTables` と `groups.csv` に人数、補正前後のp値、判定、出典番号が入る。
 
+### 調査の分母をたどる
+
+[尼崎の面接調査](https://nanikasheila.github.io/science-misbelief-archive-public/cases/amagasaki-neighborhood-asbestos.html?selection-family=2#selection-family)では、依頼から面接完了までを数える場合と、さらに条件を満たした人に絞る場合を比べられる。
+
+```md
+- 選定表: family｜遺族への面接｜件｜市の記録=379／依頼=269／面接完了=167／適格=133｜論文の回答率=4/2-34／依頼から面接完了まで=3/2／全記録のうち採用=4/1｜図1と考察。面接後に条件外と分かった34件を依頼数からも引いた。[3]
+```
+
+1. `判断の変化` の末尾に、識別名、見出し、単位、段階、割合、注記と出典を書く。識別名は英小文字で始まる英小文字・数字・ハイフンで32字以内。表が複数なら1行ずつに分け、識別名と見出しをそれぞれ固有にする。最初の出典は原著本文、原資料、調査報告など、件数を確認したものを指定する。
+2. 3〜20段階を同じ単位で並べる。後の集団が前の集団の一部であることを原文で確認する。各時点で人が入れ替わる調査、途中で件数の単位が変わる調査はこの形にしない。症例群と対照群などは別々の表にする。件数は12桁までの整数で、丸めた割合から復元しない。
+3. 各割合は `名前=分子の段階/分母の段階` で2〜12種類。最初が1で、`3/2` は167÷269を表す。分母から特定の一群を除く場合、`4/2-34` と書けば133÷（269−34）になる。除外数はその範囲のどこか1段階の減少数と一致し、該当段階を特定できること。除外の理由と、原著の値と記事で計算した割合の違いを注記する。システムは部分集合であることや除外理由までは判定できない。
+4. `node scripts/manage.mjs trace amagasaki-neighborhood-asbestos --source=3` で記入行と原表に戻り、`info` の `evidence.selections` で結果を確認する。公開時は `#selection-family` が表の位置、`?selection-family=2#selection-family` が左から2番目の割合を選んだ状態になる。既存の識別名と順序を保つと、過去のリンクを維持できる。
+5. `selections.csv` に段階別の件数と直前からの減少数、`shares.csv` に各割合の計算を出力する。`slug` と `anchor` ごとに、`outcome` と `base` をそれぞれ `stage` に対応させる。`ratio` は分子を除外後の分母で割った0〜1の値。再計算には `numerator` と `denominator` の整数を使う。
+
 ## 検査と出力
 
 `node scripts/manage.mjs info mars-canals` で解析結果を確認し、`node scripts/manage.mjs check` で全テスト、生成、公開対象とリンクの検査を実行する。範囲と時点の妥当性、出典間の独立性は人や編集担当のエージェントが資料を読んで判断する。
 
-[公開データと読み方](https://nanikasheila.github.io/science-misbelief-archive-public/data.html) からJSONとCSVを取得できる。JSONは `schemaVersion`、件数、用語の定義、記事ごとの識別子、概要、メタデータ、出典、比較情報、履歴、参照関係を含む。論文別の確認記録がある記事は `publications` に照合日、出典番号、各行を持つ。CSVは記事、出来事、地域、出典、再評価履歴、リンク、論文別の記録、判断の変化、故意の扱い、未決着の争点の10表に分ける。いずれも記事識別子 `slug` で結合できる。署名や私的な作業ファイルは取り込まない。
+[公開データと読み方](https://nanikasheila.github.io/science-misbelief-archive-public/data.html) からJSONとCSVを取得できる。JSONは `schemaVersion`、件数、用語の定義、記事ごとの識別子、概要、メタデータ、出典、比較情報、履歴、参照関係を含む。論文別の確認記録がある記事は `publications` に照合日、出典番号、各行を持つ。記事をまたぐCSVは記事識別子 `slug` で結合できる。[公開ファイル一覧](site.md)に、個別記事の観測データを含めて記す。署名や私的な作業ファイルは取り込まない。

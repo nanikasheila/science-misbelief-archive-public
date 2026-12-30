@@ -43,6 +43,47 @@
       panel.querySelectorAll('.matrix-static').forEach(list=>list.hidden=true);
       choice.hidden=false;
     }
+    // All formulas and counts are in the HTML. Enhance them in place and
+    // leave each table independently addressable when sharing the URL.
+    for(const table of document.querySelectorAll('.selection')) {
+      const steps=[...table.querySelectorAll('[data-step]')];
+      const status=table.querySelector('.selection-live');
+      const [top,bottom]=status.querySelectorAll('span');
+      const buttons=[...table.querySelectorAll('.selection-stat')].map(item=>{
+        const button=document.createElement('button');
+        button.type='button';
+        button.className=item.className;
+        Object.assign(button.dataset,item.dataset);
+        button.append(...item.childNodes);
+        item.replaceWith(button);
+        return button;
+      });
+      function show(index,updateURL) {
+        const selected=buttons[index];
+        const {base,outcome,excluded}=selected.dataset;
+        buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===selected)));
+        for(const step of steps) {
+          const key=step.dataset.step;
+          const part=key===base?'base':key===outcome?'outcome':'';
+          step.dataset.part=part;
+          step.querySelector('dd span').textContent=part==='base'?
+            excluded==='0'?'分母':'分母の元':part?'分子':'';
+        }
+        top.textContent=selected.dataset.top;
+        bottom.textContent=selected.dataset.bottom;
+        if(updateURL) {
+          const url=new URL(location.href);
+          url.searchParams.set(table.id,String(index+1));
+          url.hash=table.id;
+          try { history.replaceState(null,'',url); } catch { /* Local copy. */ }
+        }
+      }
+      buttons.forEach((b,i)=>b.addEventListener('click',()=>show(i,true)));
+      const value=new URLSearchParams(location.search).get(table.id);
+      show(Math.max(0,buttons.findIndex((_,i)=>String(i+1)===value)),false);
+      status.hidden=false;
+      table.closest('.selection-panel').querySelector('p span').hidden=false;
+    }
     const groupBoxes=[...document.querySelectorAll('details.groups')];
     if(groupBoxes.length) {
       const showGroup=(name,selectedBox)=>{

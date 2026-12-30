@@ -3,6 +3,7 @@
 import {citations} from './comparison.mjs';
 import {parseMatrix} from './matrices.mjs';
 import {parseGroupTable} from './group-tests.mjs';
+import {parseSelection} from './selections.mjs';
 
 export const evidenceTitle='判断の変化（Evidence）';
 export const supportPaths={
@@ -145,16 +146,25 @@ export function parseEvidence(comparison,refs,section,fail) {
       result.matrices.push(row);
     }
   }
-  if(lines.length) {
+  if(lines[0]?.startsWith('- 群別表: ')) {
     const titles=new Set();
     result.groupTables=[];
-    for(const line of lines) {
-      if(!line.startsWith('- 群別表: ')) return invalid('照合の後は記載差・判定表・群別表の順');
-      const row=parseGroupTable(line,claim,refs);
+    while(lines[0]?.startsWith('- 群別表: ')) {
+      const row=parseGroupTable(lines.shift(),claim,refs);
       if(!row) return invalid('群別表の見出し・単位・列・3群以上の内訳・各列の合計・説明・原表の出典');
       if(titles.has(row.title)) return invalid('群別表の見出しが重複');
       titles.add(row.title);
       result.groupTables.push(row);
+    }
+  }
+  if(lines.length) {
+    result.selections=[];
+    for(const line of lines) {
+      if(!line.startsWith('- 選定表: ')) return invalid('照合の後は記載差・判定表・群別表・選定表の順');
+      const row=parseSelection(line,claim,refs);
+      if(!row) return invalid('選定表の識別名・見出し・単位・3段階以上の件数・2種類以上の比率と除外数・原表の出典');
+      if(result.selections.some(r=>r.anchor===row.anchor||r.title===row.title)) return invalid('選定表の識別名か見出しが重複');
+      result.selections.push(row);
     }
   }
   return result;

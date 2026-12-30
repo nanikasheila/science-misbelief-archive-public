@@ -6,7 +6,7 @@ import {buildPlots} from './article-plots.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {escapeHTML as esc,comparisonPanel,sourceHTML,sourceUses,dataPage,publicationPanel,evidencePanel,differencePanel,matrixPanel,groupPanel} from './annotations.mjs';
+import {escapeHTML as esc,comparisonPanel,sourceHTML,sourceUses,dataPage,publicationPanel,evidencePanel,differencePanel,matrixPanel,groupPanel,selectionPanel} from './annotations.mjs';
 import {blocks,articleLayout,bySource,titleLabel,sourceTitle} from './passages.mjs';
 import {evidenceTitle,checkEvidenceLinks} from './evidence.mjs';
 import {readingPairs} from './reading-pairs.mjs';
@@ -85,11 +85,12 @@ function render(markdown,record=null) {
     toc.splice(1,0,{id:'comparison',label:'比較の視点'});
     const charts=plots.panels.get(record.slug)??[];
     toc.splice(1,0,...charts.map(({id,label})=>({id,label})));
+    if(record.evidence?.selections) toc.splice(1,0,{id:'selection',label:'どこまでを分母にするか'});
     if(record.evidence?.groupTables) toc.splice(1,0,{id:'many-tests',label:'何通りも比べたら'});
     if(record.evidence?.matrices) toc.splice(1,0,{id:'counts',label:'件数で確かめる'});
     if(record.evidence?.differences) toc.splice(1,0,{id:'differences',label:'資料の記載の違い'});
     if(record.evidence) toc.splice(1,0,{id:'evidence',label:'判断の変化'});
-    return {html:html.replace(marker,()=>evidencePanel(record,pairs,peers.get(record.slug))+differencePanel(record)+matrixPanel(record)+groupPanel(record)+charts.map(chart=>chart.html).join('')+comparisonPanel(record)+marker),toc};
+    return {html:html.replace(marker,()=>evidencePanel(record,pairs,peers.get(record.slug))+differencePanel(record)+matrixPanel(record)+groupPanel(record)+selectionPanel(record)+charts.map(chart=>chart.html).join('')+comparisonPanel(record)+marker),toc};
   }
   return {html,toc};
 }

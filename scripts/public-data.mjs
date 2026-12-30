@@ -15,6 +15,7 @@ export const csvFiles = {
   'publications.csv':'論文別の確認記録', 'evidence.csv':'判断の変化と出典の照合',
   'findings.csv':'研究不正と故意の扱い','issues.csv':'未決着の争点','passages.csv':'記述と出典番号の対応',
   'matrices.csv':'判定の内訳と分母','groups.csv':'群別の件数と多重比較の試算',
+  'selections.csv':'調査対象を絞った各段階の件数','shares.csv':'調査の割合と分子・分母',
   'differences.csv':'資料の記載の違いと記事での扱い'
 };
 export const exportNames=['archive.json',...Object.keys(csvFiles)].map(name=>'data/'+name);
@@ -110,6 +111,14 @@ export function exportData(data) {
     a.flatMap(c=>c.evidence?.groupTables?.flatMap((r,i)=>r.groups.map(g=>[c.slug,'groups-'+(i+1),r.title,r.unit,
       ...r.outcomes,g.name,g.first,g.second,r.first,r.second,r.groups.length,g.p,g.bonferroni,
       g.below05,g.correctedBelow05,r.note,ids(r.sources)]))??[])));
+  files.set('data/selections.csv',csv(
+    ['slug','anchor','title','unit','stage','name','count','drop','note','sourceNumbers'],
+    a.flatMap(c=>c.evidence?.selections?.flatMap(r=>r.stages.map((s,i)=>[c.slug,r.anchor,r.title,r.unit,
+      i+1,s.name,s.count,s.drop,r.note,ids(r.sources)]))??[])));
+  files.set('data/shares.csv',csv(
+    ['slug','anchor','title','unit','share','name','outcome','base','excluded','numerator','denominator','ratio','note','sourceNumbers'],
+    a.flatMap(c=>c.evidence?.selections?.flatMap(r=>r.shares.map((s,i)=>[c.slug,r.anchor,r.title,r.unit,
+      i+1,s.name,s.outcome,s.base,s.excluded,s.numerator,s.denominator,s.numerator/s.denominator,r.note,ids(r.sources)]))??[])));
   files.set('data/issues.csv',csv(['slug','kind','assessment','assessmentSources','issue','issueSources'],
     a.filter(c=>c.evidence?.issue).map(({slug,evidence:{assessment,issue}})=>
       [slug,issue.kind,assessment.note,ids(assessment.sources),issue.note,ids(issue.sources)])));

@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {rates,fraction} from '../scripts/matrices.mjs';
-import {matrixPanel,groupPanel} from '../scripts/annotations.mjs';
+import {matrixPanel,groupPanel,selectionPanel} from '../scripts/annotations.mjs';
+import {shareText} from '../scripts/selections.mjs';
 import {parseEvidence} from '../scripts/evidence.mjs';
 
 const input='- 判定表: A & B｜件｜高／低｜該当／非該当｜10,4,2,15｜31｜図2の件数。[1]';
@@ -38,6 +39,40 @@ test('matrix input requires labelled counts, nonempty margins and source evidenc
 });
 
 const group='- 群別表: A & B｜人｜あり／なし｜甲=3,0／乙=0,2／丙=0,1｜3,3｜表1の内訳。[1][2]';
+const selection='- 選定表: homes｜A & B｜件｜届出=379／依頼=269／面接=167／適格=133｜回答=4/2-34／面接の割合=3/2／全体=4/1｜図1から。[1][2]';
+test('nested counts retain the original units, exclusions, stages and source order',()=>{
+  const evidence=parse([input,group,selection,selection.replace('homes','second').replace('A & B','別')].join('\n'));
+  assert.equal(evidence.selections.length,2);
+  const [r]=evidence.selections;
+  assert.equal(r.anchor,'selection-homes');
+  assert.deepEqual(r.sources,[1,2]);
+  assert.deepEqual(r.stages.map(s=>s.drop),[null,110,102,34]);
+  assert.deepEqual(r.shares.map(shareText),['56.6%','62.1%','35.1%']);
+  assert.deepEqual(r.shares.map(s=>s.denominator),[235,269,379]);
+  const html=selectionPanel({evidence});
+  assert(html.includes('A &amp; B')&&html.includes('133 ÷ (269 − 34)')&&html.includes('133 ÷ 235'));
+  assert(html.includes('href="#source-1"')&&html.includes('235件'));
+  assert.equal(selectionPanel({}), '');
+  const zero=parse(selection.replace('133','0').replace('4/2-34','4/2'));
+  assert.equal(shareText(zero.selections[0].shares[0]),'0.0%');
+  for(const [n,d,value] of [[1,16,'6.3%'],[5,5,'100.0%'],[1,100000,'0.1%未満'],[999999999998,999999999999,'99.9%超']])
+    assert.equal(shareText({numerator:n,denominator:d}),value);
+});
+test('selection requires a count source, nested counts and identifiable exclusions',()=>{
+  for(const [orig,sub] of [['homes','-bad'],['homes','x y'],['A & B',''],['件｜届出','%｜届出'],
+    ['依頼=269','届出=269'],['適格=133','適格=0133'],['379','9'.repeat(13)],['=167','=-1'],
+    ['269','999'],['167','16.7'],['4/2-34','4/2-33'],['4/2-34','4/2-110'],['4/2-34','4/2-0'],
+    ['4/2-34','4/2-34+5'],['4/2-34','2/2'],['4/2-34','2/3'],['4/2-34','5/3'],['4/2-34','3/2'],
+    ['全体=','回答='],['／面接の割合=3/2／全体=4/1',''],
+    ['[1][2]','[2][1]'],['[1][2]','[1][1]'],['[1][2]',''],['[1][2]','[3]']]) {
+    assert.throws(()=>parse(selection.replace(orig,sub)),/選定表/,orig+' → '+sub);
+  }
+  assert.throws(()=>parse(selection,'要旨'),/選定表/);
+  assert.throws(()=>parse(selection+'\n'+selection.replace('homes','new')),/重複/);
+  assert.throws(()=>parse(selection+'\n'+selection.replace('A & B','別')),/重複/);
+  assert.throws(()=>parse(selection+'\n'+group),/選定表/);
+  assert.throws(()=>parse(selection.replace('167','235').replace('133','201')),/選定表/);
+});
 test('exact tests include equally likely tables and use a separate correction for each outcome',()=>{
   const example=group.replace('A & B','術後').replace('3,0／乙=0,2／丙=0,1｜3,3','42,8／乙=56,0／丙=185,10／丁=185,23｜468,41');
   const evidence=parse([input.replace('A & B','観測'),group,example].join('\n'));
