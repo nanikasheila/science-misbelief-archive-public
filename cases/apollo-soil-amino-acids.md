@@ -12,7 +12,7 @@
 - 年表: 1970 月試料の初期の有機物分析[1][2] | 1996 アポロ17号の試料を再評価[3] | 2016 アポロ16・17号の7試料を分析[4]
 - 年差: 1→2 報告から再検討
 - 検証状態: 出典確認済み
-- 最終確認日: 2026-12-29
+- 最終確認日: 2026-12-30
 
 ## 概要（Overview）
 
@@ -24,7 +24,7 @@
 
 ## 誤認の原因構造（Cause Analysis）
 
-採取地だけで成分の出どころは決まらない。一部の物質で地球由来の説明が成り立っても、検出した成分すべてが同じ由来とは限らない。
+採取地だけで成分の出どころは決まらない。一部の物質で地球由来の説明が成り立っても、検出した成分すべてが同じ由来とは限らない。[3][4]
 
 ## 反証と終息（Refutation）
 
@@ -37,6 +37,10 @@
 ## 現在の評価（Current Assessment）
 
 2016年に報告されたアポロ16・17号の7試料の分析でも、多くの成分で片方の型が多い一方、試料と成分によっては両方が同程度だった。[4]
+
+さらに、試料70011ではグリシン、β-アラニン、L-アラニンに含まれる炭素の同位体比を測れた。この3成分は地球の生物に由来する物質の値と合い、地球からの混入が主な供給源と考えられた。一方、隕石などが運んだ可能性を著者らが挙げたα-アミノイソ酪酸などは、量が少なく同じ方法では由来を確かめられなかった。[4]
+
+着陸船の排気も候補だった。エンジンの直下と約6.5キロ離れた場所の試料を比べると、アミノ酸の総量に有意な差はなかった。これは排気が主要な供給源なら直下で多いだろうという予想に対する検査である。[4]
 
 ## 教訓（Lessons）
 
@@ -51,7 +55,7 @@
 1. 〔要旨〕Nagy B et al. (1970), Organic compounds in lunar samples: pyrolysis products, hydrocarbons, amino acids. [Europe PMC](https://europepmc.org/article/MED/5410553)。収載要旨を確認。
 2. 〔要旨〕Johnson RD, Davis CC. (1970), Pyrolysis-hydrogen flame ionization detection of organic carbon in a lunar sample. [Europe PMC](https://europepmc.org/article/MED/17781582)。収載要旨を確認。
 3. 〔原著本文〕Brinton KL, Bada JL. (1996), A reexamination of amino acids in lunar soils: implications for the survival of exogenous organic material during impact delivery. [公開本文](https://ntrs.nasa.gov/api/citations/19980036341/downloads/19980036341.pdf) / [NASAの書誌とダウンロード](https://ntrs.nasa.gov/citations/19980036341) / [書誌・要旨](https://europepmc.org/article/MED/11541128)。NASAが公開する掲載誌の複製で、試料番号、表の注と図1、処理中に鏡像の型が生じる可能性の点検を確認。
-4. 〔要旨〕NASA Technical Reports Server（2016年）、[The Origin of Amino Acids in Lunar Regolith Samples](https://ntrs.nasa.gov/citations/20160000364)。NASA収載要旨でアポロ16・17号試料の数とアミノ酸の立体構造別の分布を確認。
+4. 〔原著本文〕Elsila JE ほか（2016年）、[The Origin of Amino Acids in Lunar Regolith Samples](https://scholarworks.boisestate.edu/cgi/viewcontent.cgi?article=1098&context=chem_facpubs)、Geochimica et Cosmochimica Acta 172, 357–369. DOI: 10.1016/j.gca.2015.10.008（[NASAの書誌](https://ntrs.nasa.gov/citations/20160000364)）。ボイシ州立大学の公開版で第3.4節、図2・3、表5と結論を確認。試料ごとの比較と個々のアミノ酸で同位体比を測れた範囲を照合した。
 
 ## 留保・未確認事項（Limitations）
 
@@ -60,3 +64,11 @@
 ## 再評価履歴（Review History）
 
 - 2026-12-29 アポロ17号の試料番号、成分の同定に関する留保、処理中に鏡像の型が生じるかを調べた対照の結果を補った。[3]
+- 2026-12-30 2016年の本文で、炭素同位体比を測れた1試料の3成分、測れなかった成分、排気の影響を調べた地点間比較を確認した。[4]
+
+## 判断の変化（Evidence）
+
+- 当初: 月から持ち帰った試料の微量成分には取り扱い時の混入も考えられた。[1][2]
+- 転機: 鏡像関係にある分子の比率や、分析処理だけでその比率が生じるかを調べた。[3]
+- 現在: 別の試料の3成分では、炭素同位体比も地球の生物由来の混入を支持した。微量で調べられない成分も残る。[4]
+- 照合: 別の方法｜試料78421では分子の立体構造の比を調べた。試料70011では炭素同位体比も調べた。手掛かりが一致しても、同じ粒を再測定した結果ではない。[3][4]

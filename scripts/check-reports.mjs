@@ -64,7 +64,10 @@ const sources=[
   ['ndlsearch.ndl.go.jp',/^\/books\/R\d+-I\d+$/],
   ['www.kyoshin.bosai.go.jp',/^\/ja\/knetascii\/$/],
   ['www.pref.toyama.jp',/^\/documents\/\d+\/[a-z_-]+\d{4}\.pdf$/],
-  ['www.jstage.jst.go.jp',/^\/article\/(?:jjpsy|jaesjb|jaem|jjseg1960|jriet1972|seikatsueisei1957|jhs|oleoscience|bunsekikagaku|yukigoseikyokaishi|membrane|ase1911|jaqua1957|chitoka|geosocabst|pacjpa|jfw|shokueishi|mibyou1998|cookeryscience)\/(\d+)\/\d+\/\1_[a-zA-Z0-9_.]+\/(?:_pdf(?:\/-char\/ja)?|_article\/-char\/ja\/)$/],
+  ['www.jstage.jst.go.jp',/^\/article\/(?:jjpsy|jaesjb|jaem|jjseg1960|jriet1972|seikatsueisei1957|jhs|oleoscience|bunsekikagaku|yukigoseikyokaishi|membrane|ase1911|jaqua1957|chitoka|geosocabst|pacjpa|jfw|shokueishi|mibyou1998|cookeryscience|fiber1968|kobunshi1952)\/(\d+)\/\d+\/\1_[a-zA-Z0-9_.]+\/(?:_pdf(?:\/-char\/ja)?|_article\/-char\/ja\/)$/],
+  ['scholarworks.boisestate.edu',/^\/cgi\/viewcontent\.cgi$/],
+  ['he02.tci-thaijo.org',/^\/index\.php\/sirirajmedj\/article\/download\/\d+\/\d+$/],
+  ['www.biochemia-medica.com',/^\/assets\/images\/upload\/xml_tif\/[A-Za-z0-9_-]+\.pdf$/],
   ['jtsb.mlit.go.jp',/^\/(?:railway|aircraft|ship|jtsb|kaisetsu|fukuchiyama)\//],
   ['kokkai.ndl.go.jp',/^\/txt\/[A-Z0-9]+\/\d+\/?$/i],
   ['www.ktv.jp',/^\/corp\/history\/$/],
@@ -234,6 +237,8 @@ export function reportURL(raw) {
   if(u.hostname==='europepmc.org') {
     if(u.search!=='?pdf=render') return '';
     return 'https://europepmc.org/api/getPdf?pmcid='+u.pathname.split('/')[2];
+  } else if(u.hostname==='scholarworks.boisestate.edu') {
+    if(!/^\?article=\d+&context=chem_facpubs$/.test(u.search)) return '';
   } else if(u.hostname==='darwin-online.org.uk') {
     if(!/^\?basepage=1&itemID=F\d+&hitpage=1&viewtype=text$/.test(u.search)) return '';
   } else if(u.hostname==='www.fsc.go.jp') {
@@ -388,6 +393,8 @@ async function inspect(url,request,required) {
     'https://www.fsc.go.jp/fsciis/','https://publikationen.bibliothek.kit.edu/',
     'https://smw.ch/index.php/smw/article/download/','https://njl-admin.nihr.ac.uk/document/download/',
     'https://edepot.wur.nl/','https://open.uct.ac.za/server/api/core/bitstreams/',
+    'https://he02.tci-thaijo.org/index.php/sirirajmedj/article/download/',
+    'https://scholarworks.boisestate.edu/cgi/viewcontent.cgi?',
     'https://www.sahumanities.org/index.php/sah/article/download/'].some(prefix=>url.startsWith(prefix));
   const xls=url.startsWith('https://www.mhlw.go.jp/')&&url.endsWith('.xls');
   const sheet=xls||(url.startsWith('https://files.ontario.ca/')&&url.endsWith('.xlsx'));

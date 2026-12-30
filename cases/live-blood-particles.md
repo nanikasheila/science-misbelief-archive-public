@@ -11,7 +11,7 @@
 - 関連地域: US[2]
 - 年表: 1998 診療施設が検査を宣伝[2] | 2017 粒子の組成を報告[1]
 - 検証状態: 出典確認済み
-- 最終確認日: 2026-12-25
+- 最終確認日: 2026-12-30
 
 ## 概要（Overview）
 
@@ -23,11 +23,11 @@
 
 ## 誤認の原因構造（Cause Analysis）
 
-形の似た像に加えて細菌由来の遺伝情報まで見つかると、二つの証拠が同じものを捉えたように見える。
+形の似た像に加えて細菌由来の遺伝情報まで見つかると、二つの証拠が同じものを捉えたように見える。[1]
 
 ## 反証と終息（Refutation）
 
-2017年のマーテルらの報告では、粒子の成分は血液由来の小さな膜の袋やたんぱく質の集合体と合った。細菌由来の信号は陰性対照にもあり、研究者は混入と判断した。[1]
+2017年のマーテルらの報告では、粒子の成分は血液由来の小さな膜の袋やたんぱく質の集合体と合った。ところが細菌由来の遺伝情報を示す信号は、血液を全く加えなかった比較用の試料にも現れた。研究者は試薬などへの微量の混入を疑った。すると、この信号が顕微鏡で見た粒から出たと言う根拠がなくなる。[1]
 
 ## 社会的影響（Impact）
 
@@ -47,10 +47,21 @@ Quackwatchは、標本の状態の変化による像から健康状態を読み�
 
 ## 出典（Sources）
 
-1. 〔要旨〕Martel J et al. (2017), Pleomorphic bacteria-like structures in human blood represent non-living membrane vesicles and protein particles. [Europe PMC](https://europepmc.org/article/MED/28878382)。収載要旨を確認。
+1. 〔原著本文〕Martel J et al. (2017), Pleomorphic bacteria-like structures in human blood represent non-living membrane vesicles and protein particles. [Europe PMC](https://europepmc.org/article/MED/28878382)（[掲載誌本文](https://www.nature.com/articles/s41598-017-10479-8)）。図1〜6と結果の節で像の変化と成分の分析、図7と考察で陰性対照の信号に対する解釈を確認。
 2. 〔二次資料〕S. Barrett、Quackwatch（2019年）、[Live Blood Cell Analysis: Another Gimmick to Sell You Something](https://quackwatch.org/related/tests/livecell/)。1998年の米バージニア州での説明、標本の変化と像の解釈への批判を確認。
 3. 〔要旨〕Jones SL et al. (2019), Laboratory tests commonly used in complementary and alternative medicine: a review of the evidence. [Europe PMC](https://europepmc.org/article/MED/30813740)。収載要旨を確認。
 
 ## 留保・未確認事項（Limitations）
 
 この論文で検討された像が対象。血液中のあらゆる粒子の起源や、顕微鏡観察一般の有用性を判定するものではない。
+
+## 再評価履歴（Review History）
+
+- 2026-12-30 粒の姿と成分を示す図と、血液を含まない比較用試料でも信号が出た図7を照合し、二つの観察を結びつけられない理由を補った。[1]
+
+## 判断の変化（Evidence）
+
+- 当初: 粒の形や変化を細菌の存在と結びつける解釈があった。[1][2]
+- 転機: 血液を加えない比較用の試料にも細菌由来の信号が現れた。[1]
+- 現在: 調べた像は血液成分の変化で説明できた。像だけから健康状態や病因を読み取れるかは別の問題である。[1][3]
+- 照合: 問いの違い｜観察した粒が何でできていたかという研究と、検査結果を健康相談にどう使っていたかという記録を区別した。[1][2]

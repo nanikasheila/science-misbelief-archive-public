@@ -11,7 +11,7 @@
 - 関連地域: US[1]
 - 年表: 1987 埋葬後の鉛の影響を検討[2] | 1991 ペコスの遺骨を比較[1]
 - 検証状態: 出典確認済み
-- 最終確認日: 2026-12-25
+- 最終確認日: 2026-12-30
 
 ## 概要（Overview）
 
@@ -27,7 +27,7 @@
 
 ## 反証と終息（Refutation）
 
-1991年の報告では、西暦1400年ごろの14人の骨を調べ、外側に鉛、亜鉛、カドミウムの死後汚染があると判断した。[1]
+1991年の報告では、西暦1400年ごろの14人の骨を調べ、外側に鉛、亜鉛、カドミウムの死後汚染があると判断した。汚染が強いと考えた最表面は比較から外していた。それでも、著者らによると外側の鉛は内側の2〜10倍だった。土からの移動に加え、発掘・保管・取り扱いの際に加わった可能性も挙げている。[1]
 
 ## 社会的影響（Impact）
 
@@ -36,6 +36,8 @@
 ## 現在の評価（Current Assessment）
 
 埋葬後の変化を考慮した過去の集団との比較は、現代人によくある濃度を産業活動以前の基準と同一視できない理由を示す。[1][2][3]
+
+では内側なら生前の値が分かるか。研究者は内側にも汚染が残る可能性を考え、金属とカルシウムの比が極端に高いものを除いた。その後の平均でさえ、本来の値を高めに見積もっている可能性を残した。[1]
 
 ## 教訓（Lessons）
 
@@ -47,10 +49,21 @@
 
 ## 出典（Sources）
 
-1. 〔要旨〕Ericson JE et al. (1991), Skeletal concentrations of lead, cadmium, zinc, and silver in ancient North American Pecos Indians. [Europe PMC](https://europepmc.org/article/MED/1773793)。収載要旨を確認。
+1. 〔原著本文〕Ericson JE et al. (1991), Skeletal concentrations of lead, cadmium, zinc, and silver in ancient North American Pecos Indians. [Europe PMC](https://europepmc.org/article/MED/1773793)（[公開本文](https://pmc.ncbi.nlm.nih.gov/articles/PMC1568040/)）。試料の選択、表2・3の内外の比較、汚染が疑われる値を除く条件と補正後の平均の解釈を確認。
 2. 〔要旨〕Patterson CC et al. (1987), Lead in ancient human bones and its relevance to historical developments of social problems with lead. [Europe PMC](https://europepmc.org/article/MED/3554506)。収載要旨を確認。
 3. 〔公的総括資料〕H. Needleman、D. Gee、欧州環境庁（2013年）、[Late lessons from early warnings, Lead in petrol](https://www.eea.europa.eu/en/analysis/publications/late-lessons-2)。要約版PDF第3章13頁、1925年の警告、研究資金と通常値をめぐる論争、段階的な廃止後の土壌を確認。
 
 ## 留保・未確認事項（Limitations）
 
 論争の歴史とペコスの分析は別資料。資金源を個別の測定誤差の原因とはしない。14人の値を全時代の自然値にも広げない。
+
+## 再評価履歴（Review History）
+
+- 2026-12-30 表面を除いた後の内外差、発掘後の混入の可能性と、内側の値にも残る不確かさを原著で確認した。[1]
+
+## 判断の変化（Evidence）
+
+- 当初: 古い骨の鉛を基準にしようとしても、土から移った鉛が生前の値を覆い隠す。[2]
+- 転機: 最表面を外しても、同じ骨の外側と内側には鉛の濃度差があった。[1]
+- 現在: 内側の外れ値も除いた平均になお、死後に加わった鉛の影響が残り得る。[1]
+- 照合: 問いの違い｜遺骨の内外の測定は混入の評価に使える。鉛が普通とされた社会的な経緯をたどるには、別に産業と研究の歴史を調べる必要がある。[1][3]

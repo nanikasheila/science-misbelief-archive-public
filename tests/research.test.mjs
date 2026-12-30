@@ -511,7 +511,15 @@ test('field reports, journal and university copies use document paths and requir
     'https://www.env.go.jp/content/900399368.pdf',
     'https://www.courts.go.jp/assets/hanrei/hanrei-pdf-35923.pdf',
     'https://www.pref.okinawa.jp/_res/projects/default_project/_page_/001/036/097/r06_03_futenma.pdf',
-    'https://www.jmlr.org/papers/volume23/20-1335/20-1335.pdf'];
+    'https://www.jmlr.org/papers/volume23/20-1335/20-1335.pdf',
+    'https://www.jstage.jst.go.jp/article/fiber1968/4/5/4_5_257/_pdf',
+    'https://www.jstage.jst.go.jp/article/kobunshi1952/19/3/19_3_231/_pdf',
+    'https://www.biochemia-medica.com/assets/images/upload/xml_tif/Lima-Oliveira_G_et_al_-_Sample_contamination_by_EDTA.pdf',
+    'https://he02.tci-thaijo.org/index.php/sirirajmedj/article/download/205234/142876',
+    'https://scholarworks.boisestate.edu/cgi/viewcontent.cgi?article=1098&context=chem_facpubs'];
+  const boise=docs.at(-1);
+  for(const url of [boise.split('?')[0],boise.replace('1098','new'),boise+'&next=1',
+    boise.replace('chem_facpubs','other')]) assert.equal(reportURL(url),'');
   const europe='https://europepmc.org/articles/PMC5502906';
   assert.equal(reportURL(europe+'?pdf=render#page=3'),'https://europepmc.org/api/getPdf?pmcid=PMC5502906');
   for(const url of [europe,europe+'?pdf=render&ref=a',europe+'?pdf=1',europe+'?pdf=render&pdf=render'])
