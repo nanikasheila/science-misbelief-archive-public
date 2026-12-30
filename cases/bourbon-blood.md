@@ -2,7 +2,7 @@
 
 - 年代: 2011〜2014年の報告
 - 分野: 法遺伝学、歴史資料
-- 検索語: フランス革命, ブルボン家, ひょうたん, ルイ十六世, Louis XVI, Henri IV, 王家のDNA
+- 検索語: フランス革命, ブルボン家, ひょうたん, ルイ十六世, Louis XVI, Henri IV, 王家のDNA, ブルボン＝パルマ家, オルレアン＝ブラガンサ家
 - カテゴリ: 文化的・宗教的誤認との交錯, 原因帰属・モデルの不完全さ
 - 事例区分: 由来の伝承と親族資料による再検討
 - 類型: 裏付け不足
@@ -12,7 +12,7 @@
 - 年表: 2011 血痕について報告[1] | 2013 別の遺物と比較[2] | 2014 親族との不一致と追加の解析を公表[3][4]
 - 年差: 1→3 報告から再検討
 - 検証状態: 出典確認済み
-- 最終確認日: 2026-12-29
+- 最終確認日: 2026-12-30
 
 ## 概要（Overview）
 
@@ -28,7 +28,9 @@
 
 ## 反証と終息（Refutation）
 
-ブルボン家の父系親族3人との比較では、両資料とも公表された特徴がその家系と合わなかった。頭部について報告された6か所のうち、繰り返し読み取れたのは3か所だった。研究者らは6か所を使う場合と3か所に限る場合の両方を示し、二つの遺物の似た点だけから血縁を結論できないとした。[3]
+二つの遺物の外に比較の基準を置くため、研究者らは系図で二人の王と父方のつながりがある存命の男性3人に協力を求めた。2人はブルボン＝パルマ家、1人はオルレアン＝ブラガンサ家の出身だった。[3]
+
+この3人との比較では、両資料とも公表された特徴がその家系と合わなかった。頭部について報告された6か所のうち、繰り返し読み取れたのは3か所だった。研究者らは6か所を使う場合と3か所に限る場合の両方を示し、二つの遺物の似た点だけから血縁を結論できないとした。[3]
 
 血痕をさらに広く調べた別報では、青い目と関係する一つの特徴はあっても、別の特徴を加えて予測すると茶色の方が有力になった。[4]
 
@@ -52,7 +54,7 @@
 
 1. 〔要旨〕Lalueza-Fox C et al. (2011), Genetic analysis of the presumptive blood from Louis XVI, King of France. [Europe PMC](https://europepmc.org/article/MED/20940110)。収載要旨を確認。
 2. 〔要旨〕Charlier P et al. (2013), Genetic comparison of the head of Henri IV and the presumptive blood from Louis XVI (both Kings of France). [Europe PMC](https://europepmc.org/article/MED/23283403)。収載要旨を確認。
-3. 〔原著本文〕Larmuseau MH et al. (2014), Genetic genealogy reveals true Y haplogroup of House of Bourbon contradicting recent identification of the presumed remains of two French Kings. [公開本文](https://europepmc.org/articles/PMC3992573?pdf=render) / [書誌・要旨](https://europepmc.org/article/MED/24105374)。表2で父系親族と遺物の比較、頭部について繰り返し確認できた特徴に絞った場合の結果を確認。
+3. 〔原著本文〕Larmuseau MH et al. (2014), Genetic genealogy reveals true Y haplogroup of House of Bourbon contradicting recent identification of the presumed remains of two French Kings. [公開本文](https://europepmc.org/articles/PMC3992573?pdf=render) / [書誌・要旨](https://europepmc.org/article/MED/24105374)。図1と方法の節で父方の系図と3人の選定、表2で父系親族と遺物の比較、頭部について繰り返し確認できた特徴に絞った場合の結果を確認。
 4. 〔原著本文〕Olalde I et al. (2014), Genomic analysis of the blood attributed to Louis XVI (1754-1793), king of France. [公開本文](https://europepmc.org/articles/PMC3998215) / [書誌・要旨](https://europepmc.org/article/MED/24763138)。目の色の予測、読み取れた回数の偏りと、血痕単独での帰属判定に関する留保を確認。
 
 ## 留保・未確認事項（Limitations）
@@ -62,3 +64,12 @@
 ## 再評価履歴（Review History）
 
 - 2026-12-29 照合できた特徴の数と目の色の推定の限界を、親族との比較表と血痕の再解析で確認した。[3][4]
+- 2026-12-30 親族を系図のどこから選んだのかを原論文の図1と照合し、二つの遺物を照らし合わせただけの時点と比較した。[2][3]
+
+## 判断の変化（Evidence）
+
+- 当初: 王の名前のある血痕と、先祖とされる人物の頭部の特徴の一部が一致したと報告された。[1][2]
+- 転機: 系図から選んだ存命の父系親族3人を基準にすると、いずれの遺物も家系と合わなかった。[3]
+- 現在: 遺物同士の類似は王家への帰属を保証しない。血痕から目の色を推定した追加の検討にも、読み取れた情報量の限界がある。[3][4]
+- 照合: 別の方法｜一方は二つの遺物の間で特徴を照合し、もう一方は系図で選んだ存命の親族と照合した。遺物の情報自体には重なりがある。[2][3]
+- 照合: 根拠の重なり｜血痕を後から詳しく調べた解析は、最初と同じひょうたんに伝わる資料の帰属を検討した。[1][4]

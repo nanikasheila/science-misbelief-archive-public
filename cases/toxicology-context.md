@@ -12,7 +12,7 @@
 - 年表: 2020 学生の検査選択を調べた実験を公表[3] | 2022 中国の鑑定実務者への調査[1] | 2024 背景の異なる群を比べた追試を発表[2] | 2026 国際学会で行った対策に関する調査を報告[4]
 - 年差: 2→3 報告から再検討
 - 検証状態: 出典確認済み
-- 最終確認日: 2026-12-29
+- 最終確認日: 2026-12-30
 
 ## 概要（Overview）
 
@@ -38,6 +38,8 @@
 
 2025年にニュージーランドで開かれた国際学会での調査では、回答者51人中40人が認知バイアスなどを知っていると答えた。勤務先で偏りを減らす手順を使っていると答えたのは18人で、15人は使っているかどうか分からないとした。[4]
 
+では、どんな手順なら使えそうか。手順を知っているかという別の質問に答えたのは30人だった。自由記述には、検査の組み合わせを前もって決める、試料の名前をバーコードに置き換える、事件の背景を伏せてデータを見直すといった例があった。対策を挙げられることと、職場で実行していることは別々に聞いている。[4]
+
 ## 現在の評価（Current Assessment）
 
 対象の課題で示されたのは検査方針への影響であり、機器の数値自体が変動したという結果ではない。[2]
@@ -55,7 +57,7 @@
 1. 〔要旨〕He N et al. (2022), Contextual bias on decision-making in forensic toxicology: First survey from China. [Europe PMC](https://europepmc.org/article/MED/35176676)。収載要旨を確認。
 2. 〔要旨〕He N, Hao H. (2024), Contextual bias in forensic toxicology decisions: A follow-up empirical study from China. [Europe PMC](https://europepmc.org/article/MED/38567838)。収載要旨を確認。
 3. 〔原著本文〕Hamnett HJ, Dror IE. (2020), The effect of contextual information on decision-making in forensic toxicology. [公開本文](https://europepmc.org/articles/PMC7770460) / [書誌・要旨](https://europepmc.org/article/MED/33385132)。参加者の属性と人数、実験2の図4と解釈上の限界を確認。
-4. 〔原著本文〕Hamnett HJ. (2026), Human factors in forensic toxicology: an exploratory international survey. [公開本文](https://pmc.ncbi.nlm.nih.gov/articles/PMC13821326/) / [書誌・要旨](https://europepmc.org/article/MED/43021649)。学会での募集、回答率、質問2・7の回答数と標本の限界を確認。
+4. 〔原著本文〕Hamnett HJ. (2026), Human factors in forensic toxicology: an exploratory international survey. [公開本文](https://pmc.ncbi.nlm.nih.gov/articles/PMC13821326/) / [書誌・要旨](https://europepmc.org/article/MED/43021649)。学会での募集、回答率、質問2・6・7の回答数、手順の例と標本の限界を確認。
 
 ## 留保・未確認事項（Limitations）
 
@@ -64,3 +66,12 @@
 ## 再評価履歴（Review History）
 
 - 2026-12-29 学生実験の参加者、実務者の追試、学会での対策についての自己申告を分けて記述した。[2][3][4]
+- 2026-12-30 学会調査の自由記述を確認し、対策の例を尋ねた項目と、実際の勤務先での利用を尋ねた項目の回答者数を区別した。[4]
+
+## 判断の変化（Evidence）
+
+- 当初: 事件について得られる情報は全て役立つという考えが、中国の実務者の調査で多くみられた。[1]
+- 転機: 異なる事件情報を受け取った実務者の間で、検査方針の選び方に違いがみられた。[2]
+- 現在: 機器で測る前の判断にも注意を向ける必要がある。偏りを知っているかと勤務先で対策を取っているかを別々に尋ねた調査もある。[2][4]
+- 照合: 問いの違い｜中国の実務者の考え方を聞いた初回調査と、異なる情報を受け取った群を直接比べた追試とでは、検証できる点が異なる。[1][2]
+- 照合: 独立した観測｜訓練を受けた学生と中国の実務者を別々に調べた。検査選択の課題や事件の設定が違うので、影響の大きさの単純な比較はできない。[2][3]
