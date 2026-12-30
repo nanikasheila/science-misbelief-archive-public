@@ -596,6 +596,7 @@ test('field reports, journal and university copies use document paths and requir
     'https://www.ojp.gov/pdffiles1/nij/grants/247180.pdf',
     'https://www.ojp.gov/pdffiles1/nij/grants/304645.pdf',
     'https://www.huduser.gov/portal/sites/default/files/publications/pdf/MTOFHD_fullreport_v2.pdf',
+    'https://faculty.washington.edu/agg/pdf/Gwald_Spang_Pratk_Esk_PsychSci_1991.OCR.pdf',
     'https://pure.bond.edu.au/ws/files/149049346/AM_Corrigendum_Supports_Therapeutic_Contribution_of_Acupoint_Tapping.pdf',
     'https://jyx.jyu.fi/bitstreams/dcaa73a4-311c-4190-8849-fad1e1187362/download',
     'https://pearl.plymouth.ac.uk/cgi/viewcontent.cgi?article=1169&context=gees-research',

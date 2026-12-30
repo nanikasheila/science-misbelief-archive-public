@@ -272,6 +272,7 @@ const sources=[
   ['food.ec.europa.eu',/^\/plants\/pesticides\/approval-active-substances-safeners-and-synergists\/renewal-approval\/neonicotinoids_en$/],
   ['researcharchive.lincoln.ac.nz',/^\/items\/[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/],
   ['www.iqwig.de',/^\/download\/a05-20c_abschlussbericht(?:_1-1)?_bupropion_mirtazapin_und_reboxetin_bei_depressionen\.pdf$/],
+  ['faculty.washington.edu',/^\/agg\/pdf\/Gwald_Spang_Pratk_Esk_PsychSci_1991\.OCR\.pdf$/],
   ['arxiv.org',/^\/(?:abs|html|pdf)\/(?:\d{4}\.\d{4,5}|[a-z.-]+\/\d{7})(?:v\d+)?(?:\.pdf)?\/?$/i]
 ];
 const paths=new Map(sources);
