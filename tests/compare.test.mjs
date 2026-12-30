@@ -3,7 +3,9 @@ import assert from 'node:assert/strict';
 import {fileURLToPath} from 'node:url';
 import {loadArchive} from '../scripts/archive.mjs';
 import {graph} from '../scripts/discovery.mjs';
-import {publicRecords} from '../scripts/public-data.mjs';
+import {publicRecords,exportData} from '../scripts/public-data.mjs';
+import {articleLayout} from '../scripts/passages.mjs';
+import {trace} from '../scripts/trace.mjs';
 import {explorerData,explorerScript,explorerPage,exploreViews} from '../scripts/explore.mjs';
 import finder from '../site/finder.js';
 import X from '../site/compare.js';
@@ -14,6 +16,38 @@ const {articles,definitions}=explorerData(records);
 const ids=new Set(articles.map(a=>a.slug));
 const byId=new Map(articles.map(a=>[a.slug,a]));
 const find=finder.prepare(X.searchIndex(articles));
+
+test('Reported discrepancies keep their own citations and anchors across trace, downloads and comparison',()=>{
+  const files=exportData(records);
+  const output=files.get('data/differences.csv');
+  const list=articles.filter(a=>a.evidence?.differences);
+  assert(list.length>0);
+  assert.deepEqual(X.evidenceList(articles,articles,{difference:'all'},definitions).filtered,list);
+  let rows=0;
+  for(const a of list){
+    const original=archive.cases.find(c=>c.slug===a.slug);
+    const {passages}=articleLayout(original);
+    const lines=original.text.split('\n');
+    for(const r of a.evidence.differences){
+      rows++;
+      assert(output.includes('"'+a.slug+'","'+r.anchor+'","'+r.kind+'"'));
+      for(const k of ['first','second','handling']){
+        const p=passages.find(p=>p.anchor===r.anchor+'-'+k);
+        assert.equal(p.kind,'difference');
+        assert.deepEqual(p.sources,r[k].sources);
+        assert(lines[p.line-1].includes(p.text));
+        for(const n of p.sources){
+          const result=trace([original],[a.slug,'--source='+n]);
+          assert(result.passages.some(q=>q.anchor===p.anchor));
+        }
+      }
+    }
+    for(const p of passages.filter(p=>p.kind==='groups'||p.kind==='matrix')){
+      assert(lines[p.line-1].includes(p.kind==='groups'?'- 群別表:':'- 判定表:'));
+    }
+  }
+  assert.equal(output.trimEnd().split('\r\n').length,rows+1);
+});
 test('a later-supported case records what changed without assuming all such cases were rejected',()=>{
   const supported=articles.filter(a=>a.types.includes('後に支持'));
   assert(supported.length);

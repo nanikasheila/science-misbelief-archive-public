@@ -74,11 +74,13 @@ function pageReason(row) {
   if(row.textChanged===true) return '公開資料の抽出テキストに変化';
   return row.textChanged===false?sameText:'公開資料に変化';
 }
-export function reviewQueue(cases,{asOf=new Date().toISOString().slice(0,10),days=180,limit=25,reports=[],notes=[]}={}) {
+export function reviewQueue(cases,{asOf=new Date().toISOString().slice(0,10),days=180,limit=25,reports=[],notes=[],differencesOnly=false}={}) {
   if(!validDate(asOf)||!Number.isInteger(days)||days<1||!Number.isInteger(limit)||limit<1) {
     throw new Error('日付・日数・表示件数を確認してください');
   }
   const notifications=new Map();
+  // Article sources and a paper-level register may reuse the same numbers.
+  const sourceAlerts=new Map();
   const reconcile=matchPublicationNotices(cases,reports);
   const linkedPaperNotices=[];
   const noticeChecks=[];
@@ -92,7 +94,13 @@ export function reviewQueue(cases,{asOf=new Date().toISOString().slice(0,10),day
   };
   for (const report of reports) {
     if(!report||(!Array.isArray(report.alerts)&&!Array.isArray(report.pages))) throw new Error('monitor のJSONが必要です');
-    const note=(slug,why,number)=>addNote(slug,report.referenceKind==='paper'?'論文番号別の'+why:why,number);
+    const note=(slug,why,number)=>{
+      if(report.referenceKind!=='paper') {
+        if(!sourceAlerts.has(slug)) sourceAlerts.set(slug,new Set());
+        sourceAlerts.get(slug).add(number);
+      }
+      addNote(slug,report.referenceKind==='paper'?'論文番号別の'+why:why,number);
+    };
     for (const row of report.alerts??[]) if (row.review) {
       const match=report.referenceKind==='paper'?null:reconcile(row);
       if(match) linkedPaperNotices.push(match);
@@ -120,6 +128,7 @@ export function reviewQueue(cases,{asOf=new Date().toISOString().slice(0,10),day
   const checked=cases.filter(c=>c.meta['検証状態']==='出典確認済み');
   const candidates=cases.filter(c=>c.meta['検証状態']==='未検証候補');
   const queue=[];
+  let differenceArticles=0,differenceRows=0,alertedDifferences=0;
   let one=0,onlyAbstract=0,oneAbstract=0,oneBeyondAbstract=0,stale=0;
   for (const c of checked) {
     const refs=c.references;
@@ -137,6 +146,19 @@ export function reviewQueue(cases,{asOf=new Date().toISOString().slice(0,10),day
     let priority=0;
     function flag(points,label) { priority+=points; reasons.push(label); }
     const alerts=notifications.get(c.slug)??[];
+    const differences=c.evidence?.differences?.map(r=>{
+      const sources=[...new Set([...r.first.sources,...r.second.sources,...r.handling.sources])];
+      const alertedSources=sources.filter(n=>sourceAlerts.get(c.slug)?.has(n));
+      if(alertedSources.length) alertedDifferences++;
+      return {...r,sources,alertedSources};
+    });
+    if(differences?.length) {
+      differenceArticles++;
+      differenceRows+=differences.length;
+      if(differences.some(r=>r.alertedSources.length)) flag(10,'記載差の出典に通知あり。該当箇所を再照合');
+      else if(age>=days) flag(3,'記載差を再照合');
+      else if(differencesOnly) flag(0,'記載差の記録あり');
+    }
     for(const [why,numbers] of alerts) flag(why===sameText||why===sameTrial?25:90,why+' ['+[...numbers].join(', ')+']');
     if(single) flag(20,'出典が1項目。別の独立資料を探す');
     if(limited) flag(22,'要旨・書誌の範囲。本文で確認する');
@@ -148,10 +170,15 @@ export function reviewQueue(cases,{asOf=new Date().toISOString().slice(0,10),day
     const keys=refs.flatMap(r=>[...new Set(r.urls.map(sourceKey).filter(Boolean))]);
     if(keys.length>new Set(keys).size) flag(15,'複数の出典番号で同じ識別子');
     if(refs.some(r=>r.scope==='書誌のみ')) flag(6,'書誌のみの出典あり');
-    if(reasons.length) queue.push({slug:c.slug,title:c.title,reviewed:c.meta['最終確認日'],priority,reasons});
+    if(reasons.length&&(!differencesOnly||differences?.length)) queue.push({
+      slug:c.slug,title:c.title,reviewed:c.meta['最終確認日'],priority,reasons,
+      ...(differences?{differences}:{}),
+      ...(differencesOnly?{sources:refs.filter(ref=>differences.some(d=>d.sources.includes(ref.number)))}:{})
+    });
   }
   queue.sort((a,b)=>b.priority-a.priority||a.reviewed.localeCompare(b.reviewed)||a.slug.localeCompare(b.slug));
-  return {asOf,days,counts:{confirmed:checked.length,candidates:candidates.length,
+  return {asOf,days,...(differencesOnly?{filter:'differences'}:{}),counts:{confirmed:checked.length,candidates:candidates.length,
+    differenceArticles,differenceRows,alertedDifferences,
     oneSource:one,abstractOrBibliographyOnly:onlyAbstract,singleAbstract:oneAbstract,
     oneBeyondAbstract,linkedPaperNotices:linkedPaperNotices.length,
     metadataConflicts:reports.reduce((n,r)=>n+(r.conflicts?.length??0),0),

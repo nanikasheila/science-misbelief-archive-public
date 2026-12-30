@@ -8,7 +8,7 @@
   const tabs=Array.from(panel.querySelectorAll('[data-view]'));
   const fields=['q','subject','category','type','topic','place','period'];
   const options={timeline:['band','epoch','year','newest'],map:[],network:['case','pair','kind','cross'],
-    intervals:['span','length','asc'],evidence:['path','intent','issue','relation','case','pair','stage'],sources:['scope'],reviews:[]};
+    intervals:['span','length','asc'],evidence:['path','intent','issue','relation','difference','case','pair','stage'],sources:['scope'],reviews:[]};
   const {articles,definitions,readingPairs=[]}=data;
   const find=archiveFinder.prepare(X.searchIndex(articles));
   let state,view,mapObserver;
@@ -285,10 +285,26 @@
     });
   }
 
-  function evidenceNotes(a) {
+  function evidenceNotes(a,difference,compact=false) {
     const list=make('dl','evidence-notes',...a.evidence.checks.map(r=>div('',
       make('dt','',r.relation),make('dd','',r.note,citations(a,r.sources)))));
     list.setAttribute('aria-label','出典どうしの関係');
+    if(a.evidence.differences) {
+      const cards=a.evidence.differences.map(r=>{
+        const part=(key,label)=>div('',make('dt','',label),make('dd','',r[key].note,citations(a,r[key].sources)));
+        const card=make('details','ex-difference',make('summary','',tag(r.kind),r.title),
+          make('dl','evidence-notes',part('first','記載 1'),part('second','記載 2'),part('handling','記事での扱い')),
+          article(a,'#'+r.anchor,'記事の照合箇所へ →'));
+        card.open=difference==='all'||r.kind===difference;
+        return card;
+      });
+      const more=compact?make('details','ex-context',make('summary','','判断の変化と出典の関係を読む'),
+        evidenceSteps(a),sourceRelations(a,list)):sourceRelations(a,list);
+      return div('ex-difference-list',b('資料のどこが違うか'),...cards,more);
+    }
+    return sourceRelations(a,list);
+  }
+  function sourceRelations(a,list) {
     if(!a.evidence.findings) return list;
     const findings=make('dl','evidence-notes evidence-findings',...a.evidence.findings.map(r=>div('',
       make('dt','',r.intent),make('dd','',r.note,citations(a,r.sources)))));
@@ -310,7 +326,7 @@
     return div('ex-item-title',sub(a),a.evidence.path?tag(a.evidence.path):typeTags(a),article(a,'#evidence'));
   }
   function evidence(rows) {
-    const {path,intent,issue,issueOptions,relation,filtered,left,right,stage}=X.evidenceList(rows,articles,state,definitions);
+    const {path,intent,issue,issueOptions,relation,difference,differenceOptions,filtered,left,right,stage}=X.evidenceList(rows,articles,state,definitions);
     const paths=definitions.supportPaths,kinds=definitions.evidenceRelations;
     heading('何を根拠に判断が変わったか',filtered.length+' / '+rows.length+'事例',
       small('出典を照合した事例を掲載。番号から各記事の資料へ移れます。',
@@ -327,7 +343,12 @@
         issue,(issue,id)=>update({issue},id)));
     tools.append(choice('relation','出典どうしの関係',[['','出典の関係すべて'],...Object.keys(kinds).map(k=>[k,k])],
         relation,(relation,id)=>update({relation},id)));
+    if(differenceOptions.length) tools.append(choice('difference','資料の記載の違い',
+      [['','記載の違いで絞る'],...differenceOptions.map(([k,n])=>[k,(k==='all'?'違いを記録した記事':k)+'（'+n+'）'])],
+      difference,(difference,id)=>update({difference},id)));
     output.append(tools);
+    if(difference) output.append(small(definitions.differenceKinds[difference]||'出典の中や資料間で記載が異なる箇所を表示します。',
+      ' どちらが正しいかを判断できない場合もあります。',link('data.html#differences','対象と照合結果のCSV')));
     if(path) output.append(small(path==='objections'?'「本人の転換」と「異論の後に支持」の両方を表示します。':paths[path]));
     if(intent||state.type==='研究不正の認定') output.append(small(
       intent?definitions.intentFindings[intent]:'一つの調査でも、行為や関係者によって故意の判断が異なることがあります。',
@@ -396,16 +417,16 @@
       if(chosen.some(a=>!filtered.includes(a))) box.append(small('選択中の事例に、現在の一覧の条件に合わないものがあります。'));
       box.append(div('ex-evidence-pair'+(right?' comparing':'')+(stage?' one-stage':''),...chosen.map(a=>
         div('ex-evidence-card',evidenceTitle(a),stage!=='checks'&&evidenceSteps(a,stage),
-          (!stage||stage==='checks')&&evidenceNotes(a),
+          (!stage||stage==='checks')&&evidenceNotes(a,difference),
           !stage&&div('ex-tools',article(a,'#comparison','年表を見る'),link(url({view:'network',case:a.slug}),'関連図で読む'))))));
       output.append(box);
     }
-    pages(filtered,left?'比較先を選ぶ':'判断の記録を読む',a=>{
+    pages(filtered,left?'比較先を選ぶ':difference?'資料の記載を比べる':'判断の記録を読む',a=>{
       const pinned=left===a||right===a;
       const button=pinned?link('#selected-evidence','選択中 ↑'):action(left?'この事例と比べる':'比較に選ぶ',
         ()=>change({...state,case:left?.slug??a.slug,pair:left?a.slug:'',stage},{focus:'#selected-evidence',scroll:true}),'ex-pick');
       return div('ex-evidence-row',div('ex-pinned',evidenceTitle(a),button),
-        pinned?null:evidenceSteps(a),pinned?null:evidenceNotes(a));
+        pinned||difference?null:evidenceSteps(a),pinned?null:evidenceNotes(a,difference,Boolean(difference)));
     },8);
   }
   const edgeLabel={out:'記事内の関連',in:'この記事を参照',auto:'自動推薦'};

@@ -18,6 +18,7 @@
 - `node scripts/manage.mjs maturity` で分類・分野・年代ごとの資料と再評価の偏り、収録回ごとに増えた比較を確認する。追加記事では前の回までの関連記事と比べ、[収録比較](docs/research-tools.md#収録状況を集計する)に理由を書く。分野が新しいことだけで「新しい仕組み」にしない。
 
 - `node scripts/manage.mjs review --limit=10` で、分野・類型・比較軸の件数と、出典の補強や再確認が必要な記事を調べる。未検証候補を件数目標に含めない。
+- `node scripts/manage.mjs review --differences` で原著の図と表、別資料の数値などが合わない箇所を確認する。監視結果を `--stdin` で渡し、`alertedSources` がある項目から[記載を再照合する](docs/research-tools.md#資料の違いを再照合する)。記載の違いだけでは故意や訂正の有無を推定しない。
 - [500件以降の収集方針](docs/after-500.md)と[追加調査](docs/collection-pilot.md)も参照する。`node scripts/manage.mjs gaps --stdin < docs/collection-pilot.json` で現在の収録状況と照合できる。調査時点の候補は記事数に加えない。
 - `node scripts/pilot.mjs --queue` で掲載済み、補強済み、追加確認、未再調査などを分ける。`node scripts/pilot.mjs --id=R01` で[再調査](docs/priority-review.md)の記録、掲載先、類似記事を確認する。`--ready` は執筆に進めるとした未収録分。`--reviewed` には掲載済みも含む。後二つの出力は `node scripts/manage.mjs gaps --stdin` に渡せる。
 - `node scripts/manage.mjs collect "公開できる論文の検索語"` でEurope PMCとCrossrefの候補と重複の理由を取得する。通信せずに手元の資料を照合する場合は `collect --stdin` に候補のJSONを渡す。

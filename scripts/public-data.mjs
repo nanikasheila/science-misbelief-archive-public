@@ -4,7 +4,7 @@ import {cloudSeries} from './clouds.mjs';
 import {leadSeries} from './lead.mjs';
 import {ephemeris} from './horizons.mjs';
 import {regions} from './geography.mjs';
-import {supportPaths,evidenceRelations,stages,intentFindings,issueKinds} from './evidence.mjs';
+import {supportPaths,evidenceRelations,stages,intentFindings,issueKinds,differenceKinds} from './evidence.mjs';
 import {readingPairs} from './reading-pairs.mjs';
 import {classify} from './presentation.mjs';
 import {plain} from './discovery.mjs';
@@ -16,7 +16,8 @@ export const csvFiles = {
   'links.csv':'手動リンクと自動推薦', 'history.csv':'再評価履歴', 'places.csv':'関連地域の根拠',
   'publications.csv':'論文別の確認記録', 'evidence.csv':'判断の変化と出典の照合',
   'findings.csv':'研究不正と故意の扱い','issues.csv':'未決着の争点','passages.csv':'記述と出典番号の対応',
-  'matrices.csv':'判定の内訳と分母','groups.csv':'群別の件数と多重比較の試算'
+  'matrices.csv':'判定の内訳と分母','groups.csv':'群別の件数と多重比較の試算',
+  'differences.csv':'資料の記載の違いと記事での扱い'
 };
 export const exportNames=['archive.json',...Object.keys(csvFiles)].map(name=>'data/'+name);
 
@@ -66,7 +67,7 @@ export function publicRecords(archive,network) {
     schemaVersion:1,
     latestReview:articles.map(a=>a.reviewed).sort().at(-1),
     counts:{total:articles.length,confirmed:confirmed.length,candidates:articles.length-confirmed.length},
-    definitions:{outcomes,scopes,topics,intervals,supportPaths,evidenceRelations,intentFindings,issueKinds,stages,rates,categories:archive.categories,
+    definitions:{outcomes,scopes,topics,intervals,supportPaths,evidenceRelations,intentFindings,issueKinds,differenceKinds,stages,rates,categories:archive.categories,
       regions:[...regions.values()].filter(r=>used.has(r.code))},
     readingPairs:readingPairs(confirmed),articles
   };
@@ -102,6 +103,10 @@ export function exportData(data) {
     ]:[])));
   files.set('data/findings.csv',csv(['slug','intent','note','sourceNumbers'],
     a.flatMap(item=>item.evidence?.findings?.map(r=>[item.slug,r.intent,r.note,ids(r.sources)])??[])));
+  files.set('data/differences.csv',csv(
+    ['slug','anchor','kind','title','first','firstSources','second','secondSources','handling','handlingSources'],
+    a.flatMap(item=>item.evidence?.differences?.map(r=>[item.slug,r.anchor,r.kind,r.title,
+      r.first.note,ids(r.first.sources),r.second.note,ids(r.second.sources),r.handling.note,ids(r.handling.sources)])??[])));
   files.set('data/matrices.csv',csv(
     ['slug','anchor','title','unit','predictedYes','predictedNo','observedYes','observedNo','tp','fp','fn','tn','total','note','sourceNumbers'],
     a.flatMap(c=>c.evidence?.matrices?.map((r,i)=>[c.slug,'matrix-'+(i+1),r.title,r.unit,

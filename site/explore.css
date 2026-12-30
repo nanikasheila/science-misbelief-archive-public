@@ -82,6 +82,13 @@
 .ex-pair-link span:last-child { color:var(--muted); font-size:.84rem }
 .ex-pair-link:hover,.ex-pair-link:focus-visible { background:var(--wash) }
 .ex-evidence-tools { margin-bottom:.4rem }
+.ex-difference-list { display:grid; gap:.6rem; min-width:0; margin-top:.65em }
+.ex-difference { border:1px solid #bfd2c9; border-radius:.6rem; background:#fff; color:var(--ink); overflow-wrap:anywhere }
+.ex-difference summary { padding:.7rem; cursor:pointer; color:var(--accent); line-height:1.6; font-weight:650 }
+.ex-difference summary .ex-tag { margin-right:.5rem }
+.ex-difference>dl { margin:0; padding:0 .8rem; background:#eff6f3 }
+.ex-difference>.ex-article { display:inline-block; padding:.65rem .8rem; font-size:.87rem }
+.ex-context>summary { color:var(--accent); cursor:pointer; font-size:.92rem; padding:.55rem 0 }
 .ex-evidence-tools .ex-choice { min-width:0 }
 .ex-findings>strong { display:block; margin-top:.65rem; color:var(--muted); font-size:.85rem }
 .ex-rows>li>.ex-evidence-row { gap:.6rem; padding:1.5rem 0 }

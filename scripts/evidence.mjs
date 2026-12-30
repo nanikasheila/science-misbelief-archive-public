@@ -21,6 +21,15 @@ export const evidenceRelations={
   '独立性を保留':'資料の範囲では標本や記録の重なりを十分に判断できない。'
 };
 export const stages={before:'当初',turn:'転機',assessment:'現在'};
+// Discrepancies are about the records themselves, not competing theories.
+// Both sides can cite one paper. Keep the locations and citations separate.
+export const differenceKinds={
+  '人数と件数':'参加人数や行数、内訳、集計の分母がそろわない。',
+  '数値と単位':'測定値、割合、単位や桁が資料の中や資料間で異なる。',
+  '対応関係':'表の行や列、資料番号と説明などの対応が異なる。',
+  '日時と場所':'時刻、日付、観測地点などの記録が合わない。',
+  '判定と説明':'同じ結果について要旨と本文、表と考察などで説明が異なる。'
+};
 // Name the open part of the claim separately from the assessment. An
 // unresolved detail need not put a well-established result in doubt.
 export const issueKinds={
@@ -105,6 +114,26 @@ export function parseEvidence(comparison,refs,section,fail) {
     pairs.add(pair);
     result.checks.push({relation,...entry});
   }
+  if(lines[0]?.startsWith('- 記載差:')) {
+    result.differences=[];
+    const keys=new Set(),titles=new Set();
+    while(lines[0]?.startsWith('- 記載差:')) {
+      const fields=lines.shift().slice('- 記載差:'.length);
+      const [key,kind,title,a,b,resolution]=fields.slice(1).split('｜');
+      const first=claim(a),second=claim(b),handling=claim(resolution);
+      if(!fields.startsWith(' ')||fields.split('｜').length!==6||
+        !/^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/.test(key)||key.length>48||keys.has(key)||
+        /-(?:first|second|handling)$/.test(key)||
+        !Object.hasOwn(differenceKinds,kind)||!title||title!==title.trim()||title.length>48||
+        /[\[\]<>]/.test(title)||titles.has(title)) return invalid('記載差の識別名・区分・見出し');
+      if(!first||!second||!handling||new Set([first.note,second.note,handling.note]).size!==3||
+        ![...first.sources,...second.sources].some(n=>refs.some(r=>r.number===n&&r.scope!=='要旨')))
+        return invalid('記載差は二つの記述と扱いにそれぞれ出典を示し、少なくとも片方は要旨より先を確認');
+      keys.add(key);
+      titles.add(title);
+      result.differences.push({anchor:'difference-'+key,kind,title,first,second,handling});
+    }
+  }
   if(lines[0]?.startsWith('- 判定表: ')) {
     const titles=new Set();
     result.matrices=[];
@@ -120,7 +149,7 @@ export function parseEvidence(comparison,refs,section,fail) {
     const titles=new Set();
     result.groupTables=[];
     for(const line of lines) {
-      if(!line.startsWith('- 群別表: ')) return invalid('照合の後は判定表・群別表の順');
+      if(!line.startsWith('- 群別表: ')) return invalid('照合の後は記載差・判定表・群別表の順');
       const row=parseGroupTable(line,claim,refs);
       if(!row) return invalid('群別表の見出し・単位・列・3群以上の内訳・各列の合計・説明・原表の出典');
       if(titles.has(row.title)) return invalid('群別表の見出しが重複');

@@ -476,6 +476,23 @@ a.tag .icon { flex:none; width:.9em; height:.9em }
 .compare-links { margin-top:.9rem }
 .prose .compare-links a { margin-top:0 }
 /* Shared wording and visual order in articles and side-by-side readings. */
+.source-differences { margin:1.7rem 0; font-size:.94rem; line-height:1.8; overflow-wrap:anywhere }
+.source-difference { margin:1rem 0; border:1px solid #c8d9d3; background:white; border-radius:10px }
+.difference-heading { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:.2rem 1rem; padding:.75rem 1rem }
+.source-differences>a,.difference-heading a { font-size:.86rem; font-weight:600 }
+.prose .source-difference h3 { margin:0; font-size:1.06rem }
+.source-difference dl { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); margin:0 }
+.source-difference dl>div { padding:.72rem 1rem; border-top:1px solid var(--rule); scroll-margin-top:4rem }
+.source-difference dl>div:nth-child(2) { border-left:1px solid var(--rule) }
+.source-difference dl>div:last-child { grid-column:1 / -1; background:#edf5f1; border-radius:0 0 10px 10px }
+.source-difference dt { font-size:.84rem; font-weight:700; color:#75461f }
+.source-difference dl>div:last-child dt { color:#145853 }
+.source-difference dd { margin:.25rem 0 0 }
+.source-difference:target,.source-difference dl>div:target { outline:2px solid var(--accent); outline-offset:2px }
+@media(max-width:570px) {
+  .source-difference dl { grid-template-columns:minmax(0,1fr) }
+  .source-difference dl>div:nth-child(2) { border-left:0 }
+}
 .evidence-heading { display:flex; align-items:center; flex-wrap:wrap; gap:.6rem 1rem }
 .evidence-heading a { color:#804415; font-size:.86rem; font-weight:600 }
 .evidence-box { margin:1.7rem 0; font-size:.95rem; line-height:1.85 }

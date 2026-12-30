@@ -5,7 +5,7 @@ import {skyIndex} from './sky-panel.mjs';
 import {scopes} from './comparison.mjs';
 import {publicationOutcomes} from './publications.mjs';
 import {fraction,rates} from './matrices.mjs';
-import {stages,evidenceRelations,supportPaths,intentFindings,issueKinds} from './evidence.mjs';
+import {stages,evidenceRelations,supportPaths,intentFindings,issueKinds,differenceKinds} from './evidence.mjs';
 
 export const escapeHTML = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const esc=escapeHTML;
@@ -71,6 +71,26 @@ function ratioText(n,d) {
   return (n/d).toLocaleString('ja-JP',{style:'percent',maximumFractionDigits:2});
 }
 const fractionText=({numerator:n,denominator:d})=>`<span>${num(n)} ÷ ${num(d)}</span> <b>${ratioText(n,d)}</b>`;
+function differenceLink(kind){
+  return 'explore.html?view=evidence&amp;difference='+encodeURIComponent(kind)+'#ex-output';
+}
+
+export function differencePanel(c) {
+  const rows=c.evidence?.differences;
+  if(!rows) return '';
+  const part=(r,key,label)=>`<div id="${r.anchor}-${key}" tabindex="-1"><dt>${label}</dt>
+    <dd>${esc(r[key].note)}${cite(r[key].sources)}</dd></div>`;
+  return `<section class="source-differences" aria-labelledby="differences">
+    <h2 id="differences">資料のどこが違うか</h2>
+    ${rows.map(r=>`<div class="source-difference" id="${r.anchor}" tabindex="-1">
+      <div class="difference-heading"><h3>${esc(r.title)}</h3>
+        <a href="../${differenceLink(r.kind)}">${r.kind}の事例へ →</a></div>
+      <dl>${part(r,'first','記載 1')}${part(r,'second','記載 2')}${part(r,'handling','記事での扱い')}</dl>
+    </div>`).join('')}
+    <a href="../data.html#differences">ほかの事例と照合結果のCSV</a>
+  </section>`;
+}
+
 function matrixTable(row,index) {
   const entries=Object.entries(rates);
   const [yes,no]=row.predicted.map(esc),[match,other]=row.observed.map(esc);
@@ -243,6 +263,24 @@ function groupIndex(articles) {
     <p><a href="data/groups.csv" download>群ごとの試算をCSVで取得</a>。JSONの <code>evidence.groupTables</code> と同じ原表の件数、補正前（p）と補正後（bonferroni）の値、出典番号を収録しました。最初の出典が原表です。</p>`;
 }
 
+function differenceIndex(articles) {
+  const list=articles.filter(a=>a.evidence?.differences);
+  const rows=list.flatMap(a=>a.evidence.differences.map(r=>({a,r})));
+  if(!rows.length) return '';
+  const blocks=Object.entries(differenceKinds).map(([kind,definition])=>{
+    const items=rows.filter(x=>x.r.kind===kind);
+    if(!items.length) return '';
+    const n=new Set(items.map(x=>x.a.slug)).size;
+    return `<div><dt><a href="${differenceLink(kind)}">${kind}（${n}記事）</a></dt>
+      <dd>${definition}<ul>${items.map(({a,r})=>`<li><a href="${esc(a.url)}#${r.anchor}">${esc(r.title)}</a></li>`).join('')}</ul></dd></div>`;
+  });
+  return `<h2 id="differences">資料のどこが違うか</h2>
+    <p>${list.length}記事で${rows.length}か所を確認しました。同じ論文の図と表や、原著とそれを引用した報告などを比べています。記載が異なるだけでは、どちらが正しいか、研究の結論が変わるかまでは分かりません。</p>
+    <p><a href="${differenceLink('all')}">記事を並べて読む</a> ／ <a href="data/differences.csv" download>照合結果のCSV</a></p>
+    <dl class="glossary">${blocks.join('')}</dl>
+    <p>JSONの <code>evidence.differences</code> は二つの記載（first、second）と記事での扱い（handling）に、それぞれ出典番号を付けています。同じ出典の中を比べた場合は番号が重なります。CSVの <code>anchor</code> は記事内の照合箇所です。</p>`;
+}
+
 function matrixIndex(articles) {
   const list=articles.filter(a=>a.evidence?.matrices);
   if(!list.length) return '';
@@ -304,6 +342,7 @@ export function dataPage(data) {
   const confirmed=articles.filter(c=>c.comparison);
   const clouds=cloudIndex(confirmed);
   const lead=leadIndex(confirmed);
+  const differences=differenceIndex(confirmed);
   const horizons=skyIndex(confirmed);
   const refs=articles.flatMap(c=>c.references);
   const timed=confirmed.filter(c=>c.comparison.events.length);
@@ -334,6 +373,7 @@ export function dataPage(data) {
   ${dictionary('outcome',definitions.outcomes,name=>confirmed.filter(c=>c.comparison.types.includes(name)).length,
     name=>pairExample(data.readingPairs?.find(p=>p.type===name)))}
   ${evidenceIndex(confirmed)}
+  ${differences}
   ${matrixIndex(confirmed)}
   ${groupIndex(confirmed)}
   ${clouds}
@@ -354,6 +394,7 @@ export function dataPage(data) {
   <p>本文のライセンスは未決定です。公開データの提供による新たなライセンスの付与はありません。引用先の資料の権利は各提供元に従います。</p>
   </article><aside class="toc" aria-label="このページの目次"><details open><summary>このページの目次</summary>
     <a href="#download">ダウンロード</a><a href="#outcomes">類型の定義</a>${confirmed.some(a=>a.evidence)?'<a href="#evidence">判断の変化と照合</a>':''}
+    ${differences?'<a href="#differences">資料の記載の違い</a>':''}
     ${confirmed.some(a=>a.evidence?.matrices)?'<a href="#matrices">判定の内訳と分母</a>':''}
     ${confirmed.some(a=>a.evidence?.groupTables)?'<a href="#group-tables">多重比較の試算</a>':''}
     ${clouds?'<a href="#clouds">雲と地震の時刻</a>':''}

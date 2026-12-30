@@ -22,7 +22,8 @@
 | `_site/cases/*.html` | 本文、比較の視点、出典と確認範囲、目次、関連記事、再評価履歴 |
 | `_site/search-data.js` | 記事の本文とメタデータから生成する検索データ |
 | `_site/data.html` | データの読み方、類型と出典区分、ダウンロード |
-| `_site/data/` | `archive.json` と `articles`、`events`、`places`、`sources`、`history`、`links`、`publications`、`evidence`、`findings`、`issues`、`passages`、`matrices`、`groups` のCSV |
+| `_site/data/` | `archive.json` と `articles`、`events`、`places`、`sources`、`history`、`links`、`publications`、`evidence`、`findings`、`issues`、`passages`、`matrices`、`groups`、`differences` のCSV |
+| `_site/data/differences.csv` | 記載の違いを1行に1か所。2種類の記載と記事での扱いにそれぞれ出典番号を対応させる。JSONでは `evidence.differences`。`data.html#differences` で全箇所、`explore.html?view=evidence&difference=all` で記事の一覧を表示する |
 | `_site/data/mars.csv`・`moon.csv`・`saturn.csv` | NASA・JPLの地心天体暦。各記事の `ephemeris` に対象、日付、時刻、列名、出典番号とファイルへの相対パスを記録。図は `?date=2024-03-10#sky` のような日付指定に対応 |
 | `_site/data/clouds.csv` | 地震雲の記事の `cloudSeries` に対象期間、出典番号、DOI、表の列名とファイルの相対パスを記録。図は `?days=10&mag=5.5#windows` のように1〜90日と規模の下限（5.0、5.5、6.0）を指定できる |
 | `_site/data/lead.csv` | 海水の鉛の記事の `leadSeries` に出典番号、DOI、公開版、元のCSVのライセンスとハッシュ、照合数、列名とパスを記録。[元データと出典](../site/gi04/README.md)。`?station=ER-8&filter=source&depth=200&sample=ER1049#lead` のように地点、表示対象（base・source・all）、深さの上限（200・6000）、試料を指定。`table=off` は比較図の表1の点を隠す |

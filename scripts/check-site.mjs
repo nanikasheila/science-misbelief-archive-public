@@ -14,7 +14,7 @@ import {maturity} from './maturity.mjs';
 import {maturityPage} from './maturity-page.mjs';
 import {sourceKey} from './identity.mjs';
 import {bySource} from './passages.mjs';
-import {matrixPanel,groupPanel} from './annotations.mjs';
+import {matrixPanel,groupPanel,differencePanel} from './annotations.mjs';
 import {cloudData,cloudIndex} from './clouds.mjs';
 import {leadData,leadIndex} from './lead.mjs';
 import {skyData,skyIndex} from './sky-panel.mjs';
@@ -129,6 +129,8 @@ for(const c of archive.cases){
  assert.equal(article.includes('explore.html?view=network&amp;case='+c.slug+'"'),Boolean(c.comparison),c.slug+' network');
  assert.equal(article.includes('id="comparison"'),Boolean(c.comparison),c.slug+' comparison');
  assert.equal(article.includes('id="evidence"'),Boolean(c.evidence),c.slug+' judgement');
+ assert.equal(article.includes('id="differences"'),Boolean(c.evidence?.differences),c.slug+' discrepancy notes');
+ if(c.evidence?.differences) assert(article.includes(differencePanel(c)),c.slug+' discrepancy sources and text');
  assert.equal(article.includes('id="counts"'),Boolean(c.evidence?.matrices),c.slug+' decision tables');
  assert.equal((article.match(/<details class="matrix"/g)??[]).length,c.evidence?.matrices?.length??0,c.slug+' table count');
  if(c.evidence?.matrices) assert(article.includes(matrixPanel(c)),c.slug+' decision table results');

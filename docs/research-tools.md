@@ -54,8 +54,21 @@ node scripts/manage.mjs trace --gaps --kind=missing --section=現在の評価
 | `body` | 本文の段落、引用段落、箇条書き・番号付きリストの各項目 |
 | `event`・`place` | 年表の出来事・関連地域 |
 | `stage`・`issue`・`finding`・`check` | 判断の各段階・争点・故意の扱い・資料の照合 |
+| `difference` | 同じ対象で記載が異なる箇所。二つの記述と記事での扱いを、原稿の同じ行から別々の項目として返す |
 | `history`・`publications` | 再評価の各回・論文別の確認に使った共通資料を示す箇所 |
 | `sourceNote`・`related` | 別の出典番号を挙げた注記・番号を挙げた関連記事の説明 |
+
+### 資料の違いを再照合する
+
+```sh
+node scripts/manage.mjs review --differences --limit=10
+node scripts/manage.mjs trace rapid-prompting --source=3
+node scripts/manage.mjs monitor rapid-prompting ocean-lead-depth | node scripts/manage.mjs review --differences --stdin
+```
+
+- `review --differences` は[記載差](comparison.md#資料の記載の違い)のある記事に作業リストを絞る。監視結果がなくても利用できる。`queue[].differences` の各行で二つの記述（first、second）と記事での扱い（handling）、それぞれの出典番号を確認する。`queue[].sources` に対象の出典だけを返す。`anchor` は記事のURLの末尾に `#` を付けてつなぐ。
+- `--stdin` に通常の `monitor` または `monitor --web` の結果を渡すと、関係する通知の出典番号が項目ごとの `alertedSources` に入る。取得失敗や書誌上の要確認情報も含む。論文別の `--papers` の番号は出典番号と対応付けない。別の出典に関する通知は記事の確認理由に残るが、この欄には入らない。監視した時点と現在の原稿で番号が変わっていないか、URLも確かめる。
+- `counts.differenceArticles` は記事数、`counts.differenceRows` は記載差の件数、`counts.alertedDifferences` は関連する出典に通知のある記載差の件数。これらは表示上限を適用する前の集計。通常の作業リストでも、出典に通知が来たとき、または `--days` を過ぎたときに再照合を促す。通知だけで掲載内容や検証状態を変更しない。
 
 ### 未収録の組み合わせを調べる
 
