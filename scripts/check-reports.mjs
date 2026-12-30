@@ -85,7 +85,7 @@ const sources=[
   ['www.kokusen.go.jp',/^\/(?:news\/data\/n-20\d{6}_\d+\.html|pdf\/n-20\d{6}_\d+\.pdf)$/],
   ['www.bpo.gr.jp',/^\/(?:wordpress\/wp-content\/themes\/codex\/pdf\/kensyo\/determination\/\d{4}\/\d+\/dec\/\d+\.pdf)?$/],
   ['www-sk.icrr.u-tokyo.ac.jp',/^\/sk\/(?:neutrino\/kajita\/vibration|about\/research)\/$/],
-  ['www.ntsb.gov',/^\/investigations\//],
+  ['www.ntsb.gov',/^\/(?:investigations\/|safety\/safety-recs\/recletters\/A-15-019-026\.pdf$)/],
   ['www.osti.gov',/^\/(?:biblio|servlets\/purl)\/\d+$/],
   ['www.nist.gov',/^\/pml\/(?:[a-z-]+|fall-parity\/reversal-parity-law-nuclear-physics)$/],
   ['www.grassley.senate.gov',/^\/news\/news-releases\/[a-z0-9-]+$/],
