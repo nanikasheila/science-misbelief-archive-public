@@ -285,6 +285,8 @@ const sources=[
   ['www.wicourts.gov',/^\/sc\/opinion\/DisplayDocument\.pdf$/],
   ['www.uscourts.gov',/^\/sites\/default\/files\/80_2_6_0\.pdf$/],
   ['www.inchem.org',/^\/documents\/ehc\/ehc\/ehc195\.htm$/],
+  ['hdl.handle.net',/^\/11250\/[1-9]\d{5,6}$/],
+  ['huggingface.co',/^\/andreas122001\/roberta-academic-detector\/blob\/[a-f0-9]{40}\/README\.md$/],
   ['arxiv.org',/^\/(?:abs|html|pdf)\/(?:\d{4}\.\d{4,5}|[a-z.-]+\/\d{7})(?:v\d+)?(?:\.pdf)?\/?$/i]
 ];
 const paths=new Map(sources);
@@ -353,6 +355,8 @@ export function reportURL(raw) {
   // Repository downloads lead to temporary storage URLs. Check the stable
   // record, not a signed redirect. The listing can change independently of the PDF.
   if(u.hostname==='archive.org') u.pathname='/metadata/'+u.pathname.split('/')[2];
+  if(u.hostname==='hdl.handle.net') return nvaRoot+encodeURIComponent(u.pathname.slice(1));
+  if(u.hostname==='huggingface.co') u.pathname=u.pathname.replace('/blob/','/raw/');
   if(u.hostname==='dspace.mit.edu') u.pathname=u.pathname.replace(/\/content$/,'');
   if(u.hostname==='ndownloader.figshare.com') {
     const id=u.pathname.split('/').at(-1);
@@ -444,6 +448,7 @@ function compareTrial(trial,old) {
   return trialSections.filter(key=>trial.digests[key]!==old.digests[key]);
 }
 const archiveRoot='https://archive.org/metadata/';
+const nvaRoot='https://api.nva.unit.no/search/resources?query=';
 const spreadsheetType='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
 // This inventory includes digitised volumes whose titles contain spaces.
 // These are catalogue fields only. They never supply a request URL.
@@ -499,6 +504,27 @@ function figshareListing(bytes,id) {
   return createHash('sha256').update(data).digest('hex');
 }
 // Compare the abstract and citation, skipping the directory's maintenance fields.
+// Norway's NVA issues expiring file links. Match the public Handle, then
+// compare the bibliographic record and public PDF entries, never signed URLs.
+function nvaListing(bytes,url) {
+  let result;
+  try { result=JSON.parse(bytes); } catch { return ''; }
+  const hit=result?.hits?.[0];
+  const handle='https://hdl.handle.net/'+new URL(url).searchParams.get('query');
+  if(result?.totalHits!==1||!Array.isArray(result.hits)||result.hits.length!==1||
+     hit?.status!=='PUBLISHED'||!hit.identifier||!Array.isArray(hit.additionalIdentifiers)||
+     !hit.additionalIdentifiers.some(v=>v?.type==='HandleIdentifier'&&v.value===handle)) return '';
+  const item=hit.entityDescription;
+  if(typeof item?.mainTitle!=='string'||!item.mainTitle.trim()||!Array.isArray(item.contributors)||
+     !Array.isArray(hit.associatedArtifacts)) return '';
+  const authors=item.contributors.filter(c=>c?.role?.type==='Creator').map(c=>c.identity?.name);
+  const files=hit.associatedArtifacts.filter(f=>f?.type==='OpenFile'&&f.mimeType==='application/pdf')
+    .map(f=>[f.identifier,f.name,String(f.size)]).sort(([a],[b])=>String(a).localeCompare(String(b)));
+  if(!authors.length||authors.some(a=>typeof a!=='string'||!a.trim())||!files.length||
+     files.some(([id,name,size])=>!id||!name||!/^[1-9]\d*$/.test(size))) return '';
+  const value=[hit.identifier,item.mainTitle,authors,item.publicationDate?.year,item.abstract,files];
+  return createHash('sha256').update(JSON.stringify(value)).digest('hex');
+}
 function doajFingerprint(bytes,id) {
   let record;
   try { record=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes)); } catch { return null; }
@@ -534,6 +560,8 @@ async function inspect(url,request,required) {
   const mit=url.startsWith('https://dspace.mit.edu/server/api/core/bitstreams/');
   const figshare=url.startsWith(figshareRoot);
   const doaj=url.startsWith('https://doaj.org/api/articles/');
+  const nva=url.startsWith(nvaRoot);
+  const readme=url.startsWith('https://huggingface.co/');
   const opinion=url.startsWith('https://static.case.law/');
   const timeout=url.startsWith('https://nvlpubs.nist.gov/')||largeScans.has(url)?300000:(pdf||sheet||zip)?90000:25000;
   const r=await request(url,{redirect:'manual',signal:AbortSignal.timeout(timeout),
@@ -548,7 +576,8 @@ async function inspect(url,request,required) {
   const trialId=url.startsWith('https://clinicaltrials.gov/api/v2/studies/')?url.split('/').at(-1):null;
   const documentTypes=['application/pdf','text/html','application/xhtml+xml','text/plain'];
   const valid=mit?['application/hal+json','application/json'].includes(mime):
-    trialId||archive||opinion||figshare||doaj?mime==='application/json':xls?mime==='application/vnd.ms-excel':sheet?mime===spreadsheetType:
+    trialId||archive||opinion||figshare||doaj||nva?mime==='application/json':readme?mime==='text/plain':
+    xls?mime==='application/vnd.ms-excel':sheet?mime===spreadsheetType:
     zip?['application/zip','application/octet-stream','binary/octet-stream'].includes(mime):
     law?['application/xml','text/xml'].includes(mime):documentTypes.includes(mime);
   if(!ndl&&!valid) {
@@ -561,7 +590,7 @@ async function inspect(url,request,required) {
   const hash=createHash('sha256');
   const sample=[];
   for await(const chunk of r.body) {
-    if(ndl||trialId||html||archive||opinion||mit||figshare||doaj) sample.push(chunk);
+    if(ndl||trialId||html||archive||opinion||mit||figshare||doaj||nva) sample.push(chunk);
     else if(length<16000) sample.push(chunk.subarray(0,16000-length));
     length+=chunk.byteLength;
     if(length>limit) return {status,state:'oversize',mime};
@@ -573,6 +602,11 @@ async function inspect(url,request,required) {
   const registry=registryField(url);
   if(registry&&(!html||registry.field.exec(bytes.toString('utf8'))?.[1]!==registry.expected))
     return {status,state:'unexpected-content',mime};
+  if(nva) {
+    const sha256=nvaListing(bytes,url);
+    if(!sha256) return {status,state:'unexpected-content',mime};
+    return {status,state:'retrieved',mime,bytes:length,sha256};
+  }
   if(mit||figshare||doaj) {
     const fingerprint=doaj?doajFingerprint:mit?mitListing:figshareListing;
     const sha256=fingerprint(bytes,url.split('/').at(-1));
@@ -593,6 +627,8 @@ async function inspect(url,request,required) {
     return {status,state:'retrieved',mime,bytes:length,sha256:hash.digest('hex'),trial};
   }
   const header=bytes.subarray(0,ndl?bytes.length:16000).toString('utf8');
+  if(readme&&(!header.startsWith('---')||!header.includes('roberta-academic-detector')))
+    return {status,state:'unexpected-content',mime};
   // The legal text API also returns XML and HTTP 200 for some lookup errors.
   if(law&&(!header.includes('<Code>0</Code>')||!header.includes('<LawFullText>')||
       !header.includes('<LawId>'+url.split('/').pop()+'</LawId>'))) {

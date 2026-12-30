@@ -283,6 +283,47 @@ test('Diet speech checks match the exact identifier and ignore API envelope chan
   assert.equal((await check(id+'1','記録',4,first)).pages[0].state,'unexpected-content');
 });
 
+test('NVA monitoring matches the cited Handle and public PDFs and ignores transient repository fields',async()=>{
+  const url='https://hdl.handle.net/11250/3078096';
+  const target='https://api.nva.unit.no/search/resources?query=11250%2F3078096';
+  assert.equal(reportURL(url),target);
+  for(const bad of [url+'?x=y',url+'x',url+'/file',url.replace('11250','11251'),target])
+    assert.equal(reportURL(bad),'');
+  const file={type:'OpenFile',mimeType:'application/pdf',identifier:'pdf1',name:'report.pdf',size:'941'};
+  const entityDescription={mainTitle:'Research',contributors:[{role:{type:'Creator'},identity:{name:'A'}}]};
+  const hit={identifier:'id',status:'PUBLISHED',entityDescription,
+    additionalIdentifiers:[{type:'HandleIdentifier',value:url}],associatedArtifacts:[file]};
+  const run=async (patch,previous,totalHits=1)=>{
+    const result=await monitorReports([article('alpha',[url])],{pause:echo,previous,request:async endpoint=>{
+      assert.equal(endpoint,target);
+      return Response.json({totalHits,hits:[{...hit,...patch}]});
+    }});
+    return result;
+  };
+  const first=await run({});
+  assert.equal(first.pages[0].state,'retrieved');
+  assert.equal((await run({modifiedDate:'later',associatedArtifacts:[file,{type:'HiddenFile'}]},first)).pages[0].changed,false);
+  assert.equal((await run({associatedArtifacts:[{...file,identifier:'pdf2'}]},first)).pages[0].changed,true);
+  assert.equal((await run({entityDescription:{...entityDescription,abstract:'Updated'}},first)).pages[0].changed,true);
+  assert.equal((await run({},first,2)).pages[0].state,'unexpected-content');
+  for(const patch of [{additionalIdentifiers:[{type:'HandleIdentifier',value:url+'1'}]},{status:'DRAFT'},
+    {associatedArtifacts:[{...file,type:'HiddenFile'}]},{entityDescription:{}}])
+    assert.equal((await run(patch)).pages[0].state,'unexpected-content');
+});
+
+test('model card checks request only the pinned article text',async()=>{
+  const url='https://huggingface.co/andreas122001/roberta-academic-detector/blob/f5aa02611897ad2cf981cad63d1f9fd462081414/README.md';
+  const target=url.replace('/blob/','/raw/');
+  for(const bad of [url.replace(/[0-9a-f]{40}/,'main'),url.replace('README.md','data.zip'),url+'?download=true',target])
+    assert.equal(reportURL(bad),'');
+  const run=async body=>(await monitorReports([article('alpha',[url])],{pause:echo,request:async endpoint=>{
+    assert.equal(endpoint,target);
+    return new Response(body);
+  }})).pages[0].state;
+  assert.equal(await run('---\nlicense: openrail\n---\nroberta-academic-detector'),'retrieved');
+  assert.equal(await run('---\nother model'),'unexpected-content');
+});
+
 test('DOAJ monitoring checks the article id and distinguishes abstract changes from directory maintenance',async()=>{
   const id='8d90cea8913e47d39ea70c7d32febb77', url='https://doaj.org/api/articles/'+id;
   for(const bad of [url.slice(0,-1),url+'0',url+'?format=xml',url+'/file',url.replace('doaj.org','doaj.org.example')]) {
