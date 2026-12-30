@@ -798,6 +798,7 @@ test('field reports, journal and university copies use document paths and requir
     'https://api.parliament.uk/historic-hansard/commons/1986/oct/24/food-protection',
     'https://publications.gc.ca/site/eng/9.926585/publication.html',
     'https://www.iisd.org/ela/blog/algal-blooms-matter/',
+    'https://www.data.jma.go.jp/eqev/data/higai/higai-1995.html',
     'https://animaldiversity.org/accounts/Salamandra_salamandra/',
     'https://medlineplus.gov/ency/article/002404.htm',
     'https://publications.gc.ca/site/eng/9.610673/publication.html',

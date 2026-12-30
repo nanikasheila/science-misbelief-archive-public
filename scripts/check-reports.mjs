@@ -42,7 +42,7 @@ const sources=[
   ['www.mext.go.jp',/^(?:\/a_menu\/jinzai\/fusei\/|\/b_menu\/houdou\/\d\d\/\d\d\/__icsFiles\/afieldfile\/\d{4}\/\d\d\/\d\d\/[\d_]+\.pdf$|\/content\/20\d{6}-mxt_kyokasyo01-\d{9}_\d+\.pdf$)/],
   ['www.caa.go.jp',/^\/(?:notice|policies)\//],
   ['www.jma.go.jp',/^\/jma\//],
-  ['www.data.jma.go.jp',/^\/(?:eqev\/data\/gaikyo\/monthly\/\d{6}\/\d{6}monthly\.pdf|eqev\/data\/study-panel\/eew-hyoka\/t\d\d\/\d{8}_siryou\d+\.pdf|env\/ozonehp\/(?:diag_o3hole_\d{4}\.html|report(\d{4})\/o3assessment\1\.pdf))$/],
+  ['www.data.jma.go.jp',/^\/(?:eqev\/data\/higai\/higai-1995\.html|eqev\/data\/gaikyo\/monthly\/\d{6}\/\d{6}monthly\.pdf|eqev\/data\/study-panel\/eew-hyoka\/t\d\d\/\d{8}_siryou\d+\.pdf|env\/ozonehp\/(?:diag_o3hole_\d{4}\.html|report(\d{4})\/o3assessment\1\.pdf))$/],
   ['www.isas.jaxa.jp',/^\/topics\/\d{6}\.html$/],
   ['www.env.go.jp',/^\/(?:policy\/hakusyo\/[a-z]\d+\/\d+\.html|en\/focus\/docs\/files\/[\d-]+\.pdf|content\/\d{9}\.pdf|kijun\/oto2\.html)$/],
   ['www.courts.go.jp',/^\/assets\/hanrei\/hanrei-pdf-\d+\.pdf$/],
