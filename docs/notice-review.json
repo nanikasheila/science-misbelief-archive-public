@@ -20,6 +20,16 @@
     "key": "9ae2c7a89754cd4af135473a1572c1ec9e1a05697bebf158fb50be3872f8d117"
   },
   {
+    "slug": "bem-precognition",
+    "kind": "source",
+    "number": 5,
+    "identifier": "doi:10.1098/rsos.231080",
+    "checked": "2026-12-30",
+    "status": "参照相違",
+    "finding": "訂正本文冒頭と文献1が示す対象は4番の追試（DOI 10.1098/rsos.191375）。書誌で併記されたジュラ紀の昆虫の論文（PMID 36787796）を、この実験の訂正先に含めない。",
+    "key": "9024777ed43ff8c9dcd4baf0fa7090311c3f77ac0a38e2cac24874b73b7f79d4"
+  },
+  {
     "slug": "choice-latency-models",
     "kind": "source",
     "number": 1,
