@@ -542,6 +542,8 @@ test('field reports, journal and university copies use document paths and requir
     'https://www.ftc.gov/system/files/documents/commission_decision_volumes/volume-15/vol15.pdf',
     'https://digital.csic.es/bitstream/10261/15776/1/TjioJH_Hereditas_1956.pdf',
     'https://www.gsj.jp/data/actfault-eq/h21seika/pdf/namegaya.pdf',
+    'https://www.adep.jp/public/img/68.pdf',
+    'https://www.legislation.gov.uk/eur/2013/485/pdfs/eur_20130485_adopted_en.pdf',
     'https://www.pref.fukushima.lg.jp/uploaded/attachment/700909.pdf',
     'https://www.pref.fukushima.lg.jp/uploaded/attachment/768875.pdf',
     'https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/210132s013lbl.pdf',
@@ -598,6 +600,10 @@ test('field reports, journal and university copies use document paths and requir
   for(const suffix of ['','?abstract_id=0','?id=1234','?abstract_id=5711653&v=1','?abstract_id=abc'])
     assert.equal(reportURL(ssrn+suffix),'');
   for(const url of [...docs,index,'https://www.env.go.jp/kijun/oto2.html',
+    'https://openresearch-repository.anu.edu.au/items/609ab83e-4564-46cb-948c-2d52d2233ba0',
+    'https://food.ec.europa.eu/plants/pesticides/approval-active-substances-safeners-and-synergists/renewal-approval/neonicotinoids_en',
+    'https://ora.ox.ac.uk/objects/uuid:9a487cdb-d7a0-4d18-9943-3781a5e44e60',
+    'https://researcharchive.lincoln.ac.nz/items/5dc774df-b100-41eb-865d-3811b924a985',
     ssrn+'?abstract_id=5711653',
     plos+id,plos+comment,plos+'/file'+id+'&type=printable',
     'https://www.gla.ac.uk/news/archiveofnews/2024/june/headline_1086643_en.html',

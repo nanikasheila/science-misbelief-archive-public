@@ -168,7 +168,7 @@ const sources=[
   ['www.nhm.ac.uk',/^\/discover\/(?:news\/\d{4}\/[a-z]+\/)?[a-z-]+\.html$/],
   ['www.gov.uk',/^\/(?:raib-reports\/[a-z0-9-]+\/?|government\/statistics\/measuring-tax-gaps\/3-tax-gaps-excise-including-alcohol-tobacco-and-oils|government\/publications\/([a-z0-9-]+)\/\1)$/],
   ['publications.parliament.uk',/^\/pa\/cm\d{6}\/cmselect\/cmsctech\/(\d+)\/\1\.pdf$/],
-  ['www.legislation.gov.uk',/^\/(?:(?:uksi|wsi)\/\d{4}\/\d+\/made|eudr\/(\d{4})\/(\d\d)\/pdfs\/eudr_(?:\1)00\2_adopted_en\.pdf|ukpga\/Edw7\/8\/(\d\d)\/pdfs\/ukpga_190800\3_en\.pdf)$/],
+  ['www.legislation.gov.uk',/^\/(?:(?:uksi|wsi)\/\d{4}\/\d+\/made|eur\/2013\/485\/pdfs\/eur_20130485_adopted_en\.pdf|eudr\/(\d{4})\/(\d\d)\/pdfs\/eudr_(?:\1)00\2_adopted_en\.pdf|ukpga\/Edw7\/8\/(\d\d)\/pdfs\/ukpga_190800\3_en\.pdf)$/],
   ['www.inrae.fr',/^\/actualites\/[a-z0-9-]+$/],
   ['www.cirad.fr',/^\/dans-le-monde\/nos-directions-regionales\/[a-z-]+\/actualites\/[a-z0-9-]+$/],
   ['assets.publishing.service.gov.uk',/^\/media\/[a-f0-9]{24}\/(?:R[\w-]+|COMARE_17th_Report)\.pdf$/],
@@ -266,6 +266,11 @@ const sources=[
   ['www.ojp.gov',/^\/pdffiles1\/nij\/grants\/(?:304645|247180)\.pdf$/],
   ['cases.justia.com',/^\/texas\/court-of-criminal-appeals\/2018-wr-84-091-01\.pdf$/],
   ['doaj.org',/^\/api\/articles\/[a-f0-9]{32}$/],
+  ['www.adep.jp',/^\/public\/img\/68\.pdf$/],
+  ['openresearch-repository.anu.edu.au',/^\/items\/[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/],
+  ['ora.ox.ac.uk',/^\/objects\/uuid:[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/],
+  ['food.ec.europa.eu',/^\/plants\/pesticides\/approval-active-substances-safeners-and-synergists\/renewal-approval\/neonicotinoids_en$/],
+  ['researcharchive.lincoln.ac.nz',/^\/items\/[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/],
   ['arxiv.org',/^\/(?:abs|html|pdf)\/(?:\d{4}\.\d{4,5}|[a-z.-]+\/\d{7})(?:v\d+)?(?:\.pdf)?\/?$/i]
 ];
 const paths=new Map(sources);
