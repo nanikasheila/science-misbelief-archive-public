@@ -645,7 +645,7 @@ async function inspect(url,request,required) {
   const badSheet=xls?!bytes.subarray(0,8).equals(Buffer.from('d0cf11e0a1b11ae1','hex')):
     (sheet||zip)&&!header.startsWith('PK\u0003\u0004');
   if (!length||badSheet||((mime==='application/pdf'||pdf)&&!header.startsWith('%PDF-'))||
-      /<title>[^<]*(?:access denied|forbidden|not found|404|just a moment|captcha|crowdsec challenge|ページが見つかりません)/i.test(header)) {
+      /<title>[^<]*(?:access denied|forbidden|not found|(?<!\d)404(?!\d)|just a moment|captcha|crowdsec challenge|ページが見つかりません)/i.test(header)) {
     return {status,state:'unexpected-content',mime};
   }
   const text=html?htmlFingerprint(bytes,r.headers.get('content-type')):{};

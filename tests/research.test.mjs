@@ -534,6 +534,19 @@ test('notice changes track the cited work across renumbering without losing outs
     ...stdin({pages:[]}),request:async()=>{contacted=true;}}),/monitor/);
   assert(!contacted);
 });
+test('report checks distinguish a paper number containing 404 from a missing page served as HTML',async()=>{
+  const cases=[article('ruler',['https://arxiv.org/pdf/2404.06654'])];
+  async function run(title) {
+    const got=await monitorReports(cases,{pause:echo,request:async()=>new Response(
+      '<title>'+title+'</title>',{headers:{'content-type':'text/html'}})});
+    assert.equal(got.pages[0].url,'https://arxiv.org/abs/2404.06654');
+    return got.pages[0].state;
+  }
+  for (const title of ['[2404.06654] RULER','Paper 40402']) assert.equal(await run(title),'retrieved');
+  for (const title of ['404','arXiv | 404 - Missing','[2404.06654] Not Found','エラー404：ページなし'])
+    assert.equal(await run(title),'unexpected-content');
+});
+
 test('additional agency checks stay on fixed report and investigation pages',async()=>{
   const pages=['www.isas.jaxa.jp/topics/002513.html','evostc.state.ak.us/status-of-restoration/lingering-oil/',
     'www.bousai.go.jp/jishin/nankai/yosoku/pdf/20130528yosoku_houkoku1.pdf',
