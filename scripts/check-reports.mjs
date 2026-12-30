@@ -64,7 +64,7 @@ const sources=[
   ['ndlsearch.ndl.go.jp',/^\/books\/R\d+-I\d+$/],
   ['www.kyoshin.bosai.go.jp',/^\/ja\/knetascii\/$/],
   ['www.pref.toyama.jp',/^\/documents\/\d+\/[a-z_-]+\d{4}\.pdf$/],
-  ['www.jstage.jst.go.jp',/^\/article\/(?:jjpsy|jaesjb|jaem|jjseg1960|jriet1972|seikatsueisei1957|jhs|oleoscience|bunsekikagaku|yukigoseikyokaishi|membrane|ase1911|jaqua1957|chitoka|geosocabst|pacjpa|jfw|shokueishi|mibyou1998|cookeryscience|fiber1968|kobunshi1952|pjab1945|cytologia1929)\/(\d+)\/\d+\/\1_[a-zA-Z0-9_.]+\/(?:_pdf(?:\/-char\/ja)?|_article\/-char\/ja\/)$/],
+  ['www.jstage.jst.go.jp',/^\/article\/(?:(?:jjpsy|jaesjb|jaem|jjseg1960|jriet1972|seikatsueisei1957|jhs|oleoscience|bunsekikagaku|yukigoseikyokaishi|membrane|ase1911|jaqua1957|chitoka|geosocabst|pacjpa|jfw|shokueishi|mibyou1998|cookeryscience|fiber1968|kobunshi1952|pjab1945|cytologia1929|synth|jgeography|jaqua)\/(\d+)\/\d+\/\1_[a-zA-Z0-9_.]+|geosoc\/(\d+)\/Supplement\/\2_\d{4}\.\d+)\/(?:_pdf(?:\/-char\/ja)?|_article\/-char\/ja\/)$/],
   ['scholarworks.boisestate.edu',/^\/cgi\/viewcontent\.cgi$/],
   ['he02.tci-thaijo.org',/^\/index\.php\/sirirajmedj\/article\/download\/\d+\/\d+$/],
   ['www.biochemia-medica.com',/^\/assets\/images\/upload\/xml_tif\/[A-Za-z0-9_-]+\.pdf$/],
@@ -230,9 +230,19 @@ const sources=[
   ['www.orau.org',/^\/health-physics-museum\/collection\/radioactive-quack-cures\/[a-z-]+\/[a-z-]+\.html$/],
   ['sites.pitt.edu',/^\/~jdnorton\/(?:papers\/[a-z-]+\.pdf|teaching\/HPS_\d{4}\/chapters\/[\w-]+\/[\w-]+\/index\.html)$/],
   ['en.wikisource.org',/^\/wiki\/[A-Za-z][A-Za-z0-9_-]+$/],
+  ['www.gsj.jp',/^\/data\/actfault-eq\/h21seika\/pdf\/namegaya\.pdf$/],
+  ['www.nhlbi.nih.gov',/^\/health\/heart\/blood-flow$/],
+  ['ndownloader.figshare.com',/^\/files\/[1-9]\d+$/],
+  ['www.bto.org',/^\/(?:learn\/about-birds\/birdfacts\/swallow|get-involved\/volunteer\/projects\/bird-ringing-scheme\/about-ringing\/history-ringing)$/],
+  ['www.db-thueringen.de',/^\/servlets\/MCRFileNodeServlet\/dbt_derivate_\d{8}\/10\.1177_\d{17}\.pdf$/],
+  ['www6.slac.stanford.edu',/^\/news\/20\d\d-\d\d-\d\d-[a-z0-9-]+$/],
   ['arxiv.org',/^\/(?:abs|html|pdf)\/(?:\d{4}\.\d{4,5}|[a-z.-]+\/\d{7})(?:v\d+)?(?:\.pdf)?\/?$/i]
 ];
 const paths=new Map(sources);
+// The public file endpoint requires the item ID as well as the file ID.
+// Verify each pair in the article record before adding it here.
+const figshareItems=new Map([['43576896','24742710'],['70706786','34802492']]);
+const figshareRoot='https://api.figshare.com/v2/articles/';
 if(paths.size!==sources.length) throw new Error('出典点検のホストが重複しています。同じホストのパスは一つにまとめてください');
 export function reportURL(raw) {
   let u;
@@ -266,6 +276,11 @@ export function reportURL(raw) {
   // record, not a signed redirect. The listing can change independently of the PDF.
   if(u.hostname==='archive.org') u.pathname='/metadata/'+u.pathname.split('/')[2];
   if(u.hostname==='dspace.mit.edu') u.pathname=u.pathname.replace(/\/content$/,'');
+  if(u.hostname==='ndownloader.figshare.com') {
+    const id=u.pathname.split('/').at(-1);
+    const item=figshareItems.get(id);
+    return item?figshareRoot+item+'/files/'+id:'';
+  }
   if(u.hostname==='ntrs.nasa.gov') u.pathname=u.pathname.replace(/^\/api\/citations\/(\d+)\/downloads\/\1\.pdf$/,'/citations/$1');
   if(u.hostname==='nipr.repo.nii.ac.jp') u.pathname=u.pathname.replace(/^\/record\/(\d+)\/files\/KJ\d+\.pdf$/,'/records/$1');
   // Check the arXiv version history page once, even if both PDF and HTML are cited.
@@ -387,6 +402,17 @@ function mitListing(bytes,id) {
   const data=JSON.stringify([id,file.name,file.sizeBytes,algorithm,value]);
   return createHash('sha256').update(data).digest('hex');
 }
+function figshareListing(bytes,id) {
+  let file;
+  try {file=JSON.parse(bytes.toString('utf8'));} catch {return null;}
+  if(!Number.isSafeInteger(file?.id)||String(file.id)!==id||file.is_link_only!==false||
+    file.mimetype!=='application/pdf'||typeof file.name!=='string'||!/^.+\.pdf$/i.test(file.name)||
+    !Number.isSafeInteger(file.size)||file.size<1||
+    typeof file.computed_md5!=='string'||!/^[a-f0-9]{32}$/i.test(file.computed_md5)) return null;
+  // Never request download_url. Only compare these public listing fields.
+  const data=JSON.stringify([id,file.name,file.size,file.computed_md5.toLowerCase()]);
+  return createHash('sha256').update(data).digest('hex');
+}
 async function inspect(url,request,required) {
   // Older scanned reports can take longer to transfer. Keep the byte cap.
   const law=url.startsWith('https://laws.e-gov.go.jp/api/1/lawdata/');
@@ -406,6 +432,7 @@ async function inspect(url,request,required) {
   const zip=url.startsWith('https://pmc-oa-opendata.s3.amazonaws.com/')&&url.endsWith('.zip');
   const archive=url.startsWith(archiveRoot);
   const mit=url.startsWith('https://dspace.mit.edu/server/api/core/bitstreams/');
+  const figshare=url.startsWith(figshareRoot);
   const opinion=url.startsWith('https://static.case.law/');
   const timeout=url.startsWith('https://nvlpubs.nist.gov/')?300000:(pdf||sheet||zip)?90000:25000;
   const r=await request(url,{redirect:'manual',signal:AbortSignal.timeout(timeout),
@@ -420,7 +447,7 @@ async function inspect(url,request,required) {
   const trialId=url.startsWith('https://clinicaltrials.gov/api/v2/studies/')?url.split('/').at(-1):null;
   const documentTypes=['application/pdf','text/html','application/xhtml+xml','text/plain'];
   const valid=mit?['application/hal+json','application/json'].includes(mime):
-    trialId||archive||opinion?mime==='application/json':xls?mime==='application/vnd.ms-excel':sheet?mime===spreadsheetType:
+    trialId||archive||opinion||figshare?mime==='application/json':xls?mime==='application/vnd.ms-excel':sheet?mime===spreadsheetType:
     zip?['application/zip','application/octet-stream','binary/octet-stream'].includes(mime):
     law?['application/xml','text/xml'].includes(mime):documentTypes.includes(mime);
   if(!ndl&&!valid) {
@@ -436,15 +463,15 @@ async function inspect(url,request,required) {
   const hash=createHash('sha256');
   const sample=[];
   for await(const chunk of r.body) {
-    if(ndl||trialId||html||archive||opinion||mit) sample.push(chunk);
+    if(ndl||trialId||html||archive||opinion||mit||figshare) sample.push(chunk);
     else if(length<16000) sample.push(chunk.subarray(0,16000-length));
     length+=chunk.byteLength;
     if(length>limit) return {status,state:'oversize',mime};
     hash.update(chunk);
   }
   const bytes=Buffer.concat(sample);
-  if(mit) {
-    const sha256=mitListing(bytes,url.split('/').at(-1));
+  if(mit||figshare) {
+    const sha256=(mit?mitListing:figshareListing)(bytes,url.split('/').at(-1));
     if(!sha256) return {status,state:'unexpected-content',mime};
     return {status,state:'retrieved',mime,bytes:length,sha256};
   }

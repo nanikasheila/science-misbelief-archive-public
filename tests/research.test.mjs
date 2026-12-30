@@ -518,6 +518,12 @@ test('field reports, journal and university copies use document paths and requir
     'https://he02.tci-thaijo.org/index.php/sirirajmedj/article/download/205234/142876',
     'https://www.ftc.gov/system/files/documents/commission_decision_volumes/volume-15/vol15.pdf',
     'https://digital.csic.es/bitstream/10261/15776/1/TjioJH_Hereditas_1956.pdf',
+    'https://www.gsj.jp/data/actfault-eq/h21seika/pdf/namegaya.pdf',
+    'https://www.jstage.jst.go.jp/article/geosoc/119/Supplement/119_2013.0029/_pdf',
+    'https://www.jstage.jst.go.jp/article/jaqua/55/2/55_59/_pdf',
+    'https://www.jstage.jst.go.jp/article/jgeography/123/6/123_123.797/_pdf',
+    'https://www.jstage.jst.go.jp/article/synth/5/4/5_234/_pdf',
+    'https://www.db-thueringen.de/servlets/MCRFileNodeServlet/dbt_derivate_00064522/10.1177_00218286241256345.pdf',
     'https://scholarworks.boisestate.edu/cgi/viewcontent.cgi?article=1098&context=chem_facpubs'];
   const boise=docs.at(-1);
   for(const url of [boise.split('?')[0],boise.replace('1098','new'),boise+'&next=1',
@@ -540,6 +546,31 @@ test('field reports, journal and university copies use document paths and requir
     new Response(ok?'%PDF-1.4':'<p>Sign in</p>',{headers:{'content-type':ok?'application/pdf':'text/html'}})});
   assert.equal((await run(true)).counts.retrieved,docs.length);
   assert.deepEqual((await run(false)).pages.map(p=>p.state),docs.map(()=>'unexpected-content'));
+});
+test('Figshare PDF links use a verified item and file pair without requesting download URLs',async()=>{
+  const source='https://ndownloader.figshare.com/files/43576896';
+  const endpoint='https://api.figshare.com/v2/articles/24742710/files/43576896';
+  assert.equal(reportURL(source+'#page=206'),endpoint);
+  assert.equal(reportURL('https://ndownloader.figshare.com/files/70706786'),
+    'https://api.figshare.com/v2/articles/34802492/files/70706786');
+  for(const url of [source+'9',source+'?file=1',endpoint,source+'/preview']) assert.equal(reportURL(url),'');
+  const file={id:43576896,name:'Thesis.pdf',size:1501056,is_link_only:false,
+    mimetype:'application/pdf',computed_md5:'a'.repeat(32)};
+  const run=(data,previous,mime='application/json')=>monitorReports([article('thesis',[source])],
+    {pause:echo,previous,request:async(target,options)=>{
+      assert.equal(target,endpoint);
+      assert.equal(options.redirect,'manual');
+      return new Response(JSON.stringify({...file,...data}),{headers:{'content-type':mime}});
+    }});
+  const before=await run({});
+  assert.equal(before.counts.retrieved,1);
+  assert.equal((await run({download_url:'https://invalid.example/new'},before)).pages[0].changed,false);
+  for(const change of [{size:12},{name:'new.pdf'},{computed_md5:'b'.repeat(32)}])
+    assert.equal((await run(change,before)).pages[0].changed,true);
+  for(const bad of [{id:70706786},{size:0},{name:'other.txt'},{is_link_only:true},
+    {mimetype:'text/html'},{computed_md5:'?'},{computed_md5:null}])
+    assert.equal((await run(bad)).pages[0].state,'unexpected-content');
+  assert.equal((await run({},null,'text/html')).pages[0].state,'unexpected-type');
 });
 test('MIT download references monitor the stable PDF record without following storage links',async()=>{
   const id='1a054e38-29b9-49f6-91ed-1283807d4df3';
@@ -640,6 +671,10 @@ test('official notices, reports and archival sources use the expected identifier
     'www.jstage.jst.go.jp/article/jhs/56/6/56_6_717/_pdf',
     'www.jstage.jst.go.jp/article/pjab1945/35/2/35_2_99/_pdf',
     'www.jstage.jst.go.jp/article/cytologia1929/5/4/5_4_472/_pdf',
+    'www.nhlbi.nih.gov/health/heart/blood-flow',
+    'www.bto.org/get-involved/volunteer/projects/bird-ringing-scheme/about-ringing/history-ringing',
+    'www.bto.org/learn/about-birds/birdfacts/swallow',
+    'www6.slac.stanford.edu/news/2026-01-29-x-rays-slacs-synchrotron-reveal-star-maps-centuries-old-manuscript',
     'www.orau.org/health-physics-museum/collection/radioactive-quack-cures/pills-potions-and-other-miscellany/radithor.html',
     'sites.pitt.edu/~jdnorton/teaching/HPS_0410/chapters/origins_pathway/On-the_electrodynamics/index.html',
     'en.wikisource.org/wiki/On_the_Relative_Motion_of_the_Earth_and_the_Luminiferous_Ether',
