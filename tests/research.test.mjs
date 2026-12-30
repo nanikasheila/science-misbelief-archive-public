@@ -1729,6 +1729,10 @@ test('vinyl chloride rules are limited to the standard and dated register issues
 
 test('PMC supplementary Word documents have a version, a named path and Word package markers',async()=>{
   const url='https://pmc-oa-opendata.s3.amazonaws.com/PMC8006541.1/Data_Sheet_1.DOCX';
+  const es='https://pmc-oa-opendata.s3.amazonaws.com/PMC7329871.1/41598_2020_67470_MOESM1_ESM.docx';
+  assert.equal(reportURL(es),es);
+  for(const bad of [es.replace('.1/','/'),es.replace('MOESM1','MOESM0'),es+'?file=x',es.replace('docx','docm')])
+    assert.equal(reportURL(bad),'');
   assert.equal(reportURL(url),url);
   for(const other of [url.replace('.1/','/'),url.replace('Sheet','Macro'),url+'?dl=1',url.replace('DOCX','docm')])
     assert.equal(reportURL(other),'');
