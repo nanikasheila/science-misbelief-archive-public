@@ -649,7 +649,9 @@ test('Figshare PDF links use a verified item and file pair without requesting do
   assert.equal(reportURL(source+'#page=206'),endpoint);
   assert.equal(reportURL('https://ndownloader.figshare.com/files/70706786'),
     'https://api.figshare.com/v2/articles/34802492/files/70706786');
-  for(const [id,article] of [['24704428','12967918'],['43957491','24962187'],['69677571','34078374']]) {
+  for(const [id,article] of [
+    ['24704428','12967918'],['43957491','24962187'],['69677571','34078374'],['4759240','3053572']
+  ]) {
     assert.equal(reportURL('https://ndownloader.figshare.com/files/'+id),
       'https://api.figshare.com/v2/articles/'+article+'/files/'+id);
   }
