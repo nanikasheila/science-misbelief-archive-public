@@ -45,6 +45,7 @@
 
 - [精神分析と反証](psychoanalysis-popper.md) — 理論全体への評価と、個別の予想を外す観察とを分けて読む。
 - [大陸移動説](continental-drift.md) — 説明の評価を変えた証拠を比べる。
+- [工業暗化と鳥の捕食](peppered-moth-predation.md) — 蛾が休む場所への疑問から、自然選択の具体的な予測を再検証した例を読む。
 
 ## 出典（Sources）
 
