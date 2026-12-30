@@ -450,6 +450,16 @@
     "key": "5408a7b8feaf3070939055ad20f3eef8716e98a80e330a4319a146485039d8da"
   },
   {
+    "slug": "vertebroplasty",
+    "kind": "source",
+    "number": 8,
+    "identifier": "pmid:30399208",
+    "checked": "2026-12-30",
+    "status": "旧版照合",
+    "finding": "総説CD006349の2018年4月版（PMID 29618171）から11月版（PMID 30399208）への更新を双方向で照合。11月版のHistoryとFeedbackで部分集団の説明の変更、異論と回答の追加を確認。",
+    "key": "8804c08f3da0582346ade3a7226270289ddbb7affe775461f82aa0d13abaa896"
+  },
+  {
     "slug": "vitamin-d-falls",
     "kind": "source",
     "number": 1,

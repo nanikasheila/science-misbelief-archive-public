@@ -12,7 +12,7 @@
 - 年表: 2008 二国間の有病率の差を報告[1] | 2015 LEAP試験で予防効果を検討[2] | 2016 追跡結果を報告[3] | 2017 米国の追加指針[4] | 2024 思春期までの追跡を公表[6]
 - 年差: 1→2 提案から支持
 - 検証状態: 出典確認済み
-- 最終確認日: 2026-12-29
+- 最終確認日: 2026-12-30
 
 ## 概要（Overview）
 
@@ -28,7 +28,9 @@ Du Toitらは英国などで回避が推奨されていた時期に、英国と�
 
 ## 反証と終息（Refutation）
 
-LEAPでは重い湿疹や卵アレルギーのある乳児640人を割り付けた。最初の皮膚試験が陰性だった542人のうち、主要な結果を評価できた530人では、5歳時の有病率は回避群13.7％、摂取群1.9％だった。その後1年間回避した追跡でも群間差が残った。[2][3]
+LEAPでは重い湿疹や卵アレルギーのある乳児640人を割り付けた。最初の皮膚試験が陰性だった542人のうち、主要な結果を評価できた530人では、5歳時の有病率は回避群13.7％、摂取群1.9％だった。[2]
+
+5歳での試験を終えた後、両群に1年間の回避を求めたLEAP-Onには、対象となった628人中556人が参加した。最初の皮膚試験の陽性群も含めて6歳で判定できた550人のうち、元の回避群では280人中52人（18.6％）、元の摂取群では270人中13人（4.8％）にピーナッツアレルギーがあった。ただし、回避の基準を満たした割合は元の回避群で90.4％、元の摂取群で69.3％と違った。[3: 図1、回避の遵守状況]
 
 思春期にも差は続いたのか。2024年に公表されたLEAP-Trioには、元の640人中508人が参加した。評価時点の目安は12歳で、実際の平均年齢は13.0歳だった。最初の皮膚試験の陽性群も含め、主要な結果を判定できた497人では、元の回避群が246人中38人（15.4％）、摂取群が251人中11人（4.4％）だった。[6]
 
@@ -38,7 +40,7 @@ LEAPでは重い湿疹や卵アレルギーのある乳児640人を割り付け�
 
 ## 現在の評価（Current Assessment）
 
-試験は特定の乳児集団で予防の可能性を支持した。すでにアレルギーを発症している人に同じ対応が安全だという結論は導けない。
+試験に参加した高リスクの乳児では、思春期までの追跡でも元の群による差が見られた。[2][3][6] 米国の専門家委員会は、重い湿疹か卵アレルギーのある乳児への指針の根拠を「中程度」、軽症から中等症の湿疹がある乳児への指針では「低い」と評価した。後者には試験で直接対象にしなかった集団への推定を含む。すでにピーナッツアレルギーを発症した人が食べても安全だという結論は導けない。[4: 追加指針1・2]
 
 ## 教訓（Lessons）
 
@@ -52,20 +54,21 @@ LEAPでは重い湿疹や卵アレルギーのある乳児640人を割り付け�
 
 1. 〔要旨〕Du Toit G et al. (2008), Early consumption of peanuts in infancy is associated with a low prevalence of peanut allergy. [Europe PMC](https://europepmc.org/article/MED/19000582)。収載要旨の該当記述を確認。
 2. 〔原著本文〕Du Toit G et al. (2015), Randomized trial of peanut consumption in infants at risk for peanut allergy. [PMC](https://pmc.ncbi.nlm.nih.gov/articles/PMC4416404/)。収載本文の主要評価項目、図1・図2に対応する人数と割合を確認。
-3. 〔要旨〕Du Toit G et al. (2016), Effect of Avoidance on Peanut Allergy after Early Peanut Consumption. [Europe PMC](https://europepmc.org/article/MED/26942922)。収載要旨の該当記述を確認。
-4. 〔要旨〕Togias A et al. (2017), Addendum guidelines for the prevention of peanut allergy in the United States: Report of the National Institute of Allergy and Infectious Diseases-sponsored expert panel. [Europe PMC](https://europepmc.org/article/MED/28065278)。収載要旨の該当記述を確認。
+3. 〔原著本文〕Du Toit G et al. (2016), Effect of Avoidance on Peanut Allergy after Early Peanut Consumption. [著者公開原稿](https://pmc.ncbi.nlm.nih.gov/articles/PMC12333932/)・[書誌](https://europepmc.org/article/MED/26942922)。参加者の選定、結果の図1、両群での回避の遵守状況を確認。
+4. 〔原資料〕Togias A et al. (2017), Addendum guidelines for the prevention of peanut allergy in the United States: Report of the National Institute of Allergy and Infectious Diseases-sponsored expert panel. [指針本文](https://pmc.ncbi.nlm.nih.gov/articles/PMC5226648/)・[書誌](https://europepmc.org/article/MED/28065278)。リスク別の3指針と、指針1・2で根拠の質を異なる段階にした理由を確認。
 5. 〔書誌のみ〕New England Journal of Medicine（2016年）[Randomized Trial of Peanut Consumption in Infants at Risk for Peanut Allergy](https://europepmc.org/article/MED/27464222)。訂正と対象原報の書誌上の対応を確認。
 
 6. 〔原著本文〕G. Du Toit ほか（2024年）、[Follow-up to Adolescence after Early Peanut Introduction for Allergy Prevention](https://europepmc.org/articles/PMC12875682?pdf=render)。公開著者原稿の結果と図1で追跡参加、評価時年齢、判定法と群別の人数を確認。
 
 ## 留保・未確認事項（Limitations）
 
-[2] の訂正は書誌のみ確認。訂正箇所は特定していない。[5] 5歳時の数値は皮膚試験陰性群に限定した。思春期の数値は対象の範囲が違うため、二つの割合の差から個人の経過を推定できない。後者では400人を食物経口負荷試験で判定し、残りには摂取歴や予測モデルなどを用いた。[6]個々の乳児に対する導入手順や診療判断は対象外。
+[2] の訂正は書誌のみ確認。訂正箇所は特定していない。[5] 5歳時の数値は皮膚試験陰性群に限定した。思春期の数値は対象の範囲が違うため、各時点の割合の差から個人の経過を推定できない。後者では400人を食物経口負荷試験で判定し、残りには摂取歴や予測モデルなどを用いた。[6]個々の乳児に対する導入手順や診療判断は対象外。
 
 ## 再評価履歴（Review History）
 
 - 2026-12-25 LEAPの本文から、対象者全体と皮膚試験陰性群のうち評価できた人数を分けて記載。[2]
 - 2026-12-29 思春期までの追跡結果を加えた。5歳時の部分集団と、後の評価の対象者・判定方法を分けた。[2][3][6]
+- 2026-12-30 LEAP-Onと米国の追加指針を本文で再確認。追跡参加と判定、回避を求めたことと実際の遵守、乳児の集団による根拠の違いを区別した。[3][4]
 
 ## 判断の変化（Evidence）
 
