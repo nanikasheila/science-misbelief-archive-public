@@ -60,6 +60,7 @@ export function searchData(cases,table) {
     title:c.title, aliases:c.aliases, tags:c.tags, status:c.meta['検証状態'],
     subjects:classify(c.meta['分野']).subjects,
     types:c.comparison?.types??[],topic:c.comparison?.topic??'',
+    years:[...new Set(c.comparison?.events.map(e=>e.year)??[])],
     places:c.comparison?.places.map(p=>p.code)??[],
     ...searchIdentifiers(c,table),
     scopes:[...new Set(c.references.map(r=>r.scope).filter(Boolean))],

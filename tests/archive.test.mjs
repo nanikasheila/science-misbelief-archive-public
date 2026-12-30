@@ -196,6 +196,10 @@ test('Japanese noun phrases find separated terms without breaking up names or id
   const find=finder.prepare(searchData(loadArchive(repo).cases));
   for(const [query,slug,hint] of [
     ['フリントの水道','flint-water-crisis','フリント ＋ 水道'],
+    ['フリントと水道','flint-water-crisis','フリント ＋ 水道'],
+    ['年輪と太陽','miyake-774-solar','年輪 ＋ 太陽'],
+    ['７７４年の太陽嵐','miyake-774-solar','年表 774年 ＋ 太陽嵐'],
+    ['1181年の客星','sn1181-remnant','年表 1181年 ＋ 客星'],
     ['ヴァイキングの兜','viking-horned-helmets','ヴァイキング ＋ 兜'],
     ['バイキングのかぶと','viking-horned-helmets','バイキング ＋ かぶと'],
     ['フリントの水道の鉛','flint-water-crisis','フリント ＋ 水道 ＋ 鉛'],
@@ -213,6 +217,25 @@ test('Japanese noun phrases find separated terms without breaking up names or id
   for(const query of ['フリントノ水道','フリントの水道の隕石','フリントの水道　火星の運河',
     'フリントの水道 10.1038/23856','doi:フリントの水道','10.1038/23856の工業暗化'])
     assert.equal(find(query).length,0,query);
+});
+
+test('years in separated phrases refer to events and preserve the era',()=>{
+  const row={title:'ポンペイ',aliases:[],meta:'',text:'報告は2025年。',years:[79]};
+  const find=finder.prepare({
+    early:row,
+    bce:{...row,years:[-79],text:'紀元前79年のポンペイ'},
+    late:{...row,years:[1979],text:'1979年のポンペイ'},
+    literal:{...row,years:[],text:'79年のポンペイ'},
+    uncited:{...row,years:[],meta:'79年',text:'79 ポンペイ'},
+    other:{...row,title:'イタリア',text:'ポンペイ'}
+  });
+  const matches=q=>find(q).map(x=>x.slug);
+  assert.deepEqual(matches('79年のポンペイ'),['literal','early']);
+  assert.deepEqual(matches('西暦79年のポンペイ'),['early']);
+  assert.deepEqual(matches('紀元前79年のポンペイ'),['bce']);
+  for(const q of ['2025年のポンペイ','9年のポンペイ','0年のポンペイ','079年のポンペイ',
+    '79のポンペイ','79年とポンペイ','ポンペイト79年','79年のポンペイと隕石'])
+    assert.deepEqual(matches(q),[],q);
 });
 
 test('related titles alone do not pollute searches on the linking page',t=>{

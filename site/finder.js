@@ -170,13 +170,20 @@ const archiveFinder = (() => {
     alternatives.set(key,[...new Set([...(alternatives.get(key)??[]), ...group])]);
   }
 
-  // Keep the original script until after the split. ノ in a katakana
-  // name is not the particle の. Do not break up identifiers or numbers.
+  // Split before folding kana. ノ and ト within a name are not particles.
   function nounPhrase(token) {
-    if (token.length>48 || !token.includes('の')) return;
-    const parts=token.split(/での|の/u);
-    if (parts.length>4 || parts.every(part=>part.length<2)) return;
+    if (token.length>48 || !/[のと]/u.test(token)) return;
+    // Leave readings such as かぶと intact.
+    const parts=token.split(/での|(?<=[\p{Script=Han}々ァ-ヶーA-Za-z])との?(?=[\p{Script=Han}々ァ-ヶーA-Za-z])|の/u);
+    if (parts.length<2 || parts.length>4 || parts.every(part=>part.length<2)) return;
     const words=[];
+    // Only explicit event years may supply a separated date. A year found
+    // only in a citation or in the review date doesn't describe the case.
+    const date=/^(紀元前|西暦)?([1-9]\d{0,3})年の/u.exec(token);
+    if(date) {
+      const label=parts.shift(),year=Number(date[2])*(date[1]==='紀元前'?-1:1);
+      words.push({label,key:label,year});
+    }
     for(const label of parts) {
       if(label.length<2&&!/^\p{Script=Han}$/u.test(label)) return;
       const key=normalize(label);
@@ -218,7 +225,7 @@ const archiveFinder = (() => {
       // Preserve hyphenated compounds, but not the accidental acronym
       // across two words ("in declining" does not mention INDEC).
       const longWords=(words.replace(/[・･_‐‑‒–—―−-]+/gu,'').match(/[a-z]{4,}/g)??[]).join(' ');
-      return {slug,locations,indirect:new Set(item.indirect),shortWords,longWords,title:normalize(item.title),aliases:item.aliases.map(normalize),
+      return {slug,locations,years:item.years??[],indirect:new Set(item.indirect),shortWords,longWords,title:normalize(item.title),aliases:item.aliases.map(normalize),
         meta:normalize(item.meta+' '+(item.subjects??[]).join(' ')),text:item.text.split('\n').map(normalize).join('\n'),slugKey:normalize(slug),
         terms:terms.filter(t=>t.key.length>=4 && t.key.length<=32 && !/\d/.test(t.key))};
     });
@@ -244,13 +251,25 @@ const archiveFinder = (() => {
       }
       return best;
     }
+    function literalYear(row,key) {
+      // Don't treat 1979年 or 紀元前79年 as literal matches for 79年.
+      if(!/^\d/.test(key)) return true;
+      for(const text of [row.title,...row.aliases,row.meta,row.text]) {
+        for(let i=text.indexOf(key);i>=0;i=text.indexOf(key,i+1)) {
+          if(!/\d/.test(text[i-1])&&!text.endsWith('紀元前',i)) return true;
+        }
+      }
+      return false;
+    }
     function match(row,key,parts) {
       const word=knownWord(row,key);
-      if (word) return word;
+      if (word&&(!parts?.[0].year||literalYear(row,key))) return word;
       if (parts) {
         // All parts must occur, with at least one in the title or aliases.
         // Guessing multiple typos can turn unrelated phrases into matches.
-        const hits=parts.map(part=>(!part.aliasOnly||row.aliases.includes(part.key))&&knownWord(row,part.key));
+        const hits=parts.map(part=>part.year?
+          row.years.includes(part.year)&&{score:70,label:'年表 '+part.label}:
+          (!part.aliasOnly||row.aliases.includes(part.key))&&knownWord(row,part.key));
         // A single kanji like 兜 is useful, but matching 鉛 or 金 somewhere
         // in an article body would produce many incidental matches.
         if (hits.every(Boolean)&&hits.some(hit=>hit.anchor)&&
