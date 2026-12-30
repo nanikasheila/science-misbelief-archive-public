@@ -12,7 +12,7 @@
 - 年表: 2014 英国の研究と広報と記事を比較[1] | 2014 図の見出しを訂正[3] | 2018 オランダの結果を公表[2] | 2019 英国の別の標本で追試[4]
 - 年差: 1→4 報告から追試
 - 検証状態: 出典確認済み
-- 最終確認日: 2026-12-25
+- 最終確認日: 2026-12-30
 
 ## 概要（Overview）
 
@@ -20,7 +20,7 @@
 
 ## 当時信じられていた主張（Claims）
 
-英国の分析は、生活を変える助言、相関からの因果推論、動物から人への一般化について、論文の結論を上回る表現を調べた。[1]
+英国の分析は、生活を変える助言、相関からの因果推論、動物から人への一般化について、論文の結論を上回る表現を調べた。因果をどこまで言い切ったかは、論文では要旨と考察を、広報と報道では見出しと冒頭の2文を読み、7段階で評価した。[1]
 
 ## 誤認の原因構造（Cause Analysis）
 
@@ -50,15 +50,24 @@
 
 ## 出典（Sources）
 
-1. 〔要旨〕Sumner P et al. (2014), The association between exaggeration in health related science news and academic press releases: retrospective observational study. [Europe PMC](https://europepmc.org/article/MED/25498121)。収載要旨の該当記述を確認。
+1. 〔原著本文〕Sumner P et al. (2014), The association between exaggeration in health related science news and academic press releases: retrospective observational study. [Europe PMC](https://europepmc.org/article/MED/25498121)（[公開本文](https://pmc.ncbi.nlm.nih.gov/articles/PMC4262123/)）（[DOI](https://doi.org/10.1136/bmj.g7015)）。方法の採点範囲と7段階の尺度、結果の図2前後とニュースへの採用率に関する議論を確認。
 2. 〔要旨〕Schat J et al. (2018), Exaggerated health news: association between exaggeration in university press releases and exaggeration in news media coverage. [Europe PMC](https://europepmc.org/article/MED/30295017)。収載要旨の該当記述を確認。
 3. 〔原資料〕BMJ（2014年）[訂正 g7666](https://www.bmj.com/content/349/bmj.g7666)。訂正文と対象論文の対応を確認。
 4. 〔原著本文〕Bratton L et al. (2019), [The association between exaggeration in health-related science news and academic press releases: a replication study](https://pmc.ncbi.nlm.nih.gov/articles/PMC6833989/)。第2版の要旨、序論、結果を確認。
 
 ## 留保・未確認事項（Limitations）
 
-観察研究なので文言の伝達経路を一意には決められない。英国の初報で訂正されたのは図2と図3の見出しの誤字（casual → causal）。[3] 初報の数値は収載要旨による。[1]
+観察研究なので文言の伝達経路を一意には決められない。英国の初報で訂正されたのは図2と図3の見出しの誤字（casual → causal）。[3] 81％と18％はそれぞれの広報に対応した記事に同様の誇張があった割合で、95％信頼区間は順に70〜93％、9〜27％だった。[1]
 
 ## 再評価履歴（Review History）
 
 - 2026-12-25 英国の初報の訂正が図の見出しに限られることを確認。別の時期を調べた追試から、誇張の種類による違いを追記。[3][4]
+- 2026-12-30 英国研究の本文で因果の強さを採点した場所、比較の分母と不確かさを確かめ、訂正と追試を分けて整理した。[1][3][4]
+
+## 判断の変化（Evidence）
+
+- 当初: 報道で強まった因果表現が、大学の発表の時点でどれほど見られるかが問われた。[1]
+- 転機: 広報が因果関係を強めた場合、ニュースにも強い表現が多かった。別の標本でもこの傾向がみられた。[1][4]
+- 現在: 生活上の助言については追試と結果が違う。そもそもニュースになるかどうかも別の問いである。[1][2][4]
+- 照合: 独立した観測｜英国の初報と追試は別の時期の発表と記事を対応させた。表現の種類ごとに結果が一致するか比べられる。[1][4]
+- 照合: 史料の照合｜初報の図の見出しの綴りを直した訂正で、割合の差を撤回したものではない。[1][3]

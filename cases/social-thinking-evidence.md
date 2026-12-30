@@ -12,7 +12,7 @@
 - 関連地域: US[6]
 - 年差: 1→2 報告から再検討
 - 検証状態: 出典確認済み
-- 最終確認日: 2026-12-29
+- 最終確認日: 2026-12-30
 
 ## 概要（Overview）
 
@@ -36,7 +36,9 @@
 
 ## 社会的影響（Impact）
 
-実践の定義をめぐる再反論が続き、2022年には提案者側が本人の決めた目標を支えるために使った学生2人の例を報告した。[4][5]
+2018年にリーフらは、「根拠に基づく実践」の9通りの定義を比べた。臨床判断を含む定義など4通りには当てはまると認めた一方で、複数の研究チームによる比較試験を求める基準など5通りは満たさないと論じた。9件の試験で結果が分かれたという意味ではない。[4]
+
+2022年には提案者側が、本人の決めた目標を支えるために使った学生2人の例を報告した。[5]
 
 ## 現在の評価（Current Assessment）
 
@@ -55,7 +57,7 @@
 1. 〔総説・論評本文〕J. B. Leaf ほか（2016年）、[Social Thinking®: Science, Pseudoscience, or Antiscience?](https://pmc.ncbi.nlm.nih.gov/articles/PMC4893033/)。PMC公開版の要旨と当時の2研究の設計に関する批評を確認。
 2. 〔原資料〕J. B. Leaf ほか（2016年）、[Erratum to: Social Thinking®: Science, Pseudoscience, or Antiscience?](https://pmc.ncbi.nlm.nih.gov/articles/PMC4893035/)。PMC公開版で資格認定団体の倫理規定をめぐる段落の訂正前後を確認。
 3. 〔総説・論評本文〕P. J. Crooke、M. G. Winner（2016年）、[Social Thinking® Methodology: Evidence-Based or Empirically Supported? A Response to Leaf et al. (2016)](https://pmc.ncbi.nlm.nih.gov/articles/PMC5118262/)。PMC公開版で研究・臨床経験・当事者の意向を合わせる定義と実験的な裏づけとの区別を確認。
-4. 〔要旨〕Leaf JB et al. (2018), Social Thinking®, Pseudoscientific, Not Empirically Supported, and Non-Evidence Based: a Reply to Crooke and Winner. [Europe PMC](https://europepmc.org/article/MED/30538922)。収載要旨を確認。
+4. 〔総説・論評本文〕Leaf JB et al. (2018), Social Thinking®, Pseudoscientific, Not Empirically Supported, and Non-Evidence Based: a Reply to Crooke and Winner. [Europe PMC](https://europepmc.org/article/MED/30538922)（[公開本文](https://pmc.ncbi.nlm.nih.gov/articles/PMC6269376/)）（[DOI](https://doi.org/10.1007/s40617-018-0241-0)）。根拠に基づく実践についての9通りの定義、異なる研究チームによる比較の扱い、各定義への該当性を論じた箇所を確認。
 5. 〔要旨〕Crooke PJ, Winner MG. (2022), Social Thinking Metacognitive Strategies to Support Self-Determined Social Goals in Autistic Youth. [Europe PMC](https://europepmc.org/article/MED/35896406)。収載要旨を確認。
 
 6. 〔原著本文〕S. W. Nowell ほか（2019年）[Efficacy Study of a Social Communication and Self-Regulation Intervention for School-Age Children With Autism Spectrum Disorder: A Randomized Controlled Trial](https://pmc.ncbi.nlm.nih.gov/articles/PMC7838961/)。DOI 10.1044/2019_LSHSS-18-0093。参加者と実施場所、二つの手法の併用、親子の知識と録画課題の群間比較を確認。
@@ -67,6 +69,7 @@
 ## 再評価履歴（Review History）
 
 - 2026-12-29 無作為に開始時期を分けた17組の試験を追加した。二つの手法を組み合わせた介入で、知識の評価と録画による親子のやり取りで結果が異なる点を明記した。[6]
+- 2026-12-30 批評側の再反論の本文を確認し、判断が分かれた9通りの定義と、その後の活用例を分けた。[3][4][5]
 
 ## 判断の変化（Evidence）
 
@@ -76,3 +79,4 @@
 - 争点: 効果の範囲｜複数の方法を組み合わせた支援で得た知識は、日常のどんなやり取りに生かせるか。そのうちどこまでがこの手法に固有の効果か。[3][5][6]
 - 照合: 史料の照合｜倫理規定に関する批判の訂正は、研究でどんな比較が行われたかという論点への訂正とは区別した。[1][2]
 - 照合: 問いの違い｜本人が決めた目標を支えた学生2人の活用例と、親子の知識や行動を測った児童の試験は、対象も評価項目も違う。[5][6]
+- 照合: 史料の照合｜実践の選び方に着目した応答と、9通りの定義を並べた再反論では、同じ言葉で何を評価するかが異なる。[3][4]
