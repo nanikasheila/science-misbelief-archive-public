@@ -823,6 +823,7 @@ test('field reports, journal and university copies use document paths and requir
     'https://www.who.int/news/item/11-12-2025-statement-gacvs-vaccines-autism',
     'https://www.fda.gov/drugs/fraudulent-products/fda-warns-about-heavy-metal-poisoning-associated-certain-unapproved-ayurvedic-drug-products',
     'https://www.iisd.org/ela/research_projects/atmospheric-mercury/',
+    'https://publications.iarc.who.int/Book-And-Report-Series/Iarc-Monographs-On-The-Identification-Of-Carcinogenic-Hazards-To-Humans/Tobacco-Smoke-And-Involuntary-Smoking-2004',
     'https://animaldiversity.org/accounts/Salamandra_salamandra/',
     'https://medlineplus.gov/ency/article/002404.htm',
     'https://publications.gc.ca/site/eng/9.610673/publication.html',

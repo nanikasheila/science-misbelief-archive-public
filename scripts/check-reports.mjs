@@ -348,6 +348,7 @@ const sources=[
   ['pure.mpg.de',/^\/rest\/items\/item_2098699_8\/component\/file_2098698\/content$/],
   ['briandeer.com',/^\/(?:mmr\/lancet-(?:paper\.htm|retraction\.pdf)|solved\/lancet-retraction-2010\.pdf)$/],
   ['web.mit.edu',/^\/6\.033\/2004\/wwwdocs\/papers\/(?:Therac_[1-5]|Side_bar_2)\.html$/],
+  ['publications.iarc.who.int',/^\/Book-And-Report-Series\/Iarc-Monographs-On-The-Identification-Of-Carcinogenic-Hazards-To-Humans\/Tobacco-Smoke-And-Involuntary-Smoking-2004$/],
   ['arxiv.org',/^\/(?:abs|html|pdf)\/(?:\d{4}\.\d{4,5}|[a-z.-]+\/\d{7})(?:v\d+)?(?:\.pdf)?\/?$/i]
 ];
 const paths=new Map(sources);
