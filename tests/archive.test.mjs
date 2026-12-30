@@ -183,6 +183,38 @@ test('kana, width, accents, aliases and single typos help find real cases',()=>{
   assert.equal(find('タコマ橋　すたっぷ細胞').length,0);
 });
 
+test('Japanese noun phrases find separated terms without breaking up names or identifiers',()=>{
+  const find=finder.prepare(searchData(loadArchive(repo).cases));
+  for(const [query,slug,hint] of [
+    ['フリントの水道','flint-water-crisis','フリント ＋ 水道'],
+    ['フリントの水道の鉛汚染？','flint-water-crisis','フリント ＋ 水道 ＋ 鉛汚染'],
+    ['イギリスでの工業暗化','peppered-moth-predation','英国 ＋ 工業暗化'],
+    ['ピロリ菌の胃潰瘍','helicobacter-pylori','ピロリ菌 ＋ 胃潰瘍']
+  ]) {
+    const [hit]=find(query);
+    assert.equal(hit?.slug,slug,query);
+    assert.deepEqual(hit.hints,[hint]);
+  }
+  assert.deepEqual(find('ソ連の捕鯨')[0].hints,[],'literal match first');
+  assert.equal(find('INDEC')[0].slug,'argentina-inflation-index');
+  assert(!find('INDEC').some(h=>h.slug==='diclofenac-vultures'));
+  for(const query of ['フリントノ水道','フリントの水道の隕石','フリントの水道　火星の運河',
+    'フリントの水道 10.1038/23856','doi:フリントの水道','10.1038/23856の工業暗化'])
+    assert.equal(find(query).length,0,query);
+});
+
+test('phrase expansion needs a title or alias and does not apply typos to individual words',()=>{
+  const find=finder.prepare({
+    alpha:{title:'水道と配管',text:'鉛管の調査。Wild-life in declining habitats',aliases:[],meta:''},
+    beta:{title:'調査報告',text:'水道と鉛管',aliases:[],meta:''},
+    gamma:{title:'鉛管の水道',text:'',aliases:[],meta:''}
+  });
+  assert.deepEqual(find('鉛管の水道').map(h=>h.slug),['gamma','alpha']);
+  assert.deepEqual(find('鉛管の水道')[0].hints,[]);
+  assert.deepEqual(find('INDEC'),[]);
+  assert.equal(find('wildlife')[0].slug,'alpha');
+});
+
 test('ranking puts literal matches ahead of fuzzy matches and restores full coverage',t=>{
   const root=fixture(t);
   const change=(file,alias)=>write(root,file,read(root,file).replace('- 年代:',`- 検索語: ${alias}\n- 年代:`));

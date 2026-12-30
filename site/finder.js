@@ -168,6 +168,16 @@ const archiveFinder = (() => {
     alternatives.set(key,[...new Set([...(alternatives.get(key)??[]), ...group])]);
   }
 
+  // Keep the original script until after the split. ノ in a katakana
+  // name is not the particle の. Do not break up identifiers or numbers.
+  function nounPhrase(token) {
+    if (token.length>48 || !token.includes('の')) return;
+    const parts=token.split(/での|の/u);
+    if (parts.length>4 || parts.some(part=>part.length<2 ||
+      !/^[\p{Script=Han}々ァ-ヶーA-Za-z]+$/u.test(part)&&!alternatives.has(normalize(part)))) return;
+    return parts.map(label=>({label,key:normalize(label)}));
+  }
+
   // One insertion, deletion, substitution or adjacent transposition.
   function near(a,b) {
     if (Math.abs(a.length-b.length)>1 || b.length<4) return false;
@@ -194,9 +204,9 @@ const archiveFinder = (() => {
       // AI must not match the middle of the English heading "Claims".
       const words=fold([slug,item.text,item.title,item.meta,...item.aliases,...(item.subjects??[])].join('\n'));
       const shortWords=new Set(words.match(/(?<![a-z0-9])[a-z]{1,3}(?![a-z0-9])/g)??[]);
-      // A four-letter fragment can be part of a word (ChatGPT) but the
-      // end of one word and start of the next ("Test Part") are not STPA.
-      const longWords=(words.match(/[a-z]{4,}/g)??[]).join(' ');
+      // Preserve hyphenated compounds, but not the accidental acronym
+      // across two words ("in declining" does not mention INDEC).
+      const longWords=(words.replace(/[・･_‐‑‒–—―−-]+/gu,'').match(/[a-z]{4,}/g)??[]).join(' ');
       return {slug,locations,indirect:new Set(item.indirect),shortWords,longWords,title:normalize(item.title),aliases:item.aliases.map(normalize),
         meta:normalize(item.meta+' '+(item.subjects??[]).join(' ')),text:item.text.split('\n').map(normalize).join('\n'),slugKey:normalize(slug),
         terms:terms.filter(t=>t.key.length>=4 && t.key.length<=32 && !/\d/.test(t.key))};
@@ -204,7 +214,7 @@ const archiveFinder = (() => {
     function exact(row,key) {
       if (row.slugKey===key || row.title===key) return 130;
       if (/^[a-z]{1,3}$/.test(key)&&!row.shortWords.has(key)&&!row.aliases.includes(key)) return 0;
-      if (/^[a-z]{4}$/.test(key)&&!row.longWords.includes(key)&&!row.aliases.includes(key)) return 0;
+      if (/^[a-z]{4,}$/.test(key)&&!row.longWords.includes(key)&&!row.aliases.includes(key)) return 0;
       if (row.title.includes(key)) return 110;
       if (row.aliases.includes(key)) return 105;
       if (row.aliases.some(alias=>alias.includes(key))) return 90;
@@ -213,15 +223,28 @@ const archiveFinder = (() => {
       if (row.text.includes(key)) return 40;
       return 0;
     }
-    function match(row,key) {
+    function knownWord(row,key) {
       const score=exact(row,key);
-      if (score) return {score};
+      if (score) return {score,anchor:score>=90};
       let best=null;
       for (const label of alternatives.get(key) || []) {
         const weight=exact(row,normalize(label));
-        if (weight && (!best||weight/4>best.score)) best={score:weight/4,label};
+        if (weight && (!best||weight/4>best.score)) best={score:weight/4,label,anchor:weight>=90};
       }
-      if (best) return best;
+      return best;
+    }
+    function match(row,key,parts) {
+      const word=knownWord(row,key);
+      if (word) return word;
+      if (parts) {
+        // All parts must occur, with at least one in the title or aliases.
+        // Guessing multiple typos can turn unrelated phrases into matches.
+        const hits=parts.map(part=>knownWord(row,part.key));
+        if (hits.every(Boolean)&&hits.some(hit=>hit.anchor)) {
+          return {score:hits.reduce((sum,hit)=>sum+hit.score,0)/(4*hits.length),
+            label:hits.map((hit,i)=>hit.label??parts[i].label).join(' ＋ ')};
+        }
+      }
       if (key.length>=4 && key.length<=32 && !/\d/.test(key)) {
         const hit=row.terms.find(term=>near(key,term.key));
         if (hit) return {score:5,label:hit.label};
@@ -235,7 +258,7 @@ const archiveFinder = (() => {
         part.normalize('NFKC').replace(/\b(doi|pmid|pmcid|arxiv)\s*:\s*/gi,'$1:')
           .replace(/\b(doi|pmid|pmcid|arxiv)\s+(?=pmc\d|\d|[a-z.-]+\/\d{7})/gi,'$1:')
       ).join('').split(/\s+/u);
-      const ids=new Set(),words=new Set();
+      const ids=new Set(),words=new Map();
       for(const token of tokens) {
         let id=reference(token);
         if(!id&&/^\d{6,9}$/.test(token)&&known.has('pmid:'+token)) id='pmid:'+token;
@@ -245,7 +268,11 @@ const archiveFinder = (() => {
         }
         if(id) ids.add(id);
         else if(/^(?:https?:\/\/|(?:doi|pmid|pmcid|arxiv):|10\.\d{4,9}\/|pmc\d|nct\d)/i.test(token)) return [];
-        else if(normalize(token)) words.add(normalize(token));
+        else {
+          const word=/[\p{Script=Han}ぁ-んァ-ヶ]/u.test(token)?token.replace(/[?。]+$/u,''):token;
+          const key=normalize(word);
+          if(key) words.set(key,nounPhrase(word)??words.get(key));
+        }
       }
       const results=[],urlMatch=[...ids].some(id=>id.startsWith('url:'));
       for (const row of rows) {
@@ -260,8 +287,8 @@ const archiveFinder = (() => {
         }
         if(score<0) continue;
         const hints=[];
-        for (const key of words) {
-          const hit=match(row,key);
+        for (const [key,parts] of words) {
+          const hit=match(row,key,parts);
           if (!hit) { score=-1; break; }
           score+=hit.score;
           if (hit.label) hints.push(hit.label);
