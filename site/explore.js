@@ -7,7 +7,7 @@
   const panel=$('#compare'),form=$('#compare-filter'),output=$('#ex-output');
   const tabs=Array.from(panel.querySelectorAll('[data-view]'));
   const fields=['q','subject','category','type','topic','place','period'];
-  const options={timeline:['band','year','newest'],map:[],network:['case','pair','kind','cross'],
+  const options={timeline:['band','epoch','year','newest'],map:[],network:['case','pair','kind','cross'],
     intervals:['span','length','asc'],evidence:['path','intent','issue','relation','case','pair','stage'],sources:['scope'],reviews:[]};
   const {articles,definitions,readingPairs=[]}=data;
   const find=archiveFinder.prepare(X.searchIndex(articles));
@@ -133,39 +133,76 @@
     output.append(toggle);
   }
 
+  function timeLink(a,n,year) {
+    const el=article(a,'#event-'+n,X.year(year));
+    if(year<0) el.replaceChildren(span('ex-era','紀元前'),span('',Math.abs(year)+'年'));
+    return el;
+  }
+  function eventSequence(a,n) {
+    if(a.events.length<2) return;
+    const summary=make('summary','', '全'+a.events.length+'項目の経過',span('sr','　'+a.title));
+    const detail=make('details','ex-sequence',summary);
+    detail.addEventListener('toggle',()=>{
+      if(!detail.open||detail.querySelector('ol')) return;
+      const steps=make('ol','');
+      for(const [i,e] of a.events.entries()) {
+        const step=make('li','',timeLink(a,i+1,e.year),span('',e.label,citations(a,e.sources)));
+        if(i+1===n) step.setAttribute('aria-current','step');
+        steps.append(step);
+      }
+      detail.append(steps);
+      if(a.interval) {
+        const {label,start,end,years}=a.interval;
+        detail.append(small(label+'　'+X.year(start)+' → '+X.year(end)+'（'+(years?'年差 '+count(years)+'年':'同年')+'）'));
+      }
+    });
+    return detail;
+  }
   function timeline(rows) {
     const events=X.timeline(rows);
     const timed=rows.filter(a=>a.events.length);
     heading('出来事を年表でたどる',count(events.length)+'項目 ・ '+timed.length+' / '+rows.length+'事例',
-      small('棒を選ぶとその年代の記録に絞れます。棒の高さは収録した出来事の数です。1900年より前は一つにまとめています。'));
+      small('棒の高さは出来事の数です。「〜1899」を選ぶと、紀元前や各年代に絞れます。年を選んだ後も、各事例の経過を開いて前後の出来事を確認できます。'));
     if (events.length) {
-      const groups=X.bands(events), ceiling=Math.max(...groups.map(g=>g.count));
-      const band=groups.find(g=>g.key===state.band&&g.count);
-      const filtered=band?events.filter(e=>X.decade(e.year)===band.key):events;
-      const years=[...new Set(filtered.map(e=>e.year))];
-      const year=years.includes(+state.year)?Number(state.year):null;
+      const {groups,band,periods,period,years,year,result}=X.timelineSelection(events,state);
+      const ceiling=Math.max(...groups.map(g=>g.count));
       const chart=div('ex-decades');
       chart.setAttribute('role','group');chart.setAttribute('aria-label','年代別の出来事の数');
       for(const group of groups) {
         const active=group.key===band?.key;
-        const bar=metric(group.short,group.count,active,()=>update({band:active?'':group.key,year:''},'#decade-'+group.key),
+        const bar=metric(group.short,group.count,active,()=>update({band:active?'':group.key,epoch:'',year:''},'#decade-'+group.key),
           group.count/ceiling*100);
         bar.id='decade-'+group.key;
         bar.title=group.label+' '+group.count+'項目';
         bar.append(span('sr','項目、'+group.label));
         chart.append(bar);
       }
+      output.append(chart);
+      if(periods.length) {
+        const detail=div('ex-early');
+        detail.setAttribute('role','group');
+        detail.setAttribute('aria-label','1900年より前の出来事を絞り込む');
+        for(const {key,label,entries} of periods) {
+          const active=key===period?.key;
+          const button=action(span('',label,b(count(entries.length)),span('sr','項目')),
+            ()=>update({epoch:active?'':key,year:''},'#epoch-'+key));
+          button.id='epoch-'+key;
+          button.disabled=!entries.length;
+          button.setAttribute('aria-pressed',String(active));
+          detail.append(button);
+        }
+        output.append(detail);
+      }
       const selectors=div('ex-tools',
         choice('year','出来事の年',[['','すべての年'],...years.map(y=>[String(y),X.year(y)])],String(year??''),
           (value,f)=>update({year:value},f)),
         choice('newest','年表の順序',[['','古い順'],['yes','新しい順']],state.newest,(v,f)=>update({newest:v},f)));
-      if (band||year) selectors.append(action('年代を解除',()=>update({band:'',year:''}),'ex-inline'));
-      output.append(chart,selectors);
-      const result=filtered.filter(e=>year===null||e.year===year);
-      if(state.newest==='yes') result.sort((a,b)=>b.year-a.year);
-      pages(result,year?X.year(year):band?.label||'全期間',({a,year,label,sources,n})=>
-        div('ex-time',article(a,'#event-'+n,X.year(year)),
-          div('ex-time-row',div('ex-what',label,citations(a,sources)),titleRow(a),typeTags(a))));
+      if (band||year) selectors.append(action('年代を解除',()=>update({band:'',epoch:'',year:''}),'ex-inline'));
+      output.append(selectors);
+      pages(result,year?X.year(year):period?.label||band?.label||'全期間',({a,year,label,sources,n})=>
+        div('ex-time',timeLink(a,n,year),
+          div('ex-time-row',div('ex-what',label,citations(a,sources)),titleRow(a),
+            div('ex-time-meta',typeTags(a),eventSequence(a,n)))));
     } else empty('年を確認できる出来事がありません。');
     omissions(rows.filter(a=>!a.events.length),'年を特定できない事例');
   }

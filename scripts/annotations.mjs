@@ -70,7 +70,7 @@ export function comparisonPanel(c) {
     <div class="compare-question"><span>${esc(d.topic)}</span><p>${esc(d.focus)}？</p></div>
     <div class="outcomes">類型 ${d.types.map(t=>`<a href="${facet('type',t)}">${esc(t)}</a>`).join('')}</div>
     ${d.events.length?`<ol class="chronology" aria-label="出典付き年表">${d.events.map((e,i)=>`<li id="event-${i+1}" tabindex="-1"${span && [span.from,span.to].includes(i+1)?' class="endpoint"':''}>
-      <b>${yearText(e.year)}</b><span>${esc(e.label)}${cite(e.sources)}</span></li>`).join('')}</ol>`:''}
+      <b>${e.year<0?`<span class="before-era">紀元前</span>${-e.year}年`:yearText(e.year)}</b><span>${esc(e.label)}${cite(e.sources)}</span></li>`).join('')}</ol>`:''}
     ${years}
     ${d.places.length?`<div class="origins">関連地域 ${d.places.map(p=>`<span id="place-${p.code}" tabindex="-1"><a href="${facet('place',p.code)}">${esc(p.name)}</a>${cite(p.sources)}</span>`).join(' ')}</div>`:''}
     <div class="compare-links"><a class="topic-link" href="${facet('topic',d.topic)}">「${esc(d.topic)}」を扱う事例を探す →</a>

@@ -172,6 +172,8 @@ const archiveFinder = (() => {
 
   // Split before folding kana. ノ and ト within a name are not particles.
   function nounPhrase(token) {
+    const single=/^(紀元前|西暦)?([1-9]\d{0,3})年$/u.exec(token);
+    if(single) return [{label:token,key:token,year:Number(single[2])*(single[1]==='紀元前'?-1:1)}];
     if (token.length>48 || !/[のと]/u.test(token)) return;
     // Leave readings such as かぶと intact.
     const parts=token.split(/での|(?<=[\p{Script=Han}々ァ-ヶーA-Za-z])との?(?=[\p{Script=Han}々ァ-ヶーA-Za-z])|の/u);
@@ -263,7 +265,13 @@ const archiveFinder = (() => {
     }
     function match(row,key,parts) {
       const word=knownWord(row,key);
-      if (word&&(!parts?.[0].year||literalYear(row,key))) return word;
+      const date=parts?.[0]?.year;
+      if (date&&row.years.includes(date)&&parts.length===1) {
+        return word&&word.score>=90?word:{score:70,label:'年表 '+parts[0].label};
+      }
+      // In a range such as 紀元前603年と585年, the era can be elided.
+      const otherEra=date&&/^\d/.test(key)&&row.years.includes(-date)&&!row.years.includes(date);
+      if (word&&(!date||(!otherEra&&literalYear(row,key)))) return word;
       if (parts) {
         // All parts must occur, with at least one in the title or aliases.
         // Guessing multiple typos can turn unrelated phrases into matches.
@@ -288,7 +296,8 @@ const archiveFinder = (() => {
       // Preserve the path and query parameters of a URL exactly, including
       // case, punctuation and Unicode characters which NFKC could alter.
       const tokens=query.trim().split(/(https?:\/\/\S+)/i).map((part,i)=>i%2?part:
-        part.normalize('NFKC').replace(/\b(doi|pmid|pmcid|arxiv)\s*:\s*/gi,'$1:')
+        part.normalize('NFKC').replace(/(紀元前|西暦)\s*([1-9]\d{0,3})\s*年/gu,'$1$2年')
+          .replace(/\b(doi|pmid|pmcid|arxiv)\s*:\s*/gi,'$1:')
           .replace(/\b(doi|pmid|pmcid|arxiv)\s+(?=pmc\d|\d|[a-z.-]+\/\d{7})/gi,'$1:')
       ).join('').split(/\s+/u);
       const ids=new Set(),words=new Map();

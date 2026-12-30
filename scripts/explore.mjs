@@ -52,7 +52,7 @@ export function explorerPage(records) {
     <div class="ex-tabs" role="navigation" aria-label="比較方法">${exploreViews.map(([key,label])=>
       `<a href="?view=${key}" data-view="${key}">${icon(key)}${label}</a>`).join('')}</div>
     <form id="compare-filter" aria-label="比較する事例の絞り込み">
-      <label class="ex-query">${icon('search')}<span class="sr">題名・別名・問い・判断の記録・出典URL・DOIなどで検索</span><input type="search" name="q" placeholder="題名・別名・URL・DOI" autocomplete="off"></label>
+      <label class="ex-query">${icon('search')}<span class="sr">題名・別名・年・問い・判断の記録・出典URL・DOIなどで検索</span><input type="search" name="q" placeholder="題名・別名・年・URL・DOI" autocomplete="off"></label>
       <button type="reset" id="ex-reset">${icon('reset')}リセット</button>
       <details id="ex-more" open><summary>比較する事例を絞る <span></span></summary>
         <div>${Object.entries(filters).map(select).join('')}</div>

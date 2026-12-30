@@ -4,11 +4,12 @@ const archiveExplorer = (() => {
   const bySlug=(a,b)=>a.slug<b.slug?-1:a.slug>b.slug?1:0;
   const year=y=>(y<0?'紀元前':'')+Math.abs(y)+'年';
   const searchIndex=articles=>Object.fromEntries(articles.map(a=>{
-    const e=a.evidence;
+    const e=a.evidence,events=a.events??[];
     const notes=e?[e.path,e.before.note,e.turn.note,e.assessment.note,e.issue?.kind,e.issue?.note,
       ...(e.findings?.flatMap(r=>[r.intent,r.note])??[]),...e.checks.flatMap(c=>[c.relation,c.note])]:[];
     return [a.slug,{title:a.title,aliases:a.aliases,meta:[a.focus,...(a.tags??[]),...(a.types??[])].join(' '),
-      text:[a.focus,...notes].join(' '),identifiers:a.identifiers,sourceURLs:a.sourceURLs}];
+      years:[...new Set(events.map(item=>item.year))],
+      text:[a.focus,...notes,...events.map(item=>item.label)].join('\n'),identifiers:a.identifiers,sourceURLs:a.sourceURLs}];
   }));
   // A pinned pair can cross disciplines. Filters change the list used to
   // pick the next case, never the evidence displayed for either pinned case.
@@ -54,6 +55,28 @@ const archiveExplorer = (() => {
     return [...groups.values()];
   }
   const decade=y=>y<1900?'early':String(Math.floor(y/10)*10);
+  // Keep the main chart and old links to the whole pre-1900 group intact.
+  // These ranges are based on the event, not the article's earliest year.
+  const earlyPeriods=[
+    ['bce','紀元前',-1],['first','1〜999年',999],['middle','1000〜1499年',1499],
+    ['1500','1500年代',1599],['1600','1600年代',1699],['1700','1700年代',1799],['1800','1800年代',1899]
+  ];
+  function timelineSelection(events,state) {
+    const groups=bands(events);
+    const band=groups.find(g=>g.key===state.band&&g.count);
+    const within=band?events.filter(e=>decade(e.year)===band.key):events;
+    const periods=band?.key==='early'?earlyPeriods.map(([key,label,end],i)=>{
+      const start=earlyPeriods[i-1]?.[2]??-Infinity;
+      return {key,label,entries:within.filter(e=>start<e.year&&e.year<=end)};
+    }):[];
+    const period=periods.find(g=>g.key===state.epoch&&g.entries.length);
+    const scope=period?.entries??within;
+    const years=[...new Set(scope.map(e=>e.year))];
+    const year=years.includes(+state.year)?+state.year:null;
+    const result=scope.filter(e=>year===null||e.year===year);
+    if(state.newest==='yes') result.sort((a,b)=>b.year-a.year);
+    return {groups,band,periods,period,years,year,result};
+  }
   const lengths=[
     ['zero','同年',0,0],['short','1〜4年',1,4],['medium','5〜9年',5,9],
     ['long','10〜19年',10,19],['longer','20〜49年',20,49],['extended','50年以上',50,Infinity]
@@ -133,6 +156,6 @@ const archiveExplorer = (() => {
     }
     return groups;
   }
-  return {year,searchIndex,select,evidenceList,evidencePeers,timeline,bands,decade,lengths,duration,neighbors,regions,markers};
+  return {year,searchIndex,select,evidenceList,evidencePeers,timeline,timelineSelection,bands,decade,lengths,duration,neighbors,regions,markers};
 })();
 if (typeof module!=='undefined') module.exports=archiveExplorer;

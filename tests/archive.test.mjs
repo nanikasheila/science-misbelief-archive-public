@@ -238,6 +238,21 @@ test('years in separated phrases refer to events and preserve the era',()=>{
     assert.deepEqual(matches(q),[],q);
 });
 
+test('standalone years retain the era and never match the last digits of a different year',()=>{
+  const item={title:'タレスの日食',aliases:[],meta:'',text:'',years:[]};
+  const find=finder.prepare({
+    ancient:{...item,years:[-603,-585],text:'紀元前603年と585年の候補'},
+    later:{...item,years:[1651],text:'1651年の報告'},
+    undated:{...item,text:'紀元前585年の記録'}
+  });
+  const matches=q=>find(q).map(r=>r.slug).sort();
+  for(const q of ['紀元前585年','紀元前 ５８５ 年 日食','紀元前585年の日食']) {
+    assert.deepEqual(matches(q),q.endsWith('の日食')?['ancient']:['ancient','undated'],q);
+  }
+  for(const q of ['585年','585年 日食','西暦585年','585年の日食','651年']) assert.deepEqual(matches(q),[],q);
+  assert.deepEqual(matches('西暦 1651 年'),['later']);
+});
+
 test('related titles alone do not pollute searches on the linking page',t=>{
   const root=fixture(t);
   write(root,'cases/alpha.md',article('alpha','分類A','出典確認済み','- [海水の金](beta.md) — 数値の引用方法を比較。'));
@@ -673,6 +688,7 @@ test('unlocated cases, optional spans, years BCE and dates spanning the era boun
   assert.equal(b.comparison.interval.years,4);
   build(root);
   assert.match(read(root,'_site/cases/beta.html'),/紀元前3年/);
+  assert.match(read(root,'_site/cases/beta.html'),/<span class="before-era">紀元前<\/span>3年/);
 });
 test('validation fails on invented labels, misplaced citations, missing fields and inconsistent dates',t=>{
   const root=describedFixture(t);

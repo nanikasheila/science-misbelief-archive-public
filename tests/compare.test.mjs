@@ -134,6 +134,33 @@ test('a timeline preserves event order and source identity, including missing da
   assert.equal(X.year(-100),'紀元前100年');
   assert.deepEqual(X.timeline([{events:[]}]),[]);
 });
+test('event filters handle BCE, early ranges, direct links and out-of-scope years',()=>{
+  const events=[-1000,-1,1,999,1000,1499,1500,1599,1600,1699,1700,1799,1800,1899,1900,1999].map(year=>({year}));
+  const select=state=>X.timelineSelection(events,state);
+  const early={band:'early'};
+  const input={...early,epoch:'bce'};
+  const first=select(early);
+  assert.equal(first.result.length,14);
+  assert.equal(first.result[0],events[0]);
+  assert.deepEqual(first.periods.map(p=>p.entries.length),Array(7).fill(2));
+  assert.deepEqual(first.periods.flatMap(p=>p.entries),first.result);
+  assert.deepEqual(select(input).years,[-1000,-1]);
+  assert.deepEqual(select({...input,year:'-1'}).result,[events[1]]);
+  assert.deepEqual(select({...input,year:'1'}).result,events.slice(0,2));
+  assert.deepEqual(select({...early,epoch:'1700',newest:'yes'}).result,[events[11],events[10]]);
+  assert.deepEqual(select({...input,band:'1900'}).years,[1900]);
+  assert.deepEqual(select({year:'-1000'}).result,[events[0]]);
+  assert.deepEqual(select({...input,epoch:'unknown'}).result,first.result);
+  assert.deepEqual(X.timelineSelection([],input).result,[]);
+});
+test('the comparison page can search for a timeline year and distinguish BCE from CE',()=>{
+  const select=q=>X.select(articles,{q},find).map(a=>a.slug);
+  for(const q of ['紀元前585年の日食','紀元前 ５８５ 年 タレス','774年の太陽嵐','79年のポンペイ']) {
+    assert(select(q).length,q);
+  }
+  assert(!select('585年の日食').includes('thales-eclipse'));
+  assert(!select('紀元前79年のポンペイ').includes('pompeii-lime-clasts'));
+});
 test('same-year, missing and long intervals are kept distinct',()=>{
   assert.deepEqual([0,1,4,5,9,10,19,20,49,50,200].map(X.duration),
     ['zero','short','short','medium','medium','long','long','longer','longer','extended','extended']);

@@ -290,6 +290,7 @@ label .icon { position:absolute; pointer-events:none; color:#455959 }
 .prose .chronology { padding:0; margin:1rem 0 .6rem; list-style:none }
 .chronology li { position:relative; display:grid; grid-template-columns:5.4rem minmax(0,1fr); margin:0; padding:.45rem 0 .45rem 1.35rem; gap:.25rem }
 .chronology b { font-variant-numeric:tabular-nums; white-space:nowrap; font-weight:500; color:var(--muted) }
+.chronology .before-era { display:block; font-size:.86em; line-height:1.5 }
 .chronology li::before { content:""; position:absolute; left:4px; top:0; bottom:0; width:1px; background:#adc6bd }
 .chronology li:first-child::before { top:1.28rem }
 .chronology li:last-child::before { bottom:calc(100% - 1.28rem) }
